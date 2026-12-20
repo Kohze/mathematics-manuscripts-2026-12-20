@@ -1,0 +1,971 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{096E67}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Sharp fourth-moment constants in the multivariate Wasserstein central limit theorem}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} Gaussian approximation \quad / \quad Fourth moments}
+\fancyhead[R]{\small\color{ink} Research draft \quad 20 December 2026}
+\fancyfoot[L]{\small\color{accent} Probability and transport \quad / \quad For review}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ga}{\gamma}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KR}{\mathrm{KR}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathbb T}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\di}{\operatorname{div}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Am}{\mathsf A}
+\newcommand{\Bm}{\mathsf B}
+\newcommand{\Pm}{\mathsf P}
+\newcommand{\Hm}{\mathsf H}
+\newcommand{\Rm}{\mathsf R}
+\newcommand{\Jm}{\mathsf J}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\co}{\mathsf c}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\spat}{\mathrm{sp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+{\color{ink}\LARGE\bfseries Sharp fourth-moment constants in the multivariate\\[3pt]Wasserstein central limit theorem\par}
+\medskip
+{\large Independent arrays, the regular simplex and arithmetic phases\par}
+\medskip
+\begin{abstract}
+Let $S$ be a sum of independent centered vectors with identity covariance in fixed dimension $d$. Write $s^2$ for the sum of their fourth absolute moments. We obtain the upper bound $s^2/3+O_d(s^3)$ for the squared quadratic Wasserstein distance to the standard Gaussian. If the summands in a row have the same law, the coefficient improves to $(5d+7)/(36d)$. Both coefficients are sharp as $s\to0$, even with a fixed law in the second case. We give a coupling bound in matrix order. The proof uses a random cell sampled by squared volume and an estimate for the total Fourier mass near all noncentral peaks. A second result computes the leading cost for arbitrary infinitesimal rows with $s\to0$ from their third moments and distributions modulo moving lattices. For near-extremal identically distributed rows we control both the shape of the summands and the accuracy of their lattice periods.
+\end{abstract}
+
+\sect{Two constants}
+For $d\ge1$ let $X_1,\ldots,X_n$ be independent centered vectors in $\R^d$ with finite fourth moments. We use the notation
+\begin{equation}\label{normal}
+ S=\sum_iX_i,\quad C_i=\E X_i X_i^\top,\quad \sum_i C_i=I_d,\quad
+ m_i=\tr C_i,\quad s^2=\sum_i\E|X_i|^4 .
+\end{equation}
+All norms on vectors are Euclidean. Let $\Ga=N(0,I_d)$, with density $g$, and write $W_2^2(S,\Ga)$ for the minimum of $\E|S-Z|^2$ over couplings with $Z\sim\Ga$. Dimension is fixed. The number of summands, all marginal laws and their supports may change with the row.
+
+\begin{theorem}[Sharp uniform asymptotic constants]\label{sharp}
+Under \eqref{normal}, for a finite constant $C_d$,
+\begin{align}
+ W_2^2(S,\Ga)&\le \frac{5s^2+3\sum_i m_i^2+4\sum_i\tr(C_i^2)}{36}+C_ds^3
+ \le \frac{s^2}3+C_ds^3 . \label{arr}\\
+\intertext{If $X_i=Y_i/\sqrt n$ for independent copies of an isotropic centered $Y$, set
+$P=\E|Y|^4$ and $\lambda_d=(d+3)/(12(d+1))$. Then}
+ W_2^2(S,\Ga)&\le \frac{\lambda_d(P+d)+(P-d)/18}{n}+C_ds^3
+ \le \frac{5d+7}{36d}s^2+C_ds^3 . \label{iid}
+\end{align}
+The suprema of $W_2^2(S,\Ga)/s^2$ over $0<s\le\eps$ converge as $\eps\downarrow0$ to $1/3$ and $(5d+7)/(36d)$, respectively. Independent signs on separate axes attain the first limit. In the second class the uniform law on an isotropic regular simplex attains the limit and, up to orthogonal maps, is the unique fixed law attaining it.
+\end{theorem}
+
+For example, the second coefficient is $17/72$ in the plane and tends to $5/36$ as $d$ increases \emph{after} taking the small-moment limit. In dimension one the two bounds agree. The constants are asymptotic. For one random sign, $W_2^2=2-2\sqrt{2/\pi}>1/3$.
+
+\para{The coupling behind the constants.}
+Let $T_{abc}=\sum_i\E X_{ia}X_{ib}X_{ic}$ and $v_a=\sum_b T_{abb}$. Define symmetric matrices
+\[
+ \Pm=\sum_i\E |X_i|^2 X_iX_i^\top,\qquad
+ \Am=\sum_i m_i C_i,\qquad \Bm=\sum_i C_i^2,\qquad
+ \Hm_{ab}=\sum_{j,k}T_{ajk}T_{bjk}.
+\]
+The following inequality will also account for losses in the upper bounds.
+\begin{equation}\label{bessel}
+ \Hm\preceq\Pm-\Bm .
+\end{equation}
+Indeed, in $\bigoplus_i L^2(\Law(X_i))$ the $d$ vectors $(X_{ik})_i$, $1\le k\le d$, are orthonormal. Project $(\langle u,X_i\rangle X_{ij}-(C_i u)_j)_i$ onto their span, apply Bessel's inequality and sum over $j$. This gives \eqref{bessel} in the direction $u$.
+
+\begin{theorem}[One coupling for all directions]\label{matrix}
+In the general and the identically distributed case, respectively, use
+\begin{align}
+ \Jm_{\rm ind}&=(\Pm+\Am+2\Bm)/12,\label{jind}\\
+ \Jm_{\rm iid}&=\lambda_d\left[\Pm+I_d/n-
+  \frac{\Pm-I_d/n-\Hm+vv^\top}{d+1}\right]. \label{jiid}
+\end{align}
+For the indicated choice of $\Jm$ one can couple $S$ and $Z\sim\Ga$ so that
+\begin{equation}\label{matrixeq}
+ \E (S-Z)(S-Z)^\top\preceq \Jm+\Hm/18+C_ds^3 I_d.
+\end{equation}
+\end{theorem}
+Taking traces gives both upper bounds. Indeed $\tr\Bm\le\tr\Am\le s^2$, and in the second case $\Bm=I_d/n$, $\tr\Pm=P/n$, $P\ge d^2$ and $\lambda_d>1/18$. We prove the upper bounds independently of our exact limit theorem.
+
+\para{Why the cell matters.}
+The normalized third tensor $\tau=T/s$ determines a vector field
+\begin{equation}\label{field}
+ b_a(x)=\frac16\sum_{j,k}\tau_{ajk}(x_jx_k-\delta_{jk}),\qquad
+ b=\nabla f,\qquad
+ f(x)=\frac1{18}\sum_{a,j,k}\tau_{ajk}(x_ax_jx_k-3x_a\delta_{jk}).
+\end{equation}
+Here $\delta$ is the Kronecker symbol. Gaussian fourth moments give
+$s^2\E b(Z)b(Z)^\top=\Hm/18$. This smooth correction can vanish while all the leading transport cost remains. A simple example is a sum on a rectangular grid. Its position modulo the grid is deterministic, whereas the Gaussian has essentially uniform position there.
+
+We add independent noise $sU$ whose law is a mixture of uniform measures on cells. In the first case each cell is a parallelepiped sampled using differences of independent copies. In the second, it is a linear image of the Voronoi cell of the root lattice $A_d$, sampled using $d+1$ points. Weighting each sample by its squared volume has two effects. Its cost can be calculated from fourth moments, and it suppresses precisely those Fourier peaks that prevent a second-order smooth approximation. For bounded summands the result is a coupling
+\[
+ S+sU=Z+s b(Z)+O_{L^2,d}(s^2).
+\]
+The two leading vector errors are orthogonal up to the precision required in \eqref{matrixeq}.
+
+\para{Relation to other results.}
+Zhai \cite{zhai} and Bonis \cite{bonis19,bonis23} study quantitative multivariate transport approximation. Fang, Su, Wang and Wang \cite{fang} give a dimension-free fourth-moment estimate for independent summands, including a covariance-sensitive bound obtained by symmetrization. Ruan \cite{ruan} studies simultaneous coordinate estimates and their Hilbert space extension. Our question concerns the best leading constant with dimension fixed. The error term in \eqref{matrixeq} has dimension-dependent constants, and simultaneous projection control itself is already present in that literature.
+
+For a fixed one-dimensional law, the separation of a lattice term and a third-moment term goes back to work including Rio \cite{rio}. See also Jirak \cite{jirak}. In higher dimensions the tensor in \eqref{field} occurs in refined bounds of Bonis \cite{bonis23}. Resonant frequencies also arise in Edgeworth expansions for sums of independent integer-valued variables \cite{dh}. Below, no common grid, uniform characteristic-function gap or absolute continuity is assumed. The proof of the constant for identical summands uses a classical description of the $A_d$ cell \cite{ad}. We include the calculation to make its normalization explicit.
+
+Sections \ref{cells}--\ref{unbounded} prove Theorem \ref{matrix}. Section \ref{opt} proves sharpness and uniqueness. Sections \ref{phasethm}--\ref{stability} address the exact cost and sequences approaching equality.
+
+\sect{Two volume-weighted cells}\label{cells}
+Constants in estimates may depend on $d$ and on a fixed bound $L$ when $|X_i|\le L$ is assumed. Their values may change. It suffices to work with $s$ sufficiently small since independent coupling gives $\E(S-Z)(S-Z)^\top=2I_d$. Write $\widehat\mu(z)=\int e^{\ii z\cdot x}\dd\mu(x)$. The inner product in an exponential or a polynomial is extended bilinearly to complex arguments.
+
+\para{Frames.}
+A finite measure $\nu$ on pairs $(w,a)$ of a unit vector in $\R^q$ and a positive mark satisfies
+\begin{equation}\label{isoframe}
+ \int ww^\top\dd\nu=I_q,\qquad \int a^2\dd\nu\le C_d .
+\end{equation}
+Its mass is $q$. Draw $q$ ordered pairs with joint probability
+\begin{equation}\label{bias}
+ \frac{D^2}{q!}\prod_{j=1}^q \nu(dw_j,da_j),\qquad
+ D=|\det(w_1,\ldots,w_q)|.
+\end{equation}
+Expansion of both determinants and \eqref{isoframe} give normalization. More generally, integrating out $q-m$ columns in $D^2$ gives $(q-m)!$ times the squared $m$-volume of the retained vectors. This follows by projecting the remaining columns to the orthogonal complement of the retained span before expansion. In particular the expected counting measure of all columns is $\nu$.
+
+\para{The linear choice.}
+Set $q=d$, let $\Delta_i=X_i-X_i'$ for independent copies, and take
+\begin{equation}\label{linear}
+ \int h\dd\nu=\frac12\sum_i\E\left[|\Delta_i|^2
+ h\left(\frac{\Delta_i}{|\Delta_i|},\frac{|\Delta_i|}{s}\right)\right],
+\end{equation}
+with zero contribution at $\Delta_i=0$. This satisfies \eqref{isoframe}, since
+\begin{equation}\label{symm}
+ \frac12\sum_i\E|\Delta_i|^2\Delta_i\Delta_i^\top=\Pm+\Am+2\Bm .
+\end{equation}
+Take $H=(H_j)_{j\le q}$ uniform on $[-1/2,1/2]^q$, independently of the columns, and put $U_0=\sum_j a_j w_j H_j$. The counting measure identity gives $s^2\E U_0U_0^\top=\Jm_{\rm ind}$.
+
+\para{The affine choice.}
+For a centered isotropic $Y$ as in \eqref{iid}, let $q=d+1$, $l(y)=(1+|y|^2)^{1/2}$ and
+\begin{equation}\label{affine}
+ \int h\dd\nu=\E\left[l(Y)^2
+ h\left(\frac{(1,Y)}{l(Y)},\frac{l(Y)}{\sqrt P}\right)\right].
+\end{equation}
+Again \eqref{isoframe} holds, since $\E l(Y)^4/P=(1+2d+P)/P$. Write $w^{\spat}$ for the last $d$ entries of an affine column, or the whole column in the linear case. In the affine case choose $H$ uniform on
+\[
+ V_q=\{x\in\R^q:\ \sum_j x_j=0,\ \max_j x_j-\min_j x_j\le1\}
+\]
+and set $U_0=\sum_j a_j w_j^{\spat} H_j$. Both choices of $U_0$ are symmetric.
+
+\begin{lemma}\label{acell}
+$V_q$ is the Voronoi cell of $A_{q-1}=\Z^q\cap\mathbf1^{\perp}$ in $\mathbf1^{\perp}$. Its uniform law has covariance $\lambda_{q-1}\Pi$, where $\Pi$ projects orthogonally to $\mathbf1^{\perp}$. In the affine case $s^2\E U_0U_0^\top=\Jm_{\rm iid}$.
+\end{lemma}
+\begin{proof}
+The comparisons with $e_i-e_j$ force the stated range bound. Conversely any $k\in A_{q-1}$ satisfies $k\cdot x\le\sum_{k_i>0} k_i\le|k|^2/2$ on the cell. The region with a specified largest coordinate $j$ is the projection by $\Pi$ of the box with coordinate $j$ fixed at zero and the others in $[-1,0]$. Each such projection has constant Jacobian and the regions have equal volumes. Thus choose $j$ uniformly and project independent uniforms on that face. The conditional covariance averaged over $j$ is $(q-1)\Pi/(12q)$ and the covariance of the conditional means $\Pi e_j/2$ is $\Pi/(4q)$. This proves the claimed formula.
+
+Under \eqref{bias} and \eqref{affine}, the sampled $y_j$ have law tilted by $\det((1,y_j)_{j\le q})^2/q!$ relative to independent copies. Denote expectation under the tilt by $\E_*$. With $M=\E |Y|^2 YY^\top$ and $t=\E|Y|^2Y$,
+\[
+ \E_*\sum_j y_j y_j^\top=M+I_d,\qquad
+ \E_*\sum_{i\ne j}y_i y_j^\top=tt^\top-2I_d-n\Hm .
+\]
+Indeed the two-point counting measure has density $l(y)^2l(z)^2-(1+y\cdot z)^2$ relative to two copies, by the volume identity. Multiplying by $yz^\top$ and integrating gives the second equality. Subtract $q^{-1}\E_*(\sum y_j)(\sum y_j)^\top$ from $M+I_d$, multiply by $\lambda_d/n$, and use $s^2=P/n$, $M=n\Pm$, $t=\sqrt n\,v$. This gives \eqref{jiid}.
+\end{proof}
+
+In either construction let $U$ have the conditional law of $U_0$ given $\max a_j\le s^{-1}$. The excluded probability is at most $Cs^2$ by \eqref{isoframe}. We will use
+\begin{equation}\label{clipping}
+ |sU|\le C_d,\qquad \E U=0,\qquad
+ s^2\E UU^\top\preceq\Jm+C_ds^4 I_d .
+\end{equation}
+The noise is sampled independently of the row. Conditioning on the columns alone preserves the symmetry and the cell integrals.
+
+\sect{Fourier mass away from the origin}\label{fourier}
+Put $\chi_i=\widehat{\Law(X_i)}$, $\Phi=\prod_i\chi_i$, and
+\begin{equation}\label{defG}
+ G(t)=s^2\sum_i(1-|\chi_i(t/s)|^2)
+ =s^2\sum_i\E[1-\cos(t\cdot\Delta_i/s)] .
+\end{equation}
+In particular $|\Phi(z)|\le e^{-G(sz)/(2s^2)}$ on $\R^d$. We measure frequencies in two units, $z$ for the sum and $t=sz$ for the cell.
+
+\begin{lemma}[Local concentration]\label{peaks}
+The function $\sqrt G$ is subadditive and $1$-Lipschitz. Moreover
+\begin{equation}\label{hessian}
+ \|D^2G(t)-2I_d\|_{\op}\le4\sqrt{G(t)} .
+\end{equation}
+There exists $c_0>0$ such that $G(t)\ge |t|^2/2$ on $|t|\le 2c_0$. For any ball $B$ of radius one and fixed $c>0$,
+\begin{equation}\label{unit}
+ \int_{sz\in B} e^{-cG(sz)/s^2}\dd z\le C_{c,d}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the $L^2$ norm of the direct sum of $s(e^{\ii t\cdot\Delta_i/s}-1)/\sqrt2$ and $\sqrt G(t)\le |t|$. For \eqref{hessian} differentiate twice and use Cauchy--Schwarz with $\sum_i\E|\Delta_i|^4\le8s^2$ from \eqref{symm} and $(1-\cos u)^2\le2(1-\cos u)$. Cover $B$ by a bounded number of closed balls of sufficiently small constant radius. If the minimum of $\sqrt G$ on one is at most $1/16$, the Hessian is at least $I_d$ throughout that ball. At a constrained minimizer $t_*$ convexity gives $G(t)\ge |t-t_*|^2/2$ there. The change to $z$ gives a bounded Gaussian integral. The remaining balls contribute $O(s^{-d}e^{-c/(256s^2)})$.
+\end{proof}
+
+The next estimate sums over all peaks in a growing ball. A bound on the height of each peak alone would introduce the number of such peaks in the error term.
+\begin{proposition}[Cell estimate]\label{cellest}
+Let $\psi=\widehat{\Law(U)}$, with either choice of the cell. For every $c>0$, $K\ge1$ and $\eta\in\R^d$,
+\begin{equation}\label{key}
+ \int_{c_0\le|sz|\le K} e^{-cG(sz)/s^2}|\psi(sz-\ii s\eta)|^2\dd z
+ \le C e^{C|\eta|}\left(s^2+\sum_{j=1}^q s^{4j} K^j\right)
+\end{equation}
+with $C$ depending only on $c,d$.
+\end{proposition}
+
+\begin{proof}
+We detail how the integer labels of peaks are counted. The affine case uses relative labels and consequently has just $d$ free integer parameters.
+
+\para{Phase errors.}
+In the linear case put $p=t$. In the affine case choose $\alpha$ to be an argument of $\E e^{\ii t\cdot Y/\sqrt P}$, with value zero if the expectation vanishes, and put $p=(-\sqrt P\,\alpha,t)$. Choose the integer $k=k_t(w,a)$ by
+\[
+ a w\cdot p = 2\pi k + a r,\qquad -\pi< a r\le\pi .
+\]
+Then
+\begin{equation}\label{residual}
+ \int r^2\dd\nu\le C G(t).
+\end{equation}
+For \eqref{linear} use $\dist(x,2\pi\Z)^2\le C(1-\cos x)$. For \eqref{affine} the left side equals $P\E\dist(t\cdot Y/\sqrt P-\alpha,2\pi\Z)^2$, bounded by $CP(1-|\E e^{\ii t\cdot Y/\sqrt P}|)$. Here $G=P(1-|\E e^{\ii t\cdot Y/\sqrt P}|^2)$. Call a column good at $t$ if $|r|\le1$. The $\nu$-mass of bad columns is at most $CG(t)$.
+
+\para{Cell integrals.}
+For a full tuple write $k=(k_i)$, $\bar k=q^{-1}\sum_i k_i$, and let
+\[
+ W(k)=
+ \begin{cases}
+  \prod_i(1+|k_i|)^{-1},&\text{linear},\\
+  \sum_j\prod_{i\ne j}(1+|k_i-\bar k|)^{-1},&\text{affine}.
+ \end{cases}
+\]
+In the linear case labels are in $\Z^q$. In the affine case identify labels differing by an integer multiple of $\mathbf1$. In these conventions $\sum_k W(k)^2\le C_d$. Indeed in each affine product the $q-1$ displayed differences determine the class and belong to $q^{-1}\Z$.
+
+For retained marks $a_i\le1/s$ the conditional Fourier factor for $U$ is
+\[
+ F=\E_H\exp\left(\ii\sum_i(2\pi k_i+\delta_i)H_i\right),\qquad
+ \delta_i=a_i r_i-\ii s a_i\eta\cdot w_i^{\spat}.
+\]
+In the affine case the common phase disappears since $\sum H_i=0$. Along $2\pi k+u\delta$, $0\le u\le1$, the cell integral and each of its first partial derivatives in the phase variables have modulus at most $Ce^{C|\eta|} W(k)$. For the cube integrate each one-dimensional exponential, with a factor $1$ or $H_i$. On a projected face use the frequencies minus their average. The real changes are bounded by $2\pi$ and the imaginary parts by $2|\eta|$. One integration by parts for each large real frequency gives the asserted product. At $2\pi k$ the integral is zero for every nonzero label, by integration over a fundamental cell. Thus
+\begin{equation}\label{smallfactor}
+ |F|\le Ce^{C|\eta|} W(k)
+ \begin{cases}
+  \sum_i a_i(|r_i|+s),& k\ne0,\\
+  1,& k=0 .
+ \end{cases}
+\end{equation}
+The derivative estimate absorbs a factor $1+|\eta|$ into the exponential. We always have $|F|\le Ce^{C|\eta|}W(k)$ as well. If the label is zero and $|t|\ge c_0$, then
+\begin{equation}\label{smallD}
+ D\le C_d\sum_i |r_i|.
+\end{equation}
+Indeed, for the zero affine label subtract $2\pi k_1\sqrt P$ from the first coordinate of $p$ so that all row products are $r_i$. In either case the resulting vector has length at least $|t|$. Expand the determinant in that unit direction.
+
+\para{Counting good columns.}
+Retain any $m=q-j$ fixed columns of volume $D_m>0$, with $D_0=1$, and prescribe their labels in the same convention. The set of $|t|\le K$ where they are all good with those labels can be covered by at most
+\begin{equation}\label{count}
+ C_d K^j / D_m
+\end{equation}
+unit balls. In the linear case the constraints are $|w_i\cdot t-2\pi k_i/a_i|\le1$. Their intersection inside the ball has volume at most $C_d K^{d-m}/D_m$ even after enlargement by a unit neighborhood. To see this, project to the span of the normals, apply the linear map of scalar products there and integrate over the perpendicular space. A maximal separated set proves the covering estimate.
+
+For the affine case with $m>0$, number the retained columns so $l_1=\min l_i$, $l_i=l(y_i)$. Subtraction gives
+\[
+ \left|(y_i-y_1)\cdot t/l_i-2\pi(k_i-k_1)\sqrt P/l_i\right|\le 2,\qquad 2\le i\le m .
+\]
+The normals have length at most two and their $(m-1)$-volume is at least $D_m$. Indeed, subtract $(l_1/l_i)w_1$ from $w_i$ and use $|w_1|=1$. The preceding volume argument gives \eqref{count} since $d-m+1=j$. With $m=0$ use the whole ball. Zero-volume tuples will carry zero weight.
+
+For a restricted label $\ell$ let $W_m(\ell)$ be the supremum of $W(k)$ over extensions. The sum of $W_m(\ell)^2$ is bounded by the sum of $W(k)^2$. Combining \eqref{unit} and \eqref{count}, for the fixed retained columns we obtain
+\begin{equation}\label{packed}
+ \int_{\substack{|sz|\le K\\\text{retained columns good}}}
+ e^{-cG(sz)/s^2}D_m^2 W_m(\ell(sz))^2\dd z\le C_{c,d}K^j .
+\end{equation}
+In particular there is no inverse determinant left to integrate.
+
+\para{Combining the bounds.}
+Up to a bounded normalizer $\psi$ is the integral of $D^2 F$ over the retained marks, with product measure $\nu^{\otimes q}$. First take tuples with every column good. By \eqref{smallfactor} and \eqref{smallD} their integrand on the annulus is bounded by
+\[
+ Ce^{C|\eta|}\, D W(k)(1+\textstyle\sum_i a_i)
+          \left(s+\textstyle\sum_i |r_i|\right).
+\]
+Cauchy--Schwarz and \eqref{residual} bound the squared integral by
+\[
+ Ce^{C|\eta|}(G(t)+s^2)
+  \int_{\text{all good}} D^2 W(k)^2(1+\textstyle\sum_i a_i^2)\dd\nu^{\otimes q}.
+\]
+Absorb $G+s^2$ into the exponential at cost $Cs^2$ and halve $c$. Equations \eqref{packed} and \eqref{isoframe} prove the first term of \eqref{key}.
+
+For a specified set of $j>0$ bad columns, use $D\le D_m$ and $|F|\le Ce^{C|\eta|} W_m(\ell)$. Integrate the bad columns first, gaining $(CG(t))^j$. Square by Cauchy--Schwarz on the remaining product measure and use $D_m^4\le D_m^2$. Absorbing $G^{2j}$ costs $Cs^{4j}$ and \eqref{packed} supplies $K^j$. There are at most $2^q$ choices. This proves \eqref{key}.
+\end{proof}
+
+\sect{A second-order approximation after adding the cell}\label{smoothsect}
+Assume in this section that $|X_i|\le L$ for a fixed $L$. Let $N$ be independent standard Gaussian noise and put
+\[
+ V=S+sU+s^2N,\qquad p=\text{density of }V,\qquad h=g-s\di(g b).
+\]
+The final small Gaussian simplifies the Fourier estimates. Write $\|\cdot\|_2$ for the ordinary Lebesgue $L^2$ norm unless a measure is specified.
+
+\begin{lemma}[Exponentially weighted Fourier estimates]\label{tilt}
+Fix $A>0$. Let $\zeta=z-\ii\eta$ with $z,\eta\in\R^d$ and $|\eta|\le A\sqrt{\log(1/s)}$. With $F=p-h$,
+\begin{align}
+ \|\widehat F(\zeta)\ind_{|sz|\le c_0}\|_{L^2(dz)}
+     &\le C s^2 e^{|\eta|^2/2+C|\eta|},\label{low}\\
+ \|\widehat F(\zeta)\ind_{|sz|> c_0}\|_{L^2(dz)}
+     &\le C s e^{|\eta|^2/2+C|\eta|} .\label{high}
+\end{align}
+Here and below thresholds for $s$ may also depend on $A$.
+\end{lemma}
+\begin{proof}
+We first record a bound for the product at complex frequencies:
+\begin{equation}\label{product}
+ |\Phi(z-\ii\eta)|\le C \exp\{|\eta|^2/2-c G(sz)/s^2\}.
+\end{equation}
+For $M_i=\E e^{\eta\cdot X_i}$ we have $M_i\ge1$ and
+\[
+ \sum_i\log M_i\le |\eta|^2/2+C|\eta|^3 e^{L|\eta|}\sqrt d\,s
+ \le |\eta|^2/2+1
+\]
+for small $s$, since $\sum_i\E|X_i|^3\le\sqrt d\,s$. Each $M_i\le2$ by $m_i\le s$. Under the exponential tilt the density relative to the original law is at least $1/(2e)$ on $|X_i|\le(1+|\eta|)^{-1}$. Express $1-|\chi_i(\zeta)/M_i|^2$ with two tilted copies, retaining only this event for both copies. The loss in the original sum of the deficits is bounded by $4(1+|\eta|)^4s^2$. Multiplying the characteristic functions proves \eqref{product}.
+
+For $|sz|>c_0$ use
+\[
+ \widehat p(\zeta)=\Phi(\zeta)\psi(s\zeta)e^{-s^4\zeta\cdot\zeta/2}.
+\]
+On each annulus $j/s\le|sz|\le(j+1)/s$, $j\ge0$, the last factor has modulus at most $C e^{-j^2/2}$. Apply \eqref{key} with $K=(j+1)/s$. Its parenthesis is $O_d(s^2(1+j)^q)$. The transform of $h$ is a polynomial times a Gaussian. Summation gives \eqref{high}.
+
+On $|z|\le s^{-1/12}$ Taylor expansion gives
+\[
+ \log\Phi(\zeta)=-\zeta\cdot\zeta/2
+   +\frac16\sum_i \E(\ii\zeta\cdot X_i)^3
+   +O\big(s^2|\zeta|^4 e^{2L|\eta|}\big).
+\]
+Indeed $|\chi_i(\zeta)-1|\le C m_i |\zeta|^2 e^{L|\eta|}=o(1)$ and $\sum m_i^2\le s^2$. Both cubic and remainder are uniformly $o(1)$ on this range. The transform of $h$ equals $e^{-\zeta\cdot\zeta/2}(1+\sum_i \E(\ii\zeta\cdot X_i)^3/6)$, by \eqref{field} and Gaussian integration by parts. Also $|\psi(s\zeta)-1|\le C s^2|\zeta|^2 e^{C|\eta|}$ by \eqref{clipping}. Expansion of the exponentials now bounds the difference by
+\[
+ Cs^2(1+|z|+|\eta|)^8 e^{-|z|^2/2+|\eta|^2/2+C|\eta|}.
+\]
+On $s^{-1/12}<|z|\le c_0/s$ use \eqref{product}, Lemma \ref{peaks} and $|\psi(s\zeta)|\le e^{C|\eta|}$. These prove \eqref{low}.
+\end{proof}
+
+\begin{lemma}[Gaussian comparison]\label{flux}
+Let $u,v$ be probability densities of finite second moment and suppose $v\ge c g$ for some $c>0$. If
+\[
+ u-v=\di J+R,\qquad
+ \int (|J|^2+R^2)/g\dd x\le a^2,
+\]
+in distributions, then $W_2(u,v)\le C_c a$.
+\end{lemma}
+\begin{proof}
+Both terms are integrable, and a cutoff tending to one shows $\int R=0$. Gaussian Poincaré gives
+$|\int R\varphi|\le a\|\nabla\varphi\|_{L^2(\Ga)}$. Riesz representation on the closure of gradients supplies a field $J'$ with $\di J'=R$ and $\int |J'|^2/g\le a^2$. Interpolate by $(1-t)v+tu$ with flux $-(J+J')$. The continuity equation bound for $W_2$ \cite[Theorem 8.3.1]{ags} bounds the length by $2a\int_0^1[c(1-t)]^{-1/2}\dd t$. One can first stop at $t<1$ and then pass to the endpoint by convergence of second moments.
+\end{proof}
+
+\begin{proposition}[Smooth comparison]\label{after}
+For $|X_i|\le L$, one has
+\[
+ W_2\big(S+sU,\, Z+s b(Z)\big)\le C_{d,L}s^2,\qquad Z\sim\Ga .
+\]
+\end{proposition}
+\begin{proof}
+Write $P_r$ for convolution with $N(0,2rI_d)$. Put $h_* = B s^2\log(1/s)$, with $B$ a sufficiently large constant, and
+\[
+ J=-\int_0^{h_*}\nabla P_r F\dd r,\qquad R=P_{h_*} F,\qquad
+ F=\di J+R .
+\]
+For every fixed $A$ and $|\eta|\le A\sqrt{\log(1/s)}$ we claim
+\begin{equation}\label{weighted}
+ \|e^{\eta\cdot x}J\|_2+\|e^{\eta\cdot x}R\|_2
+ \le C s^2 e^{|\eta|^2/2+C|\eta|}.
+\end{equation}
+Use Plancherel on the tilted functions. At $\zeta=z-\ii\eta$ the two multipliers are $\ii\zeta\int_0^{h_*} e^{-r\zeta\cdot\zeta}\dd r$ and $e^{-h_*\zeta\cdot\zeta}$. On $|sz|\le c_0$ both are bounded, since $h_*|\eta|^2=o(1)$ and $h_*(|z|+|\eta|)=O(1)$. On the complement the first is at most $C/|z|\le Cs$, the second at most $Cs^2$ for large $B$. Lemma \ref{tilt} proves \eqref{weighted}. All transforms here are of exponentially integrable smooth functions for a fixed row, due to the bounded summands and the final Gaussian.
+
+Choose $D_0$ large and let $R_0=D_0\sqrt{\log(1/s)}$. On a unit cube centered at $y$, apply \eqref{weighted} with $\eta=y/2$ and $A>D_0+2\sqrt d$. Multiplication by $1/g$ in the squared norm costs at most $C\exp(-|y|^2/2+C|y|)$ relative to the tilted squared norm there. Summing the resulting bounds $Cs^4 e^{-|y|^2/4+C|y|}$ over cubes meeting $|x|\le 2R_0$ proves
+\begin{equation}\label{localized}
+ \int_{|x|\le2R_0} (|J|^2+R^2)/g\dd x\le C s^4 .
+\end{equation}
+
+For positivity we compare to the density $v$ of $Z+s b_*(Z)$, where $b_*(x)=b(x)\rho(s^{1/8}x)$ with a smooth cutoff equal to one on the unit ball and zero outside the ball of radius two. Then
+\begin{equation}\label{cutmap}
+ v\ge g/2,\qquad \|(v-h)/g\|_{L^2(\Ga)}\le Cs^2 .
+\end{equation}
+Here are details. For $0\le u\le s$ the maps $x\mapsto x+u b_*(x)$ are diffeomorphisms since $\|u Db_*\|_\infty=O(s^{7/8})$. On the support of $b_*$ the squared radius changes by $O(s^{5/8})$ and the Jacobian is $1+O(s^{7/8})$. The transported density divided by $g$ thus tends uniformly to one. Its first derivative in $u$ at zero is $-\di(g b_*)/g$. Its second derivative is bounded by $C(1+|x|)^C$ uniformly in $u,s$. Indeed the first two derivatives of the inverse point follow by differentiating $y+u b_*(y)=x$, with $\|(I+u Db_*)^{-1}\|\le2$ and the first three spatial derivatives of $b_*$ polynomially bounded. Apply the same bounds to $g(y)/[g(x)\det(I+u Db_*(y))]$. Taylor's theorem and Gaussian tails on the cutoff region prove \eqref{cutmap}.
+
+Both $v$ and $p$ have second moments on $|x|>R_0$ at most $Cs^{10}$ for large $D_0$. For $p$ this follows by applying the moment generating function bound in \eqref{product} on each signed coordinate at parameter $R_0/\sqrt d$, using \eqref{clipping}, then Cauchy--Schwarz and bounded fourth moments. For $v$ use \eqref{cutmap} and the uniform density ratio. Let $\xi$ equal one on $|x|\le R_0$, vanish beyond $2R_0$, be smooth, take values in $[0,1]$ and have bounded gradient. Normalize $\xi p+(1-\xi)v$ to a probability $u$. Its normalizer is $1+O(s^{10})$ and $W_2(u,p)=O(s^5)$ by leaving the common part fixed and coupling the excess measures independently. Before normalization the difference from $v$ is
+\[
+ \di(\xi J)-\nabla\xi\cdot J+\xi R+\xi(h-v).
+\]
+Equations \eqref{localized} and \eqref{cutmap} give the hypotheses of Lemma \ref{flux} with $a=Cs^2$, also after normalization since $\int v^2/g$ is bounded. Thus $W_2(p,v)\le Cs^2$. Removing $s^2N$ and the cutoff of $b$ proves the proposition.
+\end{proof}
+
+\sect{Completion of the coupling bound}\label{unbounded}
+\begin{proof}[Proof of Theorem \ref{matrix}]
+First suppose $|X_i|\le L$. By Proposition \ref{after} we can couple $S,U,Z$ preserving the independent joint law of $S,U$, with
+\[
+ V_0=S+sU=Z+s b(Z)+E,\qquad \|E\|_{L^2}\le Cs^2 .
+\]
+This follows by disintegrating both laws over the coupled images. The error in the matrix second moment of $S-Z$ on dropping $E$ has operator norm $O(s^3)$. For the cross term observe that $\E U b(V_0)^\top=0$ by centering, independence and symmetry of $U$. Since $\|\tau\|_{\HS}\le1$ by \eqref{bessel},
+\[
+ \E |U|\,|b(V_0)-b(Z)|
+ \le C\E |U| (|V_0|+|Z|)(s|b(Z)|+|E|)\le Cs.
+\]
+For the first term use $\E |U|^2\le C$, bounded fourth moments of $V_0$ and Gaussian moments. For the second use $|U|\le C/s$ and Cauchy--Schwarz. This proves \eqref{matrixeq} by \eqref{clipping} and \eqref{field}.
+
+For arbitrary summands fix $L=10\sqrt d$ and write $p_i=\pr(|X_i|>L)$, $p_i^{(4)}=\E |X_i|^4\ind_{|X_i|>L}$ and
+\[
+ Q=\sum_i\E |X_i|^2 X_iX_i^\top\ind_{|X_i|>L}.
+\]
+Take independent $Y_i'$ with the respective conditional laws given $|X_i|\le L$. Write $\mu_i=\E Y_i'$, $C'=\sum_i\Cov(Y_i')$, $D=(C')^{-1/2}$ and $\widetilde X_i=D(Y_i'-\mu_i)$. For small $s$,
+\begin{equation}\label{conditioning}
+ \sum_i p_i+\sum_i|\mu_i|+
+ \sum_i\|\Cov(Y_i')-C_i\|_{\op}+\|D-I_d\|_{\op}\le Cs^2 .
+\end{equation}
+Indeed, for $0\le j\le4$ each discarded absolute moment of order $j$ is at most $L^{j-4}p_i^{(4)}$ and $1/(1-p_i)=1+O(p_i)$. The transformed row satisfies \eqref{normal}, has a fixed bound $3L$ and retains identical distributions when applicable.
+
+Use tildes for its statistics. We record estimates in operator norm or the Euclidean tensor norm:
+\begin{align}
+ \widetilde\Pm&=\Pm-Q+O(s^3),&
+ \widetilde\Am&=\Am+O(s^3),&
+ \widetilde\Bm&=\Bm+O(s^3),\label{pert}\\
+ \widetilde T&=T+O(s^2),&
+ \widetilde\Hm&=\Hm+O(s^3),&
+ \widetilde v\widetilde v^\top&=vv^\top+O(s^3).\nonumber
+\end{align}
+For the fourth moments the normalization of probabilities and application of $D$ cost $O(s^4)$. Centering costs at most $C\sum_i|\mu_i|(\E|Y_i'|^3+|\mu_i|^3)=O(s^3)$ since $\sum_i\E|Y_i'|^3=O(s)$. For the covariance products use $\max_i m_i\le s$ and \eqref{conditioning}. Discarded third moments cost $O(s^2)$ and the same centering estimate with degree reduced by one suffices. Finally $\|T\|_{\HS}\le s$ by \eqref{bessel}.
+
+Couple $\sum_i\widetilde X_i$ with $Z$ as above and lift to the full conditional row. Undoing $D$ and centering changes the sum by $O_{L^2}(s^2)$, hence the matrix cost by $O(s^3)$. To restore the original row, independently across $i$ and of this coupling replace $Y_i'$ with a fresh draw $Y_i''$ from the discarded law with probability $p_i$, skipping $p_i=0$. Let $B$ be the resulting change in the sum. Given the good row and $Z$, its conditional mean has $L^2$ norm at most
+\[
+ \sum_i p_i\big(\E|Y_i''|+\|Y_i'\|_{L^2}\big)\le Cs^2 .
+\]
+Consequently the cross term with $\sum Y_i'-Z$ costs $O(s^3)$. Conditional independence bounds the expected conditional covariance of $B$ by
+\[
+ \sum_i p_i \E (Y_i''-Y_i')(Y_i''-Y_i')^\top
+ \preceq L^{-2}Q+Cs^3 I_d .
+\]
+In this expression $\sum_i p_i\E|Y_i'|^2=O(s^3)$ and the cross products are $O(s^4)$ by \eqref{conditioning}. The square of the conditional mean costs $O(s^4)$ as well.
+
+By \eqref{pert} the matrix on the right of \eqref{matrixeq} for the transformed row has lost $Q/12$ or $\lambda_d d Q/(d+1)$, respectively, up to $O(s^3)$. Both coefficients exceed $L^{-2}$, so the restoration cost is absorbed. This finishes the proof.
+\end{proof}
+
+\sect{Lattice lower bounds and extremizers}\label{opt}
+For a full lattice $\Lambda$ let $J(\Lambda)$ be the mean squared norm on its Voronoi cell for normalized Lebesgue measure. Equivalently this is the mean of $\dist(x,\Lambda)^2$ modulo the lattice.
+
+\begin{lemma}\label{lattlow}
+If $S/s$ lies in a translate of a fixed full lattice $\Lambda$ and $\E|S|^6\le C$, then
+\begin{equation}\label{arithlower}
+ W_2^2(S,\Ga)\ge \tr\Hm/18+s^2 J(\Lambda)-O_{d,\Lambda,C}(s^3).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use any coupling, write $D=S-Z$ and recall $f$ from \eqref{field}. Direct evaluation of the third moment gives
+\[
+ s\E[f(S)-f(Z)]=\tr\Hm/18=s^2\E|b(Z)|^2 .
+\]
+Taylor expansion bounds the difference between $2s(f(S)-f(Z))$ and $2s b(Z)\cdot D$ by $a|D|^2$, $a=Cs(|S|+|Z|)$. If $a\le1/2$ then
+\[
+ |D|^2-2s(f(S)-f(Z))
+ \ge (1-2a)|D-s b(Z)|^2-(1+2a)s^2|b(Z)|^2 .
+\]
+For $S/s\in x_0+\Lambda$, the squared term is at least $s^2\dist(Z/s+b(Z)-x_0,\Lambda)^2$. The distance is bounded by the covering radius. The terms involving $a$ after this substitution have expectation $O(s^3)$. On $a>1/2$ the omitted lower bound and the negative part of the left side cost $O(s^3)$ by the sixth moments and the cubic growth of $f$. By \eqref{cutmap} and the cutoff tail, $Z+s b(Z)$ differs from $Z$ in total variation by $O(s)$. The law of $Z/s$ modulo $\Lambda$ differs from uniform by $O_\Lambda(e^{-c_\Lambda/s^2})$, by the absolutely convergent Gaussian Fourier series on the quotient. Taking expectations gives \eqref{arithlower}.
+\end{proof}
+
+\begin{proof}[Sharpness and uniqueness in Theorem \ref{sharp}]
+For the independent case take $m$ independent signs of size $1/\sqrt m$ on each of $d$ orthogonal axes, all signs independent. Then $s^2=d/m$, $T=0$, and $S/s$ lies in a translate of $(2/\sqrt d)\Z^d$. Its cell has mean squared norm $1/3$. The sixth moments of these sums are bounded, as are those of the next example, by expansion into terms with repeated indices. Thus the remainder in the asymptotic equality is $O_d(s^3)$.
+
+For the identical case identify $\R^d$ with $\mathbf1^\perp$ in $\R^{d+1}$ and take $Y$ uniform on $\sqrt{d+1}\Pi e_j$, $1\le j\le d+1$. Then $P=d^2$. The centered functions on these $d+1$ points are spanned by the $d$ coordinate functions in an orthonormal basis of the hyperplane. Hence equality holds in \eqref{bessel}, so $\tr\Hm=(d^2-d)/n$. The lattice for $S/s$ is $\Lambda_*=(\sqrt{d+1}/d) A_d$. By Lemma \ref{acell},
+\[
+ J(\Lambda_*)=\frac{d+1}{d}\lambda_d,\qquad
+ J(\Lambda_*)+\frac{\tr\Hm}{18s^2}
+ =\frac{d+3}{12d}+\frac{d-1}{18d}=\frac{5d+7}{36d}.
+\]
+Lemma \ref{lattlow} supplies the matching lower bound with remainder $O_d(s^3)$.
+
+Conversely, for a fixed centered isotropic $Y$ attaining the limiting coefficient even on a subsequence, \eqref{iid} forces $P=d^2$, hence $|Y|^2=d$ almost surely. By \eqref{matrixeq} the Bessel inequality must be equality in trace. Let $K=\E Y^{\otimes3}$. Equality in the projection identity yields
+\[
+ x_i x_j-\delta_{ij}=\sum_k K_{ijk}x_k
+\]
+on the support, since both sides are continuous. For two support points $x,y$ multiply by $y_j$ and sum over $j$. The right side is symmetric in $x,y$, so subtraction gives $(1+x\cdot y)(x-y)=0$. Thus the augmented vectors $(1,x)$ for distinct support points are orthogonal. There are at most $d+1$. Isotropy forces exactly $d+1$. If they are $y_i$ with probabilities $p_i$, the square matrix with rows $\sqrt{p_i}(1,y_i^\top)$ has orthonormal columns. Orthonormal rows imply $p_i=1/(d+1)$ and $y_i\cdot y_j=-1$ for $i\ne j$. This is precisely the asserted law.
+\end{proof}
+
+\sect{An exact formula with moving periods}\label{phasethm}
+We turn to rows for which the bounds can be strict. Even summands converging after standardization to a fixed discrete law can lose some, or all, of its arithmetic contribution. The following formula allows the periods to vary with the row.
+
+For a real $k\times d$ matrix $B$ of rank $k$ write $[x]$ for reduction modulo $2\pi\Z^k$, $\T^k=\R^k/(2\pi\Z^k)$ and $m_k$ for its Haar probability. Define
+\begin{equation}\label{torusmetric}
+ \rho_B(u,v)=\min\{|y|:[By]=v-u\},\qquad
+ \co_B(\pi)=\min_{\substack{\alpha\sim m_k\\\beta\sim\pi}}\E\rho_B(\alpha,\beta)^2 .
+\end{equation}
+The lift in the minimum may be chosen in the row space $E_B$ by using $B^+=B^\top(BB^\top)^{-1}$. On sets where the singular values of $B$ stay in $[1/M,M]$, the distance is uniformly bounded and jointly continuous in $B,u,v$ since only finitely many integer translates need be considered in a bounded coordinate chart. The cost is continuous under weak convergence and convergence of the matrices, by compactness and the triangle inequality. Include the empty matrix with cost zero. Put
+\[
+ a_M(S,s)=\sup_{0\le k\le d,\ \sigma(B)\subset[1/M,M]}
+       \co_B\big(\Law([BS/s])\big),
+\]
+where $\sigma(B)$ denotes the $k$ singular values. Thus one computes ordinary transport problems on compact tori. There is no prescribed target lattice.
+
+\begin{theorem}[Phase formula]\label{profile}
+Uniformly over rows satisfying \eqref{normal},
+\begin{equation}\label{profileeq}
+ \lim_{M\to\infty}\limsup_{s\to0}
+ \left|\frac{W_2^2(S,\Ga)}{s^2}
+       -\frac{\tr\Hm}{18s^2}-a_M(S,s)\right|=0 .
+\end{equation}
+The inner limit superior means the supremum along sequences with $s\to0$. The order of the limits matters. More precisely, every such sequence admits a subsequence and matrices $B_n\to B$ of a fixed full row rank, possibly zero, for which $[B_n S/s]\Rightarrow\pi$ and
+\begin{equation}\label{profileseq}
+ W_2^2(S,\Ga)/s^2=\tr\Hm/(18s^2)+\co_B(\pi)+o(1).
+\end{equation}
+These matrices can be chosen from minima of \eqref{defG}, as described below.
+\end{theorem}
+
+For example, consider the one-dimensional sums
+\[
+ S_n=\frac{n^{-1/2}\sum_{i=1}^n\epsilon_i+\sigma_n N}
+          {\sqrt{1+\sigma_n^2}},\qquad \sqrt n\,\sigma_n\to h\in[0,\infty),
+\]
+with independent signs and one independent standard normal. Here $s^2\sim n^{-1}$. The phase of the signs at the first positive peak is constant, and the extra noise has limiting phase $[\pi h N]$ up to translation. The cost tends after division by $s^2$ to the cost \eqref{torusmetric} for $B=(\pi)$ and target $\Law([\pi h N])$. This interpolates from $1/3$ at $h=0$ to zero as $h\to\infty$. We verify the choice of frequency below.
+
+\subsection{Lower bound at arbitrary frequencies}
+\begin{lemma}\label{freefreq}
+Let $s\to0$, $\tau\to\tau_0$, $B_n\to B$ as in the theorem, and $\Law([B_n S/s])\Rightarrow\pi$. Then
+\[
+ \liminf W_2^2(S,\Ga)/s^2\ge\|\tau_0\|_{\HS}^2/18+\co_B(\pi).
+\]
+\end{lemma}
+\begin{proof}
+Take optimal couplings and a joint weak limit of $(Z,D_n,[B_nZ/s],[B_nS/s])$, with $D_n=(S-Z)/s$. Write it as $(Z,D,\alpha,\beta)$. Tightness follows from \eqref{arr}. By Gaussian Fourier decay $\alpha$ is Haar independent of $Z$ and $\beta=\alpha+[BD]$. For $m\in\Z^k\setminus\{0\}$ this independence follows by testing the character of index $m$ against any exponential in $Z$, since $|B_n^\top m|/s\to\infty$.
+
+Write $b_0$ for \eqref{field} with $\tau_0$. With $a(Z)=\E[D\mid Z]$ we have
+\begin{equation}\label{proj}
+ \E\nabla\varphi(Z)\cdot(a(Z)-b_0(Z))=0,\qquad \varphi\in C_c^\infty.
+\end{equation}
+Indeed, for each fixed $z$ the expansion
+\[
+ \Phi(z)=e^{-|z|^2/2}\left(1+\tfrac16\sum_i\E(\ii z\cdot X_i)^3\right)+O_z(s^2)
+\]
+uses only fourth moments by real Taylor expansion and $\sum m_i^2\le s^2$. Test the coupling with $e^{\ii z\cdot x}$, divide by $s$ and pass to the limit using the $L^2$ bound on $D_n$. Fourier inversion gives \eqref{proj} since the limiting fields are integrable against $\Ga$. Cutting off the polynomial $f_0$ from \eqref{field} proves $\E|a|^2\ge\E|b_0|^2$. Also $\alpha+[Ba(Z)]$ is Haar, so $\E|D-a(Z)|^2\ge\co_B(\pi)$. Orthogonality in conditional expectation and lower semicontinuity prove the claim.
+\end{proof}
+
+\subsection{Finding the frequencies}
+We continue to suppress row indices except where necessary. By Lemma \ref{peaks} and local boundedness we may extract $G_n\to G_\infty$ locally uniformly. Its zero set $\ZZ$ is a discrete subgroup, by subadditivity, evenness and the lower bound near zero. In particular it is finite on compact sets. For each $\xi\in\ZZ$ take $t_n(\xi)$ minimizing $G_n$ on a small closed ball about $\xi$. With the radius fixed sufficiently small, the Hessian is at least $I_d$ there for all sufficiently late rows. The minimum is unique and interior and tends to $\xi$. By a diagonal subsequence each $G_n(t_n(\xi))/s^2$ converges in $[0,\infty]$. Put
+\begin{equation}\label{Gamma}
+ \Gamma=\{\xi\in\ZZ:G_n(t_n(\xi))=O(s^2)\}.
+\end{equation}
+Subadditivity shows this is a subgroup. Choose a lattice basis $\xi_1,\ldots,\xi_k$ of $\Gamma$ in its real span. Take these as rows of $B$, and $t_n(\xi_j)$ as rows of $B_n$. Pass to a subsequence with phase law converging to $\pi$ and $\tau\to\tau_0$. For fixed $m\in\Z^k$ put $u_n=B_n^\top m$. Then
+\begin{equation}\label{approxmin}
+ G_n(u_n)=O_m(s^2),\qquad \nabla G_n(u_n)=o_m(s),\qquad
+ |u_n-t_n(B^\top m)|=o_m(s).
+\end{equation}
+For the gradient, write $\nabla G_n(t)/s=\sum_i\E\Delta_i\sin(t\cdot\Delta_i/s)$. In adding two such frequencies the sine addition error is bounded by the product of the moduli of the two exponential increments. Restricting to $|\Delta_i|\le\delta$, summation costs $O_m(\delta)$ by Cauchy--Schwarz and \eqref{defG}. On the complement it costs $O(s^2/\delta^3)$ by \eqref{symm}. Thus the gradients divided by $s$ are additive up to $o(1)$ on fixed sums. They vanish on the chosen generators. Strong convexity gives the last assertion of \eqref{approxmin}.
+
+\begin{lemma}[Shape of a peak]\label{shape}
+For fixed $m\in\Z^k$ and $z\in\R^d$,
+\begin{equation}\label{shapeeq}
+ \Phi(B_n^\top m/s+z)\longrightarrow \widehat\pi(m)e^{-|z|^2/2},
+ \qquad \widehat\pi(m)=\int e^{\ii m\cdot u}\dd\pi(u).
+\end{equation}
+On the small ball around $B^\top m$ in the $t$ variable the modulus in \eqref{shapeeq} is bounded by $C_m e^{-c|z|^2}$. Over bounded $t$ regions away from all active balls, the integral of $|\Phi(t/s)|$ against $\dd t/s^d$ tends to zero.
+\end{lemma}
+\begin{proof}
+The last two assertions follow from strong convexity, \eqref{approxmin}, and the exponential bound following \eqref{defG}. Inactive balls have the extra factor $\exp(-G_n(t_n(\xi))/(2s^2))\to0$, and outside the balls of all zeros the deficit is bounded away from zero on compact sets.
+
+Write $w=u_n/s$, $c_i=\chi_i(w)$, $d_i=1-|c_i|^2$. Then $\sum d_i=O_m(1)$. If $\prod c_i\to0$, then $\min |c_i|\to0$ since otherwise the log modulus is bounded below. The same factor at $w+z$ tends to zero by $|\chi_i(w+z)-c_i|\le|z|\sqrt{m_i}$. In the remaining case $\min|c_i|$ is bounded below. Set
+\[
+ a_i=\E X_i e^{\ii w\cdot X_i}/c_i,\qquad
+ M_i=\E X_iX_i^\top e^{\ii w\cdot X_i}/c_i.
+\]
+By subtracting $c_i$ in the numerators and using Cauchy--Schwarz,
+$\sum|a_i|^2=O(\max_i m_i\sum d_i)=o(1)$ and
+$\sum\|M_i-C_i\|\le Cs(\sum d_i)^{1/2}=o(1)$.
+Also $\sum a_i=o(1)$. Indeed
+$2\sum |c_i|^2\operatorname{Im}a_i=\nabla G_n(u_n)/s$ and removing the weights costs $o(1)$ since $\max |a_i|\to0$. For the real part write
+\[
+ |c_i|^2\operatorname{Re}a_i=\E X_i\big(\cos(w\cdot\Delta_i)-1\big).
+\]
+On $|X_i|\le\delta$ the sum of norms is bounded by $\delta\sum d_i$, and on the complement by $2s^2/\delta^3$. This proves the assertion. Expand the ratios $\chi_i(w+z)/c_i$ to second order. The sum of the absolute remainders is $O_z(\sum_i\E|X_i|^3)=O_z(s)$, and the sum of squared deviations of the ratios from one tends to zero by the preceding estimates. Taking logarithms gives \eqref{shapeeq}.
+\end{proof}
+
+For the sign example above, the limiting deficit is $\sin^2 t$ and the nearest sign period is $u_n=\pi s\sqrt{n(1+\sigma_n^2)}$. At this point the noise contributes at most $s^2$ to $G_n$ and $O(s^2)$ to its derivative, since $\sqrt n\,\sigma_n$ is bounded. The minimizing frequency differs by $O(s^2)$, which does not change the limiting phase law. This proves the stated choice, allowing a translation for parity.
+
+\subsection{Approximation on two frequency ranges}
+We give an elementary transport comparison to keep the upper bound independent of any smoothness of the limiting phase law. Write $\|\sigma\|_{(2)}=\int(1+|x|^2)\dd|\sigma|(x)$ for a signed measure. Choose an even Schwartz probability density $\kappa$ with Fourier support in the unit ball, for instance the normalized square of the inverse transform of a real even smooth bump supported in the half ball. Write $\kappa_r(x)=r^{-d}\kappa(x/r)$.
+
+\begin{lemma}\label{two}
+Let $\mu_n,\nu_n$ be probabilities with uniformly bounded second moments. Suppose for each fixed $K$
+\[
+ \int_{|sz|\le K}|\widehat\mu_n(z)-\widehat\nu_n(z)|\dd z\to0
+\]
+and for some fixed $C>0$, $\|(\mu_n-\nu_n)*\kappa_{Cs}\|_{(2)}=o(s^2)$. Then $W_2(\mu_n,\nu_n)=o(s)$.
+\end{lemma}
+\begin{proof}
+First convolve both measures by $\kappa_{s/K}$, at cost $O(s/K)$ on each side. The resulting densities differ uniformly by $o(1)$, hence in $L^1$ by $o(1)$ by tightness. Keep their common part fixed and convolve only the two excesses with $\kappa_{Cs}$. This costs $o(s)$ since the excesses have mass $o(1)$. The new difference equals $(\mu_n-\nu_n)*\kappa_{Cs}*\kappa_{s/K}$, of weighted variation $o(s^2)$. Matching the common part and coupling the remaining mass independently costs $o(s)$. Take $n\to\infty$ and then $K\to\infty$.
+\end{proof}
+
+\begin{lemma}[Low frequencies with an assigned covariance]\label{signed}
+Assume $|X_i|\le L$ for fixed $L$. Let $C_n$ be any uniformly bounded positive semidefinite matrix. There is a smooth signed density $h_n$ of mass one and a probability density $h_n^+$ such that
+\begin{gather}
+ \|h_n^+-h_n\|_{(2)}=O_N(s^N)\quad\text{for every fixed }N,\qquad
+ W_2(h_n^+,Z+s b(Z))=O(s^2),\label{signedpos}\\
+ |\partial^\alpha\widehat h_n(z)|\le C_\alpha(1+|z|)^{C_\alpha} e^{-|z|^2/2},\label{signeddecay}\\
+ \int_{|sz|\le c_0}
+ \left|\partial^\alpha\left(\Phi(z)-(1-s^2z^\top C_n z/2)\widehat h_n(z)\right)\right|\dd z
+ =O_\alpha(s^3)\qquad (|\alpha|\le d+3).\label{signedmatch}
+\end{gather}
+For any fixed polynomial $Q$, the transforms of $Qh_n$ satisfy the same type of bound as \eqref{signeddecay}.
+\end{lemma}
+\begin{proof}
+Put $A_i(z)=\chi_i(z)-1$, $R(z)=\sum A_i(z)+|z|^2/2$ and $U_3(z)=\sum_i\E(\ii z\cdot X_i)^3/6$. Use
+\begin{equation}\label{signeddef}
+ \widehat h_n(z)=e^{-|z|^2/2}
+ \left(1+R(z)-\tfrac12\sum_i A_i(z)^2+\tfrac12 U_3(z)^2
+                  +\tfrac12s^2 z^\top C_n z\right).
+\end{equation}
+All derivative bounds below hold through any fixed order with a fixed polynomial factor in $1+|z|$. Taylor's integral formula gives $A_i=O_L(m_i)$, $U_3=O(s)$ and $R-U_3=O_L(s^2)$ in this sense. This proves \eqref{signeddecay}. On $|z|\le s^{-1/12}$ one has $|A_i|\le m_i|z|^2/2=o(1)$. In the logarithm the discarded terms from $\log(1+A_i)$ are $A_i^3$ times an analytic function with bounded derivatives on $|A_i|\le1/2$. Their total is $O_L(s^3)$ with polynomial factors, using $\sum m_i^3\le s^3$. After factoring the Gaussian, exponentiate $R-\sum A_i^2/2$ and this error. The exponent is $o(1)$ on the given region, and replacing its square by $U_3^2$ costs $O_L(s^3)$ with polynomial factors, including derivatives. The covariance factors in \eqref{signedmatch} cancel at order two. This proves the claimed integral there.
+
+For $s^{-1/12}<|z|\le c_0/s$ a derivative of $\Phi$ of fixed order removes at most that many factors from the exponential bound following \eqref{defG}. Differentiated factors of order one are bounded by $m_i|z|$ by centering, and those of order $j\ge2$ by $L^{j-2}m_i$. Summing by the product rule costs a fixed polynomial, so Lemma \ref{peaks} proves the rest of \eqref{signedmatch}.
+
+Finally
+\begin{equation}\label{relativesigned}
+ \|(h_n-g+s\di(g b))/g\|_{L^p(\Ga)}=O_{p,L}(s^2)
+      \qquad(1\le p<\infty).
+\end{equation}
+For $R-U_3$, Taylor's fourth remainder is a mixture of monomials of degree four times $e^{\ii z\cdot u}$, $|u|\le L$, with coefficient measures of total variation $O(s^2)$. For $\sum A_i^2$ use two second remainders, shifts of size at most $2L$ and total variation $O(\sum m_i^2)$. After inversion these give derivatives of bounded translates of $g$, whose ratios to $g$ have uniformly finite $L^p(\Ga)$ norms. The polynomial terms satisfy the same bounds directly. This proves \eqref{relativesigned} and also uniform absolute moments of all fixed orders. Take $h_n^+$ to be $\max(h_n,g/2)$ normalized. Since $\|h_n/g-1\|_{L^p(\Ga)}=O_p(s)$ for every fixed $p$, the correction on $\{h_n<g/2\}$ is smaller than every power of $s$ in $L^2(\Ga)$ after division by $g$, by Markov and Hölder. Equations \eqref{cutmap}, \eqref{relativesigned} and Lemma \ref{flux} give \eqref{signedpos}.
+\end{proof}
+
+\subsection{Lifting the optimal phase coupling}
+Continue with bounded summands. Choose a minimizing pair $(\alpha,\beta)$ in \eqref{torusmetric} for $B,\pi$. Choose a measurable shortest lift $D$ of $\beta-\alpha$ in $E_B$, resolving ties by the first of a fixed enumeration. Put $D^{(n)}=B_n^+ B D$. Then $[B_nD^{(n)}]=\beta-\alpha$ and $D^{(n)}\to D$ uniformly over all pairs. These lifts are uniformly bounded. Furthermore $\E D=0$. Otherwise translating the Haar source by $[B\E D]$ and using $D-\E D$ as a feasible lift reduces the cost. Hence $\E D^{(n)}=0$.
+
+Use Lemma \ref{signed} with $C_n=\E D^{(n)}D^{(n)\top}$ and take $X$ with density $h_n^+$. Given $X$, draw $D_X$ from the conditional law of $D^{(n)}$ given $\alpha=[B_n X/s]$. This is well-defined up to a null set since the input has a density and $B_n$ has full row rank. We claim
+\begin{equation}\label{matchlift}
+ W_2(S,\, X+sD_X)=o(s).
+\end{equation}
+For $k=0$ all lifts are zero and sums below have just the zero term.
+
+For this comparison first start with the signed density $h_n$. Write $\nu_n$ for its output measure under this kernel and define
+\[
+ c_m(z)=\E e^{\ii s z\cdot D^{(n)}-\ii m\cdot\alpha}.
+\]
+An exact identity is
+\begin{equation}\label{period}
+ \widehat\nu_n(z)=\sum_{m\in\Z^k} c_m(z)\widehat h_n(z+B_n^\top m/s).
+\end{equation}
+To verify it, push $e^{\ii z\cdot x}h_n(x)\dd x$ onto the source torus by $[B_n x/s]$. Its Fourier series has absolutely summable coefficients by \eqref{signeddecay} and the uniform lower bound on singular values. Integrate the series against the bounded conditional exponential. This argument requires no continuity of the phase coupling. The series can be differentiated on compact sets by the same estimates. Replacing $h_n$ by $h_n^+$ changes the output by $O_N(s^N)$ in weighted variation since the lifts are bounded.
+
+Take $a>0$ smaller than $c_0$ and than one third of the least singular value of $B$ if $k>0$. On $|sz|\le a$, the sum of all nonzero terms and each of its fixed derivatives is exponentially small in $1/s^2$. The zero coefficient is
+\[
+ c_{\mathbf0}(z)=1-s^2z^\top C_n z/2+O(s^3(1+|z|)^3)
+\]
+through any fixed number of derivatives, by boundedness and centering. By \eqref{signedmatch}, after multiplication by $\widehat\kappa(sz/a)$ the transform of the difference from $\Law(S)$ has derivatives through order $d+3$ of $L^1$ norm $O(s^3)$. Inversion and integration by parts bound its density by $Cs^3(1+|x|)^{-d-3}$, giving the second hypothesis of Lemma \ref{two}.
+
+On a fixed band $|sz|\le K$ only finitely many indices in \eqref{period} matter, uniformly in $n$. More precisely the sum outside $|m|\le C_B(K+1)$ is $O_K(e^{-c/s^2})$ on the band. Near $B_n^\top m/s$, shift the argument to $B_n^\top m/s+z$ for fixed $z$. The surviving coefficient is
+\[
+ c_{-m}(B_n^\top m/s+z)\ \longrightarrow\
+ \E e^{\ii m\cdot(\alpha+BD)}=\widehat\pi(m),
+\]
+and $\widehat h_n(z)\to e^{-|z|^2/2}$. These are exactly the profiles of Lemma \ref{shape}. Polynomial times Gaussian domination in each small ball follows from \eqref{signeddecay} and Lemma \ref{shape}. Off the balls both integrals vanish in the limit. Enlarging the band slightly handles peaks on its boundary. Dominated convergence proves the first hypothesis of Lemma \ref{two}, hence \eqref{matchlift}.
+
+Couple $X$ with $Z$ as in \eqref{signedpos} and use the kernel conditionally on $X$. We have
+\[
+ \E |D_X|^2\to\co_B(\pi),\qquad \E b(Z)\cdot D_X\to0 .
+\]
+Indeed for $h_n$ the source phase density relative to Haar is $1+O(e^{-c/s^2})$ uniformly, by \eqref{signeddecay}. With the polynomial weight $b$ it is the constant $\int b h_n$ up to the same type of error. The zero mean of $D^{(n)}$ cancels this constant. The change to $h_n^+$ costs $o(1)$ and replacing $b(X)$ by $b(Z)$ is justified by $X-Z=O_{L^2}(s)$ and bounded second moments. Thus
+\[
+ W_2^2(X+s D_X,\Ga)\le s^2(\E |b(Z)|^2+\co_B(\pi)+o(1)).
+\]
+Together with \eqref{matchlift} and Lemma \ref{freefreq} this proves \eqref{profileseq} for bounded summands.
+
+\subsection{Removing the bound and obtaining a uniform formula}
+\begin{proof}[Completion of Theorem \ref{profile}]
+The bounded-row proof of \eqref{profileseq} used only $\sum_i\E|X_i|^4\le C s^2$, with $s$ the chosen scale in every definition. Indeed in Lemma \ref{peaks} only the constant in \eqref{hessian} changes. Lemma \ref{freefreq} uses \eqref{arr} for tightness, and the estimates in Lemma \ref{signed} use upper bounds throughout. The volume-weighted construction is not required in the upper phase comparison.
+
+For a general row use the conditioning and whitening from Section \ref{unbounded}, keeping the original scale $s$ for $\widetilde S=\sum\widetilde X_i$. For each fixed $L\ge10\sqrt d$,
+\begin{equation}\label{transfers}
+ W_2(S,\widetilde S)\le s/L+O_L(s^{3/2}),\quad
+ \widetilde T/s-\tau=O_L(s),\quad
+ (\widetilde S-S)/s\to0\ \text{in probability}.
+\end{equation}
+The first bound follows from the estimate on $\E|B|^2$ in the restoration step, with $\tr Q\le s^2$. The last follows in the restoration coupling since the probability of any replacement is $O_L(s^2)$ and the linear change is $O_{L^2}(s^2)$.
+
+Use $D$ for the whitening matrix of that step. Moduli of characteristic functions are unchanged by centering. Each conditioning changes a characteristic function by at most $2p_i$, uniformly in its argument. Thus
+\[
+ \sup_t|\widetilde G_n(D^{-\top}t)-G_n(t)|\le 4s^2\sum_i p_i=O_L(s^4).
+\]
+Since $D-I=O_L(s^2)$, the limiting zero set and the subgroup \eqref{Gamma} agree for the two arrays. On each relevant small ball the minimizing points after applying $D^{-\top}$ differ by $O_L(s^2)$ by strong convexity and the uniform comparison of values. Therefore the basis matrices may be chosen at distance $O_L(s^2)$ and their phases have the same limits by \eqref{transfers}. Applying the bounded-row result, then taking $L\to\infty$ in \eqref{transfers}, proves \eqref{profileseq}. This reasoning includes cases where much of the fourth moment is discarded.
+
+Finally, on any extracted subsequence, for fixed $M$ compactness of the permitted matrices and Lemma \ref{freefreq} imply $\limsup a_M\le\co_B(\pi)$. For every sufficiently large fixed $M$ the matrices $B_n$ in \eqref{profileseq} give the reverse limit inequality. To see the uniform assertion, put $R=W_2^2/s^2-\tr\Hm/(18s^2)$. For each fixed $M$, $\limsup_{s\to0}(a_M-R)\le0$ by Lemma \ref{freefreq} and compactness. If $\limsup_{s\to0}(R-a_M)$ stayed positive for arbitrarily large $M$, choose rows with $s\to0$, $M\to\infty$ and a fixed positive gap. Extract \eqref{profileseq} on those rows. Its matrices eventually belong to the growing permitted bands, a contradiction.
+\end{proof}
+
+\sect{Rigidity for varying rows}\label{rigid}
+For a full row rank $B$ put
+\[
+ L_B=\{x\in E_B:Bx\in2\pi\Z^k\},\qquad
+ H_B=L_B+E_B^\perp .
+\]
+Write $J(L_B)$ for the mean squared norm on its Voronoi cell in $E_B$, with $J=0$ in rank zero. Projection on $E_B$ is denoted by $\Pi_B$. Two elementary facts will be useful:
+\begin{equation}\label{Jmax}
+ \co_B(\pi)\le J(L_B),\qquad
+ \co_B(\pi)=J(L_B)\ \Longleftrightarrow\ \pi\ \text{is a point mass}.
+\end{equation}
+The independent coupling gives the inequality. If the target has two different support points, take small disjoint neighborhoods of the points in source and target. In the independent plan choose equal positive masses in the two products with crossed centers. Exchanging their target marginals by product coupling places them in the two products with equal centers and strictly decreases cost by continuity. The converse is immediate.
+
+\begin{theorem}[Structure at the upper endpoints]\label{rigidthm}
+Consider any sequence with $s\to0$. In each statement the conditions on a further subsequence must hold for every initial subsequence. Convergence of matrices below includes a fixed row rank along the further subsequence.
+\begin{enumerate}
+\item The ratio $W_2^2/s^2$ tends to $1/3$ if and only if there are $B_n\to B$ of rank $1\le k\le d$ such that $[B_n S/s]$ tends in law to a point and $L_B$ has an orthogonal basis $v_1,\ldots,v_k$ with $\sum|v_i|^2=4$.
+\item In the identical case the ratio tends to $(5d+7)/(36d)$ if and only if $P\to d^2$, $Y$ converges in law on the further subsequence to an isotropic regular simplex law, and the following condition holds. In the coordinates of that limiting simplex there are nonsingular $B_n\to B$ with $L_B=\Lambda_*$ and vectors $\theta_n$ such that
+\begin{equation}\label{periodtest}
+ n\,\E\dist(B_nY/\sqrt P-\theta_n,2\pi\Z^d)^2\to0 .
+\end{equation}
+Here $\Lambda_*$ is the lattice in Section \ref{opt}, rotated with the simplex.
+\end{enumerate}
+\end{theorem}
+The subsequence convention accommodates rotations and changes of rank. In the first assertion the unconstrained directions can carry identity covariance while contributing a negligible fraction of the fourth moments.
+
+\begin{proof}
+For part one, sufficiency follows from Lemma \ref{freefreq}, \eqref{Jmax} and $J(L_B)=\sum |v_j|^2/12$ for an orthogonal basis. For necessity extract the frequencies of Section \ref{phasethm}. The upper bound \eqref{arr} forces $\tr\Bm/s^2,\tr\Am/s^2\to1$ and hence $\tau\to0$ by \eqref{bessel}. Therefore $\co_B(\pi)=1/3$ by \eqref{profileseq}.
+
+Extract also a weak limit $\nu$ of the measures \eqref{linear}, allowing $a=0$. Tightness follows from $\int a^2\dd\nu_n\le4$. The frame identity persists and $\int a^2\dd\nu\le4$. For each $\xi\in\Gamma$,
+\[
+ \int \frac{1-\cos(a w\cdot\xi)}{a^2}\dd\nu=0 ,
+\]
+where the value at zero is $(w\cdot\xi)^2/2$. This follows by bounded continuous convergence from \eqref{defG}, \eqref{linear} and $G_n(\xi)\to0$. Thus $a w\in H_B$ for positive marks and $w\perp E_B$ for zero marks, almost everywhere.
+
+Sample the limiting frame by \eqref{bias} and form $U_0=\sum a_j w_j H_j$ with independent centered uniform coordinates as in Section \ref{cells}. For almost every sampled basis the phase $[BU_0]$ is Haar. Indeed, the nonzero columns map to integer multiples of $2\pi$ in each coordinate and span $\R^k$ after applying $B$, since the zero-mark directions are annihilated by $B$. Each nontrivial character therefore has zero integral. Consequently
+\begin{equation}\label{equalchain}
+ \frac13=\co_B(\pi)\le J(L_B)
+ \le \E|\Pi_B U_0|^2\le\E|U_0|^2
+ =\frac1{12}\int a^2\dd\nu\le\frac13 .
+\end{equation}
+Equality and \eqref{Jmax} imply that $\pi$ is a point. Every positive column lies in $E_B$ almost surely by the conditional second moment in $E_B^\perp$. There are exactly $k$ of them in a sampled basis, and their centered parallelepiped is contained in the closed Voronoi cell, since almost every point realizes the shortest lift. Their vectors are in $L_B$ and independent, so the volume is an integer multiple of its covolume. Containment forces index one. For each column $v_i$ the inequality $x\cdot v_i\le |v_i|^2/2$ throughout the parallelepiped, evaluated at the corners with positive $i$th coefficient, forces $v_i\cdot v_j=0$ for all $j\ne i$. Thus $L_B$ has an orthogonal basis, and \eqref{equalchain} gives its asserted sum of squared lengths.
+
+For part two, attainment implies $P\to d^2$ by \eqref{iid} and $\tr\Hm/s^2\to1-1/d$ by \eqref{matrixeq}, \eqref{bessel}. Extract a weak limit of $Y$. Since $\E(|Y|^2-d)^2\to0$, fourth powers are uniformly integrable along this sequence. The limit has the same equality conditions used in Section \ref{opt}, hence is an isotropic regular simplex law. Now
+\[
+ G_n(t)=P(1-|\E e^{\ii t\cdot Y/\sqrt P}|^2).
+\]
+Its limiting zero group is precisely $\{\xi:\xi\cdot\Lambda_*\subset 2\pi\Z\}$, since $\Lambda_*$ is generated by differences of the limiting vertices divided by $d$. It follows that $H_B$ contains $\Lambda_*$. In particular $J(L_B)\le J(\Lambda_*)$, with strict inequality unless $H_B=\Lambda_*$. Indeed a uniform point modulo $\Lambda_*$ gives a uniform phase for $B$, and its distance to $H_B$ is no larger than its distance to $\Lambda_*$. If containment is strict the inequality is strict on an open set. By \eqref{profileseq} and the value of the smooth term, $\co_B(\pi)=J(\Lambda_*)$. Therefore $B$ has full rank, $L_B=\Lambda_*$ and $\pi$ is a point by \eqref{Jmax}.
+
+For each coordinate $j$ this phase convergence implies $|\E e^{\ii(B_nY)_j/\sqrt P}|^n\to1$. Taking $\theta_{nj}$ to be an argument of that expectation gives \eqref{periodtest}, since $n(1-r_n)\to0$ when $0\le r_n\le1$ and $r_n^n\to1$. Conversely \eqref{periodtest} forces the moduli of all these $n$th powers to tend to one. Any weak limit of the sum phase is then a point, by equality in the triangle inequality for each coordinate character. Lemma \ref{freefreq}, convergence of the third tensor and the value of $J(\Lambda_*)$ give the matching lower bound.
+\end{proof}
+
+\sect{Quantitative stability of the simplex}\label{stability}
+In the identical case the near-equality conclusion has a quantitative version. Write $c_d=(5d+7)/(36d)$, fix a centered isotropic regular simplex $\mathcal V$ with uniform law $\mu_*$, and fix a basis of the reciprocal lattice of $\Lambda_*$ as rows of $B_*$. Use the convention of $2\pi$ in the reciprocal lattice. A fixed standard choice depending only on $d$ is understood. Write
+\[
+ e=s+\left|W_2^2(S,\Ga)/s^2-c_d\right|,\qquad K=\E Y^{\otimes3}.
+\]
+
+\begin{theorem}[Stability of shape and periods]\label{stab}
+For $e$ sufficiently small depending only on $d$, after an orthogonal change of coordinates one has
+\begin{align}
+ 0\le P-d^2+P-d-\|K\|_{\HS}^2&\le C_d e,\label{shapegap}\\
+ \E\dist(Y,\mathcal V)^2 &\le C_d e,\qquad
+ W_2^2(Y,\mu_*)\le C_d\sqrt e .\label{shapeclose}
+\end{align}
+There are a matrix $B$ and a vector $\theta$ satisfying
+\begin{equation}\label{shapephase}
+ \|B-B_*\|_{\op}\le C_d\sqrt e,\qquad
+ n\,\E\dist(BY/\sqrt P-\theta,2\pi\Z^d)^2\le C_d e .
+\end{equation}
+In particular the phase estimate controls the single-observation error on the scale of the whole sum. The linear dependence on $e$ in the second bound of \eqref{shapephase} is sharp.
+\end{theorem}
+
+\begin{proof}
+\para{The shape.}
+By \eqref{iid}, $P$ is bounded if $e$ is small, since $c_d>\lambda_d+1/18$. Use \eqref{matrixeq}, dropping the positive semidefinite subtraction in \eqref{jiid}, and the identity
+\[
+ c_d P-\lambda_d(P+d)-\|K\|_{\HS}^2/18
+ =\frac{d+7}{36d(d+1)}(P-d^2)+\frac{P-d-\|K\|_{\HS}^2}{18}.
+\]
+Both terms are nonnegative by Jensen and \eqref{bessel}. This proves \eqref{shapegap}. Set $R(x)=xx^\top-I-K\cdot x$, with contraction in the last slot. Its entries are orthogonal to the coordinates of $Y$ in $L^2(\Law(Y))$, and $\E\|R(Y)\|_{\HS}^2=P-d-\|K\|_{\HS}^2$. For independent copies $Y,Y'$,
+\begin{equation}\label{pairdef}
+ \E F(Y,Y')=2\E\|R(Y)\|_{\HS}^2,\qquad F(x,y)=(1+x\cdot y)^2 |x-y|^2 .
+\end{equation}
+Indeed $R(x)y-R(y)x=(1+x\cdot y)(x-y)$, and the cross term has zero expectation by orthogonality.
+
+We spell out the passage from this average identity to a simplex. Take $q=d+1$ independent points $y_i$ with law $Y$ and the square matrix $A$ with rows $(1,y_i^\top)$. The event that $|y_i|\le2\sqrt d$ for all $i$ and $|\det A|\ge c>0$ has probability bounded below by a dimension-dependent constant. In fact $\E(\det A)^2=q!$, and its contribution from any $|y_i|>2\sqrt d$ is $O_d(e)$ by the one-column marginal of \eqref{bias} and $\E(|Y|^2-d)^2\le Ce$. On the bounded set the determinant is bounded. We may thus select points on this event with
+\[
+ \sum_i\left((|y_i|^2-d)^2+\E F(y_i,Y)\right)
+           +\sum_{i\ne j} F(y_i,y_j)\le C e .
+\]
+The determinant lower bound separates every pair of points. It follows that $AA^\top=q I+O(\sqrt e)$ and $\|A^{-1}\|\le C$. For every $x$, some $|1+y_i\cdot x|\ge c$ by this inverse bound. Hence $\E\min_i|Y-y_i|^2\le Ce$. The $y_i$ are within $C\sqrt e$ of the vertices of a rotated regular simplex. To see this, project the spatial columns of $A$ orthogonally to $\mathbf1^\perp$. They change by $O(\sqrt e)$ since $A^\top A=q I+O(\sqrt e)$. Dividing by $\sqrt q$ and taking the orthogonal polar factor changes them by $O(\sqrt e)$ again. The resulting scaled rows are the desired vertices. This proves the first assertion in \eqref{shapeclose}. The probabilities of the nearest vertices differ from $1/q$ by $O(\sqrt e)$, since their weighted mean is $O(\sqrt e)$ and the augmented vertex matrix is invertible. Redistributing the surplus mass on the finite simplex gives the second assertion.
+
+\para{A common part of the cells.}
+First suppose the summands $Y_i/\sqrt n$ have a fixed bound $L$ as in Proposition \ref{after}. Put $\delta=\sqrt e$. Denote the Voronoi cell of $\Lambda_*$ by $V$. The noise $U$ in the affine construction has a component of mass at least $c>0$ uniform on $(1-C_1\delta)V$. Indeed each ball of radius $C_2\delta$ at a different vertex has probability bounded below by \eqref{shapeclose} and the preceding nearest-vertex estimate, for large fixed $C_2$. Taking one point in each ball in the prescribed order retains a positive lower bound under the determinant tilt. All marks there obey the cutoff, and $P=d^2+O(e)$. On this event the linear image of $V_q$ defining $U$ differs from the simplex image by a linear map $I+O(\delta)$ on $\R^d$. Such images contain $(1-C_1\delta)V$ for a common $C_1$, by the bounded ratio of the circumradius and inradius of $V$, and their volumes are bounded above. This gives the asserted component by density domination.
+
+\para{An exchange in the coupling.}
+Use the coupling of Section \ref{unbounded} in the bounded case. Its cost exceeds the optimum by at most $C e s^2$, and
+\[
+ S+sU=Z+s b(Z)+E,\qquad \|E\|_{L^2}\le Cs^2 .
+\]
+Mark the uniform component by splitting the law of $U$ independently of $S$ before lifting to this coupling. Conditional on the mark, $U$ is independent of $S$ and uniform on $(1-C_1\delta)V$. The error $E$ remains $O_{L^2}(s^2)$ and all fixed moments of $Z$ remain bounded, since the mark has probability at least $c$.
+
+Work on the marked component. Set $r=3/4$ and $Y_0=S+rsU$. Take two conditionally independent copies of the marked coupling given $Y_0$, writing primes for the second copy. Interchanging $Z,Z'$ on this component gives a feasible plan. The decrease of the average of the two squared costs is
+\[
+ (S-S')\cdot(Z'-Z)
+ =\frac{1-r}{r}|S-S'|^2+
+   (S-S')\cdot\big(s(b(Z)-b(Z'))+E-E'\big).
+\]
+Here $|S-S'|\le Cs$, $\|Z-Z'\|_{L^2}=O(s)$ and $\E|b(Z)-b(Z')|=O(s)$. The error in expectation is $O(s^3)$. Since $s\le e$, the original cost is within $Ce s^2$ of optimal and the mark has probability bounded below, we obtain
+\begin{equation}\label{condvar}
+ \E |S-S'|^2/s^2\le C e .
+\end{equation}
+
+\para{Choosing a nearby basis.}
+Write $\xi_1,\ldots,\xi_d$ for the rows of $B_*$. In a small closed ball about each $\xi_j$ take a minimum $u_j$ of $G$. Then
+\begin{equation}\label{roughperiod}
+ |u_j-\xi_j|\le C\sqrt e,\qquad \nabla G(u_j)=0,\qquad G(u_j)\le s^2
+\end{equation}
+for sufficiently small $e$. Indeed \eqref{shapeclose} and $P-d^2=O(e)$ give $G(\xi_j)=O(e)$ by comparing the phase with that of the nearest vertex. Equation \eqref{hessian} and the Lipschitz bound give a uniformly positive Hessian on the balls. This proves interiority and the distance bound by the constrained minimum inequality. The last bound follows by contradiction from Theorem~\ref{rigidthm}. Along any sequence $e\to0$, in the chosen coordinates the law tends to the fixed simplex, so there is a further subsequence with a basis tending to a reciprocal basis and satisfying \eqref{periodtest}. A fixed unimodular integer row change gives limiting basis $B_*$ and preserves the little-oh condition by the triangle inequality. These are comparison points for the minima and $G=P(1-|\E e^{\ii t\cdot Y/\sqrt P}|^2)$, proving the bound.
+
+Put $B$ equal to the matrix of the $u_j$, let $\Lambda_B^\vee=B^\top\Z^d$, and let $A=B^{-1}B_*$. Thus $A=I+O(\sqrt e)$ and $A\Lambda_*$ has reciprocal lattice $\Lambda_B^\vee$. We claim that
+\begin{equation}\label{freqclose}
+ \dist(t,\Lambda_B^\vee)\le C(\sqrt{G(t)}+s|t|).
+\end{equation}
+For details, choose the coordinates of $\theta$ as the arguments of the mean phases at the $u_j$. Then $\E\dist(BY/\sqrt P-\theta,2\pi\Z^d)^2\le Cs^2$ by \eqref{roughperiod}. In disjoint small fixed neighborhoods of the vertices, each of probability bounded below, $Y/\sqrt P$ is therefore within $O(s)$ in conditional $L^2$ of a point $z_i=B^{-1}(\theta+2\pi k_i)$ with a single label $k_i$ per neighborhood. Indeed the mean phases tend to the vertex phases and the neighborhoods can be taken so small that the nearest label is constant. Taking differences removes any common change in the branch of $\theta$. Since $B\to B_*$ and $P\to d^2$, the differences $2\pi(k_i-k_0)$ are exactly $B_*$ applied to the vertex differences divided by $d$ for small $e$, by discreteness. Thus $z_i-z_0$ form a basis of $A\Lambda_*$. Comparing two independent observations on the corresponding pair of neighborhoods gives
+\[
+ |e^{\ii t\cdot(z_i-z_0)}-1|\le C(\sqrt{G(t)}+s|t|).
+\]
+Reduce each angle modulo $2\pi$ and invert the uniformly conditioned basis matrix to prove \eqref{freqclose}.
+
+\para{From a local exchange to a Fourier coefficient.}
+Let $\Delta=S_1-S_2$ for two \emph{independent} copies of the sum. Let $k$ be the convolution of the uniform density on $AV$ with a fixed even smooth probability density supported in a sufficiently small ball. It is even and supported inside $(5/4)V$ for small $e$. Its transform vanishes at every nonzero point of $\Lambda_B^\vee$, by integration over a fundamental cell. Both $\widehat k$ and its first derivatives decay faster than every power, uniformly for the matrices under consideration.
+
+We claim for each $u=u_j$ that
+\begin{equation}\label{localexchange}
+ s^{-d}\E k(\Delta/s)(1-\cos(u\cdot\Delta/s))\le C e .
+\end{equation}
+On the marked component the density $p_0$ of $Y_0$ is bounded uniformly. Indeed $\sup_y\pr(|S-y|\le C_2s)\le C_3 s^d$ for fixed $C_2$, by majorizing the ball indicator by a multiple of a nonnegative Schwartz function of $(S-y)/s$ with Fourier support in $|t|\le c_0$. Such a function is obtained by dilating the square used in Lemma~\ref{two}. Apply Fourier inversion and Lemma~\ref{peaks}, then divide by the volume of the added cell. If $f$ is the density of $rsU$ on that component, the law of the pair $S,S'$ in \eqref{condvar} has density relative to the independent pair at $x,x'$ equal to
+\[
+ \int_{\{p_0>0\}}\frac{f(y-x)f(y-x')}{p_0(y)}\dd y .
+\]
+This follows by conditioning, and the set with $p_0=0$ contributes zero to the unweighted product integral for almost every pair by Fubini. Whenever $(x-x')/s$ belongs to $(5/4)V$, the translated cells intersect in volume at least $c s^d$. Indeed each is a translate of $r(1-C_1\delta)sV$ and $r=3/4$, so their intersection contains a translate of $sV/16$ about the midpoint for small $\delta$. Hence the density is at least $c s^{-d}$ there. Use boundedness of $k$, $1-\cos z\le z^2/2$ and \eqref{condvar} to get \eqref{localexchange}.
+
+For $u=0$ or any $u_j$, inversion gives
+\begin{equation}\label{readpl}
+ s^{-d}\E k(\Delta/s)\cos(u\cdot\Delta/s)
+ =(2\pi)^{-d}s^{-d}\int|\Phi(t/s)|^2\widehat k(t-u)\dd t .
+\end{equation}
+Outside a fixed sufficiently small ball about $u$, \eqref{freqclose}, rapid decay and the zeros of $\widehat k$ give
+\[
+ |\widehat k(t-u)|\le C_N(1+|t|)^{-N}
+ \big(\sqrt{G(t)}+s(1+|t|)\big).
+\]
+If the parenthesis is small, apply the derivative bound on the segment from $t-u$ to the nearest reciprocal point, necessarily nonzero. Otherwise use the direct bound. Lemma~\ref{peaks} summed over unit cubes with $N>d+2$, absorbing $\sqrt G$ into half the exponential at cost $Cs$, bounds the outer contribution by $Cs$.
+
+On the ball write $t=u+sz$ and $b_u=G(u)\le s^2$. By \eqref{hessian}, \eqref{roughperiod} and the Lipschitz bound,
+\[
+ G(t)\ge b_u+\tfrac12s^2|z|^2,\qquad
+ |G(t)-b_u-s^2|z|^2|\le C s^3|z|^2(1+|z|).
+\]
+The same statements hold for $u=0$. Since $|\Phi(t/s)|^2=(1-G(t)/P)^n$ and $s^2=P/n$, its difference from $e^{-G(t)/s^2}$ is bounded there by $C s^2(1+|z|)^4e^{-|z|^2/2}$ by the logarithm expansion, taking the ball small. Also $\widehat k(sz)=1+O(s^2|z|^2)$. Consequently \eqref{readpl} equals
+\[
+ (2\pi)^{-d}e^{-b_u/s^2}\int_{\R^d}e^{-|z|^2}\dd z+O(s)
+\]
+by the mean value theorem and Gaussian integration. Subtract the estimates at $0,u_j$ in \eqref{localexchange}. We obtain $1-e^{-G(u_j)/s^2}\le Ce$, hence $G(u_j)/s^2\le Ce$. Taking the mean arguments as before gives \eqref{shapephase}.
+
+\para{General observations.}
+Apply the conditioning of Section \ref{unbounded} with fixed $L=10\sqrt d$. By \eqref{shapegap}, $\E |Y|^4\ind_{|Y|>L\sqrt n}\le Ce$ since on this set $|Y|^4\le C(|Y|^2-d)^2$ for large $n$. Thus $\widetilde P=P+O(e)$ by \eqref{pert}, and $\widetilde s/s=1+O(e)$. The restoration comparison of Section \ref{unbounded} works starting from an optimal coupling of the whitened sum as well, since its cost is $O(s^2)$. It gives
+\[
+ W_2^2(S,\Ga)\le W_2^2(\widetilde S,\Ga)+C e s^2+C s^3 .
+\]
+Consequently the whitened row has deficit $\widetilde e\le Ce$. Its bounded-case conclusion transfers to the original row by taking the matrix $\widetilde B D\sqrt{P/\widetilde P}$, with $D$ the whitening matrix, and absorbing the centering translation in the phase. The discarded part costs $O(\sum_i p_i)=O(s^2)$ in \eqref{shapephase} since squared distance to $2\pi\Z^d$ is bounded. The same rotation works in \eqref{shapeclose}. Under the restoration coupling the two single observations differ in squared mean by $O(s^2 e+s^4)$, by the tail estimate and \eqref{conditioning} (for the mean use identical distributions). This proves the theorem.
+\end{proof}
+
+\begin{proposition}[Sharp power for the distance to the uniform law]\label{sharpst}
+For every fixed $d$, the exponent $1/2$ in $W_2^2(Y,\mu_*)\le C_d\sqrt e$ cannot be increased, even after minimizing over rotations.
+\end{proposition}
+\begin{proof}
+Put $q=d+1$, $p_1=1/q+t$, $p_2=1/q-t$, and $p_j=1/q$ otherwise. For small $t>0$ let $v=(\sqrt{p_j})_{j=1}^q$. On the hyperplane $v^\perp$ give the point $e_j/\sqrt{p_j}-v$ mass $p_j$. These points form a centered isotropic law. Direct calculation gives $P=\sum 1/p_j-2q+1=d^2+O(t^2)$ and $\|K\|^2_{\HS}=P-d$ by equality in the projection argument. For every rotated uniform simplex the first atom has mass at least $t$ in excess of the mass of any one target point. A ball about it of radius less than half the target separation contains at most one target point. Thus the squared transport cost is at least $c_d' t$.
+
+For the normalized sum, $S/s$ lies in a translate of $D_t A_d/\sqrt P$, where $D_t=\operatorname{diag}(1/\sqrt{p_j})$ takes $\mathbf1^\perp$ onto $v^\perp$. Its cell second moment is
+\[
+ P^{-1}\E\min_{k\in A_d}|D_t(H-k)|^2,\qquad H\ \text{uniform on }V_q.
+\]
+Only a bounded set of $k$ is needed for small $t$. At $t=0$ the origin is a closest point for every $H$. For each nonzero candidate the squared cost difference from the origin is affine in $H$ with nonzero gradient at $t=0$, and changes uniformly by $O(t)$. A competing point can win only in a slab of width $O(t)$ and by $O(t)$ there. Thus the mean differs from $P^{-1}\E |D_tH|^2$ by $O(t^2)$. The latter equals $\lambda_d d\sum_j 1/p_j\,/(qP)=J(\Lambda_*)+O(t^2)$. For each $t$ take $n$ sufficiently large in Lemma \ref{lattlow} and \eqref{iid} that $e\le C_d t^2$, which proves the assertion.
+\end{proof}
+
+\begin{proposition}[Sharp power for the periods]\label{sharpper}
+In \eqref{shapephase} the right side of the second bound cannot be $o(e)$. The same obstruction applies even if the vertex positions are known.
+\end{proposition}
+\begin{proof}
+Choose the uniform simplex with probability $1-t/n$, and zero with probability $t/n$. Divide this vector by $\sqrt{1-t/n}$ to form $Y$, which is centered and isotropic. Here $0<t<1/2$. For fixed $t$ as $n\to\infty$ the smooth term tends to its extremal value, $P\to d^2$, and the matrix $B_n=B_*\sqrt{1-t/n}\sqrt P/d$ makes the phase of $S/s$ deterministic conditional on no zeros. This event has probability at least $1-t$. Every limiting phase law after extraction thus has an atom of mass at least $1-t$. Its cost from Haar is at least $J(\Lambda_*)-C_dt$, since replacing the endpoint by this atom changes the bounded squared torus distance only on the remaining mass. Lemma~\ref{freefreq} and \eqref{iid} give $\limsup_n e\le C_dt$. Choose $n$ sufficiently large for each $t\downarrow0$.
+
+For any $B$ tending to $B_*$, the common limiting phase of the simplex vertices is different from the phase of zero. Indeed a vertex divided by $d$ is not in the difference lattice $\Lambda_*$, as its coefficients relative to the differences from that vertex to the other vertices are all $-1/(d+1)$. For any $\theta$ the weighted sum of squared phase distances to $\theta$ is therefore at least $ct/n$, by the triangle inequality between zero and one of the vertices and their probabilities. The assertion follows. The conclusion persists under rotations obeying \eqref{shapeclose}, since their limiting rotations must permute the vertices.
+\end{proof}
+
+\sect{Displacements and a scalar transition}
+The phase formula also identifies an asymptotically optimal displacement using only the Gaussian input. This makes the distinction between the two terms in the cost observable in the coupling.
+
+\begin{corollary}\label{prediction}
+Along an extraction in \eqref{profileseq} with $\tau\to\tau_0$, there is a bounded Borel function $D_*:\T^k\to E_B$ such that every coupling of cost $W_2^2(S,\Ga)+o(s^2)$ satisfies
+\[
+ \left\|(S-Z)/s-b(Z)-
+ D_*\big([B_nZ/s+B_n b(Z)]\big)\right\|_{L^2}\longrightarrow0 .
+\]
+Here $D_*$ is a shortest displacement of optimal transport from Haar measure to $\pi$ for $\rho_B^2$. Its mean is zero, and its limiting random value is independent of the limiting Gaussian input.
+\end{corollary}
+\begin{proof}
+For clarity, uniqueness of the displacement follows directly from duality for a continuous cost on a compact space. A maximizing pair of potentials exists, with the source potential the infimum over targets of cost minus the target potential. One can obtain this by finite partitions with mesh tending to zero, finite linear programming duality and successive cost transforms, which are uniformly Lipschitz after normalizing at one point. More explicitly, extend a finite target potential to a source potential by taking the minimum over the finite target set, then take the infimum over all source points to extend to the target space. At the sampled points the two potentials have value at least the finite dual values, and the difference in each integral from its discrete version tends to zero by the Lipschitz bound. A uniformly convergent subsequence gives the claimed potentials.
+
+At a differentiability point of the source potential $\phi$ any contact pair and any shortest lift $y$ give the same derivative. Indeed displacing the source by $[Bh]$ bounds $\phi(u+[Bh])-\phi(u)$ from above by $|y-h|^2-|y|^2$. Thus the derivative in $h\in E_B$ is $-2y$. By Rademacher's theorem the displacement is unique Haar-almost everywhere. The bounded set of contact lifts has closed graph over the compact source (using the cost transform for $\phi$). A Borel selection exists, for instance by successively choosing the first closed dyadic subcube meeting the compact fiber, and is continuous at singleton fibers. This defines $D_*$. Its mean vanishes by the source translation argument above.
+
+Repeat Lemma \ref{freefreq}. Equality in all its steps forces $a(Z)=b_0(Z)$ and $D-b_0(Z)$ to be a shortest optimal lift from $\alpha+[Bb_0(Z)]$ to $\beta$. The shifted phase is Haar independent of $Z$. Hence $D-b_0(Z)=D_*(\alpha+[B b_0(Z)])$ almost surely. Weak convergence and convergence of the squared norms of $D_n$ imply uniform integrability of $|D_n|^2$. The almost everywhere continuity just proved and the Gaussian moments now give the stated $L^2$ conclusion on each joint extraction, hence throughout the subsequence.
+\end{proof}
+
+\para{The transition on a circle.}
+For a rank-one frequency $B$ of length $b_1$, the circle has circumference $2\pi/b_1$. The identity of Graham \cite[Proposition 2]{graham} on the unit circle, Parseval and rescaling give
+\[
+ \co_B(\pi)=b_1^{-2}\sum_{m\ne0}\frac{|\widehat\pi(m)|^2}{m^2}.
+\]
+Thus for the signs with Gaussian noise in Section \ref{phasethm} the normalized cost has the explicit limit
+\begin{equation}\label{series}
+ \lim_{n\to\infty}\frac{W_2^2(S_n,\Ga)}{s^2}
+ =\frac{2}{\pi^2}\sum_{m\ge1}\frac{e^{-\pi^2h^2m^2}}{m^2}.
+\end{equation}
+Every fixed positive $h$ gives a strict intermediate value, although every noisy sum has a smooth density. Its decreasing dependence on $h$ follows term by term.
+
+\para{A numerical check.}
+For a centered unit variance law with distribution function $F$,
+$W_2^2=2-2\int_\R\phi(\Phi_0^{-1}(F(x)))\dd x$,
+where $\phi,\Phi_0$ are the standard normal density and distribution function. Indeed in the monotone coupling the integral is the expectation of the product, by integration over the level sets of the first variable. This includes distributions with atoms. The table uses this formula on the finite Gaussian mixtures, without using the phase approximation in the finite columns. The scale is $s^2=(n+3h^4)/(n+h^2)^2$ for $\sigma_n=h/\sqrt n$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$h$ & $n=64$ & $n=1\,024$ & $n=16\,384$ & Limit in \eqref{series}\\
+\midrule
+$0$    & 0.3344464 & 0.3334013 & 0.3333376 & 0.3333333\\
+$0.05$ & 0.2805497 & 0.2794838 & 0.2794187 & 0.2794144\\
+$0.12$ & 0.2135242 & 0.2124012 & 0.2123324 & 0.2123278\\
+$0.25$ & 0.1150129 & 0.1138170 & 0.1137434 & 0.1137385\\
+$0.50$ & 0.0181962 & 0.0172500 & 0.0171916 & 0.0171877\\
+$1.00$ & 0.0006293 & 0.0000511 & 0.0000130 & 0.0000105\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\para{Scope.}
+The arguments keep dimension fixed. They do not determine the best constant for all $s$ or a sharp dependence of the remainder on dimension. The phase formula is qualitative and involves a limit of compact frequency ranges. The companion computations test normalizations and selected examples. They do not certify the analytic estimates. This research draft was developed with OpenAI assistance. Its proofs and priority require independent review.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{ags} L. Ambrosio, N. Gigli and G. Savaré. \emph{Gradient Flows in Metric Spaces and in the Space of Probability Measures}. Birkhäuser, Theorem 8.3.1. \href{https://www2.stat.duke.edu/~sayan/ambrosio.pdf}{Book text}.
+\bibitem{bonis19} T. Bonis. \emph{Stein's method for normal approximation in Wasserstein distances with application to the multivariate central limit theorem}. \href{https://arxiv.org/abs/1905.13615}{arXiv:1905.13615}.
+\bibitem{bonis23} T. Bonis. \emph{Improved rates of convergence for the multivariate central limit theorem in Wasserstein distance}. \href{https://arxiv.org/abs/2305.14248}{arXiv:2305.14248}.
+\bibitem{dh} D. Dolgopyat and Y. Hafouta. \emph{Edgeworth expansions for independent bounded integer valued random variables}. \href{https://arxiv.org/abs/2011.14852}{arXiv:2011.14852}.
+\bibitem{fang} X. Fang, Z.-Y. Su, J. Wang and X. Wang. \emph{Sharp fourth-moment Wasserstein CLT bounds}. \href{https://arxiv.org/abs/2610.35354}{arXiv:2610.35354}, Theorem 2.1 and Corollary 2.2.
+\bibitem{graham} C. Graham. \emph{Irregularity of distribution in Wasserstein distance}. \href{https://arxiv.org/abs/1910.14181}{arXiv:1910.14181}.
+\bibitem{jirak} M. Jirak. \emph{Optimal Cramér-type moderate deviation principles, optimal transport and weak dependence}. \href{https://arxiv.org/abs/2612.02925}{arXiv:2612.02925}, Theorem 2.13.
+\bibitem{ad} R. McKilliam, R. Subramanian, E. Viterbo and I. V. L. Clarkson. \emph{On the error performance of the $A_n$ lattices}. \href{https://arxiv.org/abs/1111.6334}{arXiv:1111.6334}.
+\bibitem{rio} E. Rio. \href{https://emis.maths.tcd.ie/EMIS/journals/EJP-ECP/article/download/1609/1609-5485-1-PB.pdf}{\emph{Asymptotic constants for minimal distance in the central limit theorem}}. Electronic Communications in Probability 16 (2011), 96--103.
+\bibitem{ruan} Y. Ruan. \emph{Simultaneous coordinate-wise Wasserstein central limit theorem in high dimensions}. \href{https://arxiv.org/abs/2611.33258}{arXiv:2611.33258}.
+\bibitem{zhai} A. Zhai. \emph{A high-dimensional CLT in $\mathcal W_2$ distance with near optimal convergence rate}. \href{https://arxiv.org/abs/1602.05565}{arXiv:1602.05565}.
+\end{thebibliography}
+\end{document}

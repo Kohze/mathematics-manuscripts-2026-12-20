@@ -1,0 +1,263 @@
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+6f0f28912611a2b27bb52456fae37c22db96dee55b5fd991e797d46d0e02af61 StoppedPath.lean
+2d6a5d7d9d294738341bf4c4b39fb175a40c8387ce2f570b6f2874fdd8468ff7 LocalDeletion.lean
+b89dea1cc497440f1e8c364bf3cd5e55ea46930a2795a659c54e58bd675d1882 LocalShell.lean
+'StoppedPath.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StoppedPath.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StoppedPath.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.prod_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.power_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.power_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.scale_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalShell.crossing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDeletion.deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDeletion.next_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDeletion.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDeletion.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalDeletion.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+c399625710ae7fe0861a78f5f70fd9df8ef9a1e7cb77cd0add1bc8a89edfe4ca GraphWords.lean
+89bc7fe0d1733d7c14c277300ec52840cb4a380587cb479f0efd8d63c44d9d7f TreeCharge.lean
+97916204a38dd72840ca3cf38846218b3d7a6963028435fec10a4d23886cbeaa ShellTaylor.lean
+'TreeCharge.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeCharge.extend_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeCharge.old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeCharge.new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeCharge.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeCharge.large_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeCharge.small_aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellTaylor.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellTaylor.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellTaylor.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellTaylor.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.child_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.split_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.compact_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.read_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.Y_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.W_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.pair_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.power_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+1eea8ef90b19d9c8574166816fbe2c888aa7b4ee68062629824030c89b0db6fb ShellMoment.lean
+replaying StoppedPath
+replaying LocalShell
+'ShellMoment.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellMoment.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellMoment.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellMoment.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShellMoment.fractional_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+fb4fe434daa13888777ddb7ca1ea116226e150c42e3000f9028b3a29f68e7f5e FourierRemainder.lean
+replaying TreeCharge
+replaying LocalDeletion
+'Kernel.derivative_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.mass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.fall_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.shift_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.shift_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.integrable_fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.curve_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.curve_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.poly_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.cost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.normalized_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.fourier_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.freqJet_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.inverse_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.osc_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.osc_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.rem_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.rem_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.rem_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.inv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.inv_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.remainder_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.residual_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.explicit_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+aa2f4e13d71bc21218bf3f3875f27c82ea7bddb9490743e77a37e98c55bd5dd3 UniformEstimate.lean
+replaying ShellTaylor
+replaying GraphWords
+'Kernel.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.uniform_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+661799d6c7f230f6272021ce0573507a51901a662051a0361de694ac43bedf5d SupportMoments.lean
+replaying ShellMoment
+replaying FourierRemainder
+'Kernel.compact_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.raw_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.raw_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.bill_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.load_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.mark_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.rad_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.centering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.prod_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.child_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+f9f613aac21597266537fd904df1de742c17950173966ec70061e110c4fb6a40 WeightedExpectation.lean
+54ed5301e2bd8a84c18713e829072d8ee4749d954189c810e3c52aa8f5909554 GraphMass.lean
+'Kernel.vmass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.spread_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.spread_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.vmass_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.vmass_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.vmass_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.spread_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.total_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.total_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.position_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.expected_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.power_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.bill_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.weighted_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.weighted_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.weighted_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.polynomial_shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+adb548316b15845cc433fc4f8394bc4d4e6baedf343ab32c6ec3be5757d04d01 WordsCost.lean
+ffeca6cfbf353f131676e1a209bebcabe6bf87ec2424b1c42b79bbba1d0d3792 NodeBound.lean
+replaying UniformEstimate
+replaying SupportMoments
+'Kernel.word_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.word_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.word_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.ratio_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.avg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.avg_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.mix_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.node_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.node_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+b9c4fbe4bfdb9931198d47b7b537929deb4dbad9c2351e404ef1badc75945f1f TreeBudget.lean
+replaying WeightedExpectation
+replaying GraphMass
+'Kernel.tally_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.budget_algebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.node_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.tree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2a50a0f0f078c59ad5a3a36fab35a5f9521830074ae82fa417bf7ab6ce97ad3b RowSeries.lean
+replaying NodeBound
+replaying WordsCost
+'Kernel.node_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.expense_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.tree_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.tree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.kernel_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.kernel_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+c61366304356e31ac2aef0fc7e3ce61d6dcee38e8ee1a7f738093686f98e2161 EndpointGate.lean
+replaying TreeBudget
+'Kernel.gate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.gate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.gate_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.gate_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.gate_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.edge_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.edge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.edge_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+e1704d5d37a201295a1943dc57f96551581cc8b745f88f68431666f311babb36 EndpointExtraction.lean
+replaying RowSeries
+'Kernel.local_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.local_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.radius_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.last_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+0a1e16fdad316c6ea9acb2a2ba2b0284c9d4eafd42ae8397b1d6fb6fed4bfdc7 EndpointCenter.lean
+3734b6d59db0ec84c79bc480025e4ff1b3f3cbb9fa500500b4e10e29bebdad42 EndpointCharge.lean
+replaying EndpointGate
+'Kernel.radius_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.center_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.last_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.child_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.last_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+c5c08238b33ff7121aaf6ad57f426e6cae725e12a94f571917adcbc8cf4cbfff EndpointPayment.lean
+replaying EndpointExtraction
+'Kernel.main_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.last_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.main_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.terminal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+b1cb0775e6797d9f5892abdcd4832910fd18e19ac60dd6355cf9c471794c9477 EndpointLocal.lean
+replaying EndpointCenter
+replaying EndpointCharge
+'Kernel.local_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.local_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+a93f851a4c75afd971ea743b340d9ea146bd8ac6dc9722f4353173caa0bbbbfe IntegerSeries.lean
+replaying EndpointPayment
+'Kernel.edge_tally_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.edge_tree_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.edge_tree_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.integer_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+e42d564cc7c8814f4a3964c6cfef81f5684aefb0936c0873252213eb47c14370 IntegerExpansion.lean
+replaying EndpointLocal
+'Kernel.error_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.integer_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.extra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.accumulate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_extra_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+4da0facab37a534a00453f2bb1c0aa5ff61ac9fa7b0ac882c2960b7a74c92b99 IntegerKernel.lean
+replaying IntegerSeries
+'Kernel.dominated_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.fit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.integer_kernel_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+54f78a6881fac3bc8acad6ecf950729ea47e349bda90f537838c850c42db253b Sampling.lean
+replaying IntegerExpansion
+'Kernel.form_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.form_detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.recover_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.extend_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.samples_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+5bdb78558e32b6a62feeb16470d116a46533877ff15cacc4aecdd49eded8686e FormAlgebra.lean
+replaying IntegerKernel
+'Kernel.constant_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.linear_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.adjoin_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.form_times_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.append_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.integral_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.evaluated_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+6eac173d991adfec12bae478b17e87c92d9c8d6c553b3b5220471446ce53a168 GraphForms.lean
+replaying Sampling
+'Kernel.mean_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.centered_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.word_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.last_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.extra_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.top_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.low_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+4cc468d0e5fd10e29e5a8188220adc422042f0d91cede9f7abe65d709b449451 DirectionalRow.lean
+replaying FormAlgebra
+'Kernel.real_linear_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.phase_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.phase_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_top_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_top_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.node_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.bounded_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.row_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GraphForms
+replaying DirectionalRow
+Audit passed. 202 declarations. Fresh imports: False

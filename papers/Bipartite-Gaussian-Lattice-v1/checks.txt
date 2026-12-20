@@ -1,0 +1,6 @@
+V(2.46537919) > 1+5/10^9, V(2.46537920) < 1-1/10^9
+Exact interval for d*/4: (0.6163447975, 0.6163448000)
+Root, Mills endpoint, skewness and lattice-deficit numerical inequalities passed
+19525 integer couplings passed call dominance and second-difference identities
+101 weighted binomial residue couplings passed marginal, symmetry and spacing tests
+All checks passed. These finite controls do not certify the asymptotic arguments.

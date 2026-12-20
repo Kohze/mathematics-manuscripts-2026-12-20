@@ -1,0 +1,8 @@
+1 1 1
+2 2 2
+3 4 8
+4 11 64
+5 34 1024
+6 156 32768
+7 1044 2097152
+All 1252 intervals verified. Worst gap < 1e-11; numerical size 3.569320630777004e-12

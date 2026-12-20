@@ -1,0 +1,13 @@
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+56d05ac58affac43f01ba590b4c392d8ef92db2a2886034cb389d315dbcf594c CliqueGap.lean
+'CliqueRigidity.two_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.full_of_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueRigidity.graph_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CliqueGap
+Audit passed. 8 declarations. Fresh imports: False

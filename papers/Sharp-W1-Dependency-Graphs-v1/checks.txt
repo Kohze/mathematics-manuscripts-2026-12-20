@@ -1,0 +1,9 @@
+Scalar checks, double precision. Bounded searches are illustrative only.
+11 root pairs and quadratures, 55 reflection and integral checks passed
+p 2.25   candidate r 4.4326   value 0.2909581   symmetric 0.2594903
+p 2.50   candidate r 3.0764   value 0.2099730   symmetric 0.1668517
+p 2.75   candidate r 1.9667   value 0.1669585   symmetric 0.1044142
+3 exact two-dimensional mean and covariance checks passed
+12 per-vertex moments, cutoffs and factorial-moment checks passed
+57 even and odd cycles checked for color multiplicity and missing triangles
+Finite controls passed. These checks do not prove the limit theorems.

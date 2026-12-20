@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Bipartite-Gaussian-Lattice",
+    "tex": "papers/Bipartite-Gaussian-Lattice-v1/Bipartite-Gaussian-Lattice.tex",
+    "pdf": "papers/Bipartite-Gaussian-Lattice-v1/Bipartite-Gaussian-Lattice.pdf",
+    "pages": 14,
+    "pdf_sha256": "528926ffa6b0180ac12abc4e70dffd723664be5b3abe17554418e6bb71eda64d",
+    "tex_sha256": "89ba17396fe79fe02698480781e8cc7d4d4e53b35e68789055b174d8dfee0abc"
+  },
+  {
+    "name": "Fractional-Color-Gaussian",
+    "tex": "papers/Fractional-Color-Gaussian-v3/Fractional-Color-Gaussian.tex",
+    "pdf": "papers/Fractional-Color-Gaussian-v3/Fractional-Color-Gaussian.pdf",
+    "pages": 25,
+    "pdf_sha256": "766540f788febbbddcb334b45097168fda08fc45d96e35391b626325283f0b40",
+    "tex_sha256": "2a0f83a75d4cdd5a63c3fda866c456cd4a5887cc2c37cedcbb50d17c061342c1"
+  },
+  {
+    "name": "Gaussian-Transport-Growing-Graphs",
+    "tex": "papers/Gaussian-Transport-Growing-Graphs-v6/Gaussian-Transport-Growing-Graphs.tex",
+    "pdf": "papers/Gaussian-Transport-Growing-Graphs-v6/Gaussian-Transport-Growing-Graphs.pdf",
+    "pages": 19,
+    "pdf_sha256": "b0d628a57b4dfd829b74b8183b4fe9d4aa06faaa52d9fc5d872032d0c5439cd0",
+    "tex_sha256": "a3fe2b4f44d0e7531689d992163a73b9e73e8d31ede9d346f92f932a1a44f680"
+  },
+  {
+    "name": "Markov-Wasserstein",
+    "tex": "papers/Markov-Wasserstein-v8/Markov-Wasserstein.tex",
+    "pdf": "papers/Markov-Wasserstein-v8/Markov-Wasserstein.pdf",
+    "pages": 23,
+    "pdf_sha256": "e39ea9a7956dea55c4fd2eae9b175211a0551a4b3eafe730c9bd89cab530803b",
+    "tex_sha256": "a682f91a267cf4f1a7138e3cedf8031ef1e975624f8ee1ee8ccab5ee8549b54a"
+  },
+  {
+    "name": "Prescribed-Graph-Transport",
+    "tex": "papers/Prescribed-Graph-Transport-v1/Prescribed-Graph-Transport.tex",
+    "pdf": "papers/Prescribed-Graph-Transport-v1/Prescribed-Graph-Transport.pdf",
+    "pages": 12,
+    "pdf_sha256": "e49550eb67b1a54e758435cc30c84109e51f8e5830a7cc2e42ab6d2c4ed22ff9",
+    "tex_sha256": "3f1770cc12e6ea073045c8853eea719432bbc19135c9cc5ce7cbcb9eab12f78f"
+  },
+  {
+    "name": "Sharp-W1-Dependency-Graphs",
+    "tex": "papers/Sharp-W1-Dependency-Graphs-v1/Sharp-W1-Dependency-Graphs.tex",
+    "pdf": "papers/Sharp-W1-Dependency-Graphs-v1/Sharp-W1-Dependency-Graphs.pdf",
+    "pages": 13,
+    "pdf_sha256": "76efd8bb4bfe29808049cec5c231d4d867a18388d3c680fcafd0200aeafbea07",
+    "tex_sha256": "45b2d0ee9d47821676c676e888f51bbf081db5099e9b5c1a3c9e2b0b3a74c8f3"
+  },
+  {
+    "name": "Sharp-Fourth-Moments",
+    "tex": "papers/Transport-CLT-Review-v2/01-Sharp-Fourth-Moments/Sharp-Fourth-Moments.tex",
+    "pdf": "papers/Transport-CLT-Review-v2/01-Sharp-Fourth-Moments/Sharp-Fourth-Moments.pdf",
+    "pages": 23,
+    "pdf_sha256": "cdc4b6dcca3fbc5906b6f31465f30b56235da901280098028074c27cc1092bbf",
+    "tex_sha256": "76f94c1235085cb68650bbd17b0476e174d15162017c33d90a81128660be4c6e"
+  },
+  {
+    "name": "Exact-Transport-CLT",
+    "tex": "papers/Transport-CLT-Review-v2/02-Independent/Exact-Transport-CLT.tex",
+    "pdf": "papers/Transport-CLT-Review-v2/02-Independent/Exact-Transport-CLT.pdf",
+    "pages": 46,
+    "pdf_sha256": "d6e8a0595b694bc04c47cf3dcd3f48b26b5ca8c4eb7e2dbfdba35e80462f3ae9",
+    "tex_sha256": "540efd37ab026c87c79a0c6c24cc8041366cde086770f1e2073dfbe8593cca94"
+  },
+  {
+    "name": "Vector-Graph-Transport",
+    "tex": "papers/Transport-CLT-Review-v2/03-Graphs/Vector-Graph-Transport.tex",
+    "pdf": "papers/Transport-CLT-Review-v2/03-Graphs/Vector-Graph-Transport.pdf",
+    "pages": 33,
+    "pdf_sha256": "b65322ab8fb453035cfb4a224c9028827416f7c16bbbb9986b68e5bb7a3cd3c9",
+    "tex_sha256": "e1dcb9e21c27b05a6838c377b7e7d232ebb1008b62ef899a194d7d6ce0dac92d"
+  },
+  {
+    "name": "Excursion-Costs",
+    "tex": "papers/Transport-CLT-Review-v2/04-Excursion-Costs/Excursion-Costs.tex",
+    "pdf": "papers/Transport-CLT-Review-v2/04-Excursion-Costs/Excursion-Costs.pdf",
+    "pages": 25,
+    "pdf_sha256": "8d94610ce28bbfe5f14db5d5eea87bc16a538bf7dfc0114677552efb351c6ae5",
+    "tex_sha256": "4d1be999e22f4f1354bfe528915fc4013426470ee0c68a8428b92ddc8ae7c7c5"
+  },
+  {
+    "name": "Lattice-Corrections",
+    "tex": "papers/Transport-CLT-Review-v2/05-Lattice-Corrections/Lattice-Corrections.tex",
+    "pdf": "papers/Transport-CLT-Review-v2/05-Lattice-Corrections/Lattice-Corrections.pdf",
+    "pages": 25,
+    "pdf_sha256": "08caf1c846aef0df8b48da0601d9c1326f0b2ac894e8c08f55fa92f1266c5954",
+    "tex_sha256": "c2d05aa71589a1b05edc42dd87c5393b9e14e40e284f3a098bf662c36e7e8e13"
+  },
+  {
+    "name": "Exact-Simplex",
+    "tex": "papers/Transport-CLT-Review-v2/06-Exact-Simplex/Exact-Simplex.tex",
+    "pdf": "papers/Transport-CLT-Review-v2/06-Exact-Simplex/Exact-Simplex.pdf",
+    "pages": 42,
+    "pdf_sha256": "a4cb4b0d4944afbebb63e776ef7a06269fb567c6a40f8f4500a13023e6d50108",
+    "tex_sha256": "c418cd0ca72cca993ac7a78f186f5a7f7bcbc4b98dd83277ae1da83467c070fd"
+  },
+  {
+    "name": "Vector-W1",
+    "tex": "papers/Vector-W1-Research-Note/Vector-W1.tex",
+    "pdf": "papers/Vector-W1-Research-Note/Vector-W1.pdf",
+    "pages": 12,
+    "pdf_sha256": "a6a80d2edac29d81b52e24244a8a0d0ec9288dd0289ab4d399be18f1847a57c8",
+    "tex_sha256": "06fc374f97f78449c4e6592196da55dadc30c89d2b9989a7a4036ce035a776de"
+  },
+  {
+    "name": "Wasserstein-Dependency-Graphs",
+    "tex": "papers/Wasserstein-Dependency-Graphs-v1/Wasserstein-Dependency-Graphs.tex",
+    "pdf": "papers/Wasserstein-Dependency-Graphs-v1/Wasserstein-Dependency-Graphs.pdf",
+    "pages": 28,
+    "pdf_sha256": "756ceec657a38103c37a0760baceb46596367b1ec4f6f8d36cbcadad19cec07e",
+    "tex_sha256": "5c81ffdef35255d88899fb1dbbf244e29407bd13b6c603690a9793068115e7df"
+  },
+  {
+    "name": "Conditional-Transport-Note",
+    "tex": "papers/Posterior-v7/Conditional-Transport-Note.tex",
+    "pdf": "papers/Posterior-v7/Conditional-Transport-Note.pdf",
+    "pages": 2,
+    "pdf_sha256": "b14dfd9e9db33f799c37375e66964e0368369857be775f7281375aa44d82c1e8",
+    "tex_sha256": "8acf94e5fc675cb9bc608ba346092a39f2471f2840ca8eb97c688d285db41404"
+  },
+  {
+    "name": "Two-Point-Correction",
+    "tex": "papers/Posterior-v7/Two-Point-Correction.tex",
+    "pdf": "papers/Posterior-v7/Two-Point-Correction.pdf",
+    "pages": 5,
+    "pdf_sha256": "54a58abb03f011b563ce039ae31b90a9577ae1a6ee1394ac50c8d16220d10c50",
+    "tex_sha256": "0e290efb40dffc03790ada057f2d3b63a49306df8fa1519864f74307c5768f54"
+  },
+  {
+    "name": "StripeGap",
+    "tex": "papers/StripeGap/StripeGap.tex",
+    "pdf": "papers/StripeGap/StripeGap.pdf",
+    "pages": 6,
+    "pdf_sha256": "f62a89975e26dbe43c62a3132d79446dafc8ca6d3d973cb2598370626f3ef5ea",
+    "tex_sha256": "a93bb36c14cd57720d2b6fd8700e783bf0b6b54c35e7c154e5e98200afb407d8"
+  },
+  {
+    "name": "Third-Moment-Threshold",
+    "tex": "papers/Third-Moment-Threshold/Third-Moment-Threshold.tex",
+    "pdf": "papers/Third-Moment-Threshold/Third-Moment-Threshold.pdf",
+    "pages": 9,
+    "pdf_sha256": "63d04d09e7a89d7d98c5e5ee991c6d046a1f616e3f87e24c36ea66ac50301b49",
+    "tex_sha256": "e4239a9069a3b9a46e2e77dcf68772815c3e159b2f95da203e0689c4be0c32f7"
+  }
+]

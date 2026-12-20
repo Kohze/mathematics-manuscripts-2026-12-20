@@ -1,0 +1,833 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Wasserstein bounds for dependency graphs},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Dependency graphs \enspace / \enspace Extremal arrays}\fancyhead[R]{\small Research draft \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\distc}{d_{\rm cvx}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\sg}{\Sigma_n}
+\newcommand{\err}{e_n}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tI}{\mathrm{i}}
+\newcommand{\ball}{\mathcal B}
+\title{\vspace{-22pt}Sharp Wasserstein bounds for dependency graphs\\[2pt]and the structure of extremal arrays}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{20 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+We study Gaussian approximation for sums of vectors with a dependency graph of bounded degree. In fixed dimension, a bounded $(q+2)$th moment per observation and a linearly growing covariance give the $n^{-1/2}$ rate in $W_q$ for every fixed $q\ge1$. Below the moment threshold we obtain a uniform additive formula for the transport cost, including a logarithmic improvement for $q>1$. We compute the exact worst-case constant and show that every asymptotically extremal array is close to independent blocks of repeated observations. For growing dependence range we give a sharp uniform convergence criterion and matching bounds. The proof uses a second cutoff to control cumulants even when neighboring terms nearly cancel.
+\end{abstract}
+\noindent\textbf{Keywords.} Central limit theorem, local dependence, Wasserstein distance, dependency graph, stability, sharp constants.
+
+\section{The local dependence problem}
+How much can local dependence increase the cost of Gaussian approximation? Consider centered vectors $X_1,\ldots,X_n$ in $\R^d$. A dependency graph is a simple graph on the indices such that two disjoint sets with no edge between them generate independent families. In the graph bounds each closed neighborhood, including its center, has size at most $D$. The positive integers $d,D$ are fixed. Section~\ref{growing} applies these bounds to blocks. The distance $W_q$ is the infimum of $(\E|U-V|^q)^{1/q}$ over couplings, using Euclidean length.
+
+\begin{theorem}\label{simple}
+Let $q\ge1$, $\max_i\E|X_i|^{q+2}\le B_0$ and $S=n^{-1/2}\sum_i X_i$. If $\Sigma=\Cov S\succeq c I_d$ with $c>0$, then
+\[
+ W_q(\LL(S),N(0,\Sigma))\le C_{d,D,q,B_0,c}\,n^{-1/2}.
+\]
+\end{theorem}
+
+In particular this holds for $M$-dependent sequences with fixed $M$, using the graph with edges at index distances at most $M$. Under the usual independence of past and future separated by more than $M$, split the union of two separated sets at successive gaps larger than $M$. The resulting groups are jointly independent by successive cuts, and each group belongs to one set.
+
+Zhang and Xie~\cite[Theorem 2 and discussion]{ZX} ask about this rate in the multivariate case. Theorem~\ref{simple} concerns fixed dependence range and uniformly nondegenerate terminal covariance. Section~\ref{growing} also treats growing dependence range.
+\newpage
+\section{A bound in terms of normalized moments}
+It is useful to absorb all deterministic scalings into the summands. Let $U_i$ be a finite row of centered vectors with the same graph convention. Write
+\[
+ T=\sum_i U_i,\qquad \Sigma=\Cov T,\qquad
+ \eps=\sum_i \E|U_i|^p,\qquad \tau=\eps^{1/(p-2)}.
+\]
+Assume $2<p<\infty$ and $cI_d\preceq\Sigma\preceq C_0I_d$. No upper bound on the sum of the individual variances is required. In particular large neighboring observations may nearly cancel. All limits below are uniform as $\eps\downarrow0$ with $p,q,d,D,c,C_0$ fixed. We use $C$ for constants depending on these controls.
+
+\begin{theorem}\label{general}
+For $1\le q\le p\le q+2$ one has
+\[
+ W_q(\LL(T),N(0,\Sigma))\le C\eps^{1/q}
+\]
+for sufficiently small $\eps$. For $1<q\le p<q+2$ put
+\[
+ R=\sqrt{2\log(1/\eps)},\quad K=\Sigma^{1/2}B,\quad
+ J=\sum_i U_i\ind_{\{|U_i|>1\}},\qquad L=\eps R^{q-p},
+\]
+where $B$ is the closed unit ball. Write $d_A(x)=\inf_{a\in A}|x-a|$. Then
+\begin{equation}\label{profile}
+ W_q^q(\LL(T),N(0,\Sigma))=\E d_{RK}(J)^q+o(L)=O(L).
+\end{equation}
+The remainder is additive on the stated scale, even when the displayed expectation vanishes.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{simple}]
+Use $U_i=X_i/\sqrt n$, $p=q+2$. Then $\eps\le B_0 n^{-q/2}$ and $\sum_i\E|U_i|^2\le B_0^{2/p}$. A greedy coloring gives at most $D$ classes of jointly independent vertices. Cauchy--Schwarz over these classes gives $\E|T|^2\le D\sum_i\E|U_i|^2$. The remaining bounded lengths follow from Minkowski's inequality.
+\end{proof}
+
+\paragraph{Context.}
+Liu and Austern~\cite{LA} study higher-order Wasserstein bounds under local dependence for real sums. Bonis~\cite{Bonis} treats independent vectors. Fang and Koike~\cite{FK} develop multivariate Wasserstein bounds with applications to moderate deviations. For dependency graphs see the cumulant bounds of Féray, Méliot and Nikeghbali~\cite{FMN} and the scalar Fourier analysis of Janisch and Lehéricy~\cite{JL}. We need an expansion with errors summed in terms of the individual $p$th moments, allowing a few terms much larger than the typical scale. The positive density correction and transport argument adapt our companion Markov manuscript~\cite{GS}. We give the proofs here. Sections~\ref{sec:extreme}--\ref{sec:rigidity} determine constants and extremal structure. Section~\ref{motif} treats repeated graphs.
+\newpage
+\section{Clipping and connected sets}
+Let $a_i=(\E|U_i|^p)^{1/p}$, $E_i=\{|U_i|>1\}$, $E=\bigcup_i E_i$, and set
+\[
+ H_i=U_i\ind_{E_i^c}-\E[U_i\ind_{E_i^c}],\qquad
+ Y=\sum_i H_i,\qquad \Sigma'=\Cov Y.
+\]
+Then $T=Y+J-\E J$, $|H_i|\le2$, $\|H_i\|_{L^p}\le2a_i$, $\Prb(E)\le\eps$, $|\E J|\le\eps$, and
+\begin{equation}\label{discard}
+ \|\Sigma'-\Sigma\|\le C\eps,\qquad
+ \E|J|^p\le D^{p-1}(1+C_p\eps)\sum_i\E[|U_i|^p\ind_{E_i}].
+\end{equation}
+For the covariance difference only ordered pairs in closed neighborhoods contribute. In each difference place $U_i-H_i$ in $L^{p/(p-1)}$, with norm at most $2a_i^{p-1}$ since $p/(p-1)<p$ on the tail, and the other term in $L^p$. Young's inequality and the degree bound give the claim.
+
+For the second bound color the graph as above. Within one color let $N$ count exceedances and $N_{-i}$ omit index $i$. The $p$th power of the norm of the sum of discarded terms is bounded by $N^{p-1}\sum_i |U_i|^p\ind_{E_i}$. On $E_i$, $N=1+N_{-i}$, and $\E e^{N_{-i}}\le e^{(e-1)\eps}$. Use $(1+k)^{p-1}-1\le C_p(e^k-1)$ for integers $k\ge0$ and independence. Summation over colors by Hölder gives \eqref{discard}.
+
+\paragraph{Fourier products.}
+For $z\in\mathbb C^d$ with $|\operatorname{Im}z|\le1$ let $s=|z|$, $u_i=s a_i$ and
+\[
+ F_i=\exp(\tI z\cdot H_i)-1,\qquad
+ Z_S(t)=\E\prod_{i\in S}(1+t F_i).
+\]
+Products in exponents and quadratic forms are bilinear. We use $Z_S=Z_S(1)$. The multiplier obeys $|F_i|\le C\min(1,s|H_i|)$. For any set $A$, coloring and Hölder give
+\begin{equation}\label{pack}
+ \left|\E\prod_{i\in A}F_i\right|\le \E\prod_{i\in A}|F_i|
+ \le\prod_{i\in A}(\E|F_i|^D)^{1/D}
+ \le C^{|A|}\prod_{i\in A}\min(1,u_i)^{1/D}.
+\end{equation}
+The expectation factors over the connected components of $A$. At most $D^{2k-2}$ connected $k$-sets contain a given root, by taking a depth-first walk on a spanning tree and recording the $2k-2$ moves. Write $N[A]$ for the union of closed neighborhoods of $A$.
+\newpage
+\section{An expansion controlled by the sum of moments}
+\begin{lemma}\label{expansion}
+There is $\delta>0$ depending only on the fixed parameters such that if $|\operatorname{Im}z|\le1$ and $\max_{i\in S}u_i\le\delta$, then
+\begin{equation}\label{log}
+ \log Z_S=-\tfrac12 z^\top\Sigma'_S z+
+ \sum_{3\le k<p} P_{S,k}(\tI z)
+ +O\left(\sum_{i\in S}u_i^p\right),\qquad
+ \Sigma'_S=\Cov\sum_{i\in S}H_i .
+\end{equation}
+The $P_{S,k}$ are real homogeneous polynomials of degree $k$ with coefficients at most $C\sum_{i\in S}\E|U_i|^k$ in modulus. Use the logarithm continued from $t=0$ to $t=1$. For $v\in S$ we have $|Z_S/Z_{S\setminus\{v\}}-1|\le1/2$.
+\end{lemma}
+\begin{proof}
+Put $u=\max_{i\in S}u_i$, the case $u=0$ being immediate. For $|t|\le c_1 u^{-1/D}$ we prove the ratio assertion for $Z_S(t)$ and every subset by induction. Expanding according to the connected component through $v$ gives the identity
+\[
+ Z_S(t)=Z_{S\setminus\{v\}}(t)+
+ \sum_{\substack{v\in A\subseteq S\\ A\ {\rm connected}}}
+ t^{|A|}\E\Big[\prod_{i\in A}F_i\Big]Z_{S\setminus N[A]}(t).
+\]
+Divide by the first term. By successive deletions using the induction hypothesis, the ratio of the last factor to the denominator costs at most $2^{D|A|}$. By \eqref{pack} the absolute sum is at most
+$\sum_{k\ge1}D^{2k-2}(2^D C c_1)^k\le1/2$
+for small $c_1$. This proves nonvanishing, starting with $Z_\varnothing=1$. Summing the principal logarithms of the ratios gives a logarithm bounded by $C|S|$ on this disk and equal to zero at $t=0$. Take $\delta$ small enough to include $|t|\le2$.
+
+Let $b_r(S)=[t^r]\log Z_S(t)$. Introduce
+\[
+ b_r^*(A)=\sum_{B\subseteq A}(-1)^{|A|-|B|} b_r(B),\qquad
+ b_r(S)=\sum_{A\subseteq S}b_r^*(A).
+\]
+For $r\ge1$ only connected supports with $1\le |A|\le r$ survive. Indeed the logarithm is additive across disconnected sets. Also every monomial in the formal logarithm at degree $r$ uses at most $r$ vertices, and the alternating sum eliminates any term missing a vertex of $A$.
+
+Cauchy's bound applied with the maximum on $A$ gives, for $k=|A|\le r$,
+\[
+ |b_r^*(A)|\le C k 2^k c_1^{-r}(\max_{i\in A} u_i)^{r/D}.
+\]
+\newpage
+For $r\ge r_0=\lceil pD\rceil$ the last factor is at most $\delta^{r/D-p}\sum_{i\in A}u_i^p$. Each vertex occurs in at most $\sum_{k=1}^r D^{2k-2}$ connected supports of size at most $r$. Absorb these counts into $C_2^r$ and shrink $\delta$ until $C_2\delta^{1/D}<1/2$. Consequently
+\[
+ \sum_{r\ge r_0}|b_r(S)|\le
+ C\left(\sum_{r\ge r_0}C_2^r\delta^{r/D-p}\right)\sum_{i\in S}u_i^p.
+\]
+Using the maximum over the entire row here would lose uniformity for unequal summands.
+
+\paragraph{The finitely many remaining degrees.}
+For $r<r_0$ each $b_r^*(A)$ is a bounded linear combination of products of expectations of products of $F_i$ on $A$. This follows by truncating the formal logarithm at $r$. Expand each $F_i$ as a difference. By using independent copies for different expectation factors, each term becomes $\E\exp(\tI z\cdot W)$ for a sum $W$ of at most $r$ bounded variables, each a copy of some $H_i$ in $A$. Repetitions across factors are allowed. The imaginary part of $z\cdot W$ is bounded by $2r$. On this strip the exponential after subtraction of degrees strictly below $p$ has remainder bounded by $C_{p,r}|z\cdot W|^p$. Use Taylor's formula below modulus one and the polynomial bound above it. Hence the remainder is at most $C\sum_{i\in A}u_i^p$ and each coefficient at degree $k\ge1$ is bounded by $C\sum_{i\in A}\E|U_i|^k$. Summing over the bounded number of supports per vertex gives the claimed bounds.
+
+The polynomial terms in this argument are the Taylor terms of $\log Z_S$ at $z=0$. Indeed the error is $O(|z|^p)$ for each fixed row, and the chosen logarithm at $t=1$ continues from $z=0$ by the deletion construction. Its first two degrees follow from centering and covariance. This proves \eqref{log}.
+\end{proof}
+
+\paragraph{A second cutoff.}
+The proof above uses the tube restriction only to bound $|\operatorname{Im}(z\cdot H_i)|$. Consequently it works for variables clipped at a level $b\le1$ and centered, on $|\operatorname{Im} z|\le1/b$, using the $L^p$ sizes of the uncentered clipped variables in place of $a_i$. We exploit this observation to control the polynomial terms even when $\sum_i\E|U_i|^2$ is arbitrarily large.
+
+\newpage
+\subsection{Polynomial coefficients under variance cancellation}
+\begin{lemma}\label{angle}
+For every subset $S$ with $\|\Sigma'_S\|\le C_1$, the coefficients of $P_{S,k}$ in \eqref{log} are $O_{C_1}(\tau^{k-2})$ for $3\le k<p$.
+\end{lemma}
+\begin{proof}
+Only $p>3$ needs consideration. Clip the original terms at $\tau$ instead of one, and center them. Write $T_0$ for their sum on $S$. The change in the sum has second moment at most $D\tau^{2-p}\eps=D$ by coloring and centering. Hence $\Cov T_0$ stays bounded.
+
+For a real unit direction $e$ and complex $|w|\le\delta$, apply the preceding expansion at $z=-\tI w e/\tau$. The new terms before centering have $L^p$ sizes at most $\tau$, so the expansion holds on the entire disk. It gives
+\[
+ \tau^2\log\E\exp(w e\cdot T_0/\tau)
+ =\tfrac12\Var(e\cdot T_0)w^2+P(w)+O(|w|^p),
+\]
+where $P$ is a real polynomial with degrees $3\le k<p$. Here $\tau^{2-p}\eps=1$. The modulus of the exponential moment is at most the moment at $\operatorname{Re}w$, and the logarithm on the real axis is real by continuation. It follows that
+\[
+ \max_{|w|\le\delta}\{\operatorname{Re}P(w)-P(\operatorname{Re}w)\}\le C .
+\]
+This maximum is strictly positive on every nonzero such polynomial. For its lowest nonzero degree $k$, take argument $2\pi/k$ if the coefficient is positive and $\pi/k$ if negative, with sufficiently small modulus. The leading difference is strictly positive in both cases. Compactness of the coefficient unit sphere and positive homogeneity now bound every coefficient of $P$. Undoing the scaling gives the desired order for the second cutoff, uniformly in $e$. Bounds on all coefficients follow by equivalence of norms on homogeneous polynomials in fixed dimension.
+
+To return to cutoff one, use the degree-$k$ term of the log moment generating function. It is $1/k!$ times the sum over ordered $k$-tuples of joint cumulants of the directional terms. Only tuples with connected support contribute. Indeed the mixed coefficient of a logarithm vanishes across independent groups. Centering does not affect degrees $k\ge2$.
+
+Use the uncentered factors and telescope the difference in each tuple. In the partition formula for a cumulant, the factor changed at index $i$ has $L^{p/(p-k+1)}$ norm at most $\tau^{k-p}a_i^{p-k+1}$, by restricting to $|U_i|>\tau$. The other $k-1$ factors have $L^p$ norms at most $a_j$. Apply Hölder, using independent copies across partition blocks, then weighted arithmetic--geometric mean. The difference is at most $C\tau^{k-p}\sum_{j\text{ in tuple}}a_j^p$. Each index occurs in boundedly many connected tuples for fixed $k,D$. Thus the total change is $O(\tau^{k-p}\eps)=O(\tau^{k-2})$.
+\end{proof}
+\newpage
+\section{Decay when individual terms are large}
+The Taylor expansion works directly on all vertices only for $s\le\delta/\max_i a_i$. The smoothing argument needs frequencies up to a constant times $\tau^{-1}$, potentially much larger.
+
+\begin{lemma}\label{large}
+For some $\gamma,c_2>0$, whenever $s\le\gamma/\tau$ and $|\operatorname{Im} z|\le1$,
+\[
+ |\E\exp(\tI z\cdot Y)|\le C e^{-c_2|\operatorname{Re}z|^2}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $\delta$ as in Lemma~\ref{expansion}, decreasing it below if needed. Let $A$ be the set of vertices with $u_i>\delta$ and $G$ its complement. For $s>0$,
+\[
+ |A|\le\delta^{-p}\eps s^p,\qquad
+ \E\left|\sum_{i\in A}H_i\right|^2
+ \le 4D\sum_{i\in A}a_i^2
+ \le 4D\delta^{2-p}\eps s^{p-2}.
+\]
+Choose $\gamma$ small after fixing $\delta$. Since $\eps s^{p-2}\le\gamma^{p-2}$, \eqref{discard} and the triangle inequality for directional $L^2$ norms give $(c/4)I_d\preceq\Sigma'_G\preceq C I_d$ for small $\eps$. By Lemma~\ref{angle}, formula \eqref{log} on $G$ has higher terms and remainder bounded in total by
+$C s^2(\sum_{3\le k<p}\gamma^{k-2}+\gamma^{p-2})$.
+Thus $|Z_G|\le C e^{-c_3|\operatorname{Re}z|^2}$ with $c_3>0$ independent of sufficiently small $\gamma$.
+
+It remains to put back the deleted terms. In the full subset expansion collect the union $W$ of all selected components that meet $A$. Exactly,
+\[
+ Z_V=\sum_W \E\Big[\prod_{i\in W}F_i\Big] Z_{G\setminus N[W]},
+\]
+where $V$ is the entire vertex set and every component of $W$ meets $A$, including the choice $W=\varnothing$ by convention. The ratio of the last factor to $Z_G$ is at most $2^{D|W|}$ in modulus. By \eqref{pack} the remaining factor is at most $C^{|W|}\delta^{(|W|-|A|)/D}$. Assign each component to its first vertex in $A$ under a fixed ordering. Dropping disjointness constraints gives
+\[
+ |Z_V/Z_G|\le \delta^{-|A|/D}
+ \left(1+\sum_{k\ge1}D^{2k-2}(2^D C\delta^{1/D})^k\right)^{|A|}
+ \le e^{C_\delta |A|}.
+\]
+Choose $\delta$ first for convergence. Since $|A|\le\delta^{-p}\gamma^{p-2}s^2$, reducing $\gamma$ then absorbs this factor. The case $s=0$ is immediate.
+\end{proof}
+\newpage
+\section{A positive Gaussian approximation after smoothing}
+Write $\phi$ for the density of $N(0,\Sigma')$, whose covariance stays in a compact subset of the positive definite matrices. We need an approximation with a small error even when integrated with large polynomial weights.
+
+\begin{lemma}\label{smooth}
+There exist a fixed Schwartz probability density for a random vector $V_0$ and probability densities $\phi_1\ge\phi/2$ such that, writing $\nu=\LL(\tau V_0)$,
+\[
+ W_q(\phi_1\,dx,\phi\,dx)\le C\tau,\qquad
+ \int(1+|x|^M)\,d\left|(\LL(Y)-\phi_1\,dx)*\nu\right|(x)\le C_M\eps
+\]
+for each fixed $M>0$. The variation is taken after convolution.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{expansion} on the full row for $s\le\delta\eps^{-1/p}$, where $s a_i\le\delta$. Write the polynomial above degree two as
+$P(z)=\sum_{3\le k<p}\tau^{k-2}P_k(\tI z)$
+with coefficients bounded by Lemma~\ref{angle}. Expand the formal exponential of $P$, retaining only powers of $\tau$ strictly below $p-2$, treating these coefficients as fixed. Let $1+Q(z)$ be this finite sum. Then $Q(0)=0$ and the coefficients of $Q$ are $O(\tau)$.
+
+For $s\le\gamma/\tau$ and $|\operatorname{Im}z|\le1$ we have
+\begin{equation}\label{four}
+ \left|\E e^{\tI z\cdot Y}-e^{-z^\top\Sigma' z/2}(1+Q(z))\right|
+ \le C\eps e^{-c_4|\operatorname{Re}z|^2}.
+\end{equation}
+On the smaller range of validity of \eqref{log}, the log error is at most $C\eps s^p$. It and $|P|$ are bounded by a small multiple of $s^2$ after shrinking $\gamma$. Integrate the derivative of the exponential to remove the log error. Expand $e^P$ to degrees below an integer $m\ge p-2$, $m\ge1$, with error at most $C_m|P|^m e^{|P|}$. Every omitted term has a factor $\tau^{p-2}=\eps$ or smaller. All polynomial factors are absorbed by the Gaussian, decreasing $c_4$. On the remaining range $s>\delta\eps^{-1/p}$ use Lemma~\ref{large} for the first term and Gaussian decay for the second, absorbing $\eps^{-1}$ into the exponential.
+
+Both expressions on the left are entire. Cauchy's estimates on a fixed polydisc of coordinate radius $1/(2\sqrt d)$ give the same bound, with new constants, for any fixed derivative on the real ball $|z|\le\gamma/(2\tau)$. Here $\eps$ is sufficiently small. In particular no moment beyond $p$ was used to bound these derivatives.
+\newpage
+Choose the density of $V_0$ as the normalized squared modulus of the inverse Fourier transform of a nonzero smooth function supported on $|z|<\gamma/8$. The characteristic function of $\nu$ is then smooth and supported on $|z|\le\gamma/(4\tau)$. Inverting the second expression in \eqref{four} gives a real signed density $\phi(1+P_0)$, since each factor $\tI z_j$ gives a negative derivative. The polynomial $P_0$ has bounded degree, coefficients $O(\tau)$ and $\int P_0\phi=0$.
+
+For the density $f$ of $(\LL(Y)-\phi(1+P_0)\,dx)*\nu$, Plancherel and the derivative bounds give
+\[
+ \int (1+|x|^{2m})|f(x)|^2\,dx\le C_m\eps^2
+\]
+for every fixed integer $m$. Take $m>M+d/2$ and apply Cauchy--Schwarz for the weighted variation estimate with the signed density.
+
+\paragraph{Replacing the signed density.}
+Solve $-\operatorname{div}(\phi w)=\phi P_0$ with a polynomial vector field $w$ of bounded degree and coefficients $O(\tau)$. Indeed, let $A=(\Sigma')^{1/2}$ and expand $P_0(Ay)$ in multivariate probabilists' Hermite polynomials. Divide each coefficient by its total degree, omitting the zero constant term. The resulting polynomial $J_0$ solves $(-\Delta+y\cdot\nabla)J_0=P_0(Ay)$ by the Hermite differential equation, so $w(Ay)=A\nabla J_0(y)$ works.
+
+Take a smooth cutoff $\chi$ equal to one for $|x|\le\tau^{-b}$ and zero for $|x|\ge2\tau^{-b}$ with $0\le\chi\le1$ and $|\nabla\chi|\le C\tau^b$. For sufficiently small fixed $b>0$ the polynomial bounds give
+\[
+ Q_0=-\phi^{-1}\operatorname{div}(\phi\chi w)
+      =\chi P_0-\nabla\chi\cdot w,\qquad |Q_0|\le1/2 .
+\]
+Gaussian tails make the weighted integral of $\phi|P_0-Q_0|$ smaller than every fixed power of $\tau$. The same holds after convolution by $\nu$ using its uniformly bounded moments.
+
+For $0\le t\le1$ the probability densities $\phi_t=\phi(1+tQ_0)$ and velocities $v_t=\chi w/(1+tQ_0)$ satisfy $\partial_t\phi_t+\operatorname{div}(\phi_t v_t)=0$. The smooth compactly supported velocity has a flow transporting $\phi$ to $\phi_t$, by differentiating density times the flow Jacobian. Jensen along that flow gives
+\[
+ W_q^q(\phi_1\,dx,\phi\,dx)\le
+ \int_0^1\int |v_t|^q\phi_t\,dx\,dt
+ \le 2^{q-1}\int|w|^q\phi\,dx\le C\tau^q.
+\]
+Only positive measures enter this coupling.
+\end{proof}
+\newpage
+\section{Transport and the error from large observations}
+\begin{proof}[Proof of the first bound of Theorem~\ref{general}]
+Couple the common mass of the smoothed probabilities in Lemma~\ref{smooth} identically. Couple their normalized residuals independently. The estimate with $M=q$ bounds the expected cost of order $q$ by $C\eps$. Removing both smoothing noises costs $O(\tau)$ in $W_q$. The same bound holds for the flow. Changing the Gaussian covariance costs $O(\eps)$ by \eqref{discard} and the Lipschitz continuity of the square root on uniformly elliptic matrices. For the latter, solve $A^{1/2}X+XB^{1/2}=A-B$ in eigenbases of $A$ and $B$. Restoring $J-\E J$ costs at most $C\eps^{1/q}$. Since $\tau\le\eps^{1/q}$ this proves the bound.
+\end{proof}
+
+For the more precise result we use the following estimate from our companion draft~\cite{GS}. We include the argument to specify how much mass is used when the intermediate balls overlap.
+
+\begin{lemma}\label{projection}
+Let $\mu,\lambda$ be probabilities with finite $q$th moments, $q\ge1$. Write $\sigma=\mu\wedge\lambda$, $m=1-\sigma(\R^d)$. Suppose $A$ is compact convex and nonempty with $\operatorname{diam} A\le Nh$ for an integer $N\ge1$ and $h>0$, and $\lambda(B(z,h))\ge (N+2)m$ for every $z\in A$. Then
+\[
+ W_q^q(\mu,\lambda)\le\int(d_A(x)+h)^q\,d|\mu-\lambda|(x)+mN(3h)^q .
+\]
+\end{lemma}
+\begin{proof}
+Assume $m>0$ and take bounded continuous potentials $F,G$ with $F(u)+G(v)\le|u-v|^q$. Write $I=\int -(F+G)\,d\sigma$, with nonnegative integrand. Fix $u,v$. Divide the segment between their nearest points in $A$ into $N$ equal steps, with vertices $z_0,\ldots,z_N$. In each $B(z_i,h)$ sample $w_i$ according to the normalized restriction of $\sigma$. Each denominator is at least $(N+1)m$.
+
+Sum the constraints on consecutive edges of $u,w_0,\ldots,w_N,v$. This bounds $F(u)+G(v)$ by
+\[
+ (d_A(u)+h)^q+(d_A(v)+h)^q+N(3h)^q+
+ \sum_{i=0}^N[-F(w_i)-G(w_i)] .
+\]
+The expectation of the sum is at most $I/m$. The bound now contains no choices of vertices. Integrate against $(\mu-\sigma)\otimes(\lambda-\sigma)/m$. Adding $\int(F+G)\,d\sigma=-I$ cancels the last charge exactly. Take the supremum by Kantorovich duality~\cite[Theorem 5.10]{Villani}.
+\end{proof}
+\newpage
+\subsection{The cost outside the covariance ellipsoid}
+Assume $1<q\le p<q+2$ and use the notation of \eqref{profile}. For $s,t\in[1/2,2]$ let $H(t)=\E d_{tRK}(J)^q$. We have
+\begin{equation}\label{sandwich}
+ H(t)\le CL,\qquad |H(t)-H(s)|\le C|t-s|L .
+\end{equation}
+Both distances vanish for $|J|<\sqrt c R/2$ and are at most $|J|$. Their difference is at most $C|t-s|R$ by scaling. Apply the mean value theorem to the powers and use \eqref{discard} on $|J|\ge\sqrt c R/2$.
+
+For every fixed $M>0$ the key event estimate is
+\begin{equation}\label{marked}
+ \E[(1+|Y|^M)\ind_E]\le C_M\eps .
+\end{equation}
+To see this take a real $v$ with $|v|\le1$. On removing the closed neighborhood of $i$, the remaining sum $Y_i^*$ is independent of $E_i$. Hence
+\[
+ \E[e^{v\cdot Y}\ind_{E_i}]\le e^{2D}\Prb(E_i)\E e^{v\cdot Y_i^*}.
+\]
+The last expectation is bounded by \eqref{log} at $z=-\tI v$, since $\max_i a_i\le\eps^{1/p}$ and removing at most $D$ terms keeps the covariance bounded above by the triangle inequality in $L^2$. No lower covariance bound for this subset is needed. Sum over $i$ and use the positive and negative coordinate directions to dominate any fixed power. This proves \eqref{marked}.
+
+Take $V_0$ independent of the array and fix $0<\eta<1/4$. For $V=Y-\E J$ or $Y+\tau V_0$, the preceding estimate implies
+\[
+ \E[(|V|-\eta\sqrt c R)_+^q\ind_E]=o(L)
+\]
+by taking $M>p$. Also if $Z\sim N(0,\Sigma)$, then
+$\E d_{(1+\eta)RK}(Z)^q=o(L)$
+by integrating the radial standard Gaussian tail beyond $(1+\eta)R$ and using $\eps=e^{-R^2/2}$.
+
+\paragraph{Lower estimate.}
+Since $J=0$ off $E$ and $\sqrt c B\subseteq K$,
+\[
+ d_{(1+2\eta)RK}(J)
+ \le d_{(1+\eta)RK}(T)+(|Y-\E J|-\eta\sqrt c R)_+\ind_E .
+\]
+The distance to a closed set is one-Lipschitz. Thus Minkowski's inequality in any coupling of $T,Z$ gives $H(1+2\eta)^{1/q}\le W_q(\LL(T),\LL(Z))+o(L^{1/q})$. By \eqref{sandwich} this yields a lower bound of $H(1+2\eta)-o(L)$ for the $q$th power.
+\newpage
+\paragraph{Upper estimate.}
+Let $\mu_0=\LL(Y+\tau V_0)$, $\mu=\LL(Y+J+\tau V_0)$ and $\lambda=(\phi_1\,dx)*\nu$. We have $|\mu-\mu_0|(\R^d)\le2\Prb(E)=O(\eps)$. Together with Lemma~\ref{smooth} this gives $m=O(\eps)$ in Lemma~\ref{projection}.
+
+Take $A=(1-\eta)RK$, $h=R^{-b}$ with $b>(p-q+1)/(q-1)$, and $N=\lceil 2\sqrt{C_0}R/h\rceil$. Uniformly for $z\in A$,
+\[
+ \lambda(B(z,h))\ge c_1 h^d \exp(-(1-\eta/2)^2R^2/2).
+\]
+Indeed $\phi_1\ge\phi/2$. Integrate over a fixed bounded set of positive $V_0$-probability. For $|x-z|\le h$, on this event
+\[
+ |(\Sigma')^{-1/2}(x-\tau V_0)|
+ \le(1+C\eps)(1-\eta)R+C(h+\tau)
+ \le(1-\eta/2)R
+\]
+by \eqref{discard}. The lower bound divided by $(N+2)\eps$ tends to infinity. In addition
+$h^q+N(3h)^q=O(Rh^{q-1})=o(R^{q-p})$.
+
+Write $f=d_A+h$. Lemma~\ref{smooth} with $M>p$ gives $\int f^q\,d|\mu_0-\lambda|=o(L)$ by splitting at $|x|=(1-\eta)\sqrt c R$. Agreement off $E$ gives
+\[
+ \int f^q\,d|\mu-\mu_0|
+ \le \E\left[(f(Y+\tau V_0)^q+f(Y+J+\tau V_0)^q)\ind_E\right].
+\]
+The first term is $o(L)$ by \eqref{marked} and $h^q\Prb(E)=o(L)$. In the second use
+\[
+ d_A(Y+J+\tau V_0)
+ \le d_{(1-2\eta)RK}(J)+(|Y+\tau V_0|-\eta\sqrt c R)_+ .
+\]
+Minkowski, \eqref{marked} and \eqref{sandwich} bound this term by $H(1-2\eta)+o(L)$. Lemma~\ref{projection} therefore yields $W_q^q(\mu,\lambda)\le H(1-2\eta)+o(L)$.
+
+Undoing the shift $\E J$, smoothing, flow and covariance change costs $O(\eps+\tau)=o(L^{1/q})$ in $W_q$, since $q>1$ and $p<q+2$. Thus the upper bound holds for the original laws. Combining with the lower estimate, taking a uniform limit superior after division by $L$ and then letting $\eta\downarrow0$ proves \eqref{profile} by \eqref{sandwich}.\hfill$\square$
+
+\paragraph{Choice of moment bound.}
+Every step of Theorem~\ref{general} is valid with $\eps$ replaced by a deterministic upper bound tending to zero. This follows by using the upper bound from the start in all estimates. In particular when $\sum_i\E|U_i|^p\le C_1 n^{1-p/2}$ with $C_1$ fixed, we may use $R=\sqrt{(p-2)\log n}$ and error $o(n^{1-p/2}R^{q-p})$. The constant in the logarithm changes the radius by a relative $o(1)$, absorbed by \eqref{sandwich}.
+\newpage
+\section{Sharp constants for colorable graphs}\label{sec:extreme}
+For the rest of the paper write $S=n^{-1/2}\sum_{i=1}^n X_i$ with centered summands, $\Cov S=I_d$ and $\E|X_i|^p\le B_0$. We first suppose that the graph has closed neighborhoods of size at most $D$ and admits a coloring with at most $r$ colors, where $1\le r\le D$ are fixed integers. Define
+\[
+ e_n=n^{1-p/2},\qquad R_n=\sqrt{(p-2)\log n},\qquad
+ \kappa_{p,q}=\begin{cases}(q/p)^q((p-q)/p)^{p-q},&q<p,\\1,&q=p.\end{cases}
+\]
+
+\begin{theorem}\label{extreme}
+Let $1<q\le p<q+2$, $p>2$ and $B_0>(d/r)^{p/2}$. Over all such rows and graphs,
+\[
+ \lim_{n\to\infty}
+ \sup\frac{W_q^q(\LL(S),N(0,I_d))}{e_n R_n^{q-p}}
+ =\kappa_{p,q}r^{p-1}\big[B_0-(d/r)^{p/2}\big].
+\]
+The same conclusion holds over all graphs of maximum degree at most $D-1$ with $r=D$. It also holds for $M$-dependent rows with fixed $M$, with $r=M+1$.
+\end{theorem}
+\begin{proof}
+Put $Z_i=X_i\ind_{\{|X_i|>\sqrt n\}}$, $J=n^{-1/2}\sum_i Z_i$. In \eqref{profile} use $R_n$ as justified above. The scalar bound
+\[
+ (t-1)_+^q\le\kappa_{p,q} t^p,\qquad t\ge0
+\]
+follows by differentiation. For $p>q$ the ratio has a unique maximum at $t_*=p/(p-q)$. For $p=q$ its supremum is approached at infinity. Coloring with $r$ colors in \eqref{discard} therefore gives
+\begin{align}
+ \frac{W_q^q}{e_n R_n^{q-p}}
+ &\le \kappa_{p,q}\frac{\E|J|^p}{e_n}+o(1)
+ \le \kappa_{p,q}r^{p-1}\frac1n\sum_i\E|Z_i|^p+o(1).\label{chain}
+\end{align}
+The covariance constraint gives $\sum_i\E|X_i|^2\ge nd/r$ by coloring. The average second moment of $Z_i$ is at most $B_0 e_n$. Hence Jensen gives
+\[
+ \frac1n\sum_i\E|X_i-Z_i|^p\ge (d/r-B_0 e_n)_+^{p/2}.
+\]
+Subtract from the available moment to obtain the upper bound. In particular $B_0<(d/r)^{p/2}$ is impossible. Equality gives a zero upper limit on this scale along any feasible subsequence.
+\newpage
+\paragraph{An attaining family.}
+Use $m=\lfloor n/r\rfloor$ independent groups of $r$ identical copies and fewer than $r$ zero summands. Groups occupy consecutive positions. Use disjoint complete graphs on these groups, with the remaining vertices isolated. The resulting array is also $(r-1)$-dependent. Let
+\[
+ b_n=\frac{n}{m r^2},\qquad
+ a=\frac{t\sqrt n R_n}{r},\qquad
+ u=\frac{B_0-(d b_n)^{p/2}}{a^p},
+\]
+taking $t=t_*$ if $q<p$ and $t=\log n$ if $q=p$. For each group draw a single vector. With probability $u$ use $\pm a e_1$ with equal chances. Otherwise use
+\[
+ (1-u)^{-1/2}\operatorname{diag}
+ \big(\sqrt{b_n-u a^2},\sqrt{b_n},\ldots,\sqrt{b_n}\big)\,\xi
+\]
+with independent fair signs in $\xi$. For large $n$, $u a^2<b_n$ and $a^2\ge d b_n$. Each active vertex has covariance $b_n I_d$ and the squared norm off the exceptional event is at most $d b_n$. Thus the moment and covariance requirements hold.
+
+For large $n$ only the exceptional group values are clipped. The probability of exactly one exceptional group is $m\,u(1-u)^{m-1}\sim m\,u$ since $m\,u\to0$. On this event $|J|=t R_n$. Consequently the lower limit is at least the limit of
+\[
+ \frac{m u (t-1)^qR_n^q}{e_n R_n^{q-p}}
+ =\frac{m r}{n}\,r^{p-1}
+ \big[B_0-(d b_n)^{p/2}\big]\frac{(t-1)^q}{t^p}.
+\]
+This equals the stated constant. For maximum degree alone use the greedy $D$-coloring. For $M$-dependence use the distance graph of closed degree bound $2M+1$ and the residue classes modulo $M+1$.
+\end{proof}
+
+\paragraph{Example.}
+For normalized variance one in dimension one, $q=2$, $p=3$, $B_0=1$, the worst squared distance for fixed $M$ is asymptotic to
+\[
+ \frac{4}{27}\,\frac{(M+1)^2\{1-(M+1)^{-3/2}\}}{\sqrt{n\log n}}
+ \qquad(M\ge1).
+\]
+The critical radius for each repeated observation is smaller by the group size than the critical radius of a single independent jump. For degree-constrained graphs the next result shows that this use of repeated groups is forced in an averaged sense.
+\newpage
+\subsection{Which large observations matter?}
+Coloring controls the bulk variance and the tails at once. For the tails alone one can use a smaller graph parameter. Keep $D$ fixed and take $1<q\le p<q+2$, $p>2$. Let $\omega_i$ be the size of the largest clique containing vertex $i$. For the active set $A=\{i:|X_i|>\sqrt n\}$ put
+\[
+ C_*=\{i\in A:A\subseteq N_i\},\qquad J_*=\frac1{\sqrt n}\sum_{i\in C_*}X_i .
+\]
+Here $N_i$ is the closed neighborhood of $i$. The set $C_*$ is a clique or is empty. It can be a proper subset of the active set.
+
+\begin{proposition}\label{prune}
+With the preceding notation,
+\[
+ W_q^q(\LL(S),N(0,I_d))=\E (|J_*|-R_n)_+^q+o(e_n R_n^{q-p}).
+\]
+In particular
+\[
+ \frac{W_q^q}{e_n R_n^{q-p}}
+ \le\frac{\kappa_{p,q}}{n}\sum_i\omega_i^{p-1}\E|Z_i|^p+o(1).
+\]
+\end{proposition}
+\begin{proof}
+Let $K_i$ count active vertices outside $N_i$. This count is independent of $X_i$ by the dependency graph property. Color the vertices outside $N_i$ with $D$ colors. Within each color the indicators are jointly independent, with total mean at most $B_0 e_n$. Apply Hölder to the product of exponentials of the color counts, with exponent $D$ for each factor. This gives
+$\E e^{K_i}\le\exp(C_D B_0 e_n)$.
+In particular $\E[(D+K_i)^{p-1}\ind_{\{K_i>0\}}]\le C e_n$.
+
+Discarding an active vertex requires $K_i>0$, and $|A|\le D+K_i$ for every $i$. Hölder on the discarded sum therefore gives
+\[
+ \E|J-J_*|^p\le n^{-p/2}\sum_i
+ \E|Z_i|^p\,\E[(D+K_i)^{p-1}\ind_{\{K_i>0\}}]\le C e_n^2 .
+\]
+For $f_R(x)=(|x|-R)_+^q$, the mean value theorem gives
+\[
+ |f_R(x)-f_R(y)|\le C R^{q-p}|x-y|(|x|+|y|)^{p-1}.
+\]
+Both function values vanish when both norms are at most $R$. Otherwise the larger norm is at least $R$. Apply Hölder using \eqref{discard} to bound the change in expected cost by $C R_n^{q-p} e_n^{1+1/p}$. This proves the first assertion. For the second, apply the scalar bound of Theorem~\ref{extreme} and the pointwise inequality
+$|\sum_{i\in C_*} Z_i|^p\le\sum_{i\in C_*}\omega_i^{p-1}|Z_i|^p$.
+\end{proof}
+\newpage
+\subsection{A five-cycle separates the variance and tail effects}
+Even if all cliques have size at most two, replacing the color count by two in the \emph{bulk} moment subtraction in Theorem~\ref{extreme} can give a false upper bound. We give an example for
+\[
+ d=10,\qquad p=4,\qquad q=3,\qquad B_0=26.
+\]
+Let $n$ run through multiples of five and take disjoint five-cycles. Write $A_5$ for the adjacency matrix of one cycle, and
+\[
+ P=I_5+\tfrac{\sqrt5-1}{2}A_5 .
+\]
+This is positive semidefinite because the least eigenvalue of $A_5$ is $-(1+\sqrt5)/2$, by diagonalizing the cycle with Fourier modes. The row sums of $P$ are $\sqrt5$.
+
+Set $a=2\sqrt n R_n$ and $u=3/(4a^4)$. On each cycle draw a centered Gaussian vector with block covariance
+\[
+ P\otimes\left[\frac1{\sqrt5}\left(I_d-\frac3{a^2}e_1e_1^\top\right)\right].
+\]
+Independently on every edge put a shock equal to $\pm a e_1$ with probability $u/2$ each and zero otherwise. At each vertex add its two incident shocks to its Gaussian vector. All cycles are independent. The resulting vectors have the stated dependency graph. Indeed separated sets have independent Gaussian subvectors and use disjoint edge variables.
+
+For the normalized sum, the Gaussian covariance is $I_d-3a^{-2} e_1e_1^\top$. Each shock is counted twice, and there are $n$ edges, so the shocks supply exactly $4ua^2 e_1e_1^\top=3a^{-2} e_1e_1^\top$. At each vertex the fourth moment of the Gaussian part tends to $d(d+2)/5=24$. The two shocks add $2ua^4=3/2$ to this limit. Mixed terms vanish since the parts are independent and symmetric with shock second moments tending to zero. Thus the bound $26$ holds for large $n$.
+
+There is exactly one nonzero edge shock with probability asymptotic to $n u$. Conditional on this event the maximum Gaussian vertex norm is at most $n^{1/4}$ with probability tending to one by a Gaussian union bound. On this intersection $C_*$ contains exactly the two endpoints, and $|J_*|=4R_n+O(n^{-1/4})$. Proposition~\ref{prune} gives
+\[
+ \liminf_n\frac{W_3^3}{e_n R_n^{-1}}\ge
+ \lim_n\frac{n\,u(3R_n)^3}{e_n R_n^{-1}}
+ =\frac{81}{64}=12\kappa_{4,3}.
+\]
+Using two in both roles would predict an upper bound $2^3(26-25)\kappa_{4,3}=8\kappa_{4,3}$. Thus the geometry governing the large jumps and the covariance of the bulk can genuinely differ.
+\newpage
+\section{Why extremizers form complete components}\label{sec:rigidity}
+Here only the maximum degree $D-1$ is prescribed, without a separate coloring constraint. The closed neighborhood $N_i$ contains $i$. Call a vertex full if it belongs to a complete component of size $D$. Denote the other vertices by $F$.
+
+\begin{lemma}\label{gap}
+For vectors $x_i$ in any real Hilbert space, with $x_i\perp x_j$ for distinct nonneighbors,
+\begin{align}
+ D\sum_i\|x_i\|^2-\left\|\sum_i x_i\right\|^2
+ &=\sum_i\left[(D-|N_i|)\|x_i\|^2+
+       \frac12\sum_{j\in N_i}\|x_i-x_j\|^2\right]\nonumber\\
+ &\ge\frac12\sum_{i\in F}\|x_i\|^2 .\label{gapEq}
+\end{align}
+\end{lemma}
+\begin{proof}
+Expand the squares and use symmetry of the neighborhoods and the orthogonality assumption. If $|N_i|<D$, the first summand alone suffices at $i$. If $|N_i|=D$ and $i\in F$, two members $j,k$ of $N_i$ must be nonadjacent. Otherwise every member has this very same closed neighborhood by the degree bound. Orthogonality gives
+\[
+ \|x_i-x_j\|^2+\|x_i-x_k\|^2
+ =\|x_i\|^2+\|x_i-x_j-x_k\|^2.
+\]
+Thus the bracket contributes at least $\|x_i\|^2/2$.
+\end{proof}
+
+\begin{theorem}\label{rigid}
+Under Theorem~\ref{extreme} with $r=D$, suppose the normalized costs converge to the stated supremal limit. Then $|F|=o(n)$. For the complete components $C$ of size $D$ one has
+\begin{equation}\label{agree}
+ \frac1n\sum_C\sum_{i,j\in C}\E|X_i-X_j|^p\longrightarrow0.
+\end{equation}
+Moreover, putting $B_*=B_0-(d/D)^{p/2}$, the measures
+\[
+ \omega_n=\frac1n\sum_C\E\left[
+   \left|\sum_{i\in C} Z_i\right|^p
+   \delta_{|\sum_{i\in C} Z_i|/(\sqrt n R_n)}\right]
+\]
+have total mass tending to $D^{p-1}B_*$. If $q<p$ they converge weakly to $D^{p-1}B_*\delta_{t_*}$. For $q=p$ their mass on every bounded interval tends to zero.
+\end{theorem}
+\newpage
+\begin{proof}
+Let $a=d/D$, $U_i'=X_i-Z_i$ and $v_i=\E|X_i|^2$. Attainment forces equality in the limit at every step of \eqref{chain} and the bulk Jensen bound. In particular
+\[
+ \frac1n\sum_i\E|Z_i|^p\to B_*,
+ \qquad \frac1n\sum_i\E|U_i'|^p\to a^{p/2},
+ \qquad \frac1n\sum_i v_i\to a .
+\]
+For the last limit use the lower bound by coloring and the upper bound by the bulk $p$th moment and the negligible discarded second moment. Also
+\[
+ \frac1n\sum_i\E\big||U_i'|-\sqrt a\big|^p\to0 .
+\]
+Indeed $t^{p/2}-a^{p/2}-(p/2)a^{p/2-1}(t-a)$ dominates $c_a|\sqrt t-\sqrt a|^p$ for $t\ge0$, by comparing near $a$, at infinity and on the remaining compact set. Its average at $t=|U_i'|^2$ vanishes. By Cauchy--Schwarz and the tail second moment this implies $n^{-1}\sum_i|v_i-a|\to0$.
+
+Apply Lemma~\ref{gap} to $x_i=X_i$ in $L^2(\R^d)$ on the underlying probability space. The left side is $o(n)$, hence $\sum_{i\in F}v_i=o(n)$ and $|F|=o(n)$. The same identity bounds the sum of squared edge differences by $o(n)$. This remains true for $U_i'$ since each vertex occurs in boundedly many edges and the discarded second moments sum to $o(n)$. For any vectors $u,v$,
+\[
+ |u-v|^p\le C_{a,p}\left(|u-v|^2+
+ \big||u|-\sqrt a\big|^p+\big||v|-\sqrt a\big|^p\right).
+\]
+Use the quadratic term for bounded distances and the triangle inequality for $|u-v|>4\sqrt a$. Thus \eqref{agree} holds for the bulk terms.
+
+\paragraph{Large values.}
+The normalized discarded sum on $F$ has $p$th moment $o(e_n)$ by \eqref{discard} and $|F|=o(n)$. The remaining group sums $J_C=n^{-1/2}\sum_{i\in C}Z_i$ are independent, with total probability of any nonzero group bounded by $B_0 e_n$ in the union bound. Moreover $\sum_C\E|J_C|^p=O(e_n)$ by Hölder. The counting argument in Section~3 gives
+\[
+ \E\left|\sum_C J_C\right|^p=(1+O(e_n))\sum_C\E|J_C|^p.
+\]
+For the lower bound retain events with just one nonzero group. By Minkowski and equality in \eqref{chain} it follows that $\sum_C\E|J_C|^p/e_n\to D^{p-1} B_*$. This proves the total mass assertion.
+\newpage
+The sum of the nonnegative deficits
+\[
+ D^{p-1}\sum_{i\in C}\E|Z_i|^p-
+ \E\left|\sum_{i\in C}Z_i\right|^p
+\]
+is consequently $o(n)$. Each deficit dominates $D^{p-2}2^{-p}\sum_{i,j\in C}\E|Z_i-Z_j|^p$. Indeed average the inequality
+\[
+ \left|\frac{u+v}{2}\right|^p+
+ \left|\frac{u-v}{2}\right|^p\le\frac{|u|^p+|v|^p}{2}
+\]
+over ordered pairs, apply Jensen to the first term and multiply by $D^p$. The displayed inequality follows from the parallelogram identity and convexity of $t^{p/2}$. This proves \eqref{agree} for the discarded terms, completing the proof of agreement.
+
+\paragraph{Concentration of the moment.}
+Writing $f_R(x)=(|x|-R)_+^q$, we have
+\[
+ |f_R(x)-f_R(y)|\le C R^{q-p}|x-y|(|x|+|y|)^{p-1}.
+\]
+Indeed both terms vanish if the larger norm is below $R$ and otherwise the mean value theorem suffices. By Hölder the discarded sum on $F$ therefore changes $\E f_{R_n}(J)$ by $o(e_n R_n^{q-p})$.
+
+Let $N$ count nonzero $J_C$. On $N\le1$, $f_{R_n}(\sum_C J_C)=\sum_C f_{R_n}(J_C)$. On $N\ge2$ the error is bounded by $C R_n^{q-p}N^{p-1}\sum_C |J_C|^p$. Its expectation is $O(R_n^{q-p}e_n^2)$, using independence and the exponential moment bound from Section~3 with the current group omitted. Thus the normalized cost equals
+\[
+ \int g(t)\,d\omega_n(t)+o(1),\qquad
+ g(t)=\begin{cases}(t-1)^q/t^p,& t>1,\\0,&0\le t\le1.\end{cases}
+\]
+Consequently $\int(\kappa_{p,q}-g)\,d\omega_n\to0$. For $p>q$ the deficit is bounded away from zero outside every neighborhood of $t_*$. For $p=q$ it is bounded away from zero on every bounded interval. These are precisely the asserted concentration properties.
+\end{proof}
+
+The theorem concerns moment mass. It does not force the frequencies of all exceedances to concentrate at the same scale. In particular extra smaller jumps can be numerous while spending a vanishing part of the $p$th moment.
+\newpage
+\section{An exact formula for repeated finite graphs}\label{motif}
+The previous examples suggest separating the covariance of ordinary observations from the way rare observations can be shared. Here is a variational formula for that separation. Fix a finite simple graph $H$ with $b$ vertices. The dependency graph is a disjoint union of $m$ copies of $H$, $n=mb$. Laws on the copies may differ. Assume $1<q\le p<q+2$, $p>2$, and assume there exists a centered $H$-dependent family with covariance $b I_d$ for its sum and individual $p$th moments strictly below $B_0$. We call this a reserve law. It exists when $B_0>d^{p/2}$ by independent signs, and also in the five-cycle example by its Gaussian bulk with no shocks and $3/a^2$ set to zero.
+
+A design consists of centered vectors $(Y_i)_{i\in H}$ admitting $H$ as a dependency graph, and numbers $c_{Ai}\ge0$ for each nonempty clique $A$ and $i\in A$, including singleton cliques. Require
+\[
+ \E|Y_i|^p+\sum_{A\ni i}c_{Ai}\le B_0 .
+\]
+Associate to a design the pair
+\[
+ V=\frac1b\Cov\Big(\sum_i Y_i\Big),\qquad
+ F=\frac1b\sum_A\left(\sum_{i\in A}c_{Ai}^{1/p}\right)^p .
+\]
+Let $\mathcal D$ be the set of these pairs and put
+$\mathcal V_H=\max\{F:(I_d,F)\in\operatorname{conv}\mathcal D\}$.
+
+\begin{theorem}\label{motifthm}
+Under these assumptions, with $\Cov S=I_d$ and $\E|X_i|^p\le B_0$, the supremum over admissible rows satisfies
+\[
+ \lim_{m\to\infty}\ \sup
+ \frac{W_q^q(\LL(S),N(0,I_d))}{e_n R_n^{q-p}}=
+ \kappa_{p,q}\mathcal V_H.
+\]
+At most $d(d+1)/2+2$ designs are required to attain the maximum defining $\mathcal V_H$.
+\end{theorem}
+\begin{proof}
+The designs have tight laws and bounded allocations. Along weakly convergent subsequences with convergent allocations, centeredness and second moments pass to the limit by uniform integrability since $p>2$. Independence of separated subvectors passes to the limit by factorization of bounded continuous product tests. The budget passes by lower semicontinuity. Thus $\mathcal D$ is compact. Its convex hull is compact and the bound on the number of designs follows by Carathéodory's theorem. The reserve law with zero allocations gives feasibility.
+
+\paragraph{Upper bound.}
+For each copy use the centered bulk $Y_i=X_i-Z_i-\E(X_i-Z_i)$. For each of its cliques $A$, take $c_{Ai}=\E[|Z_i|^p\ind_{\{C_*=A\}}]$, using the retained set for the whole row. Every nonempty retained set belongs to one copy. By Minkowski on each event,
+\[
+ \E\left|\sum_{i\in C_*}Z_i\right|^p
+ \le\sum_{\text{copies}}\sum_A\left(\sum_{i\in A} c_{Ai}^{1/p}\right)^p.
+\]
+\newpage
+The budgets hold up to $o(1)$ uniformly, since $|\E Z_i|\le B_0 n^{-(p-1)/2}$ and the uncentered bulk and discarded moment sum to at most $B_0$. Scaling all bulk vectors and all $c_{Ai}^{1/p}$ by a common $1-o(1)$ enforces the budgets. The mean of the design covariances tends to $I_d$ by \eqref{discard} and independence across copies. Every limit point of the mean pair is therefore in the convex hull at covariance $I_d$. Applying the scalar power bound in Proposition~\ref{prune} before its last clique-size estimate proves the desired upper bound.
+
+\paragraph{Constructing the jumps.}
+Take a finite maximizing mixture. Reserve a fraction $\theta\in(0,1)$ of the copies for covariance correction and assign the others to the mixture proportions, rounding counts with bounded errors. Scale the chosen bulk vectors and the roots $c_{Ai}^{1/p}$ by $1-\delta$, with $0<\delta\ll\theta$ fixed. In what follows the symbols refer to these scaled designs.
+
+Independently for each clique with $s_A=\sum_{i\in A}c_{Ai}^{1/p}>0$, activate a shock with probability $s_A^p/a^p$, where $a=t\sqrt n R_n$ and $t=t_*$ for $p>q$, $t=\log n$ for $p=q$. On activation add to each member the vector
+\[
+ \pm\, a\,c_{Ai}^{1/p}e_1/s_A
+\]
+using a single fair sign per clique. Shocks are independent of all bulk vectors. This respects the graph because separated vertex sets share no clique shock.
+
+Each shock contributes precisely $c_{Ai}$ to its own $p$th moment at vertex $i$. The full moment is $\E|Y_i|^p+\sum_{A\ni i}c_{Ai}+o(1)$ uniformly over the finitely many designs. Indeed two or more activations within one copy cost $O(a^{-2p})$ in probability and $O(a^{-p})$ in moment from the shocks. Conditional on one activation, divide by $a$ and use $Y_i/a\to0$ in $L^p$. Thus the strict slack ensures the moment constraint. The shock covariance per copy is $O(a^{2-p})=o(1)$.
+
+\paragraph{Covariance correction.}
+The normalized covariance contribution of the assigned copies is $(1-\theta)(1-\delta)^2 I_d+o(1)$. Choose the same normalized covariance $H_n$ for each reserved copy (covariance of its sum divided by $b$) so that the normalized covariance is exactly $I_d$. This requires
+\[
+ H_n=\frac{1-(1-\theta)(1-\delta)^2}{\theta} I_d+o(1)
+\]
+for fixed $\theta,\delta$. On each reserved copy transform every vector of an independent realization of the reserve law by $H_n^{1/2}$. The normalized covariance of that copy is then $H_n$. For $\delta$ sufficiently small relative to $\theta$ and $n$ sufficiently large, $H_n$ is positive definite and its square root is as close to the identity as the strict moment slack requires.
+\newpage
+\paragraph{Lower bound.}
+The probability of exactly one activation in the whole row is asymptotic to the sum of all activation probabilities, since that sum is
+\[
+ \big((1-\theta)(1-\delta)^p\mathcal V_H+o(1)\big)e_n(tR_n)^{-p}.
+\]
+It is positive for large $n$ since the reserve law leaves slack for singleton allocations. Given one activation, all positive shares eventually exceed $2\sqrt n$ in length because there are only finitely many positive proportions. All bulk vectors throughout the row have length at most $\sqrt n/2$ with conditional probability tending to one by independence from the shocks and the union bound. Hence on this event the normalized discarded sum has norm $tR_n+O_H(1)$. Use \eqref{profile} and nonnegativity on the complementary event to obtain a lower limit at least
+$(1-\theta)(1-\delta)^p\mathcal V_H\kappa_{p,q}$.
+Send $\delta$ to zero and then $\theta$ to zero.
+\end{proof}
+
+\subsection{The large-budget limit and a star}
+Define
+\[
+ P_H=\max_{\substack{c_{Ai}\ge0\\\sum_{A\ni i}c_{Ai}\le1}}
+ \frac1b\sum_A\left(\sum_{i\in A}c_{Ai}^{1/p}\right)^p.
+\]
+For $B_0>d^{p/2}$, by ignoring the bulk for the upper bound and using independent sign vectors for the lower bound,
+\[
+ (B_0-d^{p/2})P_H\le \mathcal V_H\le B_0 P_H.
+\]
+Thus $\mathcal V_H/B_0\to P_H$ as $B_0\to\infty$ after the row limit. The finite-budget formula still involves optimization over joint laws on a single copy.
+
+For a star with $k$ leaves one obtains
+\[
+ P_H=\frac{k}{k+1}(1+k^{-1/p})^p .
+\]
+Indeed singleton allocations may be transferred to incident edges without decreasing the objective, since $(x^{1/p}+y^{1/p})^p\ge x+y$ and the marginal gain from increasing either budget is at least one. Each leaf can use its entire budget on its edge. With center shares $x_i$ summing to one, the objective before division by $k+1$ is $\sum_i(1+x_i^{1/p})^p$. The summand has decreasing derivative $(1+x_i^{-1/p})^{p-1}$ for $x_i>0$, so equal division is optimal. For $k>1$ this gives a strict loss compared with the factor $2^{p-1}$ for independent repeated pairs. Indeed the power-mean inequality on each edge is strict for unequal shares.
+
+\newpage
+\subsection{A dual formula on the vertices}
+The preceding large-budget constant can also be found by a strictly convex minimization with one variable per vertex. In this formula the constraints are exactly the clique inequalities of the fractional stable set polytope.
+\begin{proposition}\label{dual}
+For every finite nonempty $H$ one has
+\[
+ bP_H=\min\left\{\sum_{i\in H}z_i^{1-p}: z_i>0,\quad
+          \sum_{i\in A}z_i\le1\ \text{for every clique }A\right\}.
+\]
+The minimizing vector is unique. If $H$ is vertex-transitive with clique number $\omega$, then $P_H=\omega^{p-1}$.
+\end{proposition}
+\begin{proof}
+For any feasible $z,c$, Hölder gives
+\[
+ \left(\sum_{i\in A}c_{Ai}^{1/p}\right)^p\le
+ \left(\sum_{i\in A}z_i\right)^{p-1}\sum_{i\in A} c_{Ai}z_i^{1-p}
+ \le\sum_{i\in A} c_{Ai}z_i^{1-p}.
+\]
+Sum over cliques. For equality let $z$ minimize the objective. A minimizer exists since $z_i\le1$ by singleton constraints and the objective diverges at every zero coordinate. Strict convexity gives uniqueness. At the minimizer the vector with entries $z_i^{-p}$ is a nonnegative linear combination of incidence vectors of tight cliques:
+\[
+ z_i^{-p}=\sum_{A\ni i}\lambda_A,\qquad
+ \lambda_A\ge0,\qquad
+ \lambda_A=0\ \text{if }\sum_{i\in A}z_i<1 .
+\]
+Indeed, if it lay outside this finitely generated closed cone, separation would give a direction with nonpositive sum on each tight clique and strictly positive inner product with $(z_i^{-p})_i$. A small step in that direction is feasible and decreases the objective, a contradiction.
+
+Take $c_{Ai}=\lambda_A z_i^p$. The budgets sum to one at each vertex. The clique objective sums to $\sum_A\lambda_A$, equal to $\sum_i z_i^{1-p}$ by tightness. For a vertex-transitive graph the unique optimizer is constant by invariance. The largest feasible constant is $1/\omega$, as claimed.
+\end{proof}
+
+This duality isolates the obstruction in the star calculation. A single center must share its budget among several possible groups of extreme observations. It also distinguishes the two optimization problems. Covariance still matters at a fixed budget, as the five-cycle example shows. The vertex formula concerns the slope as the budget grows.
+\newpage
+\subsection{When is the clique bound exact?}
+\begin{corollary}
+Let $\omega$ be the clique number of $H$. Then $P_H\le\omega^{p-1}$, with equality if and only if $H$ admits nonnegative weights on its maximum cliques such that the sum of weights through every vertex is one.
+\end{corollary}
+\begin{proof}
+The constant vector $z_i=1/\omega$ is feasible. If it is optimal, the tight cliques in Proposition~\ref{dual} have size $\omega$, and the multipliers $\lambda_A/\omega^p$ are the desired weights. Conversely, put $c_{Ai}$ equal to the weight of $A$ for each $i\in A$ on maximum cliques, and zero otherwise. The total weight of the cliques is $b/\omega$ by summing the vertex equations. This gives objective $b\omega^{p-1}$ before division by $b$.
+\end{proof}
+In particular two graphs of the same order and clique number can have different slopes. On four vertices the cycle has a perfect matching, whereas the three-leaf star has no fractional perfect matching.
+
+\paragraph{Finite verification.}
+For $p=3$ we computed rational lower and upper bounds on $P_H$ for every nonempty simple graph with at most seven vertices, up to isomorphism. The supplement covers the following numbers of graphs, where nonempty refers to the vertex set.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Vertices & 1&2&3&4&5&6&7\\
+\midrule
+Isomorphism classes & 1&2&4&11&34&156&1044\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of the 1,252 certified intervals has width less than $10^{-11}$. For the lower bound we record integer shares $x_{Ai}$ and use $c_{Ai}=(x_{Ai}/K)^3$, checking each integer budget directly. For the upper bound use positive integers $y_i$ divided by the largest sum on any clique. Both objectives are then rational. Numerical optimization proposes the points. The verification script recomputes every interval using rational arithmetic and enumerates all cliques independently of the optimizer.
+
+The script also checks coverage. It computes a canonical adjacency representation over all orderings sorted by vertex degree and rejects duplicates. For each graph the multiplicity of the canonical representation is the order of its automorphism group. At each size $b$ the sum of $b!/|\operatorname{Aut}(H)|$ is checked against $2^{\binom b2}$. These computations concern the large-budget slope only. The proofs above are independent of them.
+\newpage
+\section{When the dependence range grows}\label{growing}
+We now allow $M=M_n$ to grow. Let $r=M+1\to\infty$ and
+\[
+ \eta=r^{p-1}n^{1-p/2}.
+\]
+Fix $d$, $p>2$, $B_0>0$ and $1\le q\le p$. Let $A_n$ be the supremum of $W_q^q(\LL(S),N(0,I_d))$ over centered $M$-dependent rows satisfying $\Cov S=I_d$ and $\max_i\E|X_i|^p\le B_0$. The permitted range is an upper bound on the dependence. No stationarity is imposed.
+
+\begin{theorem}\label{range}
+Uniform convergence $A_n\to0$ holds if and only if $\eta\to0$, equivalently $r=o(n^{(p-2)/(2(p-1))})$. When $\eta\to0$ write $R=\sqrt{2\log(1/\eta)}$. Then
+\begin{align*}
+ A_n&\sim B_0\kappa_{p,q}\,\eta R^{q-p}
+      &&(1<q\le p<q+2),\\
+ A_n&\asymp \eta^{q/(p-2)}
+      &&(p\ge q+2),\\
+ A_n&\asymp \eta
+      &&(q=1,\ 2<p<3).
+\end{align*}
+Constants in the two-sided bounds may depend on $d,p,q,B_0$.
+\end{theorem}
+
+Janson~\cite[Section 4]{Janson} gives a Lyapunov condition for the qualitative scalar central limit theorem with a growing dependence range. The quantity $\eta$ is the corresponding uniform scale here. We derive quantitative transport bounds, a leading constant in the first regime and a worst-case converse. A particular array can converge even when the sufficient condition for the full class fails.
+
+\begin{proof}
+Assume first $\eta\to0$. For any fixed positive integer $k$ partition into consecutive blocks of length $\ell=\lceil r/k\rceil$, allowing a shorter last block. Let $U_j$ be the block sum divided by $\sqrt n$. Blocks at index distance $k+1$ or greater are separated by an original index gap of at least $k\ell+1>M$. The block dependency graph has closed degree bound $2k+1$ and a coloring with $k+1$ colors. Moreover
+\[
+ \sum_j\E|U_j|^p\le B_0 \ell^{p-1}n^{1-p/2}
+ =(B_0 k^{1-p}+o(1))\eta .
+\]
+This is where control of the terminal covariance alone is useful. The sum of block variances need not be bounded.
+
+With $k=1$ Theorem~\ref{general} gives the upper bounds when $q=1$, $2<p<3$, and when $p=q+2$. For $p>q+2$ apply the endpoint bound in $W_{p-2}$ and use monotonicity of the Wasserstein orders.
+\newpage
+In the regime $1<q\le p<q+2$, apply \eqref{profile} at fixed $k$ with a constant multiple of $\eta$ as moment bound, and replace the radius by $R$ as in \eqref{sandwich}. Apply \eqref{discard} with the $k+1$ coloring and the scalar inequality of Theorem~\ref{extreme}. It follows that
+\[
+ \limsup_n\frac{A_n}{\eta R^{q-p}}
+ \le B_0\kappa_{p,q}(1+1/k)^{p-1}.
+\]
+Now let $k\to\infty$. No uniformity of the analytic constants in $k$ is needed.
+
+\paragraph{Lower bound below the threshold for $q>1$.}
+Use the attaining family from Section~\ref{sec:extreme} with $r=r_n$, $m=\lfloor n/r\rfloor$, $R$ replacing $R_n$ and $t=t_*$ for $q<p$, $t=\log(1/\eta)$ for $q=p$. Here $b_n\sim1/r$, $a=t\sqrt n R/r$,
+\[
+ \frac{u a^2}{b_n}\sim B_0 \eta(tR)^{2-p}\to0,\qquad
+ m u\sim B_0\eta(tR)^{-p}.
+\]
+The condition $\eta\to0$ implies $r=o(\sqrt n)$, so $a^2\ge d b_n$ eventually. The moment and covariance verification is unchanged. Apply Theorem~\ref{general} to the independent normalized group sums, whose total $p$th moment is at most $B_0\eta$. The regular values have size $O(1/\sqrt m)$ and the exceptional values have size $tR$. Exactly one exceptional group contributes the required lower bound $B_0\kappa_{p,q}$ after normalization.
+
+\paragraph{Lattice obstruction at and above the threshold.}
+Again take $m$ independent groups of $r$ copies, specifying their normalized group sums $V_j$. Each individual copy is $\sqrt n V_j/r$. Put $h=c_1\eta^{1/(p-2)}$ with $c_1>0$ small. The first coordinate of each $V_j$ is a fair sign times $h$ with probability $1/(mh^2)$ and zero otherwise. The other coordinates are independent fair signs divided by $\sqrt m$, independent of the first. Since $mh^2\sim c_1^2 r^{p/(p-2)}\to\infty$, these are valid probabilities. The covariance of the sum is $I_d$. The first-coordinate $p$th moment of an individual copy is
+\[
+ (\sqrt n/r)^p h^{p-2}/m\longrightarrow c_1^{p-2},
+\]
+and the other coordinates have vanishing $L^p$ norms. Choose $c_1^{p-2}<B_0$ and apply Minkowski. The first coordinate of $S$ lies in $h\mathbb Z$. The expected distance of a standard normal to that lattice is at least $c_2 h$ by integration over complete cells in $[-1,1]$. This proves the claimed lower bound for $p\ge q+2$.
+\newpage
+\paragraph{The Lipschitz case below the threshold.}
+Let $q=1$ and $2<p<3$. In the preceding construction take the first coordinate of $V_j$ to be
+\[
+ \sqrt{(1-\lambda)/m}\,\xi_j + B_j\zeta_j,\qquad
+ \lambda=c_3\eta ,
+\]
+where $\xi_j,\zeta_j$ are independent fair signs and $B_j$ is independent Bernoulli of mean $\lambda/m$. Other coordinates are as before. The covariance is exact and the individual $p$th moment of the jump part tends to $c_3$. The scaled sign part vanishes in $L^p$. Choose $0<c_3<B_0$. The logarithm of the expectation of the one-Lipschitz test $\cos S_1$ on the first coordinate of $S$ is
+\[
+ m\log\cos\sqrt{(1-\lambda)/m}
+ +m\log(1+(\lambda/m)(\cos 1-1))
+ =-\tfrac12+\lambda(\cos 1-\tfrac12)+O(1/m).
+\]
+Here $1/m=o(\eta)$ and $\cos 1>1/2$. Comparing to $e^{-1/2}$ proves the lower bound.
+
+\paragraph{Failure of uniform convergence.}
+If $\eta$ does not tend to zero then on a subsequence
+$r\ge r_0=\lfloor c_4 n^{(p-2)/(2(p-1))}\rfloor$ for some $c_4>0$. Use $m=\lfloor n/r_0\rfloor$ groups of size $r_0$ and zero padding as before, now with constant $\lambda\in(0,1)$ small enough that $\lambda c_4^{1-p}<B_0$. This time the individual $p$th moment of the jump part tends to $\lambda c_4^{1-p}$, while that of the sign part still vanishes. The logarithm of the cosine expectation tends to $-1/2+\lambda(\cos 1-1/2)$, strictly different from the Gaussian value. The $W_1$ distance therefore stays bounded below on this subsequence, as does each higher Wasserstein distance.
+\end{proof}
+
+\paragraph{An explicit case.}
+With fourth moments bounded and $q=2$, the worst quadratic Wasserstein distance is of order $r^{3/2}/\sqrt n$ for $r\to\infty$, $r=o(n^{1/3})$. At the scale $n^{1/3}$ the last family need not converge to a Gaussian. With only third moments and $q=2$, the critical dependence range drops to order $n^{1/4}$, and for $r\to\infty$, $r=o(n^{1/4})$, the worst \emph{squared} distance is asymptotic to
+\[
+ \frac{4B_0}{27}\frac{r^2}{\sqrt n\,\sqrt{\log(n/r^4)}}.
+\]
+\newpage
+\section{Scope and verification}
+The graph assumption concerns independence of entire separated families. Pairwise independence does not suffice. The growing-range conclusion uses the order of the indices to pass to bounded-degree blocks. It does not cover arbitrary graphs with unbounded maximum degree. The constants for dependency graphs depend on the dimension and the closed degree bound. All approximation statements concern the law of a single sum.
+
+\paragraph{Formal supplement.}
+The Lean module \texttt{CliqueGap} proves \eqref{gapEq} for any real inner product space, including the combinatorial implication that a full closed neighborhood which is a clique forms an isolated component. The accompanying \texttt{SharpTransport} module from~\cite{GS} verifies the finite-scale dual inequality for all integrable admissible potentials in Lemma~\ref{projection}. The passage to the transport distance uses Kantorovich duality. The analytic estimates, probabilistic applications and asymptotic results remain outside these formal checks. This is a research draft for independent review.
+
+\paragraph{AI assistance.}
+OpenAI tools assisted with research, formalization, literature searches, review and writing.
+
+\begin{thebibliography}{10}\small
+\bibitem{Bonis} T.~Bonis. \emph{Stein's method for normal approximation in Wasserstein distances with application to the multivariate central limit theorem}. \href{https://arxiv.org/abs/1905.13615}{arXiv:1905.13615}.
+\bibitem{FK} X.~Fang and Y.~Koike. \emph{From $p$-Wasserstein bounds to moderate deviations}. \href{https://arxiv.org/abs/2205.13307}{arXiv:2205.13307}.
+\bibitem{FMN} V.~Féray, P.-L.~Méliot and A.~Nikeghbali. \emph{Graphons, permutons and the Thoma simplex: three mod-Gaussian moduli spaces}. \href{https://arxiv.org/abs/1712.06841}{arXiv:1712.06841}.
+\bibitem{GS} R.~Gounder and S.~Schmidt. \emph{Sharp Wasserstein rates and moment thresholds for time-varying Markov sums}. Companion research draft and Lean supplement, 20 December 2026.
+\bibitem{JL} M.~Janisch and T.~Lehéricy. \href{https://doi.org/10.1007/s10959-024-01363-z}{\emph{Berry--Esseen-type estimates for random variables with a sparse dependency graph}}. Journal of Theoretical Probability.
+\bibitem{Janson} S.~Janson. \emph{A central limit theorem for $m$-dependent variables}. \href{https://arxiv.org/abs/2108.12263}{arXiv:2108.12263}.
+\bibitem{LA} T.~Liu and M.~Austern. \emph{Wasserstein-$p$ bounds in the central limit theorem under local dependence}. \href{https://arxiv.org/abs/2307.04188}{arXiv:2307.04188}.
+\bibitem{Villani} C.~Villani. \href{https://doi.org/10.1007/978-3-540-71050-9}{\emph{Optimal Transport: Old and New}}. Grundlehren der mathematischen Wissenschaften 338, Springer, 2009.
+\bibitem{ZX} Y.~Zhang and Q.~Xie. \emph{Wasserstein-$p$ central limit theorem rates: From local dependence to Markov chains}. \href{https://arxiv.org/abs/2601.08184v3}{arXiv:2601.08184v3}.
+\end{thebibliography}
+\end{document}

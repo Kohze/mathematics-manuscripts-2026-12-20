@@ -1,0 +1,1002 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{096E67}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Excursion costs and a fourth-moment transition for colored dependency graphs}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} Gaussian approximation \quad / \quad Fractional coloring}
+\fancyhead[R]{\small\color{ink} Research draft \quad 20 December 2026}
+\fancyfoot[L]{\small\color{accent} Probability and transport \quad / \quad For review}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ga}{\gamma}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\KR}{\mathrm{KR}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\co}{\mathsf c}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\clr}{\mathcal Q}
+\newcommand{\val}{\mathcal V}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\ac}{\mathcal A}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\ml}{\mathcal L}
+\newcommand{\mF}{\mathcal F}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\cell}{\mathfrak h}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\pv}{p-2}
+\newcommand{\costv}{\mathcal P_v}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+{\color{ink}\LARGE\bfseries Excursion costs and a fourth-moment transition\\[3pt]for colored dependency graphs\par}
+\medskip
+{\large Sharp vector Gaussian approximation from a single moment budget\par}
+\medskip
+\begin{abstract}
+We study the largest Wasserstein distance of order one between an isotropic sum of random vectors on a dependency graph and a standard normal vector. The graph has bounded component sizes and a growing fractional coloring budget. For every vertex moment order $p\ge3$ we obtain the first-order error in the convergence regime. A single explicit function of the excursion length accounts for all possible ways of coupling the color classes. At most $d(d+1)/2+1$ entries, including a possible third-moment escape, are needed in dimension $d$. For scalar sums we evaluate the entire transition. The optimum switches from a unit grid with one additional integer length to a single length. The order $p_*=3.642492475\ldots$ separates a direct switch to the clique value from a range where the single length requires a mixed block. We also obtain a transition at $p=4$ as the dimension tends to infinity after the row limit. For $p\ge4$ we evaluate the limiting curve explicitly. At $p=4$ it is a Euclidean combination of the two scales. For $3\le p<4$ the contribution from large excursions stays bounded with dimension and the limiting formula retains a finite-dimensional transport problem.
+\end{abstract}
+
+\sect{Introduction}
+Let $X_1,\ldots,X_n$ be centered random vectors in $\R^d$ with $\E|X_i|^p\le1$, $p\ge3$, and set $T=n^{-1/2}\sum_i X_i$. We require $\Cov(T)=I_d$. On a dependency graph for the vectors, families indexed by disjoint vertex sets without a joining edge are independent. Components have at most $m$ vertices, and the fractional chromatic number is at most $k$. Thus independent sets have nonnegative weights of total at most $k$ with coverage at least one at every vertex. Let
+\[
+ M_{p,d}(n,m,k)=\sup W_1(T,\Ga_d),\qquad \Ga_d=N(0,I_d),
+\]
+where the supremum is over all such laws and graphs. Here $W_1$ is the minimum expected Euclidean distance, or equivalently the supremum of the expectation difference over one-Lipschitz functions. Throughout,
+\begin{equation}\label{parameters}
+ k\to\infty,\quad k\le m\le n,\qquad
+ A=\sqrt{2km\log k/n}\to0,\qquad
+ C=\left(k^{p-1}n^{1-p/2}\right)^{1/(p-2)}\to0 .
+\end{equation}
+Set $r=A+C$, $v=A/r$ and $q=p-2$. In all row limits $d,p$ are fixed.
+
+The two scales arise from different realizations of one excursion of a component sum. Independent observations of ordinary size within a color class can, on a sufficiently rare event, produce a displacement up to the scale $A$. Repeating a large observation across a clique instead uses the moment budget and gives scale $C$. At comparable scales, one component can employ both kinds of color class. The main point is to account for all excursions of one component at once.
+
+
+\para{The cost of an excursion.}
+Put $x_+=p/(2\sqrt{p-1})$. For $1<x<x_+$ write $a=(x+\sqrt{x^2-1})^2$, so $1<a<p-1$ and $x=(1+a)/(2\sqrt a)$. Define
+\begin{equation}\label{cost1}
+ \cost(x)=
+ \begin{cases}
+ 0,&0\le x\le1,\\
+ (p-1)\big(p/(2(p-1))\big)^p a^{p/2-1},&1<x<x_+,\\
+ x^p,&x\ge x_+.
+ \end{cases}
+\end{equation}
+For $v>0$ put $\costv(x)=v^p\cost(x/v)$, and put $\cost_0(x)=x^p$. Finally let $c_v(x)=\costv(x)/x^2$ for $x>0$ and $c_v(0)=0$. This last function is the cost per unit of variance. The upward jump immediately to the right of $x=v$ is essential. On $(v,\infty)$ the function $c_v$ is continuous and increasing. On the middle branch this follows from $a^{p/2}/(1+a)^2$ increasing on $[1,p-1]$ for $p\ge3$ (the derivative has the sign of $p+(p-4)a$).
+
+\para{The transport term.}
+Use lists of unit vectors $\theta_j$, weights $w_j>0$ and lengths $x_j\ge0$, with
+\begin{equation}\label{admissible}
+ \sum_j w_j\theta_j\theta_j^\top=I_d,\qquad
+ \sum_j w_j c_v(x_j)+R\le (1-v)^q .
+\end{equation}
+The number $R\ge0$ must vanish unless $p=3$. Put
+\begin{equation}\label{field}
+ V(z)=\frac16\sum_j w_j x_j\theta_j\big((z\cdot\theta_j)^2-1\big).
+\end{equation}
+Let $H$ be the closed additive subgroup generated by all $x_j\theta_j$ of positive length, and the lines $\R\theta_j$ for entries of length zero. The quotient $\R^d/H$ is compact by the frame identity in \eqref{admissible}. For $|u|\le1$ set
+\begin{equation}\label{cell}
+ h_H(u)=\E_U\inf_{h\in H}\big\{|U-h|+u\cdot(U-h)\big\},
+\end{equation}
+where $[U]$ is uniform (Haar probability) on this quotient. We may choose $U$ uniform on a centered parallelepiped spanned by any $d$ independent periods. The infimum is periodic in $U$. It is continuous in the slope for $|u|<1$ by coercivity. When $|u|=1$ approximate a distant point on the ray $U+t u$ by a period with bounded error. This gives infimum zero. Upper semicontinuity and nonnegativity give continuity at the boundary. The mean is concave in $u$.
+
+Write $g$ for the standard Gaussian density in the dimension under consideration, $Z\sim\Ga_d$ and $\partial_b=b\cdot\nabla$. For $b\ne0$ define a signed functional
+\begin{equation}\label{jump}
+ J_b(f)=|b|^{-3}\int f(y)\left[g(y-b)-g(y)+\partial_b g(y)
+                                      -\tfrac12\partial_b^2g(y)\right]\dd y .
+\end{equation}
+Let $\clr_{p,d}(v)$ be the supremum of
+\begin{equation}\label{variational}
+ \E\{V(Z)\cdot\nabla f(Z)+h_H(\nabla f(Z))\}+R J_b(f)
+\end{equation}
+over \eqref{admissible}, $b\ne0$ and one-Lipschitz $f$ with $f(0)=0$. The jump term can be ignored when $R=0$. All suprema admit smooth tests with Lipschitz constant strictly below one, by convolution, contraction and dominated convergence at Lebesgue points.
+
+\begin{theorem}[Excursion formula]\label{main}
+Under \eqref{parameters} one has
+\[
+ M_{p,d}(n,m,k)=r\,\clr_{p,d}(v)+o(r).
+\]
+The same conclusion holds with ordinary coloring in place of fractional coloring. The function $\clr_{p,d}$ is finite and continuous on $[0,1]$. At most $d(d+1)/2+1$ entries suffice in the supremum, counting a positive $R$ as one entry.
+\end{theorem}
+
+A useful convention is to change units. In units $A$ the free threshold is one and the budget is $(C/A)^q$. In units $C$ at $A/C\to0$ the cost per variance is $x^q$ with budget one. More generally, replacing $x,v$ by $l x,l v$ multiplies $c_v$ by $l^q$, the field and the cell by $l$, and $R$ by $l$ when allowed. In Sections \ref{dense} and \ref{sparse} we change units for this reason.
+
+\para{What changes with dimension.}
+Let $\alpha=1/\sqrt{18}$, $\beta=1/\sqrt{12}$ and $B_*=(\alpha^2+\beta^2)^{1/2}=\sqrt5/6$. Denote the coefficient in units of $A$ by
+\[
+ G_{p,d}(t)=(1+t)\clr_{p,d}(1/(1+t)),\qquad t=C/A .
+\]
+For $p\ge4$ and $z\ge0$ put
+\[
+ L_p(z)=\sup\left\{\sum_j a_j x_j^2:\ \sum_j a_j=1,\quad
+ a_j\ge0,\quad x_j\ge0,\quad \sum_j a_j c_1(x_j)\le z\right\},
+\]
+over finite families. This is the upper concave envelope of squared lengths at the indicated costs. Two lengths suffice, with a limit allowed in the supremum.
+
+\begin{theorem}[Dimension dependence]\label{dim}
+The following are statements about the coefficients in Theorem \ref{main}.
+\begin{enumerate}
+\item For $p\ge4$, locally uniformly for $t\ge0$,
+\begin{equation}\label{denseclaim}
+ \lim_{d\to\infty}\frac{G_{p,d}(d^{1/q}t)}{\sqrt d}
+       = B_* \sqrt{L_p(t^q)}.
+\end{equation}
+In particular $L_4(z)=1+z$. At $p=4$ the two physical scales therefore enter through $B_*\sqrt{dA^2+C^2}$ in this iterated limit. For $p>4$ one has $L_p(t^q)=t^2$ for all sufficiently large $t$.
+\item Put $D_{p,d}=\clr_{p,d}(0)$. For $p\ge4$, $D_{p,d}/d^{1/2-1/q}\to B_*$. For $3\le p<4$, $D_{p,d}$ is bounded uniformly in dimension and increases to a finite limit. In fact with $B_1=\E|U+(Z_1^2-1)/6|$, where $U$ is independent uniform on $[-1/2,1/2]$,
+\begin{equation}\label{interp}
+ B_1\le D_{p,d}\le B_1^{2/q-1} B_*^{2-2/q}\qquad(3\le p\le4).
+\end{equation}
+In particular $D_{3,d}=B_1$ in every dimension.
+\item For $3\le p<4$ the mixed scale is $C/(\sqrt d A)$. The limiting variational formula, uniform over the compactified ratios, is given in Theorem \ref{sparsethm}.
+\end{enumerate}
+\end{theorem}
+
+\para{Prior work and dependence between the papers.}
+The scalar analysis of Gounder and Schmidt \cite{scalar} gives the scales, the mixed block construction and a sharp formula for $p\ge3$ in terms of finite profiles with several side types and states. In this paper each excursion has one length and one cost. The proof of additivity in Section \ref{costproof} is what permits the reduction. Section \ref{oned} describes the scalar consequence. We use the vector cell method of the companion manuscript \cite{graph}, whose principal transition concerns $2<p<3$. We give the needed comparison argument here. For a different approach to Wasserstein rates using dependency neighborhoods see Liu and Austern \cite{liu}. The graph is optimized over in this problem. Neither the finite-list theorem nor the dimension limit asserts uniformity in a prescribed graph sequence.
+
+
+\sect{Why a single cost adds over all states}\label{costproof}
+Here is the deterministic inequality behind the graph calculation. A state may be supplied by an ordinary fluctuation in some color classes and by a large observation in others. Which classes pay can vary from state to state.
+
+For $x>1$ let $b(x)=\cost(x)^{1/p}$, and set $t(x)=1/(1+a)$ on the middle branch of \eqref{cost1}, $t(x)=1/p$ for $x\ge x_+$. Write $p'=p/(p-1)$. Then $1/p\le t\le1/2$ and
+\begin{equation}\label{tangent}
+ \frac1x\le 2\sqrt{t(1-t)},\qquad
+ \left(\frac{b(x)}x\right)^{p'}
+       =\frac p{p-1}(pt)^{1/(p-1)}(1-t)=:\psi(t).
+\end{equation}
+Both right sides are concave on the interval, by differentiation. In particular $b(x)\le x$. For $L\ge0$,
+\begin{equation}\label{tangent2}
+ 2\sqrt{L t(1-t)}\le 1+(L-1)t,\qquad
+ L^{1/p}\psi(t)^{1/p'}\le1+(L-1)t .
+\end{equation}
+The second inequality is weighted arithmetic-geometric mean applied to $pLt$ and $p(1-t)/(p-1)$. Thus $x$ is the height at $L=1$ of a common upper line for $L^{1/2}$ and $b(x)L^{1/p}$. On the middle branch it has contacts at $L=a$ and $L=a/(p-1)$, on opposite sides of one.
+
+\begin{lemma}[One side, many states]\label{oneside}
+Let a probability space carry $X>1$. Split it arbitrarily into events $F,D$ and let $y\ge0$. If $0\le s\le1$, $L\ge0$ and
+\[
+ y\le s\sqrt L\text{ on }F,\qquad
+ \E\left[(y/b(X))^p\ind_D\right]\le L(1-s^p),
+\]
+then
+\begin{equation}\label{sideclaim}
+ \E(y/X)\le1+(L-1)\E t(X).
+\end{equation}
+The same assertion holds with $X>v>0$, free bound $v s\sqrt L$, $b(X)$ replaced by $\costv(X)^{1/p}$ and $t(X)$ by $t(X/v)$.
+\end{lemma}
+\begin{proof}
+Put $h=\pr(F)$, and let $u,w$ be the conditional means of $t(X)$ on $F,D$, using arbitrary values in the interval for null events. By \eqref{tangent}, concavity and Hölder,
+\[
+ \E(y/X)\le s h A+(1-s^p)^{1/p}(1-h)^{1/p'} B
+ \le [(hA)^{p'}+(1-h) B^{p'}]^{1/p'},
+\]
+where $A=2\sqrt{L u(1-u)}$ and $B=L^{1/p}\psi(w)^{1/p'}$. Write $a_0=1+(L-1)u$, $b_0=1+(L-1)w$. Then $A\le a_0$ and $B\le b_0$ by \eqref{tangent2}.
+
+If $L\ge1$ and $b_0\ge a_0$, use $B\le L^{1/p}\le1+(L-1)/p\le a_0$ to conclude. In all other cases $0<b_0\le2a_0$, since for $L\le1$ both values lie in $[1/2,1]$. For any $1<r_0\le2$ and $0<b_0\le2a_0$,
+\begin{equation}\label{chord}
+ (h a_0)^{r_0}+(1-h)b_0^{r_0}\le (h a_0+(1-h)b_0)^{r_0}.
+\end{equation}
+Indeed, right side minus left vanishes at both endpoints and is concave in $h$ since its second derivative is nonpositive by $|a_0-b_0|\le a_0$ and $r_0-2\le0$. Use $r_0=p'$ to get \eqref{sideclaim}. Scaling proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Additive cost]\label{additive}
+Let $\mu$ be a finite measure. Suppose finitely many sides have weights $w_i\ge0$ of sum one, $L_i\ge0$, $\sum w_iL_i\le1$ and $0\le s_i\le1$. For nonnegative functions $Y_i$ put $D_i=\{Y_i>v s_i\sqrt{L_i}\}$ and assume
+\[
+ \int_{D_i} Y_i^p\dd\mu\le\tau L_i(1-s_i^p).
+\]
+If $0\le X\le\sum w_iY_i$, then $\int\costv(X)\dd\mu\le\tau$.
+\end{corollary}
+\begin{proof}
+At $v=0$ use Minkowski and Jensen. For $v>0$, if $B=\int\costv(X)\dd\mu>\tau$ use probability $\costv(X)\dd\mu/B$, supported on $X>v$. Apply Lemma \ref{oneside} to each side. In its charged contribution the bound is improved by the factor $(\tau/B)^{1/p}$. At least one positive-weight side has a positive charged contribution, since otherwise $X\le v\sum w_i\sqrt{L_i}\le v$ almost surely under this probability. The resulting inequalities give
+\[
+ 1\le\sum_i w_i\E(Y_i/X)<1+(\sum_i w_i L_i-1)\E t(X/v)\le1 .
+\]
+This contradiction proves the result.
+\end{proof}
+
+\para{An error allowance.}
+We need the following version when $v=v_n>0$ may tend to zero. Set $S_i=\sqrt{1+L_i}$. Suppose
+\[
+ D_i=\{Y_i>v_n s_i\sqrt{L_i}+\eta S_i\},\qquad
+ \int_{D_i}Y_i^p\dd\mu\le\tau_n L_i(1-s_i^p)+\epsilon_n S_i^p ,
+\]
+where $\epsilon_n\to0$ for every fixed $\eta>0$. For fixed $l>1$ and $\xi>0$, uniformly over such systems with the same error bounds,
+\begin{equation}\label{robust}
+ \limsup_n\left(\int_{\{X/l\ge\xi\}}\cost_{v_n}(X/l)\dd\mu-\tau_n\right)\le0 .
+\end{equation}
+Indeed if the integral $B$ exceeds $\tau_n$ by a fixed positive quantity, use $X/l$ in the preceding probability on the restricted domain. The left side of the final comparison is now $l$. The extra free term is at most $\eta S_i/\xi$ on side $i$. Hölder adds at most $(\epsilon_n/B)^{1/p}S_i$ to the charged term, since $\cost_{v_n}(x)^{1/p}\le x$. As $\sum w_i S_i\le\sqrt2$, choosing $\eta$ sufficiently small and then taking $n$ large gives a contradiction.
+
+
+\sect{From a fractional coloring to the cost inequality}\label{rowcost}
+Use subscripts $n$ on varying parameters as needed, and pass to $v_n\to v$. Write
+\[
+ u=\sqrt{2\log k},\quad \ell=m/k,\quad B=\sqrt n\,r/k,\ 
+ D=nr^2/m=kB^2/\ell=ku^2/v_n^2,\quad
+ \tau_n=(1-v_n)^q=k/B^{p-2}.
+\]
+The independent component sums $Y_g$ include the factor $1/\sqrt n$. For a component of size $\alpha_g m$, use a fractional coloring of exact coverage one and total weight $k$. Move excess coverage to subsets omitting one vertex and pad with the empty set. Divide the weights by $k$ to get probabilities $w_i$ on independent sets $H_i$. Each set supports a jointly independent family by repeated graph separation. With $\alpha=\alpha_g$ define
+\[
+ L_i=\frac{|H_i|}{\alpha\ell},\qquad
+ Y_i^*=\frac{|\sum_{j\in H_i}X_j|}{B},\qquad
+ X^*=\frac{|Y_g|}{r},\qquad \dd\mu=\frac{D}{\alpha}\dd\pr .
+\]
+Then $\sum_i w_iL_i=1$ and $X^*\le\sum_i w_iY_i^*$. Averaging integrals with mixture weights $\alpha_g m/n$ gives the identity
+\begin{equation}\label{mixid}
+ \sum_g\frac{\alpha_g m}{n}\int F(X^*)\dd\mu
+       =r^2\sum_g\E F(|Y_g|/r).
+\end{equation}
+Weighted Cauchy--Schwarz on the original coloring gives
+\begin{equation}\label{tiny}
+ m_g=\E|Y_g|^2\le k\alpha_g m/n,\qquad
+ \max_g m_g=o(r^2),\qquad\sum_g m_g=d .
+\end{equation}
+Indeed, after applying Cauchy--Schwarz the weighted sum of the color variances equals the sum of the vertex variances, since coverage is one.
+
+\para{Independent tail estimate.}
+For clarity we give the estimates used in the reduction, following the scalar truncation argument of \cite{scalar}. For independent centered real $\xi_i$, $P>2$, $V=\sum \E \xi_i^2$ and $M=\sum \E|\xi_i|^P$,
+\begin{equation}\label{FN}
+ \pr\{|\textstyle\sum \xi_i|>x\}
+ \le\sum\pr(|\xi_i|>x/12)+C_P\left[\min\{1,(M/x^P)^2\}
+                                   +e^{-x^2/(2V)}\right].
+\end{equation}
+For $V=0$ the sum vanishes. It suffices to treat $0<M<x^P$, $V\le x^2$. Put $h=M/x^P$, $t=\min(x/V,6\log(1/h)/x)$. For the upper tail replace each entry above $x/12$ by zero. The resulting means are nonpositive. Beyond degree two the exponential series at $z$ has upper remainder at most $C_P(|z|^P e^{z_+}+\ind_{P>3}|z|^3)$, by splitting at one in absolute value. The sum of the first remainders is $O_P(h^{1/2}\log^P(1/h))$. For $P>3$ the cubic sum is at most a constant times $(Mt^P)^{1/(P-2)}(Vt^2)^{(P-3)/(P-2)}=O_P(1)$ by interpolation and $Vt^2\le tx$. Exponential Markov gives $C_Pe^{-tx/2}$. Apply the same proof to negatives and restore the tails to get \eqref{FN}.
+
+\begin{lemma}[Vector side estimate]\label{side}
+For fixed $0<\eta<1$, on each side there exists $s_i\in[0,1]$ such that
+\begin{equation}\label{vecside}
+ \int (Y_i^*)^p\ind_{\{Y_i^*>v_n s_i\sqrt{L_i}+\eta S_i\}}\dd\mu
+ \le \tau_n L_i(1-s_i^p)+o(1) S_i^p,\qquad S_i=\sqrt{1+L_i}.
+\end{equation}
+The error is uniform over all components, colorings and admissible laws.
+\end{lemma}
+\begin{proof}
+Ignore empty sides and write $L,S$ for the side parameters. Put $h=\alpha/D$ and $\xi_j=X_j/(B S)$ on that side. Call $|\xi_j|>\theta$ a hit, with $\theta>0$ sufficiently small in terms of $\eta$. Take $s_i^2$ to be the average of $\E |X_j|^2\ind_{|\xi_j|\le\theta}$. By Jensen,
+\[
+ \sum_j\E |\xi_j|^p\le h\tau_n L/S^p,\qquad
+ \sum_j\E |\xi_j|^p\ind_{|\xi_j|>\theta}
+           \le h\tau_n L(1-s_i^p)/S^p .
+\]
+Set $b=s_i\sqrt L/S\le1$. The sum of second moments of the retained vectors is $\alpha v_n^2 b^2/u^2$, and the hit probability is $O_\theta(h)$.
+
+On a hit the sum of removed vectors has $p$th moment on that event bounded by $(1+o(1))$ times the second bound above. Indeed its $p$th power is bounded by the sum of removed $p$th powers times the number of hits to power $p-1$. Given one entry, the count among the rest is independent with exponential moment at argument one at most $1+O_\theta(h)$, so the extra expected factor is $1+o(1)$. The retained sum on the union of hits has $p$th moment $o(h)$. Condition on a specified hit and set that retained entry to zero. The remaining centered terms have total input $p$th moments $O(h)$ and total variance $O(u^{-2})$. Integrating \eqref{FN} in each coordinate gives $O(h+u^{-p})=o(1)$ for their summed vector's $p$th moment. The drift has norm $O_\theta(h)$ by centering before deletion. Sum over the hit probabilities. Minkowski now incurs only $o(h)$ additional error.
+
+On no hit it suffices to bound the centered retained sum above $v_n b+3\eta/4$. Use a fixed finite net of directions so that a norm exceeding this threshold implies a projection above $a=v_n b+\eta/2$. More precisely choose the net with $\max_\omega|\omega\cdot y|\ge c_\eta |y|$ and $c_\eta(v_n b+3\eta/4)\ge a$ for $0\le v_n b\le1$. For each projection apply \eqref{FN} at $P=p+1$ to the centered retained entries. They have absolute value at most $2\theta<a/12$ and summed $(p+1)$st moments $O_\theta(h)$. Integration above $a$, including the boundary term, costs $O_\eta(h^2)$ for the squared term and at most
+\[
+ C_\eta k^{-(1+\eta/(2v_n))^2/\alpha}=o(h)
+\]
+for the Gaussian term, since its variance is bounded by $\alpha v_n^2 b^2/u^2$. The assertion is immediate for $b=0$. Uniformity follows from $1/h=k u^2/(\alpha v_n^2)$ and $(1+\eta/(2v_n))^2/\alpha\ge 1+\eta+(\eta^2/4)/(\alpha v_n^2)$. This net is used only for a negligible contribution. Multiplication by $S^p/h$ proves \eqref{vecside}.
+\end{proof}
+
+By \eqref{robust}, \eqref{mixid} and Lemma \ref{side}, for any fixed $l>1$, $\xi>0$,
+\begin{equation}\label{budgetrow}
+ \limsup_n r^2\sum_g\E\left[\cost_{v_n}(|Y_g|/(l r))
+                   \ind_{|Y_g|\ge l r\xi}\right]\le(1-v)^q .
+\end{equation}
+In particular $\sum_g\E |Y_g|^p=O(r^{p-2})$ by using \eqref{budgetrow} beyond a fixed multiple of $r$ and the second moment below. Interpolation gives $\sum_g\E |Y_g|^3=O(r)$.
+
+
+\sect{Frequency and transport comparison}\label{transport}
+Here we give the fixed-dimensional passage to the cell functional. Put mass $|Y_g|^2$ in expectation at $(x,\theta)=(|Y_g|/r,Y_g/|Y_g|)$, summing over the independent components and omitting zero. The resulting measures $\nu_n$ have mass $d$, frame moment $I_d$ and bounded $q$th moments in $x$ by Section \ref{rowcost}. Extract $\nu_n\Rightarrow\nu$ on $[0,\infty)\times S^{d-1}$. Let $H$ be generated as before, now by the support of $\nu$, and define $V_\nu$ by replacing the sum in \eqref{field} by integration against $\nu$.
+
+\para{The signed correction.}
+Write
+\[
+ R_y=g(\cdot-y)-g+\partial_y g-\partial_y^2g/2,\qquad
+ \|\sigma\|_*=\int(1+|z|)\dd|\sigma|(z).
+\]
+The densities $R_y/|y|^3$ form a relatively compact family in this norm by Taylor expansion at zero and the $O(|y|^2)$ bound on the numerator at infinity. At zero the directional limit is $-\partial_\theta^3 g/6$, and at infinity it is zero. For $p=3$, pass to a subsequence and choose $M_n\uparrow\infty$ sufficiently slowly so that
+\[
+ R=\lim_n r^{-1}\sum_g\E |Y_g|^3\ind_{|Y_g|>M_n r}
+\]
+accounts for precisely the third moment lost at infinity. This is obtained by taking a subsequence of the total normalized third moments and using convergence on successively larger compact $x$ intervals with atom-free endpoints, also requiring $rM_n\to0$. For $p>3$ take $R=0$ since $\int_{x>M} x\dd\nu_n=O(M^{1-q})$. Then
+\begin{equation}\label{budgetnu}
+ \int c_v(x)\dd\nu+R\le(1-v)^q .
+\end{equation}
+Indeed, on each compact interval inside $x>l\xi$ apply lower semicontinuity of $\cost_{v'}(x/l)/x^2$ jointly in $(v',x)$ to \eqref{budgetrow}, using continuous cutoffs from below. At $p=3$ the region $x>M_n$ contributes a further $R/l^3$. Exhaust the positive half-line, let $\xi\downarrow0$, then $l\downarrow1$. The value at the jump is the smaller one.
+
+After extraction in $\|\cdot\|_*$,
+\begin{equation}\label{signedn}
+ r^{-1}\sum_g\E R_{Y_g}\longrightarrow S,\qquad
+ S(f)=\E V_\nu(Z)\cdot\nabla f(Z)+Q(f)
+\end{equation}
+where $Q$ belongs to $R$ times the closed convex hull of \eqref{jump} in the weighted norm. Indeed on $x\le M_n$ the cubic Taylor remainder divided by $r$ costs $O(rM_n)$ and Gaussian integration by parts gives the field. For the other part use compactness of the closed convex hull, by finite nets and completeness.
+
+\begin{lemma}[Cell upper bound]\label{cellupper}
+For the extracted sequence,
+\[
+ \limsup_n W_1(T,\Ga_d)/r
+ \le\sup_{\Lip(f)\le1}\{S(f)+\E h_H(\nabla f(Z))\}.
+\]
+\end{lemma}
+\begin{proof}
+We supply details to cover moving periods and singular laws. Let $\mu_n=\Law(T)$, $\chi_g(z)=\E e^{\ii z\cdot Y_g}$. On compact sets in $C^2$,
+\begin{equation}\label{deficit}
+ G_n(t)=r^2\sum_g (1-|\chi_g(t/r)|^2)
+       \longrightarrow 2\int\frac{1-\cos(x\,t\cdot\theta)}{x^2}\dd\nu=:G(t),
+\end{equation}
+with continuous extension at zero length. Indeed the integral with $\nu_n$ gives $2r^2\sum_g(1-\operatorname{Re}\chi_g)$, and the subtracted squared deviations and their first two derivatives are $O(\sum m_g^2/r^2)=o(1)$ by centering and \eqref{tiny}. Uniformity for the integral follows by tightness and bounded second derivatives on the compact $t$ set. The zero frequencies of $G$ are precisely the characters annihilating $H$. At each zero the Hessian is $2I_d$, so only finitely many occur in a fixed ball. In small neighborhoods $G_n$ dominates half the squared distance to its actual minimizer there by strong convexity. Hence
+$|\widehat\mu_n(z)|\le e^{-G_n(rz)/(2r^2)}$ has bounded integral on $|rz|\le K$ for fixed $K$, and negligible integral away from those neighborhoods.
+
+Write $\|\cdot\|_{\KR}$ for the dual norm against anchored one-Lipschitz functions. For any independent centered bounded $W$ whose transform vanishes at all nonzero zeros of $G$, we have
+\begin{align}
+ \|\Law(T+rW)-\Ga_d-r S\|_{\KR}&=o(r),\label{smooth}\\
+ \|\Law(T+r a)-\Law(T)+r\,\partial_a g\dd z\|_{\KR}&=o(r)
+            \qquad(a\in H).\label{translation}
+\end{align}
+To see this use a smooth compact frequency cutoff equal to one near zero in $rz/K$, removing it at the end for cost $O(r/K)$ by the first moment of its inverse transform and bounded total variation. On the annulus away from zero split off with a smooth cutoff, the multipliers $\widehat{\Law(W)}(rz)$ or $e^{\ii rz\cdot a}-1$ vanish at every nonzero limiting zero. Fourier inversion and the preceding integral estimate imply that the filtered density tends uniformly to zero. It tends to zero also in $L^1$, since the kernels have tight absolute integrals and the input probabilities are tight. The Gaussian term has the same conclusion by decay, and the signed terms multiplied by $r$ by the mass bound. Pairing against a Lipschitz function gains a further $O_K(r)$ by first applying a slightly larger annular cutoff to the test, whose kernel has integral zero.
+
+For the central cutoff supported in $|rz|\le c$ with $c$ small, replace $Y_g$ by $Y_g'=Y_g\ind_{|Y_g|\le M}$ without centering. This costs $O(r/M^2)$ in the dual norm by coupling, since $\sum\E|Y_g|^3=O(r)$. Let $\zeta_g(z)=\E e^{\ii z\cdot Y_g'}-1$. Uniformly on the central ball, $|\zeta_g|\le m_g(|z|/M+|z|^2/2)=o(1)$. Through any fixed number of derivatives, with fixed polynomial factors in $1+|z|$ understood,
+\[
+ B_M=\sum_g\zeta_g+|z|^2/2=O_M(r),\qquad
+ E_M=\sum_g(\log(1+\zeta_g)-\zeta_g)=o_M(r^2).
+\]
+For the first assertion use the deleted first and second moments and Taylor expansion with the summed third moment. For the second each factor and its derivatives cost $O_M(m_g)$ and every term contains at least two such factors. The product still has Gaussian decay on the central ball. Indeed \eqref{deficit} persists for the truncated factors by the deleted second moments, and the Hessian stays positive near zero. Expand the exponential along the segment from $-|z|^2/2$ to $-|z|^2/2+B_M+E_M$. The error after keeping $1+B_M$ times the Gaussian is $O_M(r^2)$ times a polynomial times a decaying Gaussian through $d+2$ derivatives. Inversion gives $O_M(r^2)$ in $\|\cdot\|_*$ by integration by parts. The inverse transform of $e^{-|z|^2/2}B_M$ differs from $r S$ by $O(r/M^2)+o(r)$ in that norm, by restoring the discarded translates in \eqref{signedn}. Indeed the total variation with weight $1+|z|$ of each restored translate minus $g$ costs at most a constant times its displacement on $|Y_g|>M>1$. The central convolution is uniformly bounded in this norm. Multiplication by the first noise transform changes only the quadratic error, and the translation multiplier contributes exactly the first derivative term in \eqref{translation}. Let $n$, then $M$, then $K$ tend to infinity.
+
+Take $W$ uniform on a centered parallelepiped of independent periods, and let anchored one-Lipschitz $f_n$ converge locally uniformly to $f$. By \eqref{translation},
+\[
+ r^{-1}(f_n(z+ra)-f_n(z))\,\mu_n(\dd z)
+ \ \Longrightarrow\ a\cdot\nabla f(z)\,\Ga_d(\dd z)\qquad(a\in H).
+\]
+Apply it to $f_n$ times a smooth compactly supported test, subtract the increment of that test using $\mu_n\Rightarrow\Ga_d$ from \eqref{smooth}, and integrate by parts. The increments are bounded by $|a|$ after division. For fixed $u$, the quotient $(f_n(z)-f_n(z+ru))/r$ is bounded above by $|u-a|$ minus the displayed increment for every $a\in H$. Any weak limit of the quotient times $\mu_n$ is dominated by each corresponding limiting signed measure. Take a countable dense subset of $H$, then the infimum, and integrate in $u=W$ using the bound $|u|$. Centering $W$ leaves the cell \eqref{cell}. Combining with \eqref{smooth} on a subsequence of nearly optimal tests proves the lemma.
+\end{proof}
+
+
+\para{The number of entries.}
+For a fixed test $f$, replace $Q(f)$ in \eqref{signedn} by $R J_b(f)$ up to an arbitrarily small one-sided error. Retain the covariance entries, the cost, and the scalar value of the linear field term. Their integrals over $\nu$ are finite. The barycenter of an integrable finite-dimensional vector belongs to the convex hull of its range on a set of full measure. Indeed it belongs to the closed convex hull by separation. A boundary point in its affine span lies on a supporting hyperplane carrying full mass, so induction in the dimension reduces to a relative interior point, which belongs to the convex hull by approximating a simplex enclosing it. Carathéodory's theorem now gives a finite list on the support of $\nu$, preserving these integrals. Its generated group is a subgroup of $H$, so the cell can only increase. This follows by using the same uniform representatives of the smaller quotient periods for both averages.
+
+On that finite list include a column for the escape if it is allowed, with zero covariance and unit cost. Optimize the linear part with the covariance equalities and a single cost inequality. The feasible weights form a compact polytope since the trace fixes the total frame mass and the cost bounds the escape. A maximizing extreme point has at most $d(d+1)/2+1$ positive entries. Removing zero-weight directions can only increase the cell again. This proves the claimed finite reduction and the upper bound in Theorem \ref{main}. To check finiteness, \eqref{admissible} bounds the contribution from lengths beyond $x_+$ by $\sum w_j x_j^q\le1$, and the cell and field together are bounded by $B_1\sum w_jx_j$ as proved in Section \ref{norms}.
+
+\sect{Realizing each length independently}\label{lower}
+We describe the matching construction, including exact periods. It uses ordinary complete multipartite graphs. Round $k$ down in lower bounds, changing the parameters by relative $o(1)$. Fix a finite list \eqref{admissible}. We first create independent background groups on a fraction of the vertices, leaving slack for normalization and any escape. All positive lengths are multiplied by a common $0<\lambda<1$ near one. The final limit takes $\lambda\uparrow1$.
+
+\para{Zero lengths.}
+For each such direction realize a centered normal of variance $w_j$ using $\lfloor n/k^{3/2}\rfloor$ independent $k$-cliques with one repeated scalar normal per clique. The variance per vertex is $O(k^{-1/2})$, and $n/k^{3/2}\to\infty$ by \eqref{parameters}. These use a vanishing fraction of the vertices.
+
+\para{Positive lengths and allocations.}
+For $v<1$ choose fractions $f_j>0$ for the positive lengths and, when $R>0$, $f_0>0$ for the escape, with sum less than one and
+\begin{equation}\label{allocation}
+ f_j>\lambda^q w_j c_v(x_j)/(1-v)^q,\qquad
+ f_0>\lambda R/(1-v)^q\quad (R>0).
+\end{equation}
+This is possible since the escape is allowed only at $q=1$. At $v=1$ all lengths are free and $R=0$, so arbitrary positive fractions with sum less than one suffice. Below the spacing of each ordinary jump, in the normalized sum, is exactly $\lambda r x_j$. Write $w,x,f$ for one triple of parameters.
+
+If $v=0$ use $N=\lfloor fn/k\rfloor$ independent cliques with the same Bernoulli hit repeated at all vertices of a clique. Use the smaller root of
+\[
+ N(\lambda r x)^2\rho(1-\rho)=w.
+\]
+It exists eventually and $\rho\to0$, since $nr^2/k=D\ell\to\infty$. The raw centered observation is $\lambda B x(I-\rho)$ in the assigned direction. Its $p$th absolute moment tends to $\lambda^q w x^q/f<1$. This construction also works for $0<v<1$ whenever $x\ge v x_+$, by \eqref{allocation} with the limit $\lambda^q w x^q/[f(1-v)^q]$.
+
+Assume $v>0$ for the remaining cases. Then $\ell/\log k\to\infty$, since $k/(u\sqrt\ell)^q=(C/A)^q$ stays bounded. Use $N=\lfloor fn/m\rfloor$ independent complete $k$-partite blocks of size at most $m$. Prescribe
+\begin{equation}\label{rho}
+ N(\lambda r x)^2\rho(1-\rho)=w,\qquad
+ \rho\sim w/(fD\lambda^2 x^2).
+\end{equation}
+Thus $\rho$ is of order $1/(k\log k)$. In each block we need one centered Bernoulli variable with this hit probability and the stated spacing. We give the construction in some detail because approximating each spacing up to a relative error could destroy a common lattice.
+
+\para{Sign and rare sides.}
+For $0<x\le v$ use only sign sides among the main sides, of relative length one. Their raw spacing will be asymptotic to $kBv$. In the mixed case $v<x<v x_+$ use the two contacts of \eqref{tangent2} for $x/v$, namely
+\[
+ L_s=a,\qquad L_b=a/(p-1),\qquad h L_s+(1-h)L_b=1.
+\]
+Here $0<h<1$. Put $z=(\costv(x)L_b)^{1/p}$. The tangent formula gives
+\[
+ h v\sqrt{L_s}+(1-h)z=x .
+\]
+Choose $0<\eta<1-\lambda$ such that
+\begin{equation}\label{berprice}
+ \frac{w(1-\eta)^p\costv(x)}{f\lambda^2 x^2(1-v)^q}<1 .
+\end{equation}
+In this choice $\eta$ is taken sufficiently close to $1-\lambda$ from below, which works by \eqref{allocation}. Give sign sides independent signs of magnitude $1-\eta$, and use rare jumps of raw size $(1-\eta)Bz$ on the other sides. For the all-sign case simply take any $\eta>0$ with $(1-\eta)v>\lambda x$.
+
+Reserve $4H$ sides of length $\lfloor\ell\rfloor$ and one singleton side for corrections, with $H=\lceil K u\rceil$ for fixed large $K$. Divide remaining sides in proportions $h,1-h$, rounding counts by $O(1)$. Divide remaining vertices in proportions $hL_s,(1-h)L_b$ and floor the common length in each type. The lengths are asymptotic to $\ell L_s,\ell L_b$ and the block fits in $m$. In the all-sign case use all remaining sides for signs. Unused vertices can be set to zero.
+
+
+\para{The common hit.}
+On each sign side let $W$ denote the sum of independent unit signs divided by the square root of that side's length $l_s$. Use the top mass $\rho$ inside $[-2u,2u]$ on a common hit, splitting atoms, and use the residual law on a miss. Its conditional hit mean is asymptotic to $u$. For the upper bound use $\pr(W>t)\le e^{-t^2/2}$ and the bounded selected range. For the lower bound tilt by $(1-\epsilon/2)u$ for fixed small $\epsilon>0$. The log moment generating function at this parameter $t$ is $l_s\log\cosh(t/\sqrt{l_s})=t^2/2+o(u^2)$. The tilted mean is $t+o(u)$ and variance at most one. Undoing the tilt on $[(1-\epsilon)u,u]$ gives probability at least $k^{-1+\epsilon^2/4+o(1)}$, greater than $\rho$. The miss mean is determined by centering.
+
+The sign sides can be coupled so their total differs from its conditional mean by $O(u\sqrt{l_s})$ in raw units. For $j$ slots from a bounded law use a random permutation of quantiles $(i+U)/j$, $0\le i<j$, with a common uniform $U$ on $[0,1]$. The sum differs from its mean by at most the length of the supporting interval, by summing oscillations. The miss law outside $[-2u,2u]$ is symmetric with mass $b=O(k^{-4})$. With probability $jb/2$ use two opposite outliers and otherwise none. Stratify the other slots from the bounded conditional law and permute. The changed slot count costs only $O(u)$ more. Lift each sign sum by conditioning the original product law, so the whole vector of vertices on each side has its prescribed product distribution.
+
+On each rare side of length $l_b$, prescribe independent centered Bernoulli observations of the stated raw jump size and parameter $\pi=1-(1-\rho)^{1/l_b}$. The hit is the event of at least one jump, of probability exactly $\rho$. The vertex moment is bounded by $\pi((1-\eta)Bz)^p$ which tends to the left side of \eqref{berprice}, since $B^p/(\ell D)=1/\tau_n$. Use zero counts on a miss. On a hit stratify the positive conditional binomial counts across these sides by permuted quantiles. Given a count, choose occupied positions uniformly. This gives the full product law on each rare side.
+
+To get a bounded discrepancy choose an integer $J>p(p-1)/(p-2)+4$. Assign the singleton the negative of the centered total of excess counts $(N_i-J)_+$ across the rare sides, times their raw jump size. Its $p$th moment is $O((k B)^p\rho^{J+1})=o(1)$ by convexity and the bound $(l_b\pi)^j/j!$ for the probability of $j$ spikes. Indeed in the mixed case $B\asymp k^{1/(p-2)}$. After this correction the centered capped total has hit count mean per rare side tending to one, and the discrepancy in the sum of capped counts is bounded by $J$. There are no such sides or correction in the all-sign case.
+
+\para{Exact cancellation.}
+The remaining discrepancy has mean zero and absolute value $O(u\sqrt\ell)$, with a constant independent of the reserved count for large rows. We recall the following device from \cite{scalar}. For any fixed $\sigma>0$ a centered scalar of absolute value at most $\sigma/10$ can be expressed as a sum of four variables of marginal law $N(0,\sigma^2)$. Indeed a centered law is a mixture of its atom at zero and centered pairs on $\{a,-b\}$, $a,b>0$. For positive and reflected negative restrictions $\nu_+,\nu_-$ the mixing measure is $(a+b)\nu_+(\dd a)\nu_-(\dd b)/\E X_+$ if $\E X_+>0$. A uniform point on the centered interval of length $a+b$ and its rotation by $a$ modulo this length have difference distributed as the pair. For the zero atom take two zeros. Add the same independent $N(0,\sigma^2)$ conditioned to $[-2\sigma,2\sigma]$ to both points. Their common symmetric density $f$ is at most twice the normal density $\phi_\sigma$, by the shift bound $\sigma/10$ and conditioning probability at least $3/4$. Use the new point and negative old point as one pair, and an opposite pair with density $2\phi_\sigma-f$ as the other. Randomly interchange the pairs and disintegrate over their total.
+
+Choose $\sigma$ so the marginal $p$th moment is strictly less than one. Apply $H$ such kernels with input the negative discrepancy divided by $H\sqrt{\lfloor\ell\rfloor}$, bounded by $\sigma/10$ for $K$ large. Lift each normal by conditioning a side of independent normals on its normalized sum. This cancels the discrepancy exactly. The graph condition holds since separated nonempty families within one complete multipartite block must lie on the same side. The normalized block sum now has two values and spacing asymptotic to $r(1-\eta)x$ in the mixed case and $r(1-\eta)v$ in the all-sign case. These follow from the differences of conditional means just computed, with the original factor $kB/\sqrt n=r$. Both exceed the desired $\lambda r x$ eventually. Scale the entire block down to exactly that spacing. All active vertices retain a fixed positive margin below the moment cap.
+
+\para{The escape and the normalization.}
+When $R>0$ use $\lfloor f_0 n/k\rfloor=J_0$ independent cliques with the same Bernoulli variable repeated on each clique. The raw vector at each vertex is $\sqrt n\, b(I-\pi_0)/k$ with $J_0\pi_0=r\lambda R/|b|^3$. Its third absolute moment has limit $\lambda R/[f_0(1-v)]<1$. The sum of the background groups has covariance $I_d$ and support on a translate of $\lambda r H$. Apply $(I_d-\Sigma_0)^{1/2}$ to those groups, where $\Sigma_0=J_0\pi_0(1-\pi_0)bb^\top=O(r)$ is the mark covariance. This contraction gives exact total covariance and preserves the vertex bounds. With probability $1-O(r)$ there are no marks, leaving a translated copy of the linearly deformed group.
+
+For smooth $f$ with bounded derivatives of positive order and at most linear growth, Taylor comparison gives
+\begin{equation}\label{lowerexp}
+ (\E f(T)-\E f(Z))/r\longrightarrow
+             \lambda\big(\E V(Z)\cdot\nabla f(Z)+R J_b(f)\big).
+\end{equation}
+For details, replace the centered Bernoulli background terms one at a time by matching Gaussians. The summed fourth moments of these terms and their replacements are $O(r^2)$, and each group's summed signed cubes are $w_j\lambda r x_j(1-2\rho)$. The linear map tends to identity. Intermediate sums omitting one term converge uniformly to the standard Gaussian in the sense of bounded continuous tests, by Lindeberg along any chosen sequence of replacements. Normal groups can be kept exact and marks vanish in probability. This proves the cubic term. After the replacements, expand the mark count at zero and one and the Gaussian covariance at $I_d$. Multiple hits cost $O(r^2)$ by the second factorial moment. The centering shift $-J_0\pi_0 b$ and covariance change $-\Sigma_0$ give the first and negative half second derivative in \eqref{jump}, which proves \eqref{lowerexp}.
+
+Finally, if $D_n$ is the translate occupied without marks and $\Lip(f)<1$, use the one-Lipschitz extension $f_n(z)=\sup_{y\in D_n}\{f(y)-|z-y|\}$. It agrees with $f$ on $D_n$ and $0\le f-f_n=O(r)$ everywhere by bounded covering radius. Only displacements $O_f(r)$ matter by strict slack. Taylor expansion on the cells of any independent periods and freezing the Gaussian density on each gives
+\[
+ \int (f-f_n)\dd\Ga_d=\lambda r\,\E h_H(\nabla f(Z))+o(r).
+\]
+Indeed, with $z=z_0+\lambda r u$ and $y=z_0+\lambda r a$ the quotient by $\lambda r$ is minimized over $a$ in the deformed group and equals $|u-a|+\nabla f(z_0)\cdot(u-a)+O_f(r)$ for bounded displacements. The cell averages converge since the common linear deformation tends to identity and the relevant displacements stay bounded. The density replacement error tends to zero after division on each fixed compact set and tails are bounded by a constant times Gaussian tails. Also $\E(f-f_n)(T)=O(r^2)$. Testing with $f_n$, then taking $\lambda\uparrow1$, proves the lower bound.
+
+
+\begin{proof}[Continuity and completion of Theorem \ref{main}]
+We have proved convergence of $M_{p,d}/r$ to $\clr_{p,d}(v)$ whenever $v_n\to v$, including both endpoints. Every ratio in $[0,1]$ is obtainable. For interior $v$, take $k$ integral and $\ell$ asymptotic to $k^{2/q}v^2/[u^2(1-v)^2]$, rounding $m=k\ell$, then $n$ sufficiently large. Much larger $\ell$ gives $v=1$, and $\ell=1$ gives $v=0$. Given $v_j\to v$ choose one row for each $v_j$ with $k\ge j$, $r\le1/j$, ratio within $1/j$ of $v_j$ and normalized error within $1/j$ of $\clr_{p,d}(v_j)$. Applying the convergence statement to that sequence proves continuity. Compactness of $[0,1]$ now yields Theorem \ref{main} for arbitrary varying ratios.
+\end{proof}
+
+\sect{Two norm bounds}\label{norms}
+We use two different choices of shift in the cell integral. For fixed directions and weights satisfying the frame identity, allow real coefficients $x_j$ in \eqref{field}. Draw a set $I$ of $d$ indices with probability $\det(\theta_j:j\in I)^2\prod_{j\in I}w_j$. Cauchy--Binet gives total probability one. Each index is included with probability $w_j$. Indeed multiply $w_j$ by a variable and compare coefficients in the determinant of the perturbed identity matrix. Let $U_j$ be independent centered uniforms on $[-1/2,1/2]$, independent of $I,Z$.
+
+Define the sublinear function of the coefficient vector
+\[
+ N(x)=\inf_{b_I}\E\left|\sum_{j\in I}x_j\theta_j U_j+b_I(Z)\right|,
+ \qquad \E_I b_I(z)=V(z),
+\]
+using integrable shifts. Sublinearity follows by adding feasible shifts, and $N(-x)=N(x)$. For the original nonnegative lengths the bracket in \eqref{variational} is bounded by $N(x)$. Conditional on $I,Z$ the cell representative can be taken to be $\sum_{j\in I}x_j\theta_j U_j-b_I(Z)$. For a zero length, varying that coordinate by any displacement along the line does not change the class, so uniformity persists. Choosing zero in the infimum and averaging cancels the slope term against the field. Symmetry of the uniforms gives the claimed norm.
+
+For $b_I=V$ independent of $I$,
+\begin{equation}\label{norm2}
+ N(x)\le B_*\left(\sum w_j x_j^2\right)^{1/2}.
+\end{equation}
+The uniforms contribute $\sum w_j x_j^2/12$ to the second moment. The matrix with columns $\sqrt{w_j}\theta_j$ is a contraction, so $\E|V|^2\le\sum w_jx_j^2/18$. Instead take
+$b_I(z)=\sum_{j\in I}x_j\theta_j((z\cdot\theta_j)^2-1)/6$. Inclusion probabilities give feasibility, and the triangle inequality gives
+\begin{equation}\label{norm1}
+ N(x)\le B_1\sum w_j|x_j|.
+\end{equation}
+Each linear minorant of $N$ has the form $\sum w_j a_j x_j$ with $\max |a_j|\le B_1$ and $\sum w_j a_j^2\le B_*^2$. Interpolate these bounds by summing $|a_j|^{q'}\le B_1^{q'-2}|a_j|^2$ for $q'=q/(q-1)\ge2$. Taking supporting linear functionals and using Hölder gives
+\[
+ N(x)\le B_1^{2/q-1}B_*^{2-2/q}\big(\sum w_j |x_j|^q\big)^{1/q}
+ \qquad (1\le q\le2),
+\]
+including \eqref{norm1} at the first endpoint. Also $|J_b(f)|\le B_0:=\E|Z_1^2-1|/6=2\phi(1)/3<B_1$ for one-Lipschitz $f$, where $\phi$ is the standard normal density. This follows by the third integral remainder, integration by parts in the direction $b$ and translation, with strictness of $B_0<B_1$ from the independent uniform. Thus the escape at $q=1$ respects the same budget.
+
+At $v=0$ the lower bound $B_1$ follows by using a single unit axis and zero lengths on the other axes. Indeed $h_\Z(z)=(1-z^2)/4$ by comparing adjacent sites, so maximizing over slopes on the line gives $B_1$. Appending continuous directions proves monotonicity in $d$. This proves \eqref{interp} and the assertion for $q<2$. For $q\ge2$ weighted Hölder and $\sum w_j=d$ give $D_{p,d}\le B_*d^{1/2-1/q}$. We give the matching asymptotic next.
+
+
+\sect{The dense regime and the fourth moment}\label{dense}
+We first record a cell calculation used in both dimension limits. For uniforms on the centered unit cube and $|z|\le c<1$,
+\begin{equation}\label{cube}
+ \frac1{\sqrt d}h_{\Z^d}(z)=\beta\sqrt{1-|z|^2}+o(1)
+\end{equation}
+uniformly. The formula $|x|=\inf_{t>0}(|x|^2/t+t)/2$ shows that the random infimum equals
+\[
+ \inf_{t>0}\left\{\tfrac12 t(1-|z|^2)
+      +\dist(U+t z,\Z^d)^2/(2t)\right\}.
+\]
+It suffices to take $t\le C_c\sqrt d$ by comparison at $t=\sqrt d$. At fixed $t$ the squared distance is a sum of independent variables bounded by $1/4$ of mean $1/12$. On the integer mesh in that range the probability of any deviation larger than $d^{7/8}$ is $O_c(d^{-1/4})$ by Chebyshev and a union bound. The squared distance has Lipschitz bound $\sqrt d$ as a function of $t$. Minimize with the resulting two bounds $d/12\pm o(d)$ in the numerator, using the bounded comparison on the exceptional event. This proves \eqref{cube}.
+
+For the coordinate list with unit lengths, $V_i(z)=(z_i^2-1)/6$. Use
+\[
+ f_d(z)=\frac{\sum_i(z_i^3-3z_i)}{18 B_*\sqrt d},\qquad \nabla f_d=V/(B_*\sqrt d).
+\]
+Its restriction to the open set where $|\nabla f_d|<3/4$, $\max|z_i|<d^{1/10}$ and $|f_d|<d^{1/10}$ is $4/5$-Lipschitz for large $d$. For distances above $3d^{1/10}$ use the value bound. On shorter segments the Hessian norm is $O(d^{-2/5})$ by the coordinate bound, so the gradient varies by $o(1)$. Extend preserving the Lipschitz constant. The set has Gaussian probability tending to one by the law of large numbers for $|V|^2/d$, Gaussian tails and bounded variance of $f_d$. The cubic contribution divided by $\sqrt d$ tends to $\alpha^2/B_*$, using Cauchy--Schwarz on the exceptional set. By \eqref{cube} the cell contribution has lower limit at least $\beta^2/B_*$. Hence the grid value divided by $\sqrt d$ tends to $B_*$ by \eqref{norm2}. Scaling lengths by $d^{-1/q}$ proves sharp asymptotics at $v=0$ for $p\ge4$.
+
+\begin{proof}[Proof of \eqref{denseclaim}]
+Work in units $A$, so that the variance weights have total mass $d$ and their cost budget is $dt^q$. Applying \eqref{norm2} to the probability weights $w_j/d$ in the definition of $L_p$ gives the upper bound $B_*\sqrt{d L_p(t^q)}$. For a lower bound take any finite feasible combination of lengths in that definition and assign $\lfloor d a_j\rfloor$ coordinate axes to the cube with that length. Use zero lengths for spare axes. The budget is respected. For independent coordinate groups their values combine at least in Euclidean norm. Indeed use the sum of their potentials with nonnegative multipliers of sum of squares one. It is one-Lipschitz, the cubic terms add with those multipliers, and the Euclidean norm of a displacement dominates the weighted sum of its group norms. Minimize over the product group in the cell definition. Optimizing the multipliers and applying the unit-cube limit proves the lower bound. Optimizing a linear objective over the weights of any given combination needs at most two nonzero weights.
+
+At $p=4$, $x^2\le 1+c_1(x)$ for every $x$. On the middle branch $x^2(x^2-1)\le4/9$ while $\cost(x)\ge16/27$. Elsewhere the claim is immediate. Taking a mixture of length one and an arbitrarily large length gives $L_4(z)=1+z$. For $p>4$ the line
+\[
+ y=t^2+\frac{2}{q}t^{2-q}(z-t^q)
+\]
+dominates all points $(c_1(x),x^2)$ when $(1-2/q)t^2\ge x_+^2$. For $x\ge x_+$ this is the tangent bound for $z^{2/q}$, and for smaller lengths use the intercept. Hence $L_p(t^q)=t^2$ there. The function $L_p$ is finite, increasing and concave. It is continuous at zero since $x^2\le1+C_p c_1(x)$, using the positive right limit of $c_1$ at one. Thus pointwise convergence of the nondecreasing left sides of \eqref{denseclaim} is locally uniform by a finite mesh.
+\end{proof}
+
+
+\begin{corollary}[Explicit dense curve]\label{densitycurve}
+For $q=p-2>2$ let $q_0$ be the unique root above two of $q_0^3=2(q_0+2)^2$. Put
+\[
+ u_*=\begin{cases}
+ \sqrt{2/q}, & 2<q\le q_0,\\[2pt]
+ (q-\sqrt{q^2-16})/4,&q>q_0,
+ \end{cases}
+ \qquad x_*=(1-u_*^2)^{-1/2},\qquad z_*=c_1(x_*).
+\]
+Then the envelope in Theorem~\ref{dim} is
+\begin{equation}\label{envelope}
+ L_p(z)=\begin{cases}
+ 1+z(x_*^2-1)/z_*,&0\le z\le z_*,\\
+ (c_1^{-1}(z))^2,&z\ge z_* .
+ \end{cases}
+\end{equation}
+The inverse is on the paid branch $x>1$. The first portion uses a mixture of unit lengths and $x_*$. Above $z_*$ a single common length suffices. For $p>2+q_0$ this length starts on the mixed branch, whereas for $4<p\le2+q_0$ it starts on the pure branch.
+\end{corollary}
+\begin{proof}
+Put $y=x^2$ and $D(y)=c_1(\sqrt y)$ for $y>1$. By \eqref{cost1}, writing $u=\sqrt{1-1/y}$,
+\[
+ (y-1)D'(y)/D(y)=
+ \begin{cases}
+ q u/2-u^2,&u\le q/(q+2),\\
+ q u^2/2,&u\ge q/(q+2).
+ \end{cases}
+\]
+Indeed the middle cost is a constant times $\exp(q\operatorname{arcosh} x)/x^2$. Both expressions are increasing on their indicated intervals since $q/(q+2)<q/4$. The common value at the join is $q^3/(2(q+2)^2)$, strictly increasing in $q$, and the terminal limit is $q/2>1$. The unique crossing of one is $u_*$. Thus $D(y)/(y-1)$ decreases and then increases, with minimum at $x_*^2$. From that point onward $D'$ is also increasing, as the product of the displayed ratio and $D/(y-1)$. The line from $(1,0)$ tangent at $x_*^2$, followed by $D$ itself, is therefore a convex lower bound for the cost in squared length. Extend it by zero to the left of one. Jensen gives the upper bound \eqref{envelope}, and mixing or taking a single length gives equality.
+\end{proof}
+
+\sect{The regime below the fourth moment}\label{sparse}
+Assume $1\le q<2$. Use units $\sqrt d A+C$, put $a=\sqrt d A/(\sqrt d A+C)$ and let
+\[
+ P_d(a)=\big(1-a+a/\sqrt d\big)
+           \clr_{p,d}\left(\frac{a/\sqrt d}{1-a+a/\sqrt d}\right).
+\]
+In these units the free threshold is $v=a/\sqrt d$ and the budget $(1-a)^q$.
+
+\para{The limiting problem.}
+Allow an arbitrary finite dimension $m_0\ge1$ and data \eqref{admissible} in $\R^{m_0}$ with the cost condition changed to
+\begin{equation}\label{sparsebudget}
+ \sum w_j x_j^q+R\le(1-a)^q.
+\end{equation}
+Again $R=0$ unless $q=1$. Denote the field and the group of these data by $V,H$. With $[U]$ Haar modulo $H$, set for $|u|^2+s^2\le1$,
+\begin{equation}\label{largecell}
+ \HH_{H,\sigma}(u,s)=\E_U\inf_{h\in H}
+   \left\{\sqrt{1-s^2}\sqrt{\sigma^2+|U-h|^2}+u\cdot(U-h)\right\}.
+\end{equation}
+Here $\sigma\ge0$. This is a concave continuous function on the closed ball, by the argument for \eqref{cell}, including the case $|s|=1$ by the choice $h=0$. Varying $\sigma$ costs at most its absolute change. For independent $Z\sim\Ga_{m_0}$ and $Y\sim N(0,1/3)$ let $P(a)$ be the supremum of
+\begin{align}
+ \E\{ V(Z)\cdot\nabla_z F(Z,Y)+a\alpha F_y(Z,Y)
+  +\HH_{H,a\beta}(\nabla_z F(Z,Y),F_y(Z,Y))\}
+   +R J_b(\bar F) ,\label{sparseobjective}
+\end{align}
+over \eqref{sparsebudget}, $b\ne0$, $m_0$ and Euclidean one-Lipschitz $F(z,y)$, with $\bar F(z)=\E_Y F(z,Y)$. The additional scalar $Y$ represents the normalized cubic statistic of the small coordinates. The Euclidean slope constraint refers to the displayed arguments, even though their variances are different.
+
+\begin{theorem}[Dimension limit for $3\le p<4$]\label{sparsethm}
+Uniformly on $[0,1]$, $P_d(a)\to P(a)$. In particular $P(1)=B_*$ and $P(0)=\sup_m D_{p,m}$. With $D=\sup_m D_{p,m}$,
+\begin{equation}\label{sparsebounds}
+ \sqrt{a^2 B_*^2+(1-a)^2D^2}\le P(a)\le a B_*+(1-a)D .
+\end{equation}
+\end{theorem}
+The dimension $m_0$ in this formula is unrestricted. In proving the upper bound we reduce to a bounded dimension at each fixed accuracy. A uniform bound on the number of coordinates in an exact maximizer is not asserted.
+
+\para{Geometry of the residual cell.}
+Let the ambient space split orthogonally as $E\oplus L$. Suppose a closed group $H_0$ contains independent periods $b_1,\ldots,b_l$ spanning $L$, and write $K=\overline{\Pi_E H_0}$. For $z=(u,w)$ in the unit ball,
+\begin{equation}\label{discard}
+ h_{H_0}(z)\le
+ \HH_{K,\sigma}(u,|w|),\qquad \sigma^2=\tfrac1{12}\sum_{j=1}^l|b_j|^2.
+\end{equation}
+Indeed average over uniform representatives in $E$ modulo $K$ and in $L$ on the centered parallelepiped of the indicated periods. To check this prescription, averaging an $H_0$-periodic continuous function first in $L$ gives a function invariant by all projected periods, hence also by their closure. The first averaging is invariant under every translation in $L$. This proves Haar averaging on the original quotient. For fixed $E$ representative take a projected competitor and any lift in $H_0$. Translate the $L$ representative to absorb the lift's $L$ component and an arbitrary further shift $y$. Choosing that competitor, Jensen gives the upper bound
+\[
+ \sqrt{|U-h|^2+\sigma^2+|y|^2}+u\cdot(U-h)+w\cdot y .
+\]
+Minimizing over $y$ and taking the infimum over projected competitors gives \eqref{discard} by continuity.
+
+If $L=L'\oplus L''$ and $w=(w',w'')$, the right side is exactly
+$\HH_{K\oplus L',\sigma}((u,w'),|w''|)$. This follows by minimizing over the free displacement in $L'$ in \eqref{largecell}. We use this identity to keep some smooth directions even when their grid contribution is negligible.
+
+\para{Separating lengths.}
+Take any sequence $a_d\to a$, and lists and tests approaching $P_d(a_d)$. Write $v_d=a_d/\sqrt d$ and fix $0<\delta<1$. Use the three length classes
+\[
+ x_j\le v_d,\qquad v_d<x_j\le\delta,\qquad x_j>\delta .
+\]
+For large $d$ the last class has $\sum w_j x_j^q\le(1-a_d)^q$. Across the last two classes this sum is bounded by $C_p$, since $\cost_{v_d}(x)/x^p$ has a positive uniform lower bound for $x>v_d$. Thus the middle class contributes $O_p(\delta^{1-q/2})$ in $L^2(\Ga_d)$ to the field, by the frame contraction in \eqref{norm2}.
+
+Let $L$ be the span of the first two classes and $E=L^\perp$. Then $\dim E\le C_p\delta^{-q}$ by tracing the frame identity on $E$. There are independent periods spanning $L$ whose sum of squared lengths is at most
+\begin{equation}\label{shortbudget}
+ a_d^2+C_p\delta^{2-q}+o(1).
+\end{equation}
+To see this order all columns by increasing length and keep the first independent ones, extending to a basis. For every threshold the chosen prefix has maximal possible rank, hence the retained basis minimizes the sum of any nondecreasing function of the lengths. Apply this to $\min(x_j,\delta)^2$ and average over the basis distribution of Section \ref{norms}. The mean is at most $d v_d^2+C_p\delta^{2-q}$. The retained short columns span $L$. For zero lengths use arbitrarily short periods on their lines. Thus \eqref{discard} applies with $\sigma\le a_d\beta+C_p\delta^{1-q/2}+o(1)$.
+
+The cubic tensor of the last class is within Hilbert--Schmidt distance $\epsilon$ of a tensor supported on a subspace of dimension at most $1+C_p\delta^{2-2q}/\epsilon^2$. Indeed its sum of coefficients $\sum w_j x_j$ is at most $C_p\delta^{1-q}$. Sample directions proportionally to those coefficients and average their third powers, multiplying back by the total. The expected squared error for $N$ samples is bounded by the squared total divided by $N$. The span of a successful sample suffices. Use the zero tensor for an empty class. Enlarge this space by $E$ and the mark direction if needed, and if necessary one more direction to get a positive dimension. Call the resulting space $M=E\oplus L'$ and put $L''=M^\perp$. Its dimension $\dim M$ is bounded independently of $d$ for fixed $\delta,\epsilon$.
+
+Project the whole frame onto $M$. For $p_j=|\Pi_M\theta_j|>0$ the new direction is $\Pi_M\theta_j/p_j$ and weight $w_j p_j^2$. Discard vanishing projections. Use length $p_j x_j$ on the last class and zero on the others. The resulting frame has identity covariance on $M$, obeys \eqref{sparsebudget} with $a_d$, and has group $K\oplus L'$ in \eqref{discard}. Indeed the short directions project onto a spanning set of $L'$, and the remaining periods project onto generators for $K$ in $E$. Its cubic tensor is the orthogonal projection in all three indices of the last-class tensor. Thus its field on $M$ differs in $L^2$ from the original last-class field by at most $\epsilon/\sqrt{18}$. Write it as $V_M$.
+
+By rotating and taking subsequences we may keep $M$ identified with one fixed $\R^{m_0}$. There is no need to take limits of the groups. We will apply a limiting comparison to their cell functions. They are uniformly bounded, since the averaging construction with the volume-weighted basis bounds $h_H(0)$ by $\sum w_jx_j/4$, and $h_H$ is even and concave. In the fixed dimension we also have uniform continuity up to the boundary as detailed below.
+
+
+\para{Passing to the limiting slopes.}
+In fixed dimension $m_0$, the bound $\sum w_j x_j^q\le1$ gives $\sum w_j x_j\le m_0^{1-1/q}$. Some basis in the sampling construction has sum of lengths no larger than this bound, with an arbitrarily small addition for zero marks. Consequently all these groups have bounded covering radius and centered uniform representatives of bounded second moment. By translating the representatives as in \eqref{discard},
+\[
+ 0\le \HH_{H,\sigma}(u,s)
+ \le\sqrt{\sigma^2+\E|U|^2}\sqrt{1-s^2-|u|^2}.
+\]
+Indeed minimize $\sqrt{1-s^2}\sqrt{\sigma^2+\E|U|^2+|y|^2}+u\cdot y$ in $y$. Concavity gives uniform Lipschitz bounds on compact subballs, and the displayed inequality controls the boundary. We may therefore take uniformly converging subsequences of the cell functions at $\sigma=a_d\beta$. The fields $V_M$ also have bounded coefficients. If $a<1$, rescale all sparse lengths by $(1-a)/(1-a_d)$, and $R$ by the same factor when permitted. This makes the data feasible at $a$ and changes the fields and cells by $o(1)$ in the indicated norms. For the latter use
+$\HH_{bH,\sigma}=b\HH_{H,\sigma/b}$ for $b>0$. If $a=1$, the moment bound shows $\sum w_jx_j\to0$, so $V_M$ and the sparse cell radii tend to zero. Replace all sparse lengths by zero and put $R=0$. The cell difference is $o(1)$ since $\HH_{\R^{m_0},\sigma}=\sigma\sqrt{1-s^2-|u|^2}$ gives a lower bound. If a positive escape occurs, rotate $M$ so its direction is fixed and take its radius convergent in $[0,\infty]$. The functionals in \eqref{jump} converge in weighted variation in that dimension, including the directional limit at zero.
+
+Write $V_0$ for the field of the first class only. Set $e_d^2=\E|V_0|^2\le a_d^2\alpha^2$, and extract $e_d\to e$. Suppose first $e>0$. With the normal input denoted by $Z_d$, put
+\[
+ X_d=\Pi_M Z_d,\qquad
+ Y_d=\frac{1}{18 e_d}\sum_{x_j\le v_d} w_jx_j
+         \big((Z_d\cdot\theta_j)^3-3 Z_d\cdot\theta_j\big),\qquad
+ \nabla Y_d=V_0/e_d .
+\]
+Then the Gram matrix of the gradients of $(X_d,Y_d)$ tends to $I_{m_0+1}$ in $L^2$. To check this, for any unit vector $u$,
+\[
+ 18\E(u\cdot V_0)^2=
+ \left\|\sum_{x_j\le v_d} w_jx_j(u\cdot\theta_j)\theta_j\theta_j^\top\right\|_{\HS}^2
+ \le v_d^2 .
+\]
+Factor the matrix using the contraction with columns $\sqrt{w_j}\theta_j$ on both sides of the diagonal factors, then drop the left contraction. The same factorization bounds $\|\nabla V_0\|_{\op}$ by $v_d\max_j|Z_d\cdot\theta_j|/3$. The list has at most $d(d+1)/2+1$ entries by Theorem \ref{main}. Thus the fourth moment of the maximum is $O(\log^2(2d))$ by Gaussian tails. Also $\E|V_0|^4=O(1)$ by contraction and Cauchy--Schwarz using $\sum_{x_j\le v_d}w_jx_j^2\le1$. Gaussian Poincaré gives $\var(|V_0|^2)=O(v_d^2\log(2d))$. This proves the Gram assertion.
+
+For a smooth test $\varphi$ with bounded first derivatives, Gaussian integration by parts gives
+\[
+ 3\E Y_d\varphi(X_d,Y_d)
+   =\E\{\Pi_M\nabla Y_d\cdot\nabla_x\varphi+|\nabla Y_d|^2\varphi_y\},\qquad
+ \E X_d\varphi=\E\{\nabla_x\varphi+(\Pi_M\nabla Y_d)\varphi_y\}.
+\]
+The first identity is the degree-three Gaussian polynomial identity, verified by differentiating each summand. In particular $\E Y_d^2=1/3$. Passing to limits for characteristic functions proves $(X_d,Y_d)\Rightarrow(Z,Y)$ with the independent Gaussian law in \eqref{sparseobjective}.
+
+Center the tests $f_d$ under $\Ga_d$. They have bounded second moments by Gaussian Poincaré. Take a joint limit of
+\[
+ (X_d,Y_d,f_d,\Pi_M\nabla f_d,\nabla Y_d\cdot\nabla f_d).
+\]
+Call the conditional expectations of the last three quantities given $(Z,Y)$ respectively $F,u,s$. The random limiting pair of slopes lies in the closed unit ball by the Gram estimate. Testing the two integration by parts identities on $f_d\varphi(X_d,Y_d)$ with $\varphi$ smooth compactly supported proves
+\[
+ \E u\varphi=\E F(Z\varphi-\nabla_x\varphi),\qquad
+ \E s\varphi=\E F(3Y\varphi-\varphi_y).
+\]
+The Gram errors with $f_d$ vanish by Cauchy--Schwarz. Thus $u=\nabla_z F$ and $s=F_y$ weakly, and local mollification yields a one-Lipschitz representative.
+
+In \eqref{discard} after moving $L'$ to $M$, the last slope is $|\Pi_{L''}\nabla f_d|$. In the limit it dominates the absolute value of the limiting projection onto $\nabla Y_d$, since $|\nabla Y_d|\to1$ and $\Pi_M\nabla Y_d\to0$. One may include this norm in the joint extraction. The cell decreases in that absolute slope. Uniform cell convergence, monotonicity in $\sigma$, \eqref{shortbudget} and conditional Jensen thus give an upper estimate by the limit of the cell term of \eqref{sparseobjective} evaluated on the fixed $F$, up to $O_p(\delta^{1-q/2})$. The linear field terms converge to the corresponding terms with coefficient $e$ in place of $a\alpha$. Uniform integrability follows from the quadratic fields on $M$ and the Gram estimates. Reflecting $Y$ if needed makes $\E F_y$ nonnegative without changing any other term, so we may increase $e$ to $a\alpha$.
+
+The mark term converges to the corresponding functional of $\bar F$. For any fixed nonzero limiting radius its density ratio to the Gaussian on $M$ is square-integrable. Truncation and the uniform $L^2$ bound on $f_d$ justify the passage. At zero use the directional cubic, and at infinity use the zero functional. Varying the radius costs $o(1)$ by weighted continuity against the conditional averages of the anchored tests on $M$, which are one-Lipschitz after subtracting their values at zero. Endpoints are approximable by finite radii. Thus the bound just obtained is at most $P(a)+O_p(\epsilon+\delta^{1-q/2})$ since it is a limit of values on the same $F$ with feasible data, and no separate realization of the limiting cell is needed.
+
+If $e=0$ the first field vanishes in $L^2$. Drop the last slope to zero in \eqref{discard}, average the test conditionally on $X_d$ and use Jensen. This gives the same upper bound with functions independent of $Y$. Taking $\epsilon,\delta\downarrow0$ completes the upper bound.
+
+
+\para{The product cell.}
+Fix a group $H$ in $\R^{m_0}$ and let $l=d-m_0$, $b_d=a_d/\sqrt d$, where $a_d\to a>0$. Then uniformly for $|u|^2+|w|^2\le c^2<1$,
+\begin{equation}\label{productcell}
+ h_{H\oplus b_d\Z^l}(u,w)=\HH_{H,a\beta}(u,|w|)+o(1).
+\end{equation}
+To see this take bounded uniform representatives $U$ modulo $H$ and $U_d$ uniform on the centered cube of side $b_d$. By the quadratic representation of the norm the infimum is over $y=U-h$, $h\in H$, and $t>0$, of
+\[
+ u\cdot y+\frac{t(1-|w|^2)}2+
+     \frac{|y|^2+\dist(U_d+t w,b_d\Z^l)^2}{2t}.
+\]
+Only bounded $t$ matter since completing the square in $y$ bounds the expression below by $t(1-c^2)/2$, and the comparison at $t=1,h=0$ is bounded. The squared distance converges uniformly on this bounded interval in probability to $a^2/12$, with probability bounds independent of the slope. Indeed its variance at fixed $t$ is $O(l b_d^4)$ and its Lipschitz bound in $t$ is at most $b_d\sqrt l$. Use a fixed fine mesh and then refine. Compare the infimum to the two obtained by replacing the squared distance by $a^2/12\pm\eta$, for small fixed $\eta$. Minimizing in $t$ gives \eqref{largecell}, and the bounded comparison handles the exceptional event. This proves \eqref{productcell}. The proof is unchanged by a common deformation of the sparse lengths by a scalar tending to one, by uniform boundedness of minimizing displacements for interior slopes.
+
+\begin{proof}[Lower bound and completion of Theorem \ref{sparsethm}]
+Fix data in \eqref{sparsebudget} and $a_d\to a$. For $a<1$ scale the sparse lengths by $(1-a_d)/(1-a)$ and the escape by this factor when applicable. At $a=1$ all sparse lengths are zero and there is no escape. Append a coordinate grid on the $l$ remaining directions with spacing $b_d$. These lists are feasible since $c_{v_d}(x)\le x^q$ and the new directions are free. The finite reduction of Theorem \ref{main} is optional.
+
+Suppose $a>0$. On the appended coordinates use
+\[
+ Y_l=\frac{\sum_{i=1}^l(Z_i^3-3Z_i)}{18\alpha\sqrt l}.
+\]
+It converges to $Y$ and $|\nabla Y_l|\to1$ in $L^2$. The new field is $b_d\alpha\sqrt l\,\nabla Y_l$. Take a smooth bounded $F$ with bounded derivatives and $\Lip(F)<1$ in \eqref{sparseobjective}. These tests suffice by truncation, smoothing and contraction, with convergence of gradients almost everywhere. Use $F(z,Y_l)$ on the open set where $||\nabla Y_l|^2-1|<\eta$ and $\max |Z_i|<l^{1/10}$ among the appended coordinates. For small fixed $\eta$ this restriction has a Lipschitz constant below one uniformly for large $l$. Indeed far pairs are controlled by boundedness, and on bounded length segments starting in this set the Hessian norm of $Y_l$ is $O(l^{-2/5})$. Extend preserving the constant and clamp to the original range. On the set the derivatives agree with the chain rule, and its probability tends to one. The field terms converge by the law of large numbers and uniform integrability, the mark term by bounded convergence in distribution after truncating the fixed integrable density ratio, and the cell term by \eqref{productcell}. This proves the lower bound. If $a=0$, \eqref{largecell} with $\sigma=0$ is bounded above by $h_H(u)$, so averaging over $Y$ and taking functions independent of $Y$ gives $P(0)=\sup_m D_{p,m}$. Use these functions on the sparse part alone. At $a=1$ the cell in \eqref{largecell} is $\beta\sqrt{1-s^2-|u|^2}$ and a constant slope in $Y$ gives $P(1)=B_*$.
+
+For the upper bound in \eqref{sparsebounds} use the Euclidean triangle inequality on the product cell before taking its limit, or directly
+$\HH_{H,a\beta}(u,s)\le h_H(u)+a\beta\sqrt{1-s^2}$.
+Average over $Y$, and use $\alpha s+\beta\sqrt{1-s^2}\le B_*$. The lower bound follows from the same Euclidean combination of separate tests as in Section \ref{dense}, applied to the two groups in the construction. Finally we proved convergence along all $a_d\to a$. Choosing a diagonal sequence as in Theorem \ref{main} gives continuity of $P$ and hence uniform convergence.
+\end{proof}
+
+
+\sect{The entire scalar transition}\label{oned}
+This section resolves the scalar threshold and the question about a finite escaping displacement raised in \cite[Section 14]{scalar}. In fact there are just two candidates for the optimum throughout the transition. In units $A$ write $t=C/A$. With $U$ uniform on $[-1/2,1/2]$ independent of a standard normal $Z$, define
+\[
+ L(s,d_0)=\E|s(Z^2-1)/6+d_0 U|,\quad B_1=L(1,1),\quad B_0=L(1,0).
+\]
+Here $d_0$ denotes a span. The function $L$ is homogeneous, convex and increasing in each nonnegative argument by symmetry or centering and convexity. Put $c=c_1$ at the given $p=q+2$, and write
+\[
+ b_q=c(1+)=(q+1)\left(\frac{q+2}{2(q+1)}\right)^{q+2},\qquad
+ X(t)=\max\{x\ge0:c(x)\le t^q\}.
+\]
+Thus $X(t)=1$ up to $t=b_q^{1/q}$, then $c(X(t))=t^q$, and $X(t)=t$ for $t\ge x_+$. For $q>1$ let
+\begin{equation}\label{integer}
+ M_q=\max_{j\in\Z,\ j\ge2}\frac{j-1}{c(j)},\qquad
+ j_q\in\arg\max_{j\in\Z,\ j\ge2}\frac{j-1}{c(j)}.
+\end{equation}
+For $1<q<2$ test the two integers bracketing $q/(q-1)$. For $q\ge2$ take $j_q=2$. Set $M_1=1$.
+
+\begin{theorem}[Two scalar optimizers]\label{plateau}
+For $q>1$ let $t_s(p)$ be the \emph{first positive} solution of
+\begin{equation}\label{Tq}
+ L(1+M_q t^q,1)=B_1 X(t).
+\end{equation}
+Then
+\begin{equation}\label{curve}
+ G_{p,1}(t)=
+ \begin{cases}
+ L(1+M_q t^q,1),&0\le t\le t_s(p),\\
+ B_1 X(t),&t\ge t_s(p).
+ \end{cases}
+\end{equation}
+The first value is realized on the unit grid using only lengths $1,j_q$, with weight $t^q/c(j_q)$ on the latter. The second uses just one length $X(t)$. At $p=3$ the formula is
+\begin{equation}\label{cubicformula}
+ G_{3,1}(t)=\max\{L(1+t,1),\,B_1t\}.
+\end{equation}
+Here $t_s(3)$ is the unique crossing in \eqref{cubicformula}. A nonzero finite displacement for a positive escaping third moment is strictly suboptimal.
+\end{theorem}
+
+\begin{corollary}[Two thresholds]\label{twolevel}
+With $t_c(p)=\max(x_+,t_s(p))$ one has
+\[
+ G_{p,1}(t)>B_1\max(1,t)\quad (0<t<t_c(p)),\qquad
+ G_{p,1}(t)=B_1t\quad (t\ge t_c(p)).
+\]
+There is a unique order $p_*$ at which $t_s(p)=x_+$. Below $p_*$ the switch is directly to the clique value. Above $p_*$ there is an interval $t_s(p)<t<x_+$ on which the single length is supplied by the mixed block. Numerical enclosures are
+\[
+ 1.581686002<t_c(3)<1.581686003,\qquad
+ 3.642492475<p_*<3.642492476 .
+\]
+\end{corollary}
+Here are sample values. The equations for the switch are specified by the theorem. The three numerical columns are rounded to six decimal places.
+\begin{center}
+\begin{tabular}{r@{\quad}r@{\quad}r@{\quad}r}
+\toprule
+$p$&$b_q^{1/q}$&$t_s(p)$&$t_c(p)$\\
+\midrule
+3.5 & 0.801411 & 1.145410 & 1.145410\\
+4 & 0.769800 & 1.067497 & 1.154701\\
+5 & 0.725248 & 0.891909 & 1.250000\\
+6 & 0.694975 & 0.774691 & 1.341641\\
+8 & 0.655842 & 0.674721 & 1.511858\\
+10 & 0.631233 & 0.636041 & 1.666667\\
+\bottomrule
+\end{tabular}
+\end{center}
+We give details, including the computer-assisted part of the proof. Only the comparison for the escaping third moment uses a grid of interval calculations. The other numerical inequalities are scalar evaluations.
+
+\subsection{Reduction to lengths and signs}
+For $d_0>0$ the scalar group is $d_0\Z$ and $h_H(u)=d_0(1-u^2)/4$ by comparison of adjacent sites. All positive lengths must be integer multiples of $d_0$. With $d_0=0$ we impose no restriction and use zero cell reward. A zero length with positive weight forces this latter case. A smaller allowed span than the actual one only decreases the reward. In one dimension optimization over derivatives is pointwise, since any measurable slope in $[-1,1]$ is the derivative almost everywhere of an admissible test. In particular
+\[
+ \sup_{|z|\le1}\{w z+d_0(1-z^2)/4\}=\E_U |w+d_0 U|.
+\]
+For unmarked lists all signs can be made equal, by convexity and evenness of $L$ in the first coefficient. Write $c=c_1$ and use probability weights $w_j$. The resulting optimization is
+\begin{equation}\label{scalarsup}
+ \sup L(K+R,d_0),\qquad K=\sum w_j x_j,\quad
+ \sum w_j c(x_j)+R\le t^q,
+\end{equation}
+with the stated span conditions and $R=0$ unless $q=1$. At fixed span at most two lengths and escape entries in total suffice, by the finite reduction.
+
+For the marked case let $\phi,\Phi$ be the standard normal density and distribution function. For $b>0$ write
+\[
+ w_b(x)=\frac{\Phi(x)-\Phi(x-b)-b\phi(x)-b^2 x\phi(x)/2}{b^3\phi(x)},\qquad
+ w_0(x)=(x^2-1)/6 .
+\]
+Integration by parts gives $J_b(f)=\E w_b(Z)f'(Z)$. A negative displacement is covered by reflection and a sign. For $h\ge0$ put
+\[
+ I(b,h)=\E |w_b(Z)+2hU|.
+\]
+Section \ref{certificate} proves the strict comparison
+\begin{equation}\label{escapeineq}
+ I(b,h)< I(0,h)\qquad (b>0,\quad 0\le h\le1/2).
+\end{equation}
+Indeed, for the scalar formula put $s=K+R$, so $s\ge d_0$. For $s>0$ use convexity of the pointwise reward to split the two terms with weights $K/s,R/s$, using $h=d_0/(2s)$ on both. The signed third coefficient has absolute value at most $K$, and \eqref{escapeineq} bounds the marked part strictly when $R>0$ and $b$ is finite and nonzero. Taking $b\downarrow0$ with aligned signs attains the supremum in the limit. The case $s=0$ is trivial. This proves \eqref{scalarsup} also at $p=3$.
+
+\subsection{Third moments}
+At $p=3$ each $x\le1+c(x)$, since on $1<x<x_+$ one has $x_+<1.061$ and $c(x)\ge(27/32)/x_+^2=3/4$. Thus $K+R\le1+t$, and $d_0\le1$ gives at most $L(1+t,1)$. This value is approached by length one with $R=t$. If $d_0\ge x_+$, every length has $c(x)=x$, giving $K+R\le t$, hence value at most $B_1t$. The clique value is feasible for $t\ge x_+$ by length $t$.
+
+For $1<d_0<x_+$ all lengths exceed one, hence $K+R\le t+0.311$. For $s\ge d_0$ the derivative $L_s(s,d_0)$ is at least $B_1-1/4>0.047$. This follows by homogeneity, $L_{d_0}\le1/4$ and convexity in $s$. Thus the gain from increasing $s$ by at least $0.689$ exceeds the possible loss of $0.061/4$ in reducing $d_0$ to one. This excludes the intermediate spans. The function $L(1+t,1)-B_1t$ is strictly decreasing because $L_s\le B_0<B_1$. Its root is enclosed in Theorem \ref{plateau}. This proves \eqref{cubicformula}.
+
+
+\subsection{Comparing all two-length lists}
+Suppose $q>1$. On $x>1$ set $z=\sqrt{1-x^{-2}}$. The cost satisfies
+\begin{equation}\label{elasticity}
+ \frac{x c'(x)}{c(x)}=
+ \begin{cases}
+ q/z-2,&x<x_+,\\
+ q,&x\ge x_+ .
+ \end{cases}
+\end{equation}
+The two formulas agree at $z=q/(q+2)$. In particular $c(x)/x^q$ is nondecreasing. This proves \eqref{integer} by differentiation, since for $q\le2$ all integers $j\ge2$ are on the pure branch. The function $G_{p,1}(t)/t$ is nonincreasing for $t>0$. Indeed in units $C$ the budget is one and the cost per variance of each fixed length is nondecreasing as the free threshold $1/t$ decreases, by the same ratio monotonicity.
+
+Use the upper endpoints
+\[
+ U_q=
+ \begin{cases}
+ 8/5,&1<q\le4/3,\\
+ 29/20,&4/3<q\le5/3,\\
+ x_+,&q>5/3 .
+ \end{cases}
+\]
+First take $0<t\le U_q$ and write $\ell=X(t)$. In particular $\ell\ge1$. We will prove the comparison
+\begin{equation}\label{maxrule}
+ G_{p,1}(t)\le\max\{B_1\ell,\ L(1+M_q t^q,1)\}
+\end{equation}
+when $\ell<2$, and the sole upper bound $B_1\ell$ when $\ell\ge2$. The reverse inequalities for these cases follow from the two constructions in the theorem, since $c(j_q)\ge t^q$ when $\ell<2$.
+
+In \eqref{scalarsup} take at most two lengths. If both are at most $\ell$, their weighted mean $K$ and the span are at most $\ell$. Otherwise write $x\le\ell<y$ for the two lengths. We may assume $x<\ell$ or $x=1=\ell$, since a smaller paid length exhausting the budget leaves no positive weight for $y$. With the larger weight taken as large as possible,
+\begin{equation}\label{twoK}
+ K=x+(y-x)\frac{t^q-c(x)}{c(y)-c(x)} .
+\end{equation}
+If $x\ge x_+$, Jensen gives $K\le t\le\ell$. We therefore consider $x<x_+$.
+
+\para{The span is at most half the smaller length.}
+This includes zero span. Since $t^q/c(y)\le(\ell/y)^q$ by \eqref{elasticity}, using $c(1+)$ if $\ell=1$, we have
+\[
+ K\le\ell+(y-\ell)(\ell/y)^q\le\ell(1+M^*),\qquad
+ M^*=\max_{z\ge1}(z-1)/z^q .
+\]
+For $q\ge11/10$ one has $M^*\le10/11^{11/10}<0.72$ and $L(1.72,1/2)<B_1$. This gives the bound $B_1\ell$.
+For $1<q<11/10$ use $x_+<1.07$. If $y<x_+$ then $K<1.07$. Otherwise $K\le1.07+t^q M^*$ by replacing $x$ by one if free, and using $y-x\le y-1$ if paid. Here $M^*-M_q<1/50$, by integrating the derivative of $(z-1)/z^q$ from its maximizer $z_*=q/(q-1)\ge11$ to its ceiling. The loss is at most $(q-1)/(2 z_*^{q+1})$. Also $M_qt^q\le t$ for $t\le1.6$ since $t<j$ for all eligible integers. Increasing the first argument of $L(1+M_qt^q,1)$ by $0.07+t^q/50$ can gain at most $B_0(0.07+1.6^{1.1}/50)<0.018$. Reducing the span to $0.55$ loses at least
+\[
+ L(2.6,1)-L(2.6,0.55)>0.039
+\]
+since $L_{d_0}(s,d_0)=\E(1/4-(s(Z^2-1)/(6d_0))^2)_+$ decreases with $s$. This disposes of every such span.
+
+\para{The smaller length is the span and is free.}
+All remaining lists have $d_0=x>0$ and $y=jx$ for an integer $j\ge2$. Suppose $x\le1$. Then $j>\ell$ and
+\[
+ K=\frac yj+\left(1-\frac1j\right)t^q\,\frac y{c(y)},
+ \qquad \ell\le y\le j .
+\]
+The right side is convex. In fact $y/c(y)$ is proportional on the mixed branch to $y^3\exp(-q\operatorname{arcosh} y)$. Its second derivative divided by its value and multiplied by $y^2$ equals $6-6w+w^2+w^3/q^2$ with $w=q/\sqrt{1-y^{-2}}\ge q+2$. This polynomial increases there and is positive at $q+2$. At $x_+$ it joins $y^{1-q}$ with matching derivative. Thus $L(K,y/j)$ is convex on the interval, taking the right limit at one if needed. At $y=\ell$ its value is at most $B_1\ell$, and at $y=j$ it is at most the grid value in \eqref{maxrule}. The case $\ell\ge2$ will be covered below by a supporting line applicable to all lists.
+
+\para{A secant bound for paid lengths.}
+It remains to consider $1<x<x_+$, $x<\ell<jx$ and $d_0=x$. If
+\begin{equation}\label{secant}
+ \frac{c(\ell)-c(x)}{\ell-x}\le(1-2^{-q})\frac{c(\ell)}{\ell-1},
+\end{equation}
+we get the desired comparison for $\ell<2$. Indeed $c(jx)\ge j^q c(x)$ and $c(jx)\ge x^q c(j)$. Inserting these in \eqref{twoK} gives
+\[
+ K\le x+\frac{\ell-x}{\ell-1}M_q t^q .
+\]
+The point on the right, with span $x$, lies on the segment from $(1+M_qt^q,1)$ to $(\ell,\ell)$. Convexity of $L$ proves \eqref{maxrule}.
+
+For $1<q\le3$ the cost $c$ is concave on the mixed branch. In the parameter $a$ of \eqref{cost1} the sign of its second derivative is the sign of
+\[
+ (p^2-9p+20)a^3+(p^2-3p-16)a^2+
+       (-p^2+5p+12)a-p^2-p .
+\]
+This polynomial is convex in $p$ for $a\ge1$. At $p=3,5$ and $b=a-1\in[0,3]$ it gives respectively $2b^3-10b^2-8b-8$ and $-6b^2-24$, both negative. If $\ell\le x_+$, the secant on the left of \eqref{secant} is bounded by the secant from $1+$ to $\ell$, and
+\[
+ b_q/c(\ell)\ge b_q/x_+^q=x_+^2/(q+1)^{q/2}\ge2^{-q}.
+\]
+If $\ell>x_+$ then $q\le5/3$. The left side of \eqref{secant} is at most the larger of $(c(\ell)-b_q)/(\ell-1)$ and $q\ell^{q-1}$. Indeed the corresponding line through $(\ell,c(\ell))$ lies below the convex final branch by tangency and below the concave middle branch by its endpoint values. Now $q(\ell-1)/\ell\le3q/8\le1-2^{-q}$ by concavity in $q$ and the two endpoint checks. Also $b_q\ge(U_q/2)^q$. Up to $4/3$ compare with $(4/5)^q$ at $q=1,4/3$ and use concavity of $\log b_q$, whose derivative is $\log((q+2)/(2(q+1)))$. Above $4/3$ use $b_q\ge b_{5/3}>0.67>(29/40)^{4/3}$. This proves \eqref{secant} throughout this range.
+
+\subsection{Large exponents and the switch}
+Take $q\ge3$, so $t\le x_+$ in the current comparison and $\ell\le x_+$. Write
+\[
+ D(x)=(x-1)c'(x)/c(x),\qquad \ell_0=1+0.95/q^2<x_+ .
+\]
+On the mixed branch $D(x)=q\sqrt{(x-1)/(x+1)}-2(x-1)/x$. This increases since $2\sqrt{x-1}(x+1)^{3/2}/x^2\le3\sqrt3/2<3$, by differentiation. On the final branch $D=q(1-1/x)$ is increasing as well. If $D(\ell)\ge1$ then $c$ admits a global supporting tangent at $\ell$. Indeed $c(x)/(x-1)$ decreases to the point $D=1$ and increases thereafter. Also $c'=D\,c/(x-1)$ is increasing from that point onward, and the tangent at the point itself passes through $(1,0)$. These facts give the supporting line even for $x\le1$. Thus every admissible list has $K\le\ell$. In particular this covers $\ell\ge2$. The grid with positive weights at $1,j_q$ has strictly smaller value when feasible since its span is strictly smaller than $\ell$.
+
+For $1<x<\ell\le\ell_0$ the secant estimate \eqref{secant} holds. Indeed $D(y)<0.7$ up to $\ell_0$ since $\sqrt{0.95/2}<0.7$. With $u=(x-1)/(\ell-1)$, integrating gives $c(x)/c(\ell)\ge u^{0.7}$. Also $b_q/c(\ell)\ge e^{-\sqrt{1.9}}>1/4$ since $\operatorname{arcosh} y\le\sqrt{2(y-1)}$. Thus
+\[
+ c(x)/c(\ell)\ge\max(1/4,u^{0.7})\ge1/8+7u/8
+ \ge 2^{-q}+(1-2^{-q})u.
+\]
+Use the constant up to $1/7$ and concavity thereafter, with $(1/7)^{0.7}>1/4$. This proves \eqref{secant}.
+
+When $\ell>\ell_0$ and $D(\ell)<1$, monotonicity of $c(y)/(y-1)$ gives the same secant estimate without $1-2^{-q}$. We claim
+\begin{equation}\label{largeq}
+ \frac{M_q c(\ell)}{(\ell-1)(1-2^{-q})}\le
+ \frac{4q^2 b_q}{0.95\,\ell_0^2(1-2^{-q})c(2)}<1.8 .
+\end{equation}
+Use $\ell_0$ in the ratio and $c(\ell_0)\le e^{\sqrt{1.9}}b_q/\ell_0^2$. For $3\le q\le8$ one has $c(2)=2^q$. The resulting upper bound is less than $1.7$ at three and decreasing. Its logarithmic derivative is at most $2/3+\log(5/8)+3.8/27-\log2<0$. For $q\ge8$ use $c(2)\ge2^q b_q$ and $4q^2/(0.95(2^q-1))<1.1$, decreasing. Inserting the weaker secant estimate in \eqref{twoK} now gives $K\le x+1.8(\ell-x)$. Hence
+\[
+ L(K,x)\le B_1 x+1.8 B_0(\ell-x)<B_1\ell
+\]
+since $B_0<0.162$ and $B_1>0.297$. The unit grid expression is also strictly below $B_1\ell$ by \eqref{largeq}. This completes the comparison \eqref{maxrule} and its $\ell\ge2$ counterpart.
+
+\para{The first crossing.}
+For $t^q\le b_q$ and $t>0$ the unit grid expression strictly exceeds $B_1 X(t)=B_1$. For larger $t$ with $1<\ell\le x_+$ write
+\[
+ F(u)=L(1+u,1)-B_1 .
+\]
+The derivative $F'$ is positive, increasing and concave. Indeed $L_{ss}(s,1)=2\E[w_0(Z)^2\ind_{|w_0(Z)|\le 1/(2s)}]$ is nonincreasing. Also $F'(0)>0.08$ and $F'\le B_0<0.162$. For the lower bound use $F'(0)=B_1-m/4+(m-10\phi(2))/18$ with $m=2\Phi(2)-1$. Concavity of $F'$ therefore gives
+\[
+ \frac{u F'(u)}{F(u)}\le \frac{2F'(u)}{F'(0)+F'(u)}<1.34,\qquad u>0 .
+\]
+For $1<q\le3$ the expression for $D$ on this branch is bounded above by its value at $q=3,x=5/4$, namely $0.6$. For $q\ge3$ up to $\ell_0$ we have $D<0.7$. Thus
+\[
+ \frac{F(M_q c(\ell))}{\ell-1}
+\]
+is strictly decreasing on each applicable interval, since its logarithmic derivative with respect to $\ell-1$ is at most $1.34\cdot0.7-1<0$. This ratio tends to infinity at the left endpoint. Its crossing of $B_1$ is exactly \eqref{Tq}. For $q\ge3$ it is already below $B_1$ at $\ell_0$ by \eqref{largeq}, which holds there also. The single-length winner then persists up to $x_+$ by \eqref{largeq} and the supporting-line argument.
+
+For $1<q\le3$ the value
+\[
+ L(1+M_q x_+^q,1)-B_1 x_+
+\]
+decreases strictly with $q$. Each term $(j-1)(x_+/j)^q$ has logarithmic derivative $\log(x_+/j)+q^2/(2(q+1)(q+2))\le\log(5/8)+9/40<0$. The supremum over $j\ge2$ is continuous for $q>1$ by local uniform decay as $j\to\infty$ and at $q=1$ by testing fixed large integers and using the upper bound $x_+$. At $q=1$ the difference is positive, and at $5/3$ it is negative. The unique zero gives $p_*$ and the stated numerical enclosure.
+
+If the grid is still ahead at $x_+$, consider $x_+\le t\le U_q$. The difference $L(1+M_qt^q,1)-B_1t$ is convex and negative at $U_q$. For $q\le4/3$ use $M_qU_q^q\le U_q$ and $L(13/5,1)<8B_1/5$. For $4/3<q\le5/3$ use that $(j-1)(U_q/j)^q$ decreases in $q$, and check $j=4$ at $4/3$ and $U_q=29/20$. Thus a positive initial difference crosses exactly once on this interval. If the grid has already lost by $x_+$, or once the crossing occurs above $x_+$, the value is $B_1t$ thereafter by monotonicity of $G_{p,1}(t)/t$ and feasibility of length $t$. This proves \eqref{curve}.
+
+Finally, for $0<t\le1$ a mixture on the unit grid with a small positive weight on a fixed integer exceeding $x_+$ gives strict improvement over $B_1$. For $1<t<x_+$ one has $c(t)<t^q$ by \eqref{elasticity}, hence some length strictly above $t$ is feasible. These observations and the first-crossing calculation prove Corollary~\ref{twolevel}.
+
+\para{Large $p$.}
+The first switch has a simple asymptotic. For $q$ large enough that $2<x_+$, write $\ell_s=X(t_s)$. The bound $\ell_s\le1+0.95/q^2$ gives $c(\ell_s)\le4 b_q$. Since $M_q b_q=4(2+\sqrt3)^{-q}$, \eqref{Tq} implies $\ell_s-1=O((2+\sqrt3)^{-q})$. In turn $q\operatorname{arcosh}\ell_s\to0$, so $c(\ell_s)/b_q\to1$. Taylor expansion in \eqref{Tq} gives
+\[
+ \ell_s-1\sim\frac{4 L_s(1,1)}{B_1}(2+\sqrt3)^{-q},\qquad
+ t_s(p)\to\tfrac12,\qquad t_c(p)\sim\sqrt p/2 .
+\]
+Thus the single mixed length is optimal on a growing range of ratios.
+
+\sect{Interval certificate for the scalar escape inequality}\label{certificate}
+We prove \eqref{escapeineq} on the whole half-strip. This section specifies the finite inequalities used by the companion scripts. The scripts use real ball arithmetic with outward rounding. Integer comparisons for the large grid use directed upper bounds from those balls.
+
+Write $D(x)=\phi(x)(x^2-1)/6$. Taylor's integral formula gives
+\begin{equation}\label{betamix}
+ \phi(x)w_b(x)=\int_0^1 3(1-u)^2 D(x-bu)\dd u .
+\end{equation}
+For $h=0$ the $L^1$ triangle inequality is strict at every $b>0$, since for a set of $x$ of positive measure the translates have both signs. For $h>0$ put
+\[
+ F_h(y)=\E|y+2hU|=|y|+(h-|y|)_+^2/(2h),\qquad
+ I(b,h)=\int F_h(w_b(x))\phi(x)\dd x .
+\]
+
+\para{Near zero.}
+Let $\mathrm{He}_j$ be the probabilists' Hermite polynomials. Set
+\[
+ w_b(x)=\sum_{m\ge0}\frac{\mathrm{He}_{m+2}(x)b^m}{(m+3)!},
+ \qquad
+ A_b(x)=\sum_{m\ge2}\frac{m(m-1)\mathrm{He}_{m+1}(x)b^{m-2}}{(m+3)!}.
+\]
+The first series follows from the Gaussian translation generating function. The second satisfies $-\partial_x(A_b\phi)=\phi\,\partial_b^2w_b$. For fixed $h>0$ differentiation and integration by parts give
+\begin{equation}\label{curvature}
+ h\,\partial_b^2 I(b,h)=
+ \int_{|w_b(x)|\le h}
+ \big((\partial_b w_b(x))^2+\partial_x w_b(x)\, A_b(x)\big)\phi(x)\dd x .
+\end{equation}
+Indeed $F_h'$ is Lipschitz with derivative $1/h$ on the interior strip and zero outside. The exceptional levels have zero Gaussian measure since $w_b$ is strictly convex in $x$ by its exponential integral representation. Derivatives for $b$ in a compact interval are dominated by a polynomial times an exponential in $|x|$ before Gaussian integration, by \eqref{betamix}. The integration by parts can also use the primitive in \eqref{betamix} obtained from the third derivative of the translated Gaussian. These bounds justify the calculation at zero as well.
+
+For $0\le b\le1/4$ the right hand side is negative for every $0<h\le1/2$. Here is the full subdivision used in \texttt{escape.py}.
+\begin{enumerate}
+\item Partition $[-3,3]$ and $[0,1/4]$ into closed intervals of length $1/100$ for $x,b$. Evaluate the four series for $w_b,\partial_x w_b,\partial_b w_b,A_b$ through index 24 by the recurrence $\mathrm{He}_{j+1}=x\mathrm{He}_j-j\mathrm{He}_{j-1}$ and Horner evaluation. Add radius $10^{-12}$ to each. In fact Cauchy's estimate on the circle of radius two gives $|\mathrm{He}_j(x)|/j!\le e^8/2^j$. The discarded tails are bounded by $2\cdot16\cdot3000\cdot25^2/8^{25}<10^{-12}$. The endpoint boxes have $w_b>1/2$, and the box at zero has $w_b<0$, so convexity excludes $|x|>3$.
+\item On every box meeting $|w_b|\le1/12$ the integrand in \eqref{curvature} is strictly negative. This proves the sign for $0<h\le1/12$, since the strip has positive length. For $1/12\le h\le1/2$ use intervals $[j/240,(j+1)/240]$. If $|w_b|$ is certainly above the upper endpoint, count zero. If it is certainly at most the lower endpoint, count the integrand upper bound. In all other cases count the positive part of that upper bound. Multiply by $1/100$ and sum over $x$. Every sum is negative, with upper bounds below $-0.00079$.
+\end{enumerate}
+Since $I$ is even in $b$, this proves the strict comparison up to $1/4$.
+
+\para{Moderate displacements.}
+We give uniform error estimates for the finite check on $1/4\le b\le12$, $0\le h\le1/2$.
+\begin{enumerate}
+\item At a node use the trapezoidal sum of mesh $1/K$, $K=200$, keeping all samples from $-10$ to $22$ inclusively. Its error is at most $0.4/K^2+10^{-18}$. To see this first fix $U$ and use the smooth function $f=\phi w_b+2hU\phi$. By \eqref{betamix}, $\|f''\|_1\le\sqrt{24}/6+\sqrt2/2$, using the Gaussian $L^2$ norms of the Hermite polynomials. The distributional second derivative of $|f|$ has total variation at most $2\|f''\|_1$. Its singular correction to $\operatorname{sgn}(f) f''$ is nonnegative, by convex smoothing of the absolute value, and the total signed mass is zero by decay. On each mesh interval the trapezoidal error kernel has magnitude at most $1/(8K^2)$ and vanishes at endpoints. Summing and averaging proves the first term. For omitted samples all translates in \eqref{betamix} are beyond distance ten, and each summand is bounded by the decreasing Gaussian tail envelope $(x^2/6+1/2)\phi(x)$ at the corresponding distance from $[0,12]$. The two tail integrals past ten sum to less than $10^{-18}$.
+\item The displacement nodes have spacing $1/20$ on $[1/4,1]$, $1/5$ on $[1,3]$ and $1/2$ on $[3,12]$. Between adjacent nodes $I(b,h)$ is bounded by the chord plus $(\Delta b)^2/96$. Indeed replace $\phi w_b$ by its linear interpolation. Its second derivative in $b$ has $L^1$ norm at most $\sqrt{24}/60<1/12$ by \eqref{betamix}. The interpolation error is at most one eighth of this bound times the squared interval length. Convexity of the absolute value proves the claim.
+\item Use $h$ nodes $j/500$ for $0\le j\le250$. The function $I(b,h)$ is convex in $h$. For $I(0,h)$ the chord excess is at most $(\Delta h)^2$ since
+\[
+ \partial_h^2 I(0,h)=h^{-3}\E w_0(Z)^2\ind_{|w_0(Z)|\le h}\le8 .
+\]
+For $h\ge1/8$ use $1/h$. On $[-1/8,1/8]$ the density of $w_0(Z)$ is $6\phi(\sqrt{1+6x})/\sqrt{1+6x}\le5$, giving the other case. This also extends the chord estimate to the interval touching zero.
+\end{enumerate}
+For reproducibility, at each spatial node the code bounds $|\phi w_b|$ and $\phi$ above by $y/S$ and $g/S$, respectively, using integer ceilings with $S=10^{28}$. The homogeneous expression $\phi F_h(w_b)$ is increasing in these two nonnegative inputs. After multiplication by $S$, use $y$ when $hg\le y$ and $(hg+\lceil y^2/g\rceil/h)/2$ otherwise. Sorting the change points permits evaluation of every $h$ in one sweep. At all $11\,044$ grid pairs the lower bound on $I(0,h)$ exceeds the upper sum and all three error allowances by more than $0.00005$. This proves the comparison throughout the rectangle.
+
+\para{Large displacements.}
+The original expression for $w_b$ gives
+\[
+ \int|\phi w_b|\le 2/b^2+\phi(0)/b
+\]
+using $\int|\Phi(x)-\Phi(x-b)|\dd x=b$. For $b\ge12$ this is less than $B_1-1/4$. Since $I(0,h)-h/2$ decreases to $B_1-1/4$ for $h\le1/2$, the triangle inequality gives the desired strict inequality.
+
+\para{Values at zero displacement.}
+The evaluations in this section and Section \ref{oned} use the formula below. For $s,d_0>0$ put $a=\sqrt{(1-3d_0/s)_+}$, $b=\sqrt{1+3d_0/s}$, $m=2(\Phi(b)-\Phi(a))$ and $P(x)=(x^3+x)\phi(x)$. Integrating the two pieces of the uniform average gives
+\[
+ L(s,d_0)=\left(\frac{d_0}4+\frac{s^2}{18d_0}\right)m
+ +\frac{s^2}{18d_0}\big(P(a)-P(b)\big)
+ +\frac s3\big(b\phi(b)+a\phi(a)\big).
+\]
+In particular $I(0,h)=L(1,2h)$. The script \texttt{threshold.py} uses this identity, \eqref{integer} and the endpoint tests in the proof. At both intervals in Corollary \ref{twolevel} the tested differences have opposite signs at the two rational endpoints. The script also checks the rounded values of the switches by bracketing the single-length solution in its length variable.
+
+\sect{Scope}
+The main theorem optimizes over laws and graphs with fixed dimension in each row limit. The high-dimensional formulas concern the resulting coefficients. The fourth-moment transition is in the input moment exponent throughout a distance of order one. No joint growth rate for the dimension and the row size is implied. The upper bound and the constructions for Theorem \ref{main} are analytic. The scalar exclusion of a finite escaping displacement uses the stated interval certificate. This research draft was developed with OpenAI assistance and has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{scalar} R. Gounder and S. Schmidt.
+\emph{Sharp Gaussian approximation with growing fractional chromatic number}.
+\href{https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.3.0}{Version 3}, 2026. In particular the profile representation, block construction and threshold bounds.
+\bibitem{graph} \emph{Sharp Euclidean transport on fractionally colored graphs}. Companion research manuscript, 2026. The vector cell comparison and the limit for moment orders strictly between two and three.
+\bibitem{liu} T. Liu and M. Austern.
+\emph{Wasserstein-$p$ bounds in the central limit theorem under local dependence}.
+\href{https://arxiv.org/abs/2307.04188}{arXiv:2307.04188}.
+\end{thebibliography}
+\end{document}

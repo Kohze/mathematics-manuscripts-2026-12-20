@@ -1,0 +1,34 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+StripeGap.lean SHA256 F58D4B09835BDBE3FFA3D74891C0027CFCD5519BE3E2C07EB1D3A5C94460E88C
+From the pinned Mathlib checkout run lake env lean <path-to-StripeGap.lean>
+Exit status 0
+
+'Stripe.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stripe.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdLaw.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdLaw.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdLaw.noH2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdLaw.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planes.localRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planes.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planes.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.actualTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.h2fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.actualCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.torusTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.connected' depends on axioms: [propext, Quot.sound]
+'Periodic.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.torusCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Periodic.excited' depends on axioms: [propext, Classical.choice, Quot.sound]

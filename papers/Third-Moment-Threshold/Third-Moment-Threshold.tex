@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaussian approximation at the third-moment threshold},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Markov sums \enspace / \enspace Third moments}\fancyhead[R]{\small Research draft \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\distc}{d_{\rm cvx}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\sg}{\Sigma_n}
+\newcommand{\err}{e_n}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tI}{\mathrm{i}}
+\newcommand{\ball}{\mathcal B}
+\title{\vspace{-22pt}Gaussian approximation at the third-moment threshold\\[2pt]for time-varying Markov sums}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{20 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give a proof of an $O(n^{-1/2})$ normal approximation in fixed dimension for time-dependent additive functionals of a geometrically ergodic Markov chain under a $V$-dominated third moment. This is the endpoint asked about after Theorem 3 of Zhang and Xie. Our argument treats Wasserstein distance of order one and convex-set distance together. It permits changing transition kernels under a weighted mixing assumption and needs nondegeneracy only at the terminal time. For a dominated moment of order $2<p\le3$ the bound becomes $O(n^{1-p/2})$. The proof uses normalized products of Fourier operators on two weighted spaces. Truncation permits complex perturbations on a tube of fixed width in normalized frequency.
+\end{abstract}
+\noindent\textbf{Keywords.} Normal approximation, Markov chains, Wasserstein distance, Berry--Esseen bound, weighted ergodicity.
+
+\section{The third-moment question}
+How much integrability is needed to approximate the law of a sum when the observable changes at every step? Zhang and Xie~\cite[Theorem 3, pp.~20--21]{ZX} state an optimal $W_1$ bound for geometrically ergodic chains with $\|h_j\|^{2+\delta}\le V$, $\delta>1$. They ask whether $\delta=1$ suffices. We obtain the following answer by a separate argument.
+
+\begin{theorem}\label{main}
+On a countably generated measurable space let $P$ be a $\psi$-irreducible aperiodic transition kernel with a petite set $C$ and a measurable finite $V\ge1$ satisfying
+\[
+ PV\le\lambda V+B\ind_C,\qquad 0\le\lambda<1,\quad B<\infty .
+\]
+Let $(X_j)_{j\ge0}$ be the Markov chain with kernel $P$ and initial law $\mu$ with $\mu V<\infty$, and let $\pi$ be the invariant probability. For measurable $h_j$ with values in $\R^d$, assume $\pi h_j=0$ and $|h_j(x)|^3\le V(x)$. Write
+\[
+ S_n=\sum_{j=0}^{n-1}h_j(X_j),\qquad \sg=n^{-1}\Cov_\mu(S_n),\qquad Z_n\sim N(0,\sg).
+\]
+If $\sg\succeq c I_d$ for some fixed $c>0$, then
+\[
+ W_1(\LL(S_n/\sqrt n),\LL(Z_n))+
+ \distc(\LL(S_n/\sqrt n),\LL(Z_n))\le C_* n^{-1/2}.
+\]
+The bound is uniform over the indicated observables and lengths. The constant may depend on the chain, $V,\mu V,d,c$.
+\end{theorem}
+
+Here $|\cdot|$ is Euclidean length, $W_1$ is the infimum of expected Euclidean distance over couplings, and $\distc$ is the supremum of absolute probability differences over convex Borel sets. The covariance is computed under the actual starting law.
+\newpage
+\section{Arrays with moving weights}
+For a row of length $n$ let $X_j$ have law $\nu_j$, $0\le j\le n$. The row is Markov. For each measurable $E$ we require $\Prb(X_{j+1}\in E\mid X_0,\ldots,X_j)=P_j(X_j,E)$ almost surely. Write $P_{j:k}=P_j\cdots P_{k-1}$. Thus $\nu_jP_{j:k}=\nu_k$. The final transition can be the identity if the last observation is at $n-1$. The spaces may depend on time. For a signed measure $\xi$ put $\|\xi\|_V=\int V\,\dd|\xi|$.
+
+\begin{theorem}\label{array}
+Suppose finite weights $V_j\ge1$ satisfy, with row-independent $A<\infty$ and $0<\rho<1$,
+\begin{equation}\label{mix}
+ \nu_j V_j\le A,\qquad
+ \|P_{j:k}(x,\cdot)-\nu_k\|_{V_k}\le A\rho^{k-j} V_j(x),\qquad j<k .
+\end{equation}
+For $2<p\le3$ suppose $\nu_j h_j=0$ and $|h_j|^p\le A V_j$. Define $S_n,\sg,Z_n$ as before using the row law. If $\sg\succeq cI_d$, then
+\begin{equation}\label{result}
+ W_1(\LL(S_n/\sqrt n),\LL(Z_n))+
+ \distc(\LL(S_n/\sqrt n),\LL(Z_n))\le C\err,\qquad
+ \err=n^{1-p/2}.
+\end{equation}
+Here $C$ depends only on $A,\rho,p,d,c$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+The $V$-uniform ergodic theorem~\cite[Chapter 16]{MT} gives $\pi V<\infty$ and
+$\|P^m(x,\cdot)-\pi\|_V\le Lr^m V(x)$ for some $r<1$. If a bounded-$V$ petite set is needed, increase $B$ to be positive, intersect $C$ with $\{V\le2B/(1-\lambda)\}$ and use drift coefficient $(1+\lambda)/2$. The new set is petite and cannot be empty since $V\ge1$.
+For $\nu_j=\mu P^j$ we have $\sup_j\nu_j V<\infty$ by iteration of the drift inequality. Comparing both $P^{k-j}(x,\cdot)$ and $\nu_k$ to $\pi$ gives \eqref{mix}. Moreover $|\nu_jh_j|\le L' r^j\mu V$ since $\pi h_j=0$. Replacing $h_j$ by $h_j-\nu_j h_j$ preserves covariance and the cubic bound up to a constant. Restoring the deterministic shift costs $O(n^{-1/2})$ in $W_1$. For convex sets the same estimate follows by shifting the test set and using the Gaussian translation bound
+$\|N(b,\sg)-N(0,\sg)\|_1\le C_c |b|$, obtained by integrating the directional derivative of the density.
+\end{proof}
+
+\paragraph{Related results.}
+Hervé and Pène~\cite[Corollary 10.2]{HP} obtain the scalar Berry--Esseen estimate for a fixed observable under cubic domination and a multivariate Prokhorov estimate with a stronger moment condition. Hafouta and Williams~\cite[Theorem 2.3]{HW} treat bounded scalar observations under exponential $\phi$-mixing and give Wasserstein bounds of all finite orders. Here we permit unbounded, changing vectors. We use a product of different Fourier kernels and compare to the exact covariance. The proof does not invoke the conditional transport bound in~\cite[Proposition 1]{ZX}.
+\newpage
+\paragraph{State spaces.}
+The countability convention enters through the drift theorem. For a general measurable space with given invariant probability $\pi$, a countable reduction suffices. If uniformity failed for a fixed chain, choose a sequence of violating rows with unbounded ratios to the claimed rate. Start with a countable algebra generating $V,C$ and all observable coordinates in these rows. At each step enlarge the algebra by adjoining the rational level sets of $P(\cdot,E)$ for its members $E$. The field generated by the union, closed under countable operations, is countably generated and stable under $P$ by the monotone class theorem. Restrict the kernel and measures to it, first replacing the irreducibility measure by an equivalent finite one. Irreducibility and the petite minorization persist. A positive-$\pi$ cyclic decomposition there would give one on the original space, so aperiodicity persists as well. The restricted chain has the same sum laws throughout the sequence. A single application of Theorem~\ref{main} on this space contradicts the choice of rows.
+
+\section{Truncation and the two weighted spaces}
+Throughout the proof of Theorem~\ref{array}, constants are uniform in the row, the starting index and the observables. Write $a=1/p$ and $b=1-a$. For a complex function at time $j$ let
+\[
+ \|g\|_{j,\gamma}=\sup_x |g(x)|/V_j(x)^\gamma,\qquad 0<\gamma\le1 .
+\]
+Write $\Pi_j g=\nu_j g$ for the constant projection, and suppress the time index on norms when the domain is unambiguous. By Hölder applied to the variation measure in \eqref{mix}, of total mass at most two,
+\begin{equation}\label{inter}
+ \|P_{j:k}g-\nu_k g\|_{j,\gamma}
+ \le C_\gamma \rho^{\gamma(k-j)}\|g\|_{k,\gamma}.
+\end{equation}
+This holds also for $j=k$ after increasing the constant. In particular all these transition products are bounded on matching weighted spaces. Products of functions with weights of exponents summing to at most one are integrable uniformly for bounded norms.
+
+\paragraph{Removing large observations.}
+Set $H_j=h_j\ind_{\{|h_j|\le\sqrt n\}}-\nu_j(h_j\ind_{\{|h_j|\le\sqrt n\}})$ and $T_j=h_j-H_j$. The following estimates hold uniformly:
+\begin{align}
+ &|H_j|\le 2\sqrt n,\qquad \|H_j\|_{j,a}+\|h_j\|_{j,a}\le C,\nonumber\\
+ &\|T_j\|_{j,b}\le C\err,\qquad
+ \nu_j|T_j|\le C n^{-(p-1)/2}.\label{clip}
+\end{align}
+Indeed for $|h|>\sqrt n$ we have $|h|\le n^{-(p-2)/2}|h|^{p-1}$, and $(p-1)/p=b$. The last bound follows by using the full $p$th power.
+
+Let $Y=n^{-1/2}\sum_{j<n}H_j(X_j)$ and $\widetilde\Sigma=\Cov Y$. Then
+\begin{equation}\label{cov}
+ \|\widetilde\Sigma-\sg\|\le C\err,\qquad
+ \|\widetilde\Sigma\|+\|\sg\|\le C .
+\end{equation}
+To see this entrywise, for $j\le k$ subtract the two products in the covariance expansion. This leaves terms of the form
+$\nu_j[T_j P_{j:k}h_k]$ and $\nu_j[H_j P_{j:k}T_k]$, with the appropriate coordinates. Each is bounded by $C\err\rho^{a(k-j)}$ by centering, \eqref{inter}, \eqref{clip} and $a+b=1$. Sum the two triangles and divide by $n$. The same computation without a difference uses $2a\le1$.
+
+We have $\E|S_n/\sqrt n-Y|\le C\err$. For convex sets, the probability of any truncation is at most $Cn^{1-p/2}$ by a union bound. Off this event the two sums differ by a deterministic vector of length at most $C\err$. As in the preceding proof, Gaussian translation therefore suffices to restore the original sum. It remains to compare $Y$ with $Z_n$.
+
+\newpage
+\section{Normalization on a complex tube}
+For complex $z\in\mathbb C^d$ put $\theta=z/\sqrt n$, $s=|\theta|$, and assume
+\begin{equation}\label{tube}
+ s\le\delta,\qquad |\operatorname{Im} z|\le\delta .
+\end{equation}
+All complex dot products appearing in exponents or quadratic forms are bilinear. Define $l_j=\theta\cdot H_j$, $D_j=\exp(\tI l_j)$, and
+$Q_j g=D_j P_jg$. Write $Q_{j:k}=Q_j\cdots Q_{k-1}$. The cutoff in \eqref{clip} gives
+\[
+ |D_j|\le e^{2\delta},\qquad |D_j-1|\le C\min(1,s V_j^a).
+\]
+In particular a fixed number of twisted steps acts boundedly on every weighted space used below. The next step is a contraction on centered inputs. The output need not be centered.
+
+\begin{lemma}\label{block}
+Given $\eta>0$, there exist an integer $L\ge1$ and $\delta>0$ such that whenever \eqref{tube} holds and $j+L\le n$,
+\[
+ \nu_{j+L}g=0\quad\Longrightarrow\quad
+ \|Q_{j:j+L}g\|_{j,a}\le\eta\|g\|_{j+L,a}.
+\]
+For $0\le m\le L$ with $j+m\le n$ we also have
+$\|Q_{j:j+m}\ind-\ind\|_{j,a}\le C_Ls$.
+\end{lemma}
+\begin{proof}
+Normalize $\|g\|_{j+L,a}\le1$. For $V_j(x)>R$, bound the modulus of the twisted product by $e^{2\delta L}P_{j:j+L} V_{j+L}^a(x)$. By \eqref{inter}, division by $V_j(x)^a$ gives at most
+\[
+ e^{2\delta L}\big(A^a R^{-a}+C_a\rho^{aL}\big).
+\]
+For the remaining points, use the telescoping identity, with $k=j+L$,
+\[
+ Q_{j:k}-P_{j:k}=\sum_{r=j}^{k-1}Q_{j:r}(D_r-1)P_{r:k}.
+\]
+Multiplication by $D_r-1$ takes weight $a$ into weight $2a$ with norm $O(s)$. Consequently the difference maps weight $a$ to $2a$ with norm at most $C_Ls$ for $\delta\le1$. On $V_j\le R$ the resulting bound in weight $a$ is $C_Ls R^a$. The untwisted term costs $C_a\rho^{aL}$ by centering. Choose $L$ large, then $R$ large, and finally $\delta$ small, with $e^{2\delta L}\le2$. The assertion for $\ind$ follows from the same telescope using $P_{r:k}\ind=\ind$.
+\end{proof}
+
+Using the extra weight in the telescope is important. Uniform smallness of the multiplier perturbation on the original weighted space would require control of large states that a third moment does not supply.
+\newpage
+\section{Expansion of the characteristic function}
+We claim that the normalized future products
+\[
+ F_j=\frac{Q_{j:n}\ind}{\nu_j Q_{j:n}\ind}=\ind+g_j,\qquad F_n=\ind ,
+\]
+are defined on \eqref{tube} for a sufficiently small fixed $\delta$, with $\nu_j g_j=0$ and $\|g_j\|_{j,a}\le Cs$. Here and below a reduction of $\delta$ is uniform over all horizons.
+
+To prove this claim set $k=j+L$ and $U=Q_{j:k}$. If $F_k$ exists then the next denominator to consider is $\nu_j U(\ind+g_k)$. For $\|g_k\|_{k,a}\le1$, Lemma~\ref{block} and its perturbation estimate give
+\[
+ |\nu_j U(\ind+g_k)-1|\le C_Ls .
+\]
+Indeed $\nu_jP_{j:k}g_k=0$ and $\nu_j V_j^{2a}\le A$. The normalized deviation is
+\[
+ g_j=\frac{(\Id-\Pi_j)U(\ind+g_k)}{\nu_j U(\ind+g_k)}.
+\]
+Choose $\eta$ with $2(1+A^a)\eta\le1/2$. For sufficiently small $\delta$ the denominator has modulus at least $1/2$, and the norm of the last display is at most $C_L's+\|g_k\|_{k,a}/2$. For the last fewer than $L$ steps use the estimate on $Q_{j:n}\ind$ directly. Backward induction gives the claim, decreasing $\delta$ so that the resulting bound never exceeds one.
+
+\paragraph{The linear term.}
+Define $\alpha_j=\nu_j Q_j F_{j+1}$. Telescoping the nonzero denominators gives
+\[
+ F_j=\alpha_j^{-1}D_j(\ind+P_jg_{j+1}),\qquad
+ \E e^{\tI z\cdot Y}=\nu_0 Q_{0:n}\ind=\prod_{j<n}\alpha_j.
+\]
+Since $\nu_j l_j=\nu_jP_jg_{j+1}=0$, the preceding bound, $2a\le1$ and the quadratic remainder of the exponential show $\alpha_j=1+O(s^2)$. Exactly,
+\[
+ g_j=P_jg_{j+1}+\tI l_j+R_j,\qquad
+ R_j=D_j-1-\tI l_j+(D_j-1)P_jg_{j+1}-(\alpha_j-1)F_j .
+\]
+In particular $\nu_jR_j=0$. Taylor bounds give $|D_j-1-\tI l_j|\le C|l_j|^{p-1}$ and $|D_j-1|\le C|l_j|^{p-2}$. These follow separately for $|l_j|\le1$ and $|l_j|>1$, using the bound on the imaginary part. Since $(p-1)a=b$, we get $\|R_j\|_{j,b}\le Cs^{p-1}$. Iterating with \eqref{inter} and summing a geometric series yields
+\begin{equation}\label{linear}
+ g_j=\tI\sum_{k=j}^{n-1}P_{j:k}l_k+E_j,\qquad
+ \|E_j\|_{j,b}\le Cs^{p-1}.
+\end{equation}
+\newpage
+\paragraph{The quadratic term.}
+The scalar normalization has one more order of accuracy. Expanding it and using \eqref{linear} gives
+\begin{align}
+ \alpha_j
+ &=1-\tfrac12\nu_j(l_j^2)+\tI\nu_j(l_jP_j g_{j+1})+O(s^p)\nonumber\\
+ &=1-\tfrac12\nu_j(l_j^2)
+      -\sum_{k=j+1}^{n-1}\nu_j(l_j P_{j:k}l_k)+O(s^p).\label{alpha}
+\end{align}
+Indeed the scalar Taylor remainder after degree two is bounded by $C|l_j|^p$. In the product with $P_jg_{j+1}$ the remainder after degree one is bounded by $C|l_j|^{p-1}|P_jg_{j+1}|$. Finally, the error from \eqref{linear} is bounded in mean by $\nu_j(|l_j||P_jE_{j+1}|)$. All three bounds integrate to $O(s^p)$, using exactly $a+b=1$ in the last two.
+
+Use the branch of $\log\alpha_j$ near one. The error in replacing it by $\alpha_j-1$ is $O(s^4)$. Each pair in \eqref{alpha} gives the corresponding expectation by the Markov property. Summation gives
+\begin{equation}\label{log}
+ \sum_{j<n}\log\alpha_j=-\tfrac12 z^\top\widetilde\Sigma z+O(\err |z|^p).
+\end{equation}
+We used only the terminal covariance. No estimate from below on shorter intervals entered the normalization.
+
+\section{From complex estimates to a real density bound}
+Write $\Delta(z)=\E e^{\tI z\cdot Y}-e^{-z^\top\sg z/2}$. It is entire by truncation. For $z=u+\tI v$ in the tube there are constants $c_1,C>0$ such that
+\begin{equation}\label{fourier}
+ |\Delta(z)|\le C\err (1+|u|^3)e^{-c_1|u|^2}.
+\end{equation}
+For sufficiently large $n$, \eqref{cov} gives $\widetilde\Sigma\succeq(c/2)I_d$. Both quadratic exponents have real part bounded above by $-c|u|^2/4+C|v|^2$. The remainder in \eqref{log} is at most $C\delta^{p-2}|z|^2$. Shrink $\delta$ so that this costs at most $c|z|^2/8$. The two exponents differ by at most $C\err(|z|^2+|z|^p)$ by \eqref{cov}. Integrate the derivative of the exponential along the line segment between them. This proves \eqref{fourier}. Boundedly many small $n$ can be handled directly in the final probability bounds by \eqref{cov}.
+
+For real $|u|\le\delta\sqrt n/2$, the complex polydisc of coordinate radii $\delta/(4\sqrt d)$ about $u$ lies in the tube. Cauchy's estimates, absorbing the polynomial into the Gaussian and decreasing the decay constant, give for every fixed multi-index $\beta$
+\begin{equation}\label{der}
+ |\partial^\beta\Delta(u)|\le C_\beta\err\,e^{-c_2|u|^2}.
+\end{equation}
+Thus the moment requirement is independent of the number of derivatives. The constants may depend on the dimension.
+\newpage
+\paragraph{A common smoothing for the two metrics.}
+Choose a nonzero smooth function supported on the frequency ball of radius $\delta/8$. Normalize the squared modulus of its inverse Fourier transform to a probability density $K$. This is a Schwartz function and its characteristic function is smooth and supported on the ball of radius $\delta/4$. Let $U$ have density $K$ independently of the sums and normals. Put $D_n$ equal to the difference between the densities of $Y+U/\sqrt n$ and $Z_n+U/\sqrt n$.
+
+The Fourier transform of $D_n$ is $\Delta(u)\widehat K(u/\sqrt n)$ with the characteristic-function convention. By \eqref{der}, the $L^2$ norm of each fixed derivative is $O(\err)$. Plancherel, with any fixed integer $m>d/2+1$, yields
+\[
+ \int_{\R^d}(1+|x|^{2m})|D_n(x)|^2\,\dd x\le C_m\err^2,\qquad
+ \int_{\R^d}(1+|x|)|D_n(x)|\,\dd x\le C_m'\err .
+\]
+The second inequality follows by Cauchy--Schwarz. This directly controls total variation after smoothing. It also bounds $W_1$ after smoothing by coupling common mass identically and transporting the remainder via the origin. Removing both noises costs at most $2\E|U|/\sqrt n$ in $W_1$.
+
+\paragraph{Removing smoothing for convex sets.}
+Let $\Delta_c=\distc(\LL(Y),\LL(Z_n))$. It suffices to take the supremum over closed convex sets by inner regularity and compact convex hulls. Fix $R$ with $\eta=\Prb(|U|_\infty>R)<1/4$. Put $r=R/\sqrt n$ and $B_r=[-r,r]^d$. For closed convex $A$, let $A^+=A+B_r$ and $A^-=\bigcap_{v\in B_r}(A-v)$. For $v\in B_r$,
+\[
+ A\subset A^+-v\subset A+B_{2r},\qquad
+ A\ominus B_{2r}\subset A^--v\subset A ,
+\]
+where $\ominus$ denotes erosion. The Gaussian mass gained or lost in these inclusions is at most $C_{d,c}r$. Indeed, expand or erode one coordinate segment at a time. Each fiber is an interval, the change in length is at most $4r$, and the Gaussian conditional density in that coordinate is bounded by $(2\pi c)^{-1/2}$ since $\sg^{-1}\preceq c^{-1} I_d$.
+
+Write $\sigma=\LL(Y)-\LL(Z_n)$. On good shifts $v=U/\sqrt n$, $\sigma(A^+-v)\ge\sigma(A)-Cr$ and $\sigma(A^--v)\le\sigma(A)+Cr$. On bad shifts both signed masses are bounded in modulus by $\Delta_c$. Integrate and use the smoothed total variation estimate to get
+\[
+ (1-\eta)|\sigma(A)|\le C\err+Cr+\eta\Delta_c.
+\]
+Taking the supremum proves $\Delta_c=O(\err)$. The truncation and translation estimates following \eqref{cov} finish the proof of Theorem~\ref{array}.\hfill$\square$
+\newpage
+\section{Checks on the hypotheses}
+\paragraph{Sharpness over arrays.}
+Even independent rows attain order $\err$ in both metrics. In dimension one take independent $G_j\sim N(0,1)$ and $B_j\sim{\rm Bernoulli}(n^{-p/2})$, all independent, with
+\[
+ h_j=G_j+\sqrt n(B_j-n^{-p/2}).
+\]
+Use independent transitions on the pairs with $V_j=1+|h_j|^p$. Their means $\nu_j V_j$ stay bounded. The normalized sum has law $G+J-\err$, where $G$ is standard normal and $J$ is independent binomial of mean $\err$. The target variance is $1+\err(1-n^{-p/2})$. Since $\Prb(J\ge2)=O(\err^2)$, writing $\Phi$ for the standard normal distribution function gives
+\[
+ \Prb(G+J-\err\le0)-\tfrac12
+ =\err\{\phi(0)+\Phi(-1)-\tfrac12\}+O(\err^2).
+\]
+The coefficient is positive because $\int_0^1\phi(x)\,\dd x<\phi(0)$. For $W_1$ the one-Lipschitz test $\sin x$ gives expectation $e^{-1/2}\err(\sin 1-1)+O(\err^2)$ against zero. This demonstrates sharpness uniformly over the class of rows.
+
+\paragraph{A starting law with infinite weight.}
+Consider an iid recurrent class of fair signs, and transient paths $(k,t,\epsilon)$ with $k\ge1$, $0\le t\le k$ and sign $\epsilon$. Advance deterministically until $t=k$, then enter the recurrent class with a fair sign. The reward is the state sign on the recurrent class, zero before the last transient state and $\epsilon 2^{k/2}$ there. Use weight one on the recurrent class and $2^{k-t}2^{3k/2}$ on the paths. The drift holds with $\lambda=1/2$ and the recurrent class as a small set. The invariant reward mean vanishes.
+
+Start half the time in the invariant class and otherwise at $(k,0,\epsilon)$ with probabilities $2^{-k}$ for $k$ and an independent fair sign. The initial weight has infinite mean. The normalized sum converges weakly to a standard normal by conditioning on the finite starting path. Yet the expected number of recurrent rewards is $n-O(1)$ and the transient contribution to variance is $\tfrac12\sum_{k=1}^{n-1}2^{-k}2^k=(n-1)/2$. The two contributions are uncorrelated. The normalized variance tends to $3/2$, so approximation by the Gaussian of the actual variance fails. This shows why controlling the initial law matters even when the drift and moment domination hold pointwise.
+
+\paragraph{Scope.}
+The proof is for fixed dimension. It yields no high-dimensional constant, higher-order Wasserstein bound or simultaneous coupling of all partial sums. The two examples address different quantifiers. In the first the row changes with $n$. In the second one fixed chain and initial law suffice.
+\newpage
+\section{Connection with hidden Markov observations}
+Consider a finite chain $T_j$ with every transition probability at least $\delta_0>0$. Given its path, draw independent emissions $A_j$ with a law depending only on $T_j$. For the log-multiplier model of~\cite{GS} the emission supports lie in a compact subinterval of $(0,\infty)$. The joint chain $(T_j,A_j)$ is Markov. Its next-step rows share a fixed component of positive mass, so they contract total variation geometrically. The same holds for any deterministic subsequence of observation dates, since every positive power of the state matrix has entries at least $\delta_0$.
+
+For example, consider the centered vectors formed by selecting bounded observations $h_j(T_j,A_j)$ at successive retained dates. Then \eqref{mix} holds with unit weights. Whenever the covariance matrix divided by the number of retained dates has its smallest eigenvalue bounded below, Theorem~\ref{array} gives a bounded $W_1$ error on the original scale, with no restriction on the spacing. The appropriate covariance is that of the selected sum. More generally the same argument applies before thinning with vector coefficients that vanish on some dates, provided the resulting covariance grows linearly in the full horizon. This is a terminal estimate, conditional only on the chosen starting law.
+
+\paragraph{What has been checked.}
+A separate Lean proof accompanying~\cite{TP} gives a scalar bounded-error estimate for the positive finite-state log-multiplier model, using a two-point correction. It proves neither Theorem~\ref{main} nor Theorem~\ref{array} in this paper. The present Fourier argument is an analytic research draft for independent review. The main points to check are the uniform block contraction, centering of the remainder in \eqref{linear}, and the fixed complex radius used in \eqref{der}. No priority claim is made.
+
+\paragraph{AI assistance.}
+OpenAI tools assisted with proof development, literature searches, review and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{GS} R.~Gounder and S.~Schmidt. \emph{Information recovery with irregular precision in random lacunary codings}. \href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.2.0}{Research draft, version 1.2.0}, 2026.
+\bibitem{TP} R.~Gounder and S.~Schmidt. \emph{A two-point correction for Gaussian approximation of hidden Markov sums}. Companion research draft and Lean supplement, 20 December 2026.
+\bibitem{HW} Y.~Hafouta and B.~Williams. \emph{Limit theorems for inhomogeneous $\phi$-mixing Markov chains}. \href{https://arxiv.org/abs/2510.15323v2}{arXiv:2510.15323v2}.
+\bibitem{HP} L.~Hervé and F.~Pène. \emph{The Nagaev--Guivarc'h method via the Keller--Liverani theorem}. \href{https://arxiv.org/abs/0901.4617}{arXiv:0901.4617}.
+\bibitem{MT} S.~P.~Meyn and R.~L.~Tweedie. \emph{Markov Chains and Stochastic Stability}. Second edition, Cambridge University Press, 2009. \href{https://www.cambridge.org/core/books/abs/markov-chains-and-stochastic-stability/vuniform-ergodicity/3F08C38EE686CC44349D400E70C7286E}{Chapter 16}.
+\bibitem{ZX} Y.~Zhang and Q.~Xie. \emph{Wasserstein-$p$ Central Limit Theorem Rates: From Local Dependence to Markov Chains}. \href{https://arxiv.org/abs/2601.08184v3}{arXiv:2601.08184v3}, 2026.
+\end{thebibliography}
+\end{document}

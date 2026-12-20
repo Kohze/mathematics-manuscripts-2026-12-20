@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A two-point correction for Gaussian approximation},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Irregular precision \enspace / \enspace Hidden Markov emissions}\fancyhead[R]{\small Research draft \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\title{\vspace{-22pt}A two-point correction for Gaussian approximation\\[2pt]of hidden Markov sums}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{20 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We compare a sum of Markov emissions with a Gaussian by adding a bounded random shift at one endpoint. Two backward equations make each replacement exact through degree two. A recursion for the remaining error yields a bounded unscaled Wasserstein distance under a third moment bound and linear variance growth on intervals. We allow changing transition matrices, random rewards on edges and periodic chains. The argument uses no density assumption. In the positive-transition coding model, the bounded error estimate has a Lean proof.
+\end{abstract}
+\noindent\textbf{Keywords.} Gaussian approximation, Markov additive process, Poisson equation, Wasserstein distance, irregular observation.
+
+\section{A comparison uniform over starting states}
+Let $T_0,T_1,\ldots$ be an irreducible Markov chain on a finite set with transition matrix $P$ and invariant probability $\pi$. Conditional on the chain, the $X_t$, $t\ge1$, are independent, with law $\mu_{T_t}$ on entering state $T_t$. Assume finite third absolute moments. Set
+\[
+ S_n=\sum_{t=1}^n X_t,\qquad
+ f_i=\int x\,\dd\mu_i,\qquad g_i=\int x^2\,\dd\mu_i,\qquad \pi f=0.
+\]
+Write $\LL_i$ for the law starting from $T_0=i$. On the line $W_1$ is the minimum expected absolute difference over couplings, equivalently the supremum of expectation differences over one-Lipschitz tests.
+
+\begin{theorem}\label{main}
+Let $\tau^2=\lim_{n\to\infty} n^{-1}\Var_\pi S_n>0$. There is a constant $C$ depending only on the chain and the emission laws such that
+\[
+ \sup_{n\ge1}\max_i W_1\big(\LL_i(S_n),N(0,n\tau^2)\big)\le C .
+\]
+This holds for periodic chains and discrete emission laws.
+\end{theorem}
+
+The ingredient that removes the logarithm is a second use of Gaussian smoothing. A direct replacement argument costs the reciprocal of the number of Gaussian steps still to come. This gives a harmonic sum. We first average the local error against a Gaussian approximation to the \emph{past}. The price of this approximation is controlled by a derivative of the error, whose bounds are summable. We close the estimate by induction.
+
+For bounded emissions and positive transitions the rate in Theorem~\ref{main} is also stated in the more general setting of Zhang and Xie~\cite[Theorem 3]{ZX}, applied to the joint chain. Our proof is independent of that argument. Our purpose is a short proof adapted to irregular observation. The argument extends to a changing environment in Theorem~\ref{array}. We make no priority claim.
+\newpage
+\section{Two equations at the endpoint}
+All products of state functions are pointwise. Solve
+\begin{equation}\label{first}
+  u=P(f+u),\qquad \tau_*^2=\pi(g+2fu).
+\end{equation}
+The range of $I-P$ is the hyperplane of $\pi$-mean zero functions, by irreducibility. Hence $u$ exists, and $\tau_*^2$ is unchanged by adding a constant to $u$. Put $D_t=X_t+u_{T_t}-u_{T_{t-1}}$. These are martingale differences for the history of the states and emissions. Under stationarity
+\[
+ \E_\pi D_t^2=\pi(g+2fu+u^2)-\pi u^2=\tau_*^2.
+\]
+The bounded endpoint difference between $S_n$ and $\sum D_t$ changes standard deviation by $O(1)$. Thus the limit exists and $\tau^2=\tau_*^2$. Conditioning $D_t$ on the pair of states gives $\tau^2\ge\sum_i\pi_i\Var_{\mu_i} X$.
+
+Now solve
+\begin{equation}\label{second}
+ v+\tau^2\mathbf1=P(g+2fu+v).
+\end{equation}
+Equation~\eqref{first} is exactly its solvability condition. Add a constant to $v$ so that $v_i\ge u_i^2$ for every $i$. Use the bounded random variable
+\[
+ C_i=u_i+\varepsilon\sqrt{v_i-u_i^2},\qquad
+ \Prb(\varepsilon=1)=\Prb(\varepsilon=-1)=1/2
+\]
+with a fresh fair sign independent of everything else. Given $T_t=i$, let $J\sim P(i,\cdot)$, $X\mid J\sim\mu_J$ and let $Z$ be an independent standard normal. The two replacements
+\begin{equation}\label{match}
+ A_i=X+C_J,\qquad B_i=\tau Z+C_i
+\end{equation}
+both have mean $u_i$ and second moment $v_i+\tau^2$, by \eqref{first} and \eqref{second}. Averaging over $J$ is essential. For example, take identical transition rows $(1/2,1/2)$ and deterministic emissions $-1,1$. We may take $u=0$. Given $J$, the first replacement has mean $-1$ or $1$ while the second has mean zero.
+
+\paragraph{The direct logarithmic bound.}
+Write $N(s)$ for an independent centered normal of variance $s$, with $N(0)=0$. For a one-Lipschitz $F$, telescope the quantities
+\[
+ H_t=\E_i F(S_t+C_{T_t}+N((n-t)\tau^2)),\qquad 0\le t\le n .
+\]
+Each endpoint costs at most $\max_j\E|C_j|$. For $k=n-t-1$, the difference $H_{t+1}-H_t$ replaces $B_{T_t}$ by $A_{T_t}$ against $F$ smoothed at variance $k\tau^2$, translated by $S_t$. When $k\ge1$ the third derivative has norm at most $\|\phi''\|_1/(k\tau^2)$, where $\phi$ denotes the standard normal density. Indeed $F$ has a bounded weak derivative, and two derivatives fall on the density. A second-order Taylor expansion, \eqref{match} and finite third moments give an error $O(1/k)$. Pay a constant at $k=0$ by Lipschitz continuity. This proves an $O(1+\log(n+1))$ estimate.
+
+\paragraph{Periodic check.}
+If the state alternates deterministically and the means are $\pm1$ with independent centered noise of variance $b>0$, then $\tau^2=b$. The covariance at lag $k\ge1$ is $(-1)^k$ under stationarity. Equation~\eqref{first} remains valid even though the ordinary covariance series diverges.
+\newpage
+\section{Removing the logarithm}\label{sec:absorb}
+For a proof usable with changing transitions, write $P_{r,t}$ for the conditional state kernel from time $r$ to $t$, and $\lambda_t$ for the state law. We use the Markov property with respect to the full past of states and emissions. In particular, conditional on that past through $r$, the law of $T_t$ is $P_{r,t}(T_r,\cdot)$. At $r=t$ the kernel is the identity. We require
+\begin{equation}\label{mix}
+ \sup_{i\in\operatorname{supp}\lambda_r}
+ \|P_{r,t}(i,\cdot)-\lambda_t\|_{\TV}\le L\rho^{t-r},
+ \qquad 0<\rho<1 ,
+\end{equation}
+with total variation defined by the supremum over events. In Theorem~\ref{main} fix the initial state. All states reachable at time $r$ lie in a single cyclic class. The $d$-step chain restricted to that class is primitive, where $d$ is the period. Some power has strictly positive entries and therefore contracts total variation by a fixed factor. Splitting $t-r$ into full groups of such steps and a remainder bounds the distance between any two reachable rows exponentially. Averaging one row over $\lambda_r$ gives \eqref{mix}, uniformly over the finitely many starts.
+
+\begin{lemma}\label{decor}
+If $\sup_r\E|X_r|\le M$ and all $h_j$ have Lipschitz constant $D$, then
+\[
+ \left|\E h_{T_t}(S_t)-\sum_j\lambda_t(j)\E h_j(S_t)\right|
+ \le 2LMD/(1-\rho).
+\]
+\end{lemma}
+\begin{proof}
+Expand $h_j(S_t)$ as $h_j(0)+\sum_{r=1}^t[h_j(S_r)-h_j(S_{r-1})]$. The constant cancels. In term $r$, condition on the history through $r$, giving coefficients $P_{r,t}(T_r,j)-\lambda_t(j)$ for the bracket. Its absolute value is at most $D|X_r|$ uniformly in $j$. Sum the absolute coefficients before summing in $r$ and use \eqref{mix}.
+\end{proof}
+
+Allow deterministic Gaussian step variances $q_s\ge0$ and write $Q_t=\sum_{s\le t}q_s$, $Q_0=0$. In the preceding construction take $q_s=\tau^2$. More generally suppose that the shifts are uniformly bounded, \eqref{match} matches two moments at every step with $\tau Z$ replaced by $\sqrt{q_{t+1}}Z$, and the two increments have uniformly bounded third absolute moments. Assume $Q_t-Q_r\ge c(t-r)-b$ for $r<t$, with $c>0$ and $b\ge0$.
+
+In this notation the local comparison uses $A_j=X_{t+1}+C_{t+1,T_{t+1}}$ conditional on $T_t=j$ and $B_j=C_{t,j}+\sqrt{q_{t+1}}Z$. The conditional joint law of the next state and emission depends on the past only through $T_t$. For $s=Q_n-Q_{t+1}$ set $F_s(y)=\E F(y+N(s))$ and
+\[
+ h_j(y)=\E\{F_s(y+A_j)-F_s(y+B_j)\},\qquad
+ W_t=W_1(\LL(S_t),\LL(N(Q_t))).
+\]
+Here $j$ is the current state and the increments have their one-step laws at time $t$. For $s>0$,
+\begin{equation}\label{lip}
+ \operatorname{Lip}(h_j)\le C s^{-3/2},\qquad
+ |\E h_j(N(Q_t))|\le C/(Q_t+s).
+\end{equation}
+For the first bound, Taylor-expand $F_s'$ through degree two and use $\|F_s^{(4)}\|_\infty\le s^{-3/2}\|\phi'''\|_1$. For the second, combine the Gaussian variances before expanding $F_{Q_t+s}$ itself. Each remainder uses only an absolute third moment of the increment. Differentiating inside the expectation is legitimate because $F_s'$ is bounded. In particular the fourth derivative falls on the smoothed test, so no fourth moment of the emission is required.
+\newpage
+\paragraph{Closing the recursion.}
+Fix one process of length $N$, with all shifts and $q_s$ fixed throughout. For each prefix $n\le N$ run the telescope with remaining variance $Q_n-Q_t$. The shift at the end of a prefix need not vanish. By Lemma~\ref{decor}, the Lipschitz dual bound for $W_t$, and \eqref{lip},
+\[
+ |H_{t+1}-H_t|=|\E h_{T_t}(S_t)|
+ \le C s^{-3/2}(1+W_t)+C/(Q_t+s)
+\]
+whenever $s>0$. Choose $K$ so large that for $k=n-t-1\ge K$, $s\ge ck/2$ and $Q_t+s\ge c(n-1)/2$. Increase $K$ until $C(2/c)^{3/2}\sum_{k\ge K}k^{-3/2}\le1/2$. For $k<K$ use $\E|A_j|+\E|B_j|$ instead. Summing and including both endpoint costs gives
+\[
+ W_n\le C_K+\tfrac12\max_{0\le t<n}W_t.
+\]
+Since $W_0=0$, all $W_n\le2C_K$. This proves Theorem~\ref{main} and the stated comparison for variable clocks. The constants are independent of $N$. In particular the maximum is over prefixes of one fixed experiment, even if its shifts were constructed using the whole horizon.
+
+\section{Changing environments and irregular samples}
+\begin{theorem}\label{array}
+On a finite horizon let $T_t$ be a possibly time-inhomogeneous Markov chain on finite state sets satisfying \eqref{mix}. Conditional on the states, emissions are independent and the law of $X_t$ depends only on $t,T_{t-1},T_t$. Assume $\E X_t=0$, conditional third absolute moments at most $M_3$ on every possible edge, and
+\[
+ \Var(S_t-S_r)\ge a(t-r)-b_0,\qquad 0\le r<t\le N,
+ \quad a>0,\quad b_0\ge0 .
+\]
+Then $W_1(\LL(S_N),N(0,\Var S_N))\le C(L,\rho,M_3,a,b_0)$, independently of the horizon and the numbers of states.
+\end{theorem}
+
+\begin{proof}
+Put $u_t(i)=\E[S_N-S_t\mid T_t=i]$ on reachable states, with $u_N=0$. Each future term at $s>t$ is bounded in absolute conditional mean by $2LM_3^{1/3}\rho^{s-1-t}$ by applying \eqref{mix} at $s-1$ to the outgoing mean and using $\E X_s=0$. Thus $u$ is uniformly bounded. The increments $D_s=X_s+u_s(T_s)-u_{s-1}(T_{s-1})$ are martingale differences with bounded conditional third moments. Take $q_s=\E D_s^2$. By orthogonality the standard deviation of the corresponding martingale sum is $\sqrt{Q_t-Q_r}$. The standard deviations of $S_t-S_r$ and $\sum_{s=r+1}^tD_s$ differ by at most $2\|u\|_\infty$. Hence $Q_t-Q_r\ge a(t-r)/2-b_0/2-4\|u\|_\infty^2$.
+
+Now $w_t(i)=\E[\sum_{s>t}(D_s^2-q_s)\mid T_t=i]$ is bounded by the same geometric argument applied to outgoing second moments. Set $C_{t,i}=u_t(i)+\varepsilon\sqrt{B+w_t(i)}$ with $B=\|w\|_\infty$. Given $T_t=i$, the variables $X_{t+1}+C_{t+1,T_{t+1}}$ and $C_{t,i}+\sqrt{q_{t+1}}Z$ have common mean $u_t(i)$ and common variance $q_{t+1}+B+w_t(i)$ by the recursion for $w$. Section~\ref{sec:absorb} applies. Finally couple the two terminal normals with the same standard normal and use the standard deviation bound above.
+\end{proof}
+\newpage
+\section{Implications and limits}
+\paragraph{Deterministic observation times.}
+In the stationary positive-transition model, take any deterministic subsequence of dates. The sampled states have transitions $P^{d_s}$ for successive gaps $d_s\ge1$. If $P$ has minimum entry $\delta>0$, all these powers have entries at least $\delta$. Thus \eqref{mix} holds uniformly in the schedule. If the stationary average within-state variance is positive, conditioning on the states bounds every window variance below by this average times its length. Theorem~\ref{array} gives a bounded error using the \emph{actual} variance of the sampled sum. It need not equal the variance for consecutive dates.
+
+\paragraph{Conditional blocks in the coding problem.}
+In \cite{GS} use $X_t=\log A_t-\chi$. Positive transitions give geometric covariance decay, so the limit in Theorem~\ref{main} agrees with the covariance series. Given any past through the state immediately preceding the block, the future sum has the recursively generated law from that state. Its increasing quantile coupling with $N(0,m\tau^2)$ costs at most $C$ in expected absolute distance. Since there are finitely many starting states, choose these couplings simultaneously. Given less past information, take the conditional mixture. The Gaussian marginal stays fixed. To retain an already sampled sum one disintegrates the coupling given that sum. This is a terminal comparison and makes no assertion about maximal path error. Conditioning on future reports is outside this argument.
+
+\paragraph{Why the full Markov property matters.}
+Let $U$ be uniform on $\mathbb F_2^d$ and enumerate its nonzero linear forms $\ell_t$. The signs $X_t=(-1)^{\ell_t(U)}$ are pairwise independent, so each window has variance equal to its length. Yet the sum at $n=2^d-1$ equals $-1$ except at $U=0$, where it equals $n$. Its first absolute moment is less than two. The test $|x|$ gives a discrepancy at least $\sqrt{2n/\pi}-2$ from $N(0,n)$. Pairwise independence cannot justify the conditioning step in Lemma~\ref{decor}.
+
+\paragraph{Formal scope.}
+The Lean modules \texttt{PosteriorGaussian} and \texttt{PosteriorUniform} establish the logarithmic and bounded errors respectively for the positive-transition coding model. The latter proves \texttt{constant\_log\_coupling} with the stationary variance and a bound uniform in the starting state and block length. Its induction reserves a fixed number of extra Gaussian steps, so every smoothing variance is positive. Both endpoint adjustments cost a bounded amount. The identification with conditional laws on an existing path, periodic chains, Theorem~\ref{array} and the applications on this page lie outside that verification. The full classification for dependent observations remains separate.
+
+\paragraph{AI assistance.}
+OpenAI tools assisted with proof development, Lean formalization, review and writing.
+
+\begin{thebibliography}{9}\small
+\bibitem{GS} R.~Gounder and S.~Schmidt. \emph{Information recovery with irregular precision in random lacunary codings}. Research draft, 18 December 2026.
+\href{https://github.com/Kohze/random-lacunary-codings/releases/tag/v1.2.0}{Version 1.2.0}.
+\bibitem{ZX} Y.~Zhang and Q.~Xie. \emph{Wasserstein-$p$ Central Limit Theorem Rates: From Local Dependence to Markov Chains}. \href{https://arxiv.org/abs/2601.08184}{arXiv:2601.08184}, 2026.
+\end{thebibliography}
+\end{document}

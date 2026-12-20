@@ -1,0 +1,13 @@
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+5105ea095332a7498848bb3a82b1b6537e6b349533365f821178ff6ec5d50f13 LatticeDeficit.lean
+'LatticeDeficit.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.deficit_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.skew_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.bulk_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.skew_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LatticeDeficit.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LatticeDeficit
+Audit passed. 8 declarations. Fresh imports: False

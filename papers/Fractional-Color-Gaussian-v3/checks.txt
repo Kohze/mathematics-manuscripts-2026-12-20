@@ -1,0 +1,9 @@
+Stratified models: 27 exact conditional configurations: 1800
+Marginal reconstruction, correction bound and centering passed.
+Uniform rotations: 361 exact tables passed.
+Third-moment escape: 24 exact variance and skewness controls passed.
+Unequal-side comparison: exact rational checks passed for 532 interior points.
+Price function: rational convexity, scaling and power bounds passed for 3388 entries.
+Cyclic arrays: row costs and column means passed for 468 matrices.
+Poisson allocation: 1364 exact coefficient identities passed.
+Length reweighting: exact slack tests passed for 84 models.

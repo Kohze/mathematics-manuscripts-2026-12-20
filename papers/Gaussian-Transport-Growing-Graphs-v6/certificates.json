@@ -1,0 +1,363 @@
+{
+  "cancellation": [
+    {
+      "log_derivative": [
+        "0",
+        "6",
+        "0",
+        "-6",
+        "0",
+        "44/5"
+      ],
+      "scale": 1,
+      "sum_variances": "8",
+      "variance_sum": "6"
+    },
+    {
+      "log_derivative": [
+        "0",
+        "6",
+        "0",
+        "-6",
+        "0",
+        "44/5"
+      ],
+      "scale": 1000,
+      "sum_variances": "2000006",
+      "variance_sum": "6"
+    },
+    {
+      "log_derivative": [
+        "0",
+        "6",
+        "0",
+        "-6",
+        "0",
+        "44/5"
+      ],
+      "scale": 1000000,
+      "sum_variances": "2000000000006",
+      "variance_sum": "6"
+    }
+  ],
+  "cliques": [
+    {
+      "D": 1,
+      "N": 16384,
+      "active_probability": "1",
+      "lattice_v2": "1/16384",
+      "n": 16384
+    },
+    {
+      "D": 2,
+      "N": 65536,
+      "active_probability": "1/4",
+      "lattice_v2": "1/16384",
+      "n": 131072,
+      "ordinary_b2": "2526450944/165573515712149",
+      "rare_a": 16,
+      "rare_probability": "27/2814749767106560",
+      "vertex_fourth_moment": "153155488710656/165573515712149"
+    },
+    {
+      "D": 2,
+      "N": 65536,
+      "active_probability": "17180131329/68719476736",
+      "lattice_v2": "1048576/17180131329",
+      "n": 131073,
+      "ordinary_b2": "1363502267/89358498950582",
+      "rare_a": 16,
+      "rare_probability": "3/312754746327040",
+      "vertex_fourth_moment": "86672088986671848123/93699177395605471232"
+    },
+    {
+      "D": 3,
+      "N": 147456,
+      "active_probability": "1/9",
+      "lattice_v2": "1/16384",
+      "n": 442368,
+      "ordinary_b2": "1342177024/197912092999679",
+      "rare_a": 16,
+      "rare_probability": "1/197912092999680",
+      "vertex_fourth_moment": "180319898566656/197912092999679"
+    },
+    {
+      "D": 3,
+      "N": 147456,
+      "active_probability": "48922804225/440301256704",
+      "lattice_v2": "2985984/48922804225",
+      "n": 442370,
+      "ordinary_b2": "978455897876/144279220396031271",
+      "rare_a": 16,
+      "rare_probability": "81/16031024488448000",
+      "vertex_fourth_moment": "98130288028108724507525/107703860908755759676416"
+    },
+    {
+      "D": 8,
+      "N": 1048576,
+      "active_probability": "1/64",
+      "lattice_v2": "1/16384",
+      "n": 8388608,
+      "ordinary_b2": "687194622208/720575940379278793",
+      "rare_a": 16,
+      "rare_probability": "567/720575940379279360",
+      "vertex_fourth_moment": "649644241491853312/720575940379278793"
+    },
+    {
+      "D": 8,
+      "N": 1048576,
+      "active_probability": "70368861618225/4503599627370496",
+      "lattice_v2": "4294967296/70368861618225",
+      "n": 8388615,
+      "ordinary_b2": "39093803752589/40992833022328799744",
+      "rare_a": 16,
+      "rare_probability": "63/80064126996736000",
+      "vertex_fourth_moment": "158731691155841469447682422525/176062877201291032659413172224"
+    },
+    {
+      "D": 24,
+      "N": 9437184,
+      "active_probability": "1/576",
+      "lattice_v2": "1/16384",
+      "n": 226492416,
+      "ordinary_b2": "137438924032/1297036692682702733",
+      "rare_a": 16,
+      "rare_probability": "115/1297036692682702848",
+      "vertex_fourth_moment": "1167558202431111168/1297036692682702733"
+    },
+    {
+      "D": 24,
+      "N": 9437184,
+      "active_probability": "51298824924168721/29548117155177824256",
+      "lattice_v2": "3131031158784/51298824924168721",
+      "n": 226492439,
+      "ordinary_b2": "51298813935747601/484116449793166224198144",
+      "rare_a": 16,
+      "rare_probability": "9315/105059993444697540608",
+      "vertex_fourth_moment": "1364468476201556178903701190943982881/1515783688782293400075444749542096896"
+    },
+    {
+      "D": 100,
+      "N": 163840000,
+      "active_probability": "1/10000",
+      "lattice_v2": "1/16384",
+      "n": 16384000000,
+      "ordinary_b2": "6316127021312/1034834473200941171177",
+      "rare_a": 16,
+      "rare_probability": "89991/17592186044416000000000",
+      "vertex_fourth_moment": "931361374181173231616/1034834473200941171177"
+    },
+    {
+      "D": 100,
+      "N": 163840000,
+      "active_probability": "268435459244032009801/2684354560000000000000000",
+      "lattice_v2": "16384000000000000/268435459244032009801",
+      "n": 16384000099,
+      "ordinary_b2": "38347914521398858543/6282923663220314894402620000",
+      "rare_a": 16,
+      "rare_probability": "11248875/2199023282127110224289792",
+      "vertex_fourth_moment": "92646508558301620753495052342710403268579943/102939421298201639229892526080000000000000000"
+    }
+  ],
+  "internal": [
+    {
+      "depth": 0,
+      "first_four_residual_coeffs": [
+        "0",
+        "279",
+        "0",
+        "837"
+      ],
+      "internal_terms_matter": false,
+      "nodes": 1,
+      "root": 0
+    },
+    {
+      "depth": 1,
+      "first_four_residual_coeffs": [
+        "279",
+        "0",
+        "837",
+        "0"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 3,
+      "root": 0
+    },
+    {
+      "depth": 2,
+      "first_four_residual_coeffs": [
+        "0",
+        "-1674",
+        "0",
+        "-32643/5"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 12,
+      "root": 0
+    },
+    {
+      "depth": 3,
+      "first_four_residual_coeffs": [
+        "-1674",
+        "0",
+        "-32643/5",
+        "0"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 58,
+      "root": 0
+    },
+    {
+      "depth": 4,
+      "first_four_residual_coeffs": [
+        "0",
+        "42687/5",
+        "0",
+        "1288143/35"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 314,
+      "root": 0
+    },
+    {
+      "depth": 0,
+      "first_four_residual_coeffs": [
+        "15",
+        "-279",
+        "90",
+        "-837"
+      ],
+      "internal_terms_matter": false,
+      "nodes": 1,
+      "root": 1
+    },
+    {
+      "depth": 1,
+      "first_four_residual_coeffs": [
+        "-279",
+        "-45",
+        "-837",
+        "-243"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 4,
+      "root": 1
+    },
+    {
+      "depth": 2,
+      "first_four_residual_coeffs": [
+        "-45",
+        "1674",
+        "-243",
+        "32643/5"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 22,
+      "root": 1
+    },
+    {
+      "depth": 3,
+      "first_four_residual_coeffs": [
+        "1674",
+        "162",
+        "32643/5",
+        "6075/7"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 130,
+      "root": 1
+    },
+    {
+      "depth": 4,
+      "first_four_residual_coeffs": [
+        "162",
+        "-42687/5",
+        "6075/7",
+        "-1288143/35"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 778,
+      "root": 1
+    },
+    {
+      "depth": 0,
+      "first_four_residual_coeffs": [
+        "3",
+        "0",
+        "18",
+        "0"
+      ],
+      "internal_terms_matter": false,
+      "nodes": 1,
+      "root": 2
+    },
+    {
+      "depth": 1,
+      "first_four_residual_coeffs": [
+        "0",
+        "-9",
+        "0",
+        "-243/5"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 3,
+      "root": 2
+    },
+    {
+      "depth": 2,
+      "first_four_residual_coeffs": [
+        "-9",
+        "0",
+        "-243/5",
+        "0"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 12,
+      "root": 2
+    },
+    {
+      "depth": 3,
+      "first_four_residual_coeffs": [
+        "0",
+        "162/5",
+        "0",
+        "1215/7"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 58,
+      "root": 2
+    },
+    {
+      "depth": 4,
+      "first_four_residual_coeffs": [
+        "162/5",
+        "0",
+        "1215/7",
+        "0"
+      ],
+      "internal_terms_matter": true,
+      "nodes": 314,
+      "root": 2
+    }
+  ],
+  "marginal_checks": 720,
+  "path_checks": 58590,
+  "scales": {
+    "counts": {
+      "crossing": 1715,
+      "large": 1715,
+      "small": 1715
+    },
+    "marks": [
+      "0",
+      "1/1208925819614629174706176",
+      "1/131072",
+      "1/4",
+      "1/3",
+      "1",
+      "2"
+    ],
+    "maximum_exponent": 83
+  }
+}

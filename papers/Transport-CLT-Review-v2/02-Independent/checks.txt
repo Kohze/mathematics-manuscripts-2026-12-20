@@ -1,0 +1,25 @@
+$ python golden.py
+Period and angular frequency [0.96242365011920689499551782684873684627037 +/- 4.43e-42] [6.5285026052729938134630673568725898156298 +/- 4.73e-41]
+Orbit mass, omitted part [1.1616711956186385497585826363320589131327 +/- 3.20e-41] [7.6391273985705723854749471901307150290888e-6 +/- 4.64e-47]
+Fourier coefficients [[0.12391316317426060797385092478559466370412 +/- 2.81e-42], [-1.1527e-5 +/- 5.65e-10] + [1.9060e-5 +/- 4.92e-10]j, [-7.281e-10 +/- 1.59e-14] + [9.555e-10 +/- 1.75e-14]j]
+Absolute tails on modes |j|>=3, derivative orders 0,1,2 [[1.19739968865362850348942868534688862780e-13 +/- 4.49e-52], [3.59219906596088551046828605604066588341e-13 +/- 3.45e-52], [1.07765971978826565314048581681219976502e-12 +/- 4.04e-51]]
+1 [0.123890108 +/- 8.47e-10] total [0.138890108 +/- 8.47e-10]
+1.2 [0.123869208 +/- 6.49e-10] total [0.138869208 +/- 6.49e-10]
+1.4 [0.123895776 +/- 6.84e-10] total [0.138895776 +/- 6.84e-10]
+1.6 [0.123933367 +/- 6.42e-10] total [0.138933367 +/- 6.42e-10]
+1.8 [0.12395529 +/- 1.04e-9] total [0.13895529 +/- 1.04e-9]
+2 [0.123954907 +/- 6.96e-10] total [0.138954907 +/- 6.96e-10]
+2.2 [0.123938018 +/- 5.68e-10] total [0.138938018 +/- 5.68e-10]
+2.4 [0.123914223 +/- 6.17e-10] total [0.138914223 +/- 6.17e-10]
+Range guaranteed by the first harmonic up to second and higher modes
+[0.12386862 +/- 7.91e-9] [0.12395771 +/- 4.25e-9]
+All interval checks passed.
+
+$ python verify.py
+SymPy 1.14.0
+Fourth-power cost along admissible perturbation: 760471104*t**4 - 3885056*t**3 + 144128*t**2/9 - 640*t/27 + 128/81
+Strict upper estimate at t=1/1000: 1986313447241/1265625000000 1.5694328472027654
+Hermite divergence and anisotropic energy checks: 20
+Voronoi second moments: 5/36 1/3
+Radial tail normalization: integer orders 2 to 10 passed
+Exact algebra only. The analytic proofs are outside these tests.

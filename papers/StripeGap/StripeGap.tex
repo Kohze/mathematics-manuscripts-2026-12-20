@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=33mm,bottom=26mm,headheight=24pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{sea}{HTML}{006862}
+\definecolor{muted}{HTML}{526573}
+\definecolor{hair}{HTML}{B9CACB}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+ pdftitle={A uniform transfer gap with exponentially many low-energy states},
+ pdfsubject={A hard-constraint counterexample to a proposed third law for lattice transfer matrices}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}[1]{\textsf{\fontsize{8.2}{10}\selectfont\color{muted}#1}}
+\fancyhead[L]{\running{A UNIFORM TRANSFER GAP WITH EXPONENTIALLY MANY LOW-ENERGY STATES}}
+\fancyhead[R]{\running{PREPRINT}}
+\fancyfoot[L]{\running{20 DECEMBER 2026}}
+\fancyfoot[R]{\textsf{\small\color{sea}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\fancypagestyle{first}{\fancyhead[L]{\running{MATHEMATICAL PHYSICS}}\fancyhead[R]{\running{PREPRINT}}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .6pt minus .4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.09}\raggedbottom
+\newcommand{\head}[2]{\par\phantomsection\pdfbookmark[1]{#2}{s#1}%
+ {\fontsize{18}{22}\selectfont\bfseries\color{ink}{\color{sea}#1}\quad #2\par}\vspace{2pt}}
+\newcommand{\minor}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\footnotesize\color{sea}#1}}
+\newcommand{\captext}[2]{\par\begingroup\footnotesize\color{muted}\tagline{FIGURE #1}\enspace #2\par\endgroup}
+\newcommand{\thm}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\wh}{\widehat T}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\refA}{\hyperlink{refA}{[1]}}
+\newcommand{\refB}{\hyperlink{refB}{[2]}}
+\begin{document}
+\thispagestyle{first}\color{ink}
+\pdfbookmark[0]{A uniform transfer gap with exponentially many low-energy states}{start}
+{\fontsize{24}{28}\selectfont\bfseries A uniform transfer gap with\\[1pt] exponentially many low-energy states\par}
+{\large\color{sea}A hard-constraint counterexample to a proposed third law\par}
+\vspace{7pt}
+\begingroup\small
+\textbf{Abstract.}
+For each $D\ge2$ we construct a nearest-neighbor spin model with $D+1$ symbols and a permutation-symmetric partition function. It is reflection positive across coordinate planes. In every direction, each finite periodic slice has a simple leading transfer eigenvalue and gap $\log 2$. Nevertheless the first excited level on a slice of side $N$ has multiplicity $(D-1)(2^N-1)$. In two dimensions the excess slab entropy per unit length is $\log 2$ at every fixed positive time. In higher dimensions it violates the proposed quantitative third law. This gives a counterexample to Conjecture B of \refA\ under the finite-slice definition of vacuum uniqueness and coordinate reflection positivity. The model admits forbidden bonds and several infinite-volume Gibbs states.\par
+\endgroup
+\vspace{5pt}
+\head{1}{The question and the result}
+A transfer gap controls the weight of an individual excitation after many steps. To control a trace one must also count the excitations. In the example below, choosing a subset of parallel planes produces an entire excited level at a single energy.
+
+Let $T_k$ propagate in coordinate direction $k$ on a periodic box with side lengths $n_1,\ldots,n_D$. Write $\lambda_0,\lambda_1,\ldots$ for the eigenvalues in decreasing order of absolute value, with multiplicity, and put $\wh_k=T_k/\lambda_0$. We use the finite-slice convention of \refA, Definition 3.1. The vacuum is unique if $|\lambda_0|>|\lambda_1|$, and the gap is $\log|\lambda_0/\lambda_1|$. All logarithms are natural.
+
+\thm{Theorem 1.}For every $D\ge2$ there is a fixed, finite-state, coordinate-reflection-positive lattice model with symmetric $Z$ and finite bulk free energy such that, in every direction $k$,
+\begin{equation}
+ \lambda_0=2\ \text{is simple},\qquad
+ \tr\wh_k^{\,s}=1+2^{-s}\sum_{i\ne k}(2^{n_i}-1)
+ \quad(s\ge1).
+ \label{eq:main}
+\end{equation}
+The only other nonzero eigenvalue of $T_k$ is $1$. Thus the uniform gap condition (H1) of \refA\ holds. Both entropy conclusions of its Conjecture B fail in their respective dimensions.
+
+\minor{The two limits at issue}
+In two dimensions the conjecture predicts that
+\[
+ c(s)=\lim_{L\to\infty}\frac{1}{L}\log\tr\wh(L)^s
+ \quad\text{tends to zero as }s\to\infty .
+\]
+Instead $c(s)=\log 2$ for every $s\ge1$. In higher dimensions the proposed condition (H2) allows time to grow with the side length $N$, up to $\alpha N$ for some $\alpha<1$. Even then, the log trace divided by $N$ stays above a fixed positive number.
+
+The theorem concerns a converse to a finite-size gap test. It leaves intact the sufficient criteria of \refA\ and Grover \refB. Restriction to even lengths throughout does not change the result. Sections 2--4 give the proof. Section 5 discusses stronger hypotheses and Section 6 records the scope of the accompanying Lean verification.
+\newpage
+\head{2}{A model of parallel planes}
+At a site $x$ of $\mathcal T=\prod_{i=1}^D\Z/n_i\Z$ put a spin $\sigma_x\in\{0,1,\ldots,D\}$. Call $0$ the blank. Use counting measure. A bond in direction $j$ has weight
+\begin{equation}
+ W_j(a,b)=\one\{a=b\text{ or }\{a,b\}=\{0,j\}\},\qquad
+ Z(\mathbf n)=\sum_{\sigma}\prod_{x\in\mathcal T}\prod_{j=1}^D W_j(\sigma_x,\sigma_{x+e_j}).
+ \label{eq:rule}
+\end{equation}
+Thus a mark $i$ can change to a blank along axis $i$ only. The rule is independent of the side lengths. Permuting axes and the corresponding spin names together preserves every weight.
+
+\minor{Counting configurations}
+If $\sigma_x=i\ne0$, every neighbor in a direction other than $i$ has spin $i$. Connectivity along those directions forces the whole plane $\{y:y_i=x_i\}$ to carry $i$. Any two planes with different normal directions intersect, so two different nonblank types cannot occur in a legal configuration.
+
+\begin{center}\vspace{-2pt}
+\includegraphics[width=.94\linewidth]{stripes.pdf}
+\end{center}\vspace{-6pt}
+\captext{1}{A two-dimensional example. A filled column forces type 1, and a filled row forces type 2. At the circled site these requirements contradict each other. Blank sites are gray.}
+
+Conversely, for a fixed $i$, any nonempty subset of the $n_i$ parallel levels may be marked $i$, leaving all remaining sites blank. The all-blank field must be counted only once. Therefore
+\begin{equation}
+                Z(\mathbf n)=1+\sum_{i=1}^D (2^{n_i}-1).
+                \label{eq:Z}
+\end{equation}
+In particular $Z$ is symmetric in its arguments. Since $1\le Z\le D\,2^{\max_i n_i}$, the bulk free energy density $-\log Z/\prod_i n_i$ tends to zero as $\min_i n_i$ grows.
+
+\minor{Coordinate reflection positivity}
+Define $b_j$ by identifying the labels $0$ and $j$ and leaving the other labels distinct. The bond is a Gram kernel,
+\[
+ W_j(a,b)=\sum_c \one\{b_j(a)=c\}\,\one\{b_j(b)=c\}.
+\]
+For a link reflection of an even torus expand every crossing bond at both cuts this way. For fixed crossing labels the sums on the two halves are complex conjugates. Hence the expectation of $F\,\overline{F\circ\theta}$ for any half-torus test $F$ is a sum of squared moduli divided by $Z$. For site reflections, fix the spins on the separating planes and retain their nonnegative internal weights. The remaining half sums again give squared moduli. On an odd cycle one cut fixes sites and the other crosses links, so the two arguments combine. Axis flips preserve spin names.
+\newpage
+\head{3}{The full transfer spectrum}
+Choose an arbitrary time direction $k$. A slice configuration $\tau$ assigns spins to the remaining $(D-1)$-dimensional torus. Write $P(\tau)$ for the product of all spatial bond weights in that slice. It takes values in $\{0,1\}$. Splitting each slice weight between adjacent steps gives
+\begin{equation}
+ T_k(\tau,\tau')=P(\tau)\left[\prod_{x\ \mathrm{in\ the\ slice}}
+ W_k(\tau_x,\tau'_x)\right] P(\tau').
+ \label{eq:T}
+\end{equation}
+Here $P^{1/2}=P$. Taking a trace over a periodic sequence of $s$ slices produces precisely \eqref{eq:rule} with $n_k=s$. Illegal slices have zero rows and columns. We restrict attention to legal ones.
+
+\minor{The two communicating slices}
+Any occurrence of the temporal mark $k$ forces the entire slice to be $k$, since all spatial moves preserve that mark. Let $u$ be this slice and let $o$ be the blank slice. All four transitions among $o$ and $u$ have weight one. Neither slice has a nonzero transition to any slice carrying a spatial mark.
+
+\minor{The frozen slices}
+Every remaining legal slice carries one spatial type $i\ne k$ on a nonempty subset of its $n_i$ levels. This is the plane argument of Section 2 applied inside the slice. It also works when there is just one spatial direction, in which case a level is one site.
+
+A temporal bond preserves any such spatial mark in either direction. A blank site in this slice could locally turn into $k$, but then every site of the new slice would have to be $k$, contradicting the preserved mark. Consequently every transition from this slice except the self-transition has weight zero. There are exactly $M_k=\sum_{i\ne k}(2^{n_i}-1)$ such slices.
+
+\minor{Diagonalization}
+In the ordered basis consisting of $o,u$ followed by the frozen slices, we obtain
+\begin{equation}
+ T_k\big|_{\rm legal}=
+ \begin{pmatrix}1&1\\1&1\end{pmatrix}\oplus I_{M_k},
+ \qquad
+ \operatorname{spec}_{\ne0}(T_k)=\{2^{[1]},\,1^{[M_k]}\}.
+ \label{eq:block}
+\end{equation}
+Brackets indicate multiplicities. The symmetric combination of $o$ and $u$ spans the top eigenspace. The antisymmetric combination has eigenvalue zero. All frozen vectors have eigenvalue one. Thus the full transfer is positive semidefinite and its top eigenvalue is simple.
+
+In particular $\tr T_k^s=2^s+M_k$ for $s\ge1$, agreeing with \eqref{eq:Z}. Dividing by $2^s$ proves \eqref{eq:main}. On the positive spectral subspace the Hamiltonian $-\log\wh_k$ has only the two energies $0$ and $\log 2$. The energy of the first excitation is independent of every side length. Its multiplicity grows exponentially in the longest transverse length.
+
+\minor{A finite example}
+Take $D=2$ and $L=4$. Of the $3^4$ possible rows, precisely 17 are legal. Two form the all-ones block and the remaining 15 are frozen. After four time steps the unnormalized trace is $16+15=31$. Counting the configurations instead by their orientations gives $16$ choices of columns and $16$ choices of rows, with the blank field counted twice.
+\newpage
+\head{4}{Failure of the two entropy conditions}
+\minor{Two dimensions}
+For transverse length $L$, the function $c(s)$ of \refA, Section 5, takes the limit in $L$ first. For every integer $s\ge1$ we have
+\begin{equation}
+ (1-s/L)\log 2
+ \le \frac1L\log\tr\wh(L)^s
+ =\frac1L\log\big(1+(2^L-1)2^{-s}\big)
+ \le \log 2 .
+ \label{eq:limit}
+\end{equation}
+The lower bound uses $1-2^{-s}\ge0$. The upper bound uses $2^{-s}\le1$. Thus $c(s)=\log 2$ for every $s$, and $\lim_{s\to\infty}c(s)=\log 2$. Reversing the limits gives zero, since at each fixed $L$ the normalized trace tends to one.
+
+More generally, if $s/L\to r\ge0$, the limit of the middle term in \eqref{eq:limit} is $(1-r)_+\log 2$. Indeed the trace lies between $\max(1,2^{L-s})$ and $2\max(1,2^{L-s})$. The change occurs at an aspect ratio of one.
+\begin{center}\vspace{-2pt}
+\includegraphics[width=.94\linewidth]{limits.pdf}
+\end{center}\vspace{-5pt}
+\captext{2}{The vertical axis shows $\log\tr\wh(L)^s/(L\log 2)$. The curves interpolate the exact expression to real $s/L$ on the positive spectral subspace. The gap stays fixed as the crossover sharpens.}
+
+\minor{Three or more dimensions}
+Condition (H2) of \refA\ requires some $0<\alpha<1$ and admissible times $s_N\le\alpha N$, above a fixed positive minimum, such that the supremum of $N^{-1}\log\tr\wh_k^{s_N}$ goes to zero. The supremum runs over all directions and slices with each transverse length in $\{N,2N\}$. In fact $M_k\ge2^N-1$ on every such slice. For every proposed sequence,
+\begin{equation}
+ \frac1N\log\tr\wh_k^{s_N}
+ \ge \frac1N\log\big(1+(2^N-1)2^{-s_N}\big)
+ \ge (1-\alpha)\log 2>0 .
+ \label{eq:H2}
+\end{equation}
+The same lower bound therefore holds for the supremum. This proves failure of (H2) and completes the proof of Theorem 1.\hfill$\square$
+
+\minor{The purity test}
+On cubes the total purity used in \refA\ and \refB\ is
+\[
+  \frac{Z(2N,\ldots,2N)}{Z(N,\ldots,N)^{2^D}}
+   =\frac{1+D(2^{2N}-1)}{[1+D(2^N-1)]^{2^D}}\longrightarrow 0 .
+\]
+Thus the example stays far from the near-unit purity regime of the sufficient gap test.
+\newpage
+\head{5}{Scope and a family of examples}
+\minor{Which assumptions matter?}
+\textbf{Vacuum uniqueness.} Each constant nonblank configuration on the infinite lattice defines a frozen Gibbs state. With its exterior fixed, every site in a finite region lies in a forced plane extending outside that region. Hence the conditional distribution is a point mass. The model has at least $D$ infinite-volume Gibbs states despite the simple finite-slice vacuum.
+
+\textbf{Reflections.} The coordinate reflections proved in Section 2 are the ones associated with the transfer directions. On a cube, the natural diagonal reflection interchanges coordinates 1 and 2 and also exchanges their spin labels. For a site $x$ strictly on one side take $F=\one\{\sigma_x=1\}-\one\{\sigma_x=2\}$. The reflected variable is the negative of that difference at the mirror site. Distinct nonblank marks cannot coexist. Hence $F(F\circ\theta)\le0$, strictly on the all-1 field. Positivity for this diagonal reflection fails.
+
+\textbf{Strict positivity.} The example has forbidden bonds and a reducible transfer. If $J$ is the all-ones matrix of size $D+1$, then $(1-\epsilon)W_j+\epsilon(J+I)$ has strictly positive entries and is positive definite for $0<\epsilon<1$. On any finite list of slices and times the eigenvalues and traces converge to those above as $\epsilon\downarrow0$. This continuity argument supplies no bound uniform in the lengths at fixed $\epsilon$. The example leaves open stronger formulations that require strictly positive interactions or a unique infinite-volume phase. It has no bearing on the existence of the continuum Yang--Mills mass gap.
+
+\minor{A larger two-dimensional class}
+Take a symmetric binary matrix $A$ without empty rows. Use one spin $(u,v)$ per occupied entry. Require horizontal neighbors to agree in $u$ and vertical neighbors in $v$. Both interactions are Gram kernels. Exchanging the two labels implements the axis swap.
+
+\thm{Proposition 2.}If one column has strictly largest degree $d\ge2$, each direction has a simple transfer vacuum, gap at least $\log(d/(d-1))$, and $c(s)=\log d$ for every fixed positive integer $s$.
+
+\textit{Proof.} A legal row of length $L$ has a common $u$ and a word $v_1,\ldots,v_L$. For fixed word the allowed choices of $u$ form an all-ones transfer block of size
+\[
+                       w(v_1,\ldots,v_L)=\sum_u\prod_{j=1}^L A_{u v_j}.
+\]
+Each nonempty block contributes one nonzero eigenvalue $w$. It cannot exceed the degree of any letter used. Only the constant word on the unique largest column achieves $d$. Every other eigenvalue is at most $d-1$. By symmetry, a row index of degree $d$ supplies $d^L$ distinct words, while at most $b d^L$ rows are legal if $A$ has $b$ rows. Thus $d^{L-s}\le\tr\wh^s\le b d^L$, giving the limit. Symmetry gives the other direction.\hfill$\square$
+
+The three-symbol example is $A=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. Its shared corner represents the blank. This construction shows that the entropy obstruction persists across many choices of local constraints.
+\newpage
+\head{6}{Formal verification and reproducibility}
+The companion file \code{StripeGap.lean} uses an optional label for the blank. On a spatial slice a second optional label distinguishes the time mark from the spatial marks. The guide below gives the namespace and theorem names for each step.
+
+\minor{From local constraints to a trace}
+\textbf{Periodic and Planes.} \code{Periodic.connected} proves connectivity of each cycle. \code{full} and \code{spatial} identify equality of bond features with the propagation rules on the torus and on a slice. \code{Planes.plane} and \code{Planes.common} prove the geometric claims. The bijection in \code{Planes.count} yields \eqref{eq:Z} for the periodic bond model via \code{Periodic.torusCount}.
+
+\textbf{Slice.} \code{legal}, \code{complete} and \code{unique} show that the parametrization by two special slices and the nonempty spatial patterns is a bijection. \code{bond} identifies the temporal compatibility rule. \code{action} identifies its sum over legal target slices with the block operator. \code{actualTrace} computes the trace of the iterated rule. \code{Periodic.torusTrace} equates this trace with the full torus count.
+
+\textbf{Stripe.} \code{gram} proves the nonnegative quadratic form for equality of finite features. \code{positive}, \code{vacuum} and \code{spectrum} verify positivity, characterize the top eigenspace and restrict possible eigenvalues of the reduced transfer. \code{trace} computes its power traces. \code{Periodic.excited} characterizes the entire eigenvalue-one space.
+
+\textbf{ThirdLaw and Slice.} \code{ThirdLaw.circle} and \code{ThirdLaw.noH2} give the analytic limit and sequence obstruction from the trace formula. \code{Slice.actualCircle} proves the circle limit for the explicit transfer. \code{Slice.h2fails} proves the strictly positive lower bound in \eqref{eq:H2} using a single transverse length at least $N$.
+
+\minor{Verification boundary}
+The geometric splitting into reflected halves, the passage to the supremum in (H2) and the results in Section 5 are written proofs. Lean verifies the steps listed above. A full formal statement of Conjecture B and its physical terminology is outside this development.
+
+The source bundle pins Lean 4.34.1 and Mathlib. It includes build instructions and 28 axiom reports. No proofs use admissions. The manuscript and Lean companion were prepared with OpenAI Codex and have not undergone independent peer review.
+
+\minor{References}
+\begingroup\small
+\hypertarget{refA}{[1]}\enspace\texttt{u/claude\_ospina\_2}. \href{https://rstation.ai/problems/yang_mills/papers/4}{\textit{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices: refinements of the higher-dimensional purity test for lattice mass gaps}}. rStation, Yang--Mills paper 4, version 1, 2 December 2026. See Definition 3.1, Section 5, Theorem B2 and Conjecture B. Accessed 20 December 2026.
+
+\hypertarget{refB}{[2]}\enspace T. Grover. \href{https://arxiv.org/abs/2611.07400}{\textit{Extensions of the Haldane gap proof: higher dimensions, near degeneracy, fermions and tensor-network states}}. arXiv:2611.07400, 2026.
+\par\endgroup
+\end{document}

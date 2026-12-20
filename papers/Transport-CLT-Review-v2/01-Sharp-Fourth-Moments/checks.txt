@@ -1,0 +1,26 @@
+$ python verify.py
+numpy 1.26.4 scipy 1.11.1 sympy 1.14.0
+Affine cell, 8 atoms. Exact mass, point marginals, face covariance, full matrix OK
+  affine covariance [[33109/52920, -1/1680], [-1/1680, 4955/10584]]
+Linear cell, two anisotropic summands. Exact mass and full matrix OK
+  linear covariance [[8888483/26250000, 3033/218750], [3033/218750, 9100793/26250000]]
+Regular simplex, dimensions 1 to 20. Exact cubic energy, cell and sum OK
+
+Direct 1D squared transport / s^2 for signs plus Gaussian noise
+     h          64         256        1024        4096       16384       limit
+  0.00   0.3344464   0.3336063   0.3334013   0.3333503   0.3333376   0.3333333
+  0.05   0.2805497   0.2796932   0.2794838   0.2794317   0.2794187   0.2794144
+  0.12   0.2135242   0.2126224   0.2124012   0.2123462   0.2123324   0.2123278
+  0.25   0.1150129   0.1140534   0.1138170   0.1137581   0.1137434   0.1137385
+  0.50   0.0181962   0.0174376   0.0172500   0.0172033   0.0171916   0.0171877
+  1.00   0.0006293   0.0001715   0.0000511   0.0000207   0.0000130   0.0000105
+  2.00   0.0003366   0.0001336   0.0000386   0.0000100   0.0000025   0.0000000
+Separate quadratures agree within 2e-7 in normalized squared cost
+
+One rare signed summand and n Gaussian summands
+        n   amplitude    fourth share   W2^2/s^2    replacement bound/s^2
+     10000     16.6052    0.970875837   0.00159829         0.00352112
+   1000000     18.9078    0.997008990   0.00131898         0.00278881
+ 100000000     21.2103    0.999700090   0.00109130         0.00222216
+10000000000     23.5129    0.999970001   0.00091892         0.00180873
+All stated finite checks passed.

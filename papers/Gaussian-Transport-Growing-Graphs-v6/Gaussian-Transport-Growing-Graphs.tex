@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaussian transport bounds for dependency graphs of growing degree},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Gaussian transport \enspace / \enspace Growing dependency graphs}\fancyhead[R]{\small Preprint \enspace / \enspace Revision 6 \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\distc}{d_{\rm cvx}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\sg}{\Sigma_n}
+\newcommand{\err}{e_n}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tI}{\mathrm{i}}
+\newcommand{\ball}{\mathcal B}
+\title{\vspace{-22pt}Gaussian transport bounds for dependency graphs\\[2pt]of growing degree}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{20 December 2026}
+\begin{document}\maketitle
+
+\newcommand{\inv}{\mathcal F^{-1}}
+\newcommand{\wt}[1]{\left\|#1\right\|_{1,M}}
+\begin{abstract}
+We give a dimension-dependent Gaussian approximation bound for sums with a dependency graph of arbitrary maximum degree. For centered vectors with identity covariance of the sum, the $q$th power of the Wasserstein distance is bounded by a constant times $D^{q+1}\sum_i\E|U_i|^{q+2}$, where $D$ includes the vertex itself. The constant is independent of the graph and of the sum of individual variances. With fewer moments we obtain a uniform asymptotic formula for $q>1$ and a sharp extremal constant. The proof estimates a local Taylor remainder simultaneously over Fourier scales. A transport construction stops each pair at the first scale where it can be matched. The estimates also permit different moment weights at different vertices.
+\end{abstract}
+\noindent\textbf{Keywords.} Central limit theorem, multivariate normal approximation, Wasserstein distance, dependency graph, cumulants, moment conditions.
+
+\section{The rate and its range}
+Let $U_i$ be a finite family of centered vectors in $\R^d$. A dependency graph on their indices means that the families indexed by any two disjoint sets with no edge between them are independent. Write $N[i]$ for the closed neighborhood of $i$, and take any integer $D\ge\max_i|N[i]|$. Put
+\[
+ T=\sum_i U_i,\qquad \Sigma=\Cov T,\qquad cI_d\preceq\Sigma\preceq C_0I_d,
+ \qquad G\sim N(0,\Sigma)
+\]
+for fixed $c>0$ and $C_0<\infty$. Write $W_q$ for the infimum of the $L^q$ norm of Euclidean displacement over couplings of the indicated laws. For real $p>2$ set
+\[
+ D^{p-1}\sum_i\E|U_i|^p\le\eps,\qquad \tau=\eps^{1/(p-2)}.
+\]
+Only $d,p,q,c,C_0$ are fixed. In particular neither $D$ nor the number of vertices is fixed. Constants may also depend on explicitly specified auxiliary orders such as $M$. The notation $W_q(T,G)$ refers only to the laws.
+\begin{theorem}\label{main}
+Let $1\le q\le p\le q+2$. Uniformly for sufficiently small $\eps$,
+\begin{equation}\label{rate}
+ W_q(T,G)^q\le C\eps .
+\end{equation}
+\par\newpage For $1<q\le p<q+2$ define
+\[
+ R=\sqrt{2\log(1/\eps)},\quad K=\Sigma^{1/2}B_d,\quad
+ J=\sum_i U_i\ind_{\{D|U_i|>1\}},\quad L=\eps R^{q-p},
+\]
+where $B_d$ is the closed unit ball. With $d_A(x)=\inf_{a\in A}|x-a|$,
+\begin{equation}\label{prof}
+ W_q(T,G)^q=\E d_{RK}(J)^q+o(L)=O(L).
+\end{equation}
+The error is uniform and additive, including when the expectation vanishes.
+\end{theorem}
+
+For example, at $p=q+2$ and $U_i=X_i/\sqrt n$ with uniformly bounded $p$th moments of $X_i$, the rate is $O(D^{1+1/q}/\sqrt n)$ when this quantity tends to zero. A row can have very large individual variances in aggregate because adjacent terms may cancel. A bound on those variances would exclude such rows.
+
+\paragraph{Related work.}
+Liu and Austern~\cite{LA} study higher Wasserstein distances for scalar locally dependent sums. Bonis~\cite{Bonis} treats independent random vectors. Fang and Koike~\cite{FK} develop multivariate transport bounds. Zhang and Xie~\cite[Theorem 2]{ZX} obtain an $O(n^{-1/4})$ rate for $W_q$, $q\ge2$, at moment order $q+2$ for fixed dependence range and uniformly well-conditioned covariance. Under the covariance bounds here, \eqref{rate} gives $O(n^{-1/2})$ in that setting. Indeed a sequence with independence of past and future at gaps larger than $M$ has a dependency graph of closed degree at most $2M+1$. Split the union of two separated sets at successive gaps larger than $M$. The groups are jointly independent by successive cuts and each group belongs to just one set. In the scalar Kolmogorov metric, Janisch~\cite{J} proves a truncated-moment estimate implying the same power $D^{p-1}$ for $2<p\le3$, settling a conjecture discussed by Janisch and Lehéricy~\cite{JL}. The metric, dimension and range of orders matter in comparing these statements.
+
+The positive density construction and the geometry of the tails build on our drafts~\cite{GS,DG}. The earlier fixed-degree argument loses uniformity when counting exceptional vertices. Here we retain the neighborhood normalization inside each Taylor remainder and sum it over scales before estimating the transport cost. Section~\ref{sec:weights} gives a local choice of weights and Section~\ref{sec:sharp} shows that the bound has the correct dependence on $D$.
+
+\section{Two cutoffs and low cumulants}
+Write $E_i=\{D|U_i|>1\}$, $X_i=U_i\ind_{E_i^c}-\E[U_i\ind_{E_i^c}]$, $Y=\sum_i X_i$ and $S=\Cov Y$. Thus
+\[
+ T=Y+J-\E J,\quad |X_i|\le2/D,\quad D^{p-1}\sum_i\E |X_i|^p\le 2^p\eps.
+\]
+We first record bounds uniform in $D$.
+
+\begin{lemma}\label{tails}
+Let $B_*=\sum_i |U_i|\ind_{E_i}$. Then
+\[
+ \E B_*\le\eps,\qquad \E B_*^p\le D^{p-1}\sum_i\E[|U_i|^p\ind_{E_i}]+o(\eps),\qquad
+ \|S-\Sigma\|\le C\eps .
+\]
+\end{lemma}
+\begin{proof}
+The first bound follows pointwise from the cutoff. For the second, $\sum_i\Prb(E_i)\le D\eps$, which need not be small. Remove temporarily the indices with probability larger than $\sqrt\eps$. There are at most $D\sqrt\eps$ of them. By Hölder the $p$th moment of their contribution is at most $\eps(\sqrt\eps)^{p-1}$.
+
+Color the remaining vertices greedily with $D+\lfloor D\sqrt\eps\rfloor$ colors, choosing an available color with least accumulated probability. More than $D\sqrt\eps$ colors are available at each step. Each final load is at most $2\sqrt\eps$. Within a color the variables are jointly independent, by successive separation. If $N$ counts exceedances there, the $p$th power of the sum is bounded by $N^{p-1}\sum_i|U_i|^p\ind_{E_i}$ within that color. On $E_i$ write $N=1+N_{-i}$ with $N_{-i}$ independent of $U_i$. Since $\E e^{N_{-i}}\le\exp(2(e-1)\sqrt\eps)$, we have $\E(1+N_{-i})^{p-1}\le1+O_p(\sqrt\eps)$. Sum by Hölder over colors and restore the removed vertices by Minkowski.
+
+For the covariance estimate only ordered neighboring pairs contribute. Telescope the two factors, using uncentered truncated terms in covariances. With $b_i=\|U_i\|_p$, the removed factor has $L^{p/(p-1)}$ norm at most $D^{p-2}b_i^{p-1}$. The other has $L^p$ norm at most $b_j$. Young's inequality and the $D$ choices of a neighbor give the claim.
+\end{proof}
+
+\begin{lemma}\label{angle}
+Let $F(u)=\E e^{\tI u\cdot Y}$ and let $P$ be the Taylor polynomial of $\log F$ at zero through degrees strictly less than $p$. Then
+\[
+ P(u)=-u^\top S u/2+\sum_{3\le k<p} \tau^{k-2}P_k(\tI u),
+\]
+where $P_k$ are homogeneous real polynomials of degree $k$ with uniformly bounded coefficients. Moreover $\E e^{a|Y|}\le C$ for some $a>0$, and for each fixed $M\ge0$,
+\begin{equation}\label{mark}
+ \E[(1+|Y|^M)B_*]\le C_M\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<b\le1$ let $Y_b$ be the centered sum clipped by retaining $D|U_i|\le b$. For a real unit vector $e$ and integer $r\ge p$ we claim
+\begin{equation}\label{tree}
+ \frac{|\kappa_r(e\cdot Y_b)|}{r!}\le C^r\eps b^{r-p}.
+\end{equation}
+Here $\kappa_r$ is the $r$th cumulant. We give the tree argument behind this bound, related to~\cite{FMN}. Centering does not affect cumulants of order at least two. For an ordered tuple of $r$ indices put an edge between positions with equal or neighboring indices, forming a graph $H$. Write $m(A)$ for the joint moment of the corresponding uncentered clipped projections at positions $A$.
+
+In the moment formula for a joint cumulant, a partition into $j$ blocks has coefficient $(-1)^{j-1}(j-1)!$. Split each block into its connected components, factoring its moment. For a resulting connected-block partition $\pi$, the coefficient of $\prod_{B\in\pi}m(B)$ is the linear coefficient of the chromatic polynomial of $H/\pi$. Indeed a proper coloring partitions the contracted vertices into independent classes and assigns them distinct colors, and the linear coefficient of the falling factorial for $j$ classes is precisely the preceding coefficient. Use a simple quotient. The absolute linear coefficient is bounded by the number of spanning trees, by deletion and contraction on an edge, starting with edgeless graphs. Simplifying parallel edges after contraction can only reduce the tree count.
+
+Summed over $\pi$, these tree counts are at most $2^{r-1}$ times the tree count of $H$. Complete each quotient tree by fixed internal spanning trees and fixed lifts of its edges. Mark the lifted edges. Cutting the marked edges recovers the partition and the quotient tree. This also handles a disconnected $H$, where the cumulant vanishes.
+
+Each product of moments, using independent copies across blocks and Hölder with exponent $r$, is at most
+\[
+ (b/D)^{r-p}\frac1r\sum_{\ell=1}^r \E |U_{i_\ell}|^p .
+\]
+For a labeled tree and a specified root index there are at most $D^{r-1}$ assignments. Summing over the $r^{r-2}$ labeled trees and using $r^r/r!\le e^r$ proves \eqref{tree}. Consequently the log moment series is valid for $|z|\le\delta/b$ for small fixed $\delta$, by exponentiating its convergent series and analytic continuation. Terms of degrees $r\ge p$ there total $O(\eps |z|^p)$.
+
+Now take $b=\tau$. By coloring and Cauchy--Schwarz,
+$\E|T-Y_\tau|^2\le D\sum_i \E[|U_i|^2\ind_{\{D|U_i|>\tau\}}]\le\eps\tau^{2-p}=1$.
+Thus for $|w|\le\delta$,
+\[
+ \tau^2\log\E e^{w e\cdot Y_\tau/\tau}
+ =\tfrac12\Var(e\cdot Y_\tau)w^2+Q(w)+O(|w|^p)
+\]
+with a real polynomial in degrees $3\le k<p$. The modulus of the exponential moment is at most the moment at $\operatorname{Re}w$, giving
+$\max_{|w|\le\delta}(\operatorname{Re}Q(w)-Q(\operatorname{Re}w))\le C$.
+The maximum is positive for any nonzero such polynomial. For its lowest degree $k$ take argument $2\pi/k$ for a positive coefficient and $\pi/k$ for a negative one, with sufficiently small modulus. Compactness on the coefficient unit sphere now bounds every coefficient. This gives the asserted cumulant orders for $Y_\tau$.
+
+To return to $b=1$ telescope the factors in each partition product for a connected $k$-tuple, $3\le k<p$. The changed factor has $L^{p/(p-k+1)}$ norm at most $(\tau/D)^{k-p} b_i^{p-k+1}$ with $b_i=\|U_i\|_p$ as above. Put the others in $L^p$ and use Young's inequality. Each specified index occurs in $O_k(D^{k-1})$ connected tuples. Thus the change costs $O(\eps\tau^{k-p})=O(\tau^{k-2})$. Equivalence of norms on homogeneous polynomials gives the multivariate claim.
+
+The exponential moment follows from \eqref{tree} at $b=1$ and the low coefficients, using finitely many signed coordinate directions. Finally, deleting $N[i]$ changes $Y$ by at most two and leaves a sum independent of $U_i$. This bounds the left side of \eqref{mark} by $C_M\E B_*$.
+\end{proof}
+
+\section{A summable local expansion}\label{sec:local}
+Use the Fourier convention $\widehat\mu(u)=\int e^{\tI u\cdot x}\,d\mu(x)$. Write $\wt{g}=\int(1+|x|^M)|g(x)|\,dx$. For dyadic $s=1,2,4,\ldots$ localize by a smooth cutoff $\psi(u/s)$ supported on $|u|\le 4s$. All bounds hold uniformly for cutoffs with bounded derivatives through a sufficiently high fixed order depending on $M,d,p$. In particular the cutoff may be nonzero at the origin.
+
+\begin{lemma}\label{stein}
+For each $s$ there is a vector polynomial $A_s$, zero unless $p$ is an integer, and then homogeneous of degree $p-1$ with coefficients $O(\eps)$, such that
+\begin{align}
+ \nabla F(u)&=(\nabla P(u)+A_s(u))F(u)+\mathcal R_s(u),\label{steinid}\\
+ \sup_{0\le t\le1}\wt{\inv[\psi(u/s)\mathcal R_s(tu)]}
+ &\le C_M e_s s^{p-1},\qquad \sum_s e_s\le C_M\eps .\label{sum}
+\end{align}
+The $e_s$ are nonnegative and may be chosen for a whole bounded family of cutoffs.
+\end{lemma}
+
+\paragraph{Kernel estimates.}
+Multiplying the cutoff by a monomial of degree $j$ in $tu$ and by $e^{\tI tu\cdot Z}$ costs at most $C_M s^j(1+|Z|^M)$ in inverse weighted norm. Rescale $u=s\xi$, integrate by parts more than $M+d$ times, and translate by $tZ$. This argument also applies under an integral over shifts. A shift by any bounded vector changes the bound by a constant factor.
+
+More precisely, for a monomial $M_{k-1}$ of degree $k-1$ with bounded coefficients consider the curve in the weighted $L^1$ space
+\[
+ g(v)=\inv\left[\psi(u/s)M_{k-1}(tu)
+   e^{\tI tu\cdot(Y-vW)}\right],\qquad 0\le v\le1 .
+\]
+For $|W|\le A\le 2k$, each fixed order $j$ satisfies
+\begin{equation}\label{curve}
+ \|g^{(j)}(v)\|_{1,M}
+ \le C_{j,M}s^{k-1}(1+|Y|^M)(sA)^j .
+\end{equation}
+Indeed differentiate the multiplier, gaining $(-\tI tu\cdot W)^j$. After normalization by $s^{k-1}(sA)^j$ its nonoscillating part, in variables $u/s$, is smooth on a fixed ball with bounded derivatives. The case $A=0$ is immediate. Differentiation in norm follows by applying the same integration by parts to the difference quotients after removing the translation. For fixed $s,Y,W$ the smooth multipliers and all needed derivatives converge uniformly on the compact support. Thus Taylor estimates apply directly in the weighted norm. $M$ may be taken to be a nonnegative integer by increasing the weight order in this argument. Appendix~\ref{kernels} gives the normalized estimate and identifies the Fourier transform of the residual.
+
+\begin{proof}[Proof of Lemma~\ref{stein}]
+Start the $a$th coordinate with $H(u)=\tI X_{i,a}$, summed over $i$. At depth $k$ the observable $H(u)$ is a homogeneous polynomial of degree $k-1$ in $u$ supported on a connected set $I$ of at most $k$ vertices. Write $N[I]=\bigcup_{i\in I}N[i]$, $W=\sum_{j\in N[I]}X_j$, and $f(y)=e^{\tI u\cdot y}$. Separation makes $H=H(u)$ independent of $Y-W$. Hence
+\begin{equation}\label{rec}
+ \E[H f(Y)]=\E H\,F(u)+\E[(H-\E H)(f(Y)-f(Y-W))].
+\end{equation}
+Let $n$ be the largest integer strictly below $p-k$. For $y=\tI u\cdot Y$ and $w=\tI u\cdot W$ we have
+\[
+ e^y-e^{y-w}=e^y\left(-\sum_{j=1}^n\frac{(-w)^j}{j!}+R_n(w)\right),
+ \qquad R_n(w)=\sum_{j=0}^n\frac{(-w)^j}{j!}-e^{-w}.
+\]
+Each ordered word $(i_1,\ldots,i_j)$ in $N[I]$ gives a child
+$-(H-\E H)\prod_{\ell=1}^j(-\tI u\cdot X_{i_\ell})/j!$ at depth $k+j$. Include repetitions. At every node keep the term involving $R_n$. Each such term vanishes through degrees strictly below $p-1$ at zero, since its order is at least $k+n$. The row is finite and clipped. Dividing by $F$ near zero and comparing Taylor coefficients shows that the collected means sum to $\nabla P$.
+
+\paragraph{A bound on the support.}
+For a direction $|e|\le1$ put $a_i=D|X_i|$, $m_i=\E a_i^p$ and
+\[
+ b_I^p=\sum_{i\in I}(a_i^p+m_i),\qquad
+ A=D^{-1}\sum_{j\in N[I]}a_j,\qquad |W|\le A\le2k .
+\]
+At depth $k$ we have $|H(e)|\le C_k D^{-k} b_I^k$. This starts with $C_1=1$. Indeed
+\[
+ \E b_I^k\le(2\sum_{i\in I}m_i)^{k/p}\le2b_I^k,\qquad
+ |H(e)-\E H(e)|\le3 C_k D^{-k} b_I^k .
+\]
+The support of a child contains $I$ and every new letter, so its radius bounds $b_I$ and each new mark. The induction holds with $C_k=3^{k-1}$, even for repeated letters.
+
+For each degree $k-1$ choose at most $d^{k-1}$ points $e$ in the unit ball and fixed homogeneous polynomials $M_e$ such that $H(u)=\sum_e H(e)M_e(u)$. Appendix~\ref{sampling} constructs them. This separates the random coefficients from the Fourier kernels. The same choice works at every scale and for the centered polynomial. The sum over degrees and directions costs a constant depending only on $d,p$.
+
+Write $\omega=(1+|Y|)^M$. By Lemma~\ref{angle}, $\E\omega=O_M(1)$. For any vertex $i$, delete $N[i]$ from $Y$ to obtain $Y_i'$. Since $|Y-Y_i'|\le2$, we have
+\[
+ \omega\le (3+|Y_i'|)^M\le5^M\omega,\qquad
+ \E[\omega a_i^p]\le5^M(\E\omega)m_i .
+\]
+The middle weight is independent of $X_i$. Thus $\E[\omega b_I^p]\le C_M\sum_{i\in I}m_i$.
+
+For a connected tuple of length $\ell$ in growth order, assign each position after the first an earlier neighbor as parent. For fixed parents there are at most $D^{\ell-1}$ assignments with one specified position fixed, by rooting the tree there. There are at most $(\ell-1)!$ parent choices and boundedly many decompositions into words. Hence a charge $D^{-\ell}m_i$ at any position sums to $O_\ell(D^{-1}\sum_i m_i)=O_\ell(\eps)$ by centering and truncation. An additional neighborhood average appends a position with factor $1/D$. Uncharged averages cost at most $k$ each. Appendix~\ref{budget} gives a recursive version of this argument.
+
+\paragraph{Fractional order.}
+Suppose $r=p-k$ is nonintegral. Apply \eqref{curve} to the polynomial $M_e$ and divide by $s^{p-1}$. Apart from $C_M D^{-k}\omega b_I^k$, the cost is bounded by
+\[
+ s^{-r}\min\{(sA)^{n+1},(sA)^n\}.
+\]
+For $sA\le1$ use the integral Taylor remainder, and otherwise bound both translated kernels and the Taylor polynomial separately. This covers $n=0$. Splitting the dyadic sum at $1/A$ gives at most $A^r$ times
+\[
+ \frac{2^{n+1-r}}{2^{n+1-r}-1}+\frac{2^{r-n}}{2^{r-n}-1}.
+\]
+The estimate is zero for $A=0$ and need not be uniform as $p$ approaches an integer. Since
+\[
+ b_I^k A^r\le b_I^p+A^p\le b_I^p+\frac{k^{p-1}}D\sum_{j\in N[I]}a_j^p,
+\]
+the weight and counting bounds prove \eqref{sum} in this case.
+
+\paragraph{Integer order.}
+Put $m=p-k\ge1$ and $b=b_I$. A bound of order $A^m$ on each scale separately would leave a logarithmic loss. The key is that $k\ge1$ at every node. One power of $b$ can absorb the entire sum of the small scales, even when $A$ is much larger than $b$.
+
+Set $\chi(t)=\max(0,\min(1,2-2t))$ and $g_s=\chi(sb)$. The cutoff depends only on the old support. For every $b\ge0$,
+\begin{equation}\label{crossing}
+ \sum_s g_s sb\le2,\qquad
+ \sum_s (1-g_s)/s\le4b .
+\end{equation}
+The first sum uses only $sb\le1$, the second only $2sb>1$. Both bounds follow from geometric sums and include $b=0$. Keep the full shift $W$. Write $T_m(w)=-(-w)^m/m!$. The exact identity
+\[
+ R_{m-1}(w)=(1-g_s)R_{m-1}(w)+g_s R_m(w)+g_s T_m(w)
+\]
+separates the extracted polynomial from two Taylor remainders at adjacent orders.
+
+After dividing by $s^{p-1}$, the two remainders together cost at most a constant times $D^{-k}\omega$ times
+\[
+ b^k\left(2A^{m-1}\frac{1-g_s}{s}+A^{m+1}g_s s\right).
+\]
+Here \eqref{curve} bounds the first remainder by the lower Taylor estimate, using the two endpoints for $m=1$, and the second by the integral remainder. By \eqref{crossing}, the sum of the display is at most
+\begin{equation}\label{tiny}
+ 8b^{k+1}A^{m-1}+2b^{k-1}A^{m+1}\le10(b^p+A^p).
+\end{equation}
+Both products have degree $p$. No division by a random mark is needed. The weight and counting argument now applies as in the fractional case.
+
+\paragraph{Extracting the last coefficient.}
+For a word $a$ of length $m$ in $N[I]$, let $I_a$ be the enlarged support and $B=b_{I_a}$. In each fixed interpolation direction the last observable is
+\[
+ Z_s=-g_s(H-\E H)\prod_{\ell=1}^m(-\tI e\cdot X_{a_\ell})/m! .
+\]
+It is supported on $I_a$ and has degree $p-1$ in the frequency before evaluation. Apply \eqref{rec} to it, with the neighborhood of $I_a$. Its mean contributes to $A_s$. Since $|Z_s|\le C D^{-p}g_s b^k B^m\le C D^{-p} B^p$, the sum of the absolute means is $O(\eps)$ uniformly in $s$. For the centered error, retain the factor $b$ from the old support. By \eqref{crossing},
+\[
+ \sum_s s|Z_s|\le C D^{-p}B^{p-1}.
+\]
+Centering preserves this estimate up to a constant. Indeed for any finite set of scales the sum of $s|\E Z_s|$ is bounded by the expectation of the preceding sum, and $\E B^{p-1}\le2 B^{p-1}$ pointwise. After normalization the last exponential difference costs at most $C_M\omega s A_a$, where $A_a=D^{-1}\sum_{j\in N[I_a]}a_j$. The sum therefore costs at most $C_M D^{-p}\omega (B^p+A_a^p)$, which is covered by the same count. Appendix~\ref{endpoint} gives a quantitative version.
+
+All shift estimates are uniform for $u$ replaced by $tu$, $0\le t\le1$, retaining the same restrictions at scale $s$. Taking the sums of the resulting nonnegative bounds after expectation defines the $e_s$ of \eqref{sum}.
+\end{proof}
+
+\section{From the local identity to a positive approximation}
+Let $\phi$ denote the density of $N(0,S)$. Expand the formal exponential of $\sum_{3\le k<p}\tau^{k-2}P_k(\tI u)$ retaining powers of $\tau$ strictly below $p-2$, treating the bounded coefficients as fixed. Write $1+Q(u)$ for the resulting polynomial and
+\[
+ F_0(u)=e^{-u^\top S u/2}(1+Q(u)).
+\]
+Its inverse is a real signed density $\phi(1+P_0)$ with $\int P_0\phi=0$. Both $Q$ and $P_0$ have bounded degree and coefficients $O(\tau)$ by differentiation of the Gaussian.
+
+\begin{lemma}\label{shell}
+Use a smooth dyadic partition $\psi_s$ with $\psi_1$ supported in $|u|\le2$, and the others in $s/2\le |u|\le2s$ with uniformly smooth rescalings. For example take differences of consecutive dilates of a smooth low-pass function. There are $b_s\ge0$ such that for $1\le s\le\gamma/\tau$ and sufficiently small fixed $\gamma$,
+\begin{equation}\label{band}
+ \wt{\inv[\psi_s(F-F_0)]}\le b_s s^{p-2},\qquad \sum_s b_s\le C_M\eps .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $B_s(u)=P(u)+u\cdot A_s(u)/p$. Homogeneity gives
+$\partial_t B_s(tu)=u\cdot(\nabla P(tu)+A_s(tu))$. No symmetry of $A_s$ is required. Integrating \eqref{steinid} along a radius gives the exact identity
+\[
+ F(u)-e^{B_s(u)}
+  =\int_0^1 e^{B_s(u)-B_s(tu)} u\cdot\mathcal R_s(tu)\,dt .
+\]
+On a slightly enlarged annulus the real part of the exponent is at most $-c_1(1-t)s^2$ since $S\succeq cI_d/2$. Indeed each higher degree $k$ contributes at most $C(1-t)s^2(\tau s)^{k-2}$, also for the degree $p$ term. In variables $\xi=u/s$, every fixed positive-order derivative of the exponent is bounded by $C(1-t)s^2$. Localize $u e^{B_s(u)-B_s(tu)}$ to the enlarged annulus by a smooth cutoff equal to one on the support of $\psi_s$. The weighted inverse norm is at most $C_M s e^{-c_2(1-t)s^2}$ by the product rule and integration by parts. The same bound with a larger constant holds on the full ball for $s=1$, simply by bounded derivatives there.
+
+Use \eqref{sum} with $\psi_s$ and weighted convolution, which costs a constant since $1+|x+y|^M\le C_M(1+|x|^M)(1+|y|^M)$. The integral of the preceding multiplier bound in $t$ is $O(s^{-1})$. This gives the contribution $C_M e_s s^{p-2}$.
+
+For completeness, write $B_s=-u^\top S u/2+H_s$. On the annulus $|H_s|\le c s^2/64$ by decreasing $\gamma$, and its rescaled derivatives of any fixed order are bounded by $C\tau s^3$ when $p\ge3$. When $p<3$, $H_s=0$. Taylor expand $e^{H_s}$ through degree $n-1$, $n=\lceil p-2\rceil$. Every omitted polynomial term relative to $1+Q$ has a factor $\tau^{p-2}$ or smaller, including those containing $A_s$. The integral remainder contains $H_s^n$, so every rescaled derivative of fixed order retains $\tau^n$ up to polynomial factors in $s$, times at most $e^{|H_s|}$. After Gaussian multiplication and localization these estimates give $C_{M,N}\eps s^{-N}$ in inverse weighted norm for any fixed $N$, with the same argument on the unit ball at bounded frequencies. Absorb this summable error into $b_s$.
+\end{proof}
+
+\paragraph{Making the approximation positive.}
+Solve $-\operatorname{div}(\phi w)=\phi P_0$ with a polynomial vector field $w$ of bounded degree and coefficients $O(\tau)$. Indeed, let $A=S^{1/2}$ and expand $P_0(Ay)$ in multivariate probabilists' Hermite polynomials. Divide each coefficient by its total degree, omitting the zero constant term. The resulting polynomial $J_0$ solves $(-\Delta+y\cdot\nabla)J_0=P_0(Ay)$ by the Hermite differential equation, so $w(Ay)=A\nabla J_0(y)$ works.
+
+Take a smooth cutoff $\chi$ equal to one for $|x|\le\tau^{-b}$ and zero for $|x|\ge2\tau^{-b}$ with $0\le\chi\le1$ and $|\nabla\chi|\le C\tau^b$. For sufficiently small fixed $b>0$ the polynomial bounds give
+\[
+ Q_0=-\phi^{-1}\operatorname{div}(\phi\chi w)
+      =\chi P_0-\nabla\chi\cdot w,\qquad |Q_0|\le1/2 .
+\]
+Gaussian tails make the weighted integral of $\phi|P_0-Q_0|$ smaller than every fixed power of $\tau$.
+
+For $0\le t\le1$ the probability densities $\phi_t=\phi(1+tQ_0)$ and velocities $v_t=\chi w/(1+tQ_0)$ satisfy $\partial_t\phi_t+\operatorname{div}(\phi_t v_t)=0$. The smooth compactly supported velocity has a flow transporting $\phi$ to $\phi_t$, by differentiating density times the flow Jacobian. Jensen along that flow gives
+\[
+ W_q^q(\phi_1\,dx,\phi\,dx)\le
+ \int_0^1\int |v_t|^q\phi_t\,dx\,dt
+ \le 2^{q-1}\int|w|^q\phi\,dx\le C\tau^q.
+\]
+Only positive measures enter this coupling.
+
+Write $\nu(dx)=\phi_1(x)\,dx$. Then $\nu\ge\phi\,dx/2$, and its difference from the signed approximation is smaller than every power of $\tau$ in weighted variation. Coupling centered Gaussians by the same standard vector costs $O(\eps)$ in $W_q$ when changing $S$ to $\Sigma$, since the square root is Lipschitz on the given positive definite range. Thus
+\begin{equation}\label{nu}
+ W_q(\nu,\LL(G))\le C(\tau+\eps).
+\end{equation}
+
+\section{Matching across scales}
+Take independent $V_j$ with a common Schwartz probability density $v$ whose Fourier transform vanishes for $|u|>1$. One choice is the normalized squared modulus of the inverse transform of a nonzero smooth function supported on $|u|<1/2$. Independently of the row set
+\[
+ h_j=4^j h_0,\qquad h_0=4\tau/\gamma,\qquad
+ K_j=\LL\left(\sum_{i=0}^j h_i V_i\right),
+\]
+ending at some $h_l\le1$. These kernels have uniformly bounded moments of each fixed order. The weighted norm of a signed measure integrates $1+|x|^M$ against its absolute variation.
+
+Set $m_j^Y(M)=\wt{(\LL(Y)-\nu)*K_j}$. Since $\widehat K_j$ vanishes for $|u|>1/h_j$, Lemma~\ref{shell} and weighted convolution imply
+\begin{align}
+ m_j^Y(M)&\le C_M\left(\eps+\sum_{s\le 2/h_j} b_s s^{p-2}\right)
+           \le C_M\eps h_j^{2-p},\label{low}\\
+ \sum_{j=0}^l h_j^{p-2}m_j^Y(M)&\le C_M\eps .\label{low2}
+\end{align}
+Indeed, for each $s$ the sum of $h_j^{p-2}$ over $h_j\le2/s$ is at most $C_ps^{2-p}$. The change to a positive density was absorbed into the first $\eps$ term. It is essential here that the first Fourier piece covered the entire ball.
+
+\begin{lemma}\label{stop}
+Start with probability measures $\mu,\nu$. At each scale add an independent displacement $h_j V_j$ to the as yet unmatched mass on each side and match the common part at equal locations. Let $\Delta_j=(\mu-\nu)*K_j$ and $m_j=|\Delta_j|(\R^d)/2$. The remaining endpoint measures are $\Delta_j^+,\Delta_j^-$, both of mass $m_j$. On each side the total $q$th moment of displacement from the original point to its matched or final location is bounded by
+\begin{equation}\label{stopped}
+ C_q\left(h_0^q+\sum_{j=1}^l h_j^q m_{j-1}\right).
+\end{equation}
+The constant also depends on the chosen density.
+\end{lemma}
+\begin{proof}
+Store the paths conditional on their endpoints. At each step take the common part of the endpoint laws, split the path measures by its Radon--Nikodym derivatives and pair the two selected parts conditionally at each endpoint. All spaces are Euclidean products, so regular conditional laws exist. Subtracting equal masses leaves the difference unchanged and the two residuals mutually singular, proving the assertion by induction.
+
+For a path ending at $n$ put $r_i=\sqrt{h_i}$ and $v_i=|V_i|$. Choose $k\le n$ maximizing $r_i v_i$. Since $\sum_{i\le n}r_i\le2r_n$,
+\begin{equation}\label{path}
+ \left(\sum_{i\le n}h_i v_i\right)^q
+ \le (2r_n r_k v_k)^q
+ \le 2^q\sum_{i\le n}h_i^q(1+v_i^{2q}).
+\end{equation}
+For the last inequality bound the product by the larger of $r_n^2$ and $(r_kv_k)^2$. Integrate over paths. The mass reaching step $i$ is determined before its fresh increment, giving \eqref{stopped}. No independence between a path's last index and its increments was assumed.
+\end{proof}
+
+\paragraph{Proof of \eqref{rate}.}
+Apply Lemma~\ref{stop} to $\LL(Y)$ and $\nu$ until the last scale in $(1/4,1]$. Since $q\ge p-2$, \eqref{low2} bounds \eqref{stopped} by $C\eps$, including $h_0^q=O(\eps)$. Couple the remaining endpoints by a product divided by their common mass if positive. The cost is at most $C_q m_l^Y(q)=O(\eps)$ by \eqref{low}. Pulling back both sides by their stored paths gives $W_q^q(\LL(Y),\nu)\le C\eps$. By Lemma~\ref{tails}, $\E|J|^q\le\E(B_*+B_*^p)\le C\eps$. Use \eqref{nu} and the triangle inequality. This proves \eqref{rate}, including $q=1,p=3$.\hfill$\square$
+
+\section{Determining the leading cost}\label{leading}
+Assume $1<q\le p<q+2$. We may work with $Y+J$ and $\nu$ for the upper estimate, since $\eps+\tau=o(L^{1/q})$. For $1/2\le t\le2$ write $H(t)=\E d_{tRK}(J)^q$. Then
+\begin{equation}\label{H}
+ H(t)\le CL,\qquad |H(t)-H(t')|\le C|t-t'|L .
+\end{equation}
+Both distances vanish for $|J|<\sqrt c R/2$ and are at most $|J|$. Their difference is at most $C|t-t'|R$. The mean value theorem and Lemma~\ref{tails} give the bounds.
+
+Fix $0<\delta<1/4$ until the last limit. If $Z$ is $Y-\E J$ or $Y$ plus independent noise of law $K_j$, \eqref{mark} implies, for every fixed $M>q$,
+\begin{equation}\label{big}
+ \E[(|Z|-\delta\sqrt c R)_+^q\ind_{\{|J|>1\}}]\le C_{M,\delta}\eps R^{q-M}.
+\end{equation}
+Indeed the indicator is at most $B_*$. This avoids using the probability that any vertex was clipped.
+
+\paragraph{Lower bound.}
+For large $R$,
+\[
+ d_{(1+2\delta)RK}(J)\le
+ d_{(1+\delta)RK}(T)+(|Y-\E J|-\delta\sqrt c R)_+\ind_{\{|J|>1\}} .
+\]
+This follows from $\sqrt c B_d\subset K$ and the vanishing of the left side for $|J|\le1$. The Gaussian tail gives $\E d_{(1+\delta)RK}(G)^q=o(L)$ by integrating outside standard radius $(1+\delta)R$. The distance function is one-Lipschitz. Thus Minkowski, \eqref{big} with $M>p$, and any coupling of $T,G$ give
+$H(1+2\delta)^{1/q}\le W_q(T,G)+o(L^{1/q})$.
+
+\paragraph{Stopping before the coarse scales.}
+Let $\beta=\max(1,p-2)<q$. Choose $B>0$ with $B(q-\beta)>p-q$ and stop at the largest $h_l\le R^{-B}$. With $\mu=\LL(Y+J)$ and the notation of Lemma~\ref{stop},
+\begin{equation}\label{mass}
+ m_j\le C\eps(h_j^{2-p}+h_j^{-1})\le C\eps h_j^{-\beta}.
+\end{equation}
+Indeed the translation difference for the last density costs $C|J|/h_j$ in unweighted variation after conditioning on $Y,J$ and earlier noise. Apply \eqref{low} and Lemma~\ref{tails}. Consequently \eqref{stopped} is at most
+$C(\tau^q+\eps h_l^{q-\beta})=o(L)$ on either side. All matched original pairs together have displacement cost $o(L)$. The final unmatched mass $m=m_l$ is $O(\eps R^{B\beta})$.
+
+\paragraph{Exterior cost at the final scale.}
+Put $A=(1-\delta)RK$. We claim
+\begin{equation}\label{exterior}
+ \left(\int d_A^q\,d|\Delta_l|\right)^{1/q}
+ \le H(1-2\delta)^{1/q}+o(L^{1/q}).
+\end{equation}
+The contribution from $(\LL(Y)-\nu)*K_l$ is at most $C_M\eps h_l^{2-p}R^{q-M}$ in the integral by \eqref{low}. In the remaining difference of translated densities first restrict the underlying row to $|J|\le1$. Use the fundamental theorem of calculus on the last kernel. Its derivative has weighted integral at most $C_M h_l^{-1}$ before translation, and every intermediate translation is bounded by $|Y|+1$ plus the length of the earlier noise. By \eqref{mark} this part costs $C_M\eps h_l^{-1} R^{q-M}$. Choose $M>p+B\beta$ throughout.
+
+On $|J|>1$, write $Z=Y+\sum_{i\le l}h_i V_i$. Bound the variation by the sum of the two laws restricted to this event. The term at $Z$ costs $o(L)$ by \eqref{big}. At $Z+J$ use
+\[
+ d_A(Z+J)\le d_{(1-2\delta)RK}(J)+(|Z|-\delta\sqrt c R)_+ .
+\]
+Minkowski and \eqref{big} give \eqref{exterior}. If $\alpha,\lambda$ are the original source and target residuals pulled back from $\Delta_l^+,\Delta_l^-$, the same inequality holds with $|\Delta_l|$ replaced by $\alpha+\lambda$, since distance is one-Lipschitz and the paths cost $o(L)$.
+
+\paragraph{Using the matched mass.}
+Let $\rho$ be the subcoupling of original points already matched. Its second marginal is $\nu-\lambda$. If $m=0$ we are done. Otherwise pair $\alpha,\lambda$ arbitrarily with a measure $\pi$ of mass $m$. For a pair $(x,y)$ take the Euclidean projections onto $A$ and join the two projections by a straight segment. Choose equally spaced centers $z_0,\ldots,z_N$ including the projections, with common $N=O(R/a)$ large enough that every step is at most $a=R^{-b}$, where
+\[
+ b(q-1)>B\beta+p-q+1 .
+\]
+Every ball of radius $a$ about these centers has $\nu$ mass at least
+$c_1 a^d\exp(-(1-\delta/2)^2R^2/2)$
+for sufficiently large $R$. Indeed $\nu\ge\phi\,dx/2$, $\|S-\Sigma\|=O(\eps)$ and the centers lie in $A$. This lower bound dominates $(N+2)m$ uniformly.
+
+For each center draw a matched pair $(u_i,v_i)$ from $\rho$ conditioned on $v_i$ lying in that ball. These probability kernels are measurable by integrating the indicator of the moving ball. Take their product conditionally on $(x,y)$. Each denominator is at least $(N+1)m$, so after integration against $\pi$ the sum of all borrowed pair measures is dominated by $\rho$, even if the balls overlap. Remove these borrowed pairs and insert
+\[
+ x\longrightarrow v_0,\qquad u_i\longrightarrow v_{i+1}\quad(0\le i<N),
+ \qquad u_N\longrightarrow y .
+\]
+The remaining pairs of $\rho$ are retained. The two marginals are exactly $\mu,\nu$.
+
+The first length is bounded by $d_A(x)+a$, each intermediate length by $|u_i-v_i|+3a$, and the last by $|u_N-v_N|+a+d_A(y)$. By Minkowski over the disjoint list of edges, the total $L^q$ norm is bounded by
+\[
+ \left(\int d_A^q\,d(\alpha+\lambda)\right)^{1/q}
+ +\left(\int |u-v|^q\,d\rho\right)^{1/q}
+ +3a((N+2)m)^{1/q}.
+\]
+The second term includes retained pairs and is $o(L^{1/q})$. The last is of the same small order by the choice of $b$. Thus \eqref{exterior} proves the required upper bound with $H(1-2\delta)$. Restore the shift and the Gaussian by \eqref{nu}. Divide the two bounds on the $q$th powers by $L$, take uniform limits and then let $\delta$ decrease to zero using \eqref{H}. This proves \eqref{prof}.\hfill$\square$
+
+\section{Vertex weights and truncated moments}\label{sec:weights}
+\begin{corollary}\label{vertex}
+Let $w_i>0$ satisfy $\sum_{j\in N[i]}w_j\le1$ at every vertex. Theorem~\ref{main} holds with
+\[
+ \sum_i w_i^{1-p}\E|U_i|^p\le\eps,\qquad
+ J_w=\sum_i U_i\ind_{\{|U_i|\ge w_i\}}
+\]
+in place of its degree budget and $J$, respectively. The constants are independent of the weights.
+\end{corollary}
+\begin{proof}
+For a large integer $m$ replace vertex $i$ by $m_i=\lceil m w_i\rceil-1$ copies of $U_i/m_i$. For the given finite row all counts are eventually positive. Connect copies of a vertex into a clique and join neighboring cliques completely. Separated sets project to disjoint separated sets, so this is a dependency graph of closed degree at most $m$. The sum is unchanged. Its budget is
+$\sum_i(m_i/m)^{1-p}\E|U_i|^p$, tending to the stated one. The jump threshold is $m_i/m<w_i$, converging from below, which accounts for the inclusive convention. Convergence of the jump sum holds in $L^p$ by dominated convergence on this finite row. Use a bound $\eps(1+\eta)$ for all sufficiently large $m$ and then let $\eta\downarrow0$. Uniformity of the error follows by bounding its relative size by the supremum for budgets at most $2\eps$. The limit in $m$ is taken separately for each row.
+\end{proof}
+
+For instance take $w_i=1/\max_{j\in N[i]}|N[j]|$. This is feasible because each term in the neighborhood of $i$ is at most $1/|N[i]|$. A dense component then has no effect on the penalty for vertices in a disjoint sparse component.
+
+\begin{corollary}\label{trunc}
+For $q\ge1$ put
+\[
+ A_q=D^{q+1}\sum_i \E[|U_i|^{q+2}\ind_{\{D|U_i|\le1\}}],
+ \qquad B_r=D^{r-1}\sum_i\E[|U_i|^r\ind_{\{D|U_i|>1\}}].
+\]
+For sufficiently small $A_q+B_q+B_2$,
+\[
+ W_q(T,G)^q\le C(A_q+B_q+B_2^q).
+\]
+In particular no $(q+2)$th moment on the upper tail is needed.
+\end{corollary}
+\begin{proof}
+The covariance difference is $O(B_2)$ by expanding into neighboring pairs with at least one large factor. Against a small factor use $|U_i|/D\le |U_i|^2$ on the large event. Against another large factor use twice the product bounded by the sum of squares. These bounds also apply on independent copies for the products of means. Thus $S$ remains elliptic. Apply \eqref{rate} with $p=q+2$ to the centered clipped row, which has budget at most $2^{q+2}A_q$. The coloring proof of Lemma~\ref{tails} applied to the discarded variables alone gives $\E|J|^q\le C B_q$ for $q>1$, using $\sum_i\Prb(E_i)\le DB_q$. The case $q=1$ is immediate. Center the discarded sum and change covariance as in \eqref{nu}.
+\end{proof}
+
+\section{Sharpness with a prescribed row length}\label{sec:sharp}
+Consider the scalar class with $n$ vertices, centered $X_i$ satisfying $\E|X_i|^p\le1$, $T=n^{-1/2}\sum_i X_i$ of variance one and closed degree at most $D\le n$. Denote the supremum of $W_q(T,G)^q$ by $M_{n,D}$ and put $e=D^{p-1}n^{1-p/2}$.
+
+\begin{theorem}\label{sharp}
+For $1\le q\le p\le q+2$, $p>2$, one has $M_{n,D}\to0$ exactly when $e\to0$. At $p=q+2$ the order is $M_{n,D}\asymp e$ as $e\to0$. If $1<q\le p<q+2$ and $e\to0$, then
+\[
+ \frac{M_{n,D}}{e(2\log(1/e))^{(q-p)/2}}
+ =(1-D^{-p/2})\kappa_{p,q}+o(1),
+ \qquad
+ \kappa_{p,q}=\begin{cases}
+ q^q(p-q)^{p-q}/p^p,&q<p,\\
+ 1,&q=p .
+ \end{cases}
+\]
+For $q=1$, $2<p<3$, $e\to0$ and $D\ge2$ we have $M_{n,D}\asymp e$. For $D=1$ the class has $M_{n,1}\asymp n^{-q/2}$ throughout.
+\end{theorem}
+\begin{proof}
+Sufficiency and the upper rates follow from Theorem~\ref{main}. For the constant use $(|x|-R)_+^q\le \kappa_{p,q} R^{q-p}|x|^p$, maximizing $(z-1)^q/z^p$ over $z>1$ at $p/(p-q)$ for $q<p$, or taking $z\to\infty$ if $q=p$. The clipped sum has variance $1+O(e)$ by Lemma~\ref{tails}. Coloring and the power mean inequality give
+\[
+ 1-O(e)\le \frac Dn\sum_i \E[X_i^2\ind_{E_i^c}]
+ \le D\left(\frac1n\sum_i\E[|X_i|^p\ind_{E_i^c}]\right)^{2/p}.
+\]
+Thus at most $1-D^{-p/2}+O(e)$ of the average $p$th moment can be spent on the tail. Apply the refined estimate on $B_*$ in Lemma~\ref{tails} with $\eps=e$.
+
+If $D=1$ the variables are jointly independent. Variance one forces every $X_i$ to have variance one and $|X_i|=1$ almost surely by strict convexity. Apply \eqref{rate} with moment order $q+2$ to these symmetric signs. The lattice lower bound below gives the reverse inequality.
+
+Partition into $N=\lfloor n/D\rfloor$ cliques of size $D$ and use zero on remaining vertices. Write $f=ND/n$. An independent centered block increment $Z$ is realized by taking $X_i=\sqrt n Z/D$ throughout that block. The per-vertex constraint is exactly $\E|Z|^p\le(D/\sqrt n)^p$, or $N\E|Z|^p\le f e$ for identically distributed blocks.
+
+\paragraph{Lattice obstruction.}
+When $e\to0$ let $v=(f e)^{1/(p-2)}$. Use increments $\pm v$ with total probability $1/(Nv^2)$ and zero otherwise. For $D=1$ we have $Nv^2=1$. For $D\ge2$,
+$Nv^2=(fD)^{p/(p-2)}\ge1$ since $f>1/2$. This gives variance one and saturates the budget. The sum lies on $v\mathbb Z$. The standard normal has density bounded below on $[-1,1]$, so integration over complete lattice cells gives $\E d_{v\mathbb Z}(G)^q\ge c_q v^q$ for $0<v\le1/2$. This proves the matching order when $p=q+2$.
+
+If $e$ stays above a positive constant on a subsequence, reduce $D$ there to the smaller of $D$ and $\lfloor n^{(p-2)/(2p-2)}\rfloor$. The new $e$ stays bounded below and the new $N$ tends to infinity. A fixed sufficiently small $v>0$ now satisfies $v^{p-2}\le f e$ and $Nv^2\ge1$ eventually. The same lattice construction precludes convergence.
+
+\paragraph{Rare increments.}
+Assume $D\ge2$ and $e\to0$, so $f\to1$. Fix $z>1$, $0<\theta<1$ and let $a=z\sqrt{2\log(1/e)}$. Put $\xi=\theta(1-D^{-p/2})$. For each block take a symmetric sign times $a$ with probability $\rho=\xi f e/(N a^p)$ and a symmetric sign times $b$ otherwise, with
+\[
+ b^2=(1/N-\rho a^2)/(1-\rho).
+\]
+This is positive eventually and $b\sim N^{-1/2}$. The small increments use a fraction
+$N(1-\rho)b^p/(fe)=(fD)^{-p/2}(1+o(1))=D^{-p/2}+o(1)$
+of the block budget. Thus the class constraint holds and the variance is exactly one. Only the large increments enter $J$. Exactly one occurs with probability $N\rho(1-\rho)^{N-1}\sim N\rho$. Keeping just this event in \eqref{prof} bounds the ratio from below by $\xi(z-1)^q/z^p+o(1)$. Let $\theta$ increase to one and take the supremum over fixed $z$. This includes $p=q$, where no finite maximizer is required.
+
+\paragraph{The first distance.}
+For $q=1$ and $2<p<3$ use the same two amplitudes with $a=2$ fixed. The budget argument is unchanged. The characteristic function of one increment at frequency one is
+\[
+ (1-\rho)\cos b+\rho\cos a
+ =1-\frac1{2N}+\rho(\cos a-1+a^2/2)+O(N^{-2}).
+\]
+Here $1/N=o(e)$ since $Ne=fD^{p-2}n^{2-p/2}$. Raising to the $N$th power and subtracting $\exp(-1/2)$ gives
+$\exp(-1/2)N\rho(\cos a-1+a^2/2)+o(e)$.
+This is bounded below by a positive multiple of $e$ as $D\ge2$. The cosine function is one-Lipschitz, proving the lower bound in $W_1$.
+\end{proof}
+
+\paragraph{How to interpret the threshold.}
+The exponent $(p-2)/(2p-2)$ concerns uniform convergence over the whole class. A particular array can converge with far larger $D$. For $q=2,p=4$ the threshold is $D=o(n^{1/3})$ and the worst-case $W_2$ rate below it is of order $D^{3/2}/\sqrt n$. The lattice example uses increasingly sparse nonzero increments. Merely repeating bounded observations in blocks need not realize that order.
+
+\section{Scope and verification}
+The argument requires full independence of graph-separated families and fixed dimension. The asymptotic formula excludes $q=1$ and the critical line $p=q+2$. Theorem~\ref{sharp} gives a scalar worst-case constant. At fixed $D$ the variance consumes a nonvanishing share of the moment budget.
+
+The supplement contains 202 Lean theorems across twenty-nine modules. The checks use Lean 4.34.1 and Mathlib~\cite{Lean,Mathlib}. The table distinguishes the checked statements from their application in the proof.
+
+\begin{center}\small
+\begin{tabular}{@{}lrp{.58\linewidth}@{}}
+\toprule
+Part of proof & Count & Checked statements\\
+\midrule
+Deletion and recursion&16& Independence after deletion, \eqref{rec}, ordered words, all internal remainders.\\
+Scale estimates&22& Geometric sums, Taylor bounds and mixed moments.\\
+Graph counting&7& Marginal weights under tree extensions.\\
+Transport paths&3& The path inequality \eqref{path} at arbitrary stopping indices.\\
+Fourier kernels&37& Weighted differentiation, rescaling, residual identification and a common majorant.\\
+Support and weights&24& Centering, weight removal and the fractional node estimate.\\
+Graph sums&14& Spreading of charges and ordered word bounds.\\
+Fractional series&13& Subtree induction, summation over roots and normalized kernel costs.\\
+Integer extraction&17& The cutoff, \eqref{crossing}, \eqref{tiny}, last observables and centering across scales.\\
+Integer costs&8& Weighted estimates for a node and its final words.\\
+Integer series&12& The exact expansion, coefficient domination, infinite sum and kernel comparison.\\
+Interpolation&29& Finite sampling, closure under expectation, graph polynomials and the coefficient bound.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean checks the graph recursions, \eqref{grand} and \eqref{intfull} for normalized costs, and the interpolation in Appendix~\ref{sampling}. The full identification of the Fourier profiles, the cumulant comparison and the transport construction remain outside the formal proof. Neither Lemma~\ref{stein} nor Theorem~\ref{main} is fully formalized.
+
+\paragraph{Finite checks.} For one test take independent symmetric signs $A,B,C$ on the edges of a four-vertex path. The row
+\[
+ (tA,\,-tA+B+AB,\,-B+C+BC,\,C)
+\]
+has sum $AB+BC+2C$ with variance six, while individual variances sum to $2t^2+6$. For $t=1,10^3,10^6$ the recursion \eqref{rec} agrees through cumulant order six with direct moment-series division. The supplement also checks the moment budgets of eleven finite clique examples. For all 64 labelled graphs on four vertices the word count in Appendix~\ref{budget} passes 15,360 checks over nonempty supports, lengths one through four and individual charged vertices. The integer cutoff passes 1,960 rational tests, including 343 with $m=1$. These tests concern the finite algebra.
+
+\paragraph{Code and data.} The \href{https://github.com/Kohze/gaussian-transport-growing-graphs/releases/tag/v0.1.0}{archived preprint and Lean supplement} include source files, exact tests and a verification log.
+
+\paragraph{AI assistance.}
+OpenAI tools assisted with research, proof development, review, formalization and writing.
+
+
+\newpage
+\appendix
+\section{Normalized Fourier kernels and the sign of the residual}\label{kernels}
+We record the exact normalization used in the formal supplement. For a Schwartz function $\Psi$ on $\R^d$ put
+\[
+ \mathcal I\Psi(x)=\int e^{2\pi\tI \xi\cdot x}\Psi(\xi)\,d\xi,\qquad
+ \Phi=\mathcal I\Psi .
+\]
+This is Mathlib's inverse transform. In the definition of $g$ preceding \eqref{curve}, substitute $u=-2\pi s\xi$ and use the degree $k-1$ of the monomial. With
+\[
+ \Psi(\xi)=\psi(-2\pi\xi)M_{k-1}(-2\pi\xi),\quad
+ Y_0=tY,\quad W_0=tW,\quad x=s(z-Y_0),\quad U=sW_0
+\]
+we get $g(v)(z)=s^d(st)^{k-1}\Phi(x+vU)$. The Jacobian cancels $s^d$ in the $L^1$ norm. For integral $M\ge0$ use the weight $(1+|z|)^M$, equivalent to $1+|z|^M$. Thus the normalized curve in ordinary $L^1(dx)$ is
+\[
+ G(v)(x)=w(x)\Phi(x+vU),\qquad w(x)=(1+|Y_0+x/s|)^M.
+\]
+The coordinate change is fixed as $v$ varies. This is important for taking derivatives.
+
+\paragraph{A common bound for the derivatives.}
+Fix $n\ge0$, $b=d+1$, $s\ge1$ and $|W_0|\le A\le B$. Let $P$ bound
+$(1+|z|)^{M+b}\|D^j\Phi(z)\|$ for $0\le j\le n+1$. For $v\in[0,1]$,
+\[
+ w(x)\le(1+|Y_0|+B)^M(1+|x+vU|)^M .
+\]
+The pointwise $j$th derivative is $w(x)D^j\Phi(x+vU)[U,\ldots,U]$. Its norm is at most
+\[
+ (1+|Y_0|+B)^M P (sA)^j (1+|x+vU|)^{-b}.
+\]
+To justify differentiation in $L^1$, fix the scale and the point of differentiation. On an interval of radius one about that point, the shifts are bounded by a fixed multiple of $|U|$. Since
+$1+|x|\le(1+|h|)(1+|x+h|)$,
+one obtains an integrable majorant independent of $v$ on this interval, using a larger Schwartz seminorm if needed. The mean value bound dominates difference quotients, so dominated convergence gives the strong derivative. Iterating and integrating the preceding display after translation yields
+\begin{equation}\label{regularized}
+ \|G^{(j)}(v)\|_1\le C(sA)^j,\qquad
+ C=(1+|Y_0|+B)^M P\int(1+|x|)^{-b}\,dx .
+\end{equation}
+Only this last bound is used across scales. The local majorant used for differentiation may depend on $s$. For the compactly supported profiles in Section~\ref{sec:local}, integration by parts gives a common $P$ from finitely many cutoff derivative bounds.
+
+\paragraph{Matching the two remainder conventions.}
+Let $\lambda(\xi)=2\pi\tI\langle \xi,U\rangle$. Write $\mathcal T_n G$ for the degree-$n$ Taylor polynomial at zero evaluated at one. Then
+\[
+ G(1)-\mathcal T_n G
+  =w\,\mathcal I\left[\left(e^\lambda-\sum_{j=0}^n\lambda^j/j!\right)\Psi\right]
+  =w\,\mathcal I[-R_n(-\lambda)\Psi].
+\]
+The negative sign occurs because the local deletion uses $f(Y)-f(Y-W)$, whereas the normed-space Taylor residual uses endpoint minus polynomial. The identity follows by transforming each directional derivative. In Lean, \texttt{remainder\_coe} proves equality almost everywhere and \texttt{residual\_norm} passes to the integral of the norm.
+
+\paragraph{Uniformity over the profiles.}
+If $n<r<n+1$, put
+\[
+ b_s=2C s^{-r}\min\{(sA)^{n+1},(sA)^n\}.
+\]
+The first Taylor bound uses the derivative of order $n+1$ in \eqref{regularized}. The other uses the remainder at order $n-1$ and the explicit last term, or two endpoint bounds for $n=0$. Hence $b_s$ dominates $s^{-r}\|G(1)-\mathcal T_n G\|_1$ simultaneously for profiles and displacements with the displayed common controls. One can therefore take a supremum before summation. When $A=D^{-1}\sum_{j\in J}y_j$, $|J|\le KD$, $p=k+r$, and $h=\prod_{i=1}^k x_i$ with nonnegative marks,
+\[
+ \sum_s h b_s\le 2C\left(\frac{2^{n+1-r}}{2^{n+1-r}-1}
+   +\frac{2^{r-n}}{2^{r-n}-1}\right)
+   \left(\sum_{i=1}^k x_i^p+\frac{K^{p-1}}{D}\sum_{j\in J}y_j^p\right).
+\]
+The bound holds for every sequence of frequencies at least one with successive ratios at least two. This is the deterministic input to the fractional-order estimate.
+
+\paragraph{Interface with the graph recursion.}
+Fix a frequency. For an observable $H$ continuous on the compact state space of the vertices in $I$, write $z_i$ for the vertex phase and $Z=\sum_i z_i$. With $n$ remaining degrees, collect the mean of $H$ and retain the residual
+$\E[(H-\E H)e^Z R_n(\sum_{i\in N[I]} z_i)]$.
+For every $1\le j\le n$ expand the $j$th power over ordered words $a$ of length $j$ in $N[I]$, including repeated letters. The child has observable
+\[
+ -(H-\E H)\prod_{\ell=1}^j(-z_{a_\ell})/j!
+\]
+and remaining degree $n-j$. Its support is contained in $I$ together with the letters of $a$. The checked recursion gives $\E[He^Z]$ as the sum of all collected means times $\E e^Z$, plus the sum of all residuals. This includes internal vertices of the expansion. Appendix~\ref{budget} bounds the associated fractional costs.
+
+\section{Summing the recursive error at fractional order}\label{budget}
+We give the quantitative form of the graph estimate. It shows where the powers of $D$ cancel. Let $p=1+N+\theta$ with $N$ a nonnegative integer and $0<\theta<1$. Use $m_i=\E a_i^p$ and the support radii of Section~\ref{sec:local}. Take a nonnegative continuous weight $\omega$ with $\E\omega\le L$ admitting, for each vertex $i$, a continuous majorant on the complement of $N[i]$ with expectation at most $L$. For the polynomial weight we may use $L=5^M\E\omega$.
+
+\paragraph{The quantity bounded.}
+Fix $|e|\le1$ and form the tree of Appendix~\ref{kernels} with $z_i=\tI e\cdot X_i$. The root at $i$ has modulus at most $a_i/D$ and support $\{i\}$. An observable $H$ at depth $k$ has $n=N+1-k$ remaining degrees. Put $r=n+\theta$. For a scale $s$ its contribution is
+\[
+ \E\left[|H-\E H|\;2\omega\,s^{-r}\min\{(sA)^{n+1},(sA)^n\}\right],
+ \qquad A=D^{-1}\sum_{j\in N[I]}a_j .
+\]
+Sum this quantity at \emph{all} nodes of all roots, then over scales at least one with successive ratios at least two. The result is bounded by
+\begin{equation}\label{grand}
+ \frac{L}{D}\,2^{N+1}T_N\sum_i m_i .
+\end{equation}
+The same bound times $c$ holds when the factor after $|H-\E H|$ is replaced by any nonnegative measurable cost dominated by $s^{-r}\|G(1)-\mathcal T_nG\|_1$ from Appendix~\ref{kernels}, provided the kernel constant in \eqref{regularized} is at most $c\omega$. The profile and shifts may vary with the node, scale and outcome. This version concerns norms taken before expectation.
+
+\paragraph{Proof.}
+For a nonnegative vector $f$ write $f[I]=\sum_{i\in I}f_i$. Set $f_0=m$ and
+\[
+ f_{a+1}(i)=f_a(i)+D^{-1}f_a[N[i]] .
+\]
+By symmetry $\sum_i f_{a+1}(i)\le2\sum_i f_a(i)$. For $J=N[I]$ we have
+$f_a[I]+f_a[J]/D\le f_{a+1}[I]$ even with overlaps. Define
+\[
+ R=\frac{2^{1-\theta}}{2^{1-\theta}-1}+\frac{2^\theta}{2^\theta-1},
+ \qquad T_n=6R(2+p^{p-1})+
+ 3\sum_{j=1}^n T_{n-j}(p^j+jp^{j-1}).
+\]
+We claim that the sum on a subtree starting at $|H|\le C b_I^k$ is bounded by $CL T_n f_{n+1}[I]$ when $|I|\le k$. The contribution at the top after summing scales is at most
+\[
+ 6CR L\left(2m[I]+\frac{p^{p-1}}{D}m[J]\right).
+\]
+Indeed centering costs a factor of three, the scale sum costs $2R A^r$, and the weighted expectations of $b_I^p$ and $A^p$ satisfy the bounds in Section~\ref{sec:local}. This pays for the top from the first term of $T_n$ since $f_a$ increases in $a$.
+
+For a word $a$ of length $j$ in $J$ the child bound has coefficient $3C D^{-j}$ and support $I_a$ equal to $I$ enlarged by the letters. With $u=|J|\le pD$ we have
+\[
+ D^{-j}\sum_{a\in J^j} f_n[I_a]
+ \le D^{-j}\big(u^j f_n[I]+ju^{j-1}f_n[J]\big)
+ \le (p^j+jp^{j-1})f_{n+1}[I].
+\]
+Fixing one position leaves exactly $u^{j-1}$ choices. A repeated letter only increases the upper bound. Apply the induction hypothesis with $f_{n-j+1}\le f_n$ to finish the claim. Summing over roots with $C=1/D$ proves \eqref{grand} first for finite scale sets and then for the series by nonnegativity. The assertion for Fourier costs follows from the uniform bound of Appendix~\ref{kernels}.
+
+\paragraph{Use in Lemma~\ref{stein}.}
+For the finitely many interpolation polynomials take $Y_0=tY$, $W_0=tW$ and $B=2p$. The common profile bound gives $c$ independent of the node, $s$, and $t$. For each fixed profile and $t$, measurability follows from the continuous integral kernels, or by integrating their nonnegative absolute values. The residual after division by $s^{p-1}$ contributes a further factor $t^{k-1}\le1$. The triangle inequality and Fubini bound the norm after expectation by the expected norm. The common displayed majorant works before taking the supremum, so no measurable selection of a maximizing profile is needed. For the formal kernel bound take $P$ in \eqref{regularized} to be $2^{M+d+1}$ times the maximum of the Schwartz seminorms of $\Phi$ with weight index at most $M+d+1$ and derivative index at most $n+1$. The formal result proves \eqref{grand} and its normalized kernel version. The interpolation and application to the characteristic function are arguments in the paper.
+
+\section{Integer order and the support of the last coefficient}\label{endpoint}
+Take $p=N+2$ with $N$ a nonnegative integer. Use the weight and notation of Appendix~\ref{budget}, now with $\omega\ge1$. At a node with $n$ remaining degrees, $m=n+1$ and $k=p-m$. Define
+\[
+ E_n(b,A,s)=2 A^n (1-\chi(sb))/s+A^{n+2}\chi(sb)s.
+\]
+At each scale charge $2|H-\E H|\omega E_n$ to the node. For each word of length $m$, charge $2s|Z_s-\E Z_s|\omega A_a$ and, at the first scale only, $\omega$ times the absolute value of the ungated child of length $m$. The latter pays for the modulus of the mean of $Z_s$ at \emph{every} scale because $0\le g_s\le1$. This distinction is essential. We seek a uniform bound for the coefficients and a summable bound for the errors.
+
+\paragraph{An explicit bound.}
+Write $d_j=p^j+jp^{j-1}$, $U=6(2+p^{p-1})$ and
+\[
+ V_n=U(10+7d_{n+1})+3\sum_{j=1}^n V_{n-j}d_j .
+\]
+The sum of all charges over all roots and scales is bounded by
+\begin{equation}\label{intfull}
+ \frac{L}{D}\,2^{N+2}V_N\sum_i m_i .
+\end{equation}
+To see this, start with $|H|\le C b_I^k$. For any support $I$ of size at most $p$, the weighted expectation of $6C(b_I^p+A^p)$ is at most $CL U f_1[I]$ by Appendix~\ref{budget}. Summing the node charge costs at most $60 C\omega(b_I^p+A^p)$ by centering and \eqref{tiny}. For each last word, \eqref{crossing} gives $\sum_s s|Z_s|\le6 C D^{-m} B^{p-1}$. Centering replaces six by eighteen. The sum of the charges of this word is at most
+\[
+ C D^{-m}\omega (3B^p+36 B^{p-1}A_a)
+ \le 42 C D^{-m}\omega(B^p+A_a^p).
+\]
+Sum $D^{-m}f_1[I_a]$ over the words by the counting estimate in Appendix~\ref{budget}. This costs at most $d_m f_2[I]$. We have thus bounded the immediate contributions by $CL U(10+7d_m) f_{n+2}[I]$. Induction over the ordinary children gives $CL V_n f_{n+2}[I]$ for the subtree. Summing singleton roots proves \eqref{intfull}.
+
+\paragraph{Fourier interpretation.}
+With the profile constant absorbed into the weight, the two normalized inverse Fourier residuals of orders $n$ and $n+1$ are divided by the \emph{same} $s^{n+1}$. The first is multiplied by $1-g_s$, the second by $g_s$. Their combined norm is bounded by $2\omega E_n$. The final deletion uses order zero without a scale divisor and costs at most $2\omega s A_a$. In the formal supplement the graph expansion is an identity at fixed phases. The kernel bound allows all measurable costs dominated by profiles satisfying the common seminorm bound in Appendix~\ref{kernels}. Here are details of the application in the paper.
+
+Interpolate the centered parent polynomial of degree $k-1$ and the centered final polynomial of degree $p-1$ separately. For a fixed interpolation direction, the child recursion at that direction supplies the scalar coefficients because evaluation commutes with centering and the cutoff is independent of frequency. The exponential and the remainders retain their full frequency variable. In particular, in the final deletion the frequency factor is $(st)^{p-1}$ after rescaling, which leaves no power of $s$ after normalization. The only remaining $s$ in the estimate comes from the first derivative for that deletion.
+
+For the finite set of interpolation profiles, multiply both $\omega$ and $L$ by a common constant at least one large enough for \eqref{regularized}, with $B=2p$. This preserves the majorant property. For each profile take inverse transforms inside expectations by Fubini at fixed scale. Indeed the clipped row is finite, the multiplier has compact support, and on this support all Taylor factors are bounded. The weighted norm after expectation is bounded by the expected weighted norm by Tonelli and the triangle inequality. The common charges do not depend on $t$ or the choice of cutoff in the bounded family. Hence they also bound the supremum in \eqref{sum}.
+
+\paragraph{Why use the old support?}
+A cutoff based on the entire neighborhood can invalidate the last deletion if one retains the same support. Consider a three-vertex path and independent $U_0,V_0$, where $U_0$ is a symmetric sign and $V_0$ equals $-1,2$ with probabilities $2/3,1/3$. Put
+\[
+ (X_1,X_2,X_3)=(U_0,(1+U_0)V_0,V_0)/16 .
+\]
+The endpoints are independent. At $p=4$, a length-two word repeating vertex one at the first step yields an observable proportional to $U_0^3$. Appending vertex one again gives $U_0^4=1$ up to a constant. The support cutoff is deterministic here. In contrast, with $A=|X_1|+|X_2|$ direct enumeration gives
+\[
+ \E[U_0^4\chi(4A)V_0]=-1/6 .
+\]
+Thus an observable using this alternative cutoff need not be independent of the undeleted endpoint. The factor from the old support in \eqref{tiny} keeps the final deletion local.
+
+\newpage
+\section{Recovering the frequency polynomial}\label{sampling}
+The fixed-direction bounds have to control a polynomial in the entire frequency vector. We give the construction used for this step in the formal supplement. All sample sites and weights can be chosen before the graph, random variables, or scale are specified.
+
+\paragraph{Finite interpolation.}
+In fixed real coordinates on $\R^d$ let $\mathcal H_j$ be the complex span of $x_{a_1}\cdots x_{a_j}$ over all ordered words $a$ of length $j$. For $j=0$ use the empty product. There are $m\le d^j$ points $e_i$ in the closed unit ball and weights $M_i\in\mathcal H_j$ such that
+\begin{equation}\label{samplingformula}
+ h(rx)=r^j\sum_{i=1}^m h(e_i)M_i(x)
+ \quad(h\in\mathcal H_j,\ r\in\R).
+\end{equation}
+To construct them, process the ordered monomials in any order. Start with $Ph=0$ and maintain the representation $Ph=\sum_i h(e_i)M_i$. For the next monomial $h_0$, let $d_0=h_0-Ph_0$. If it vanishes, continue. Otherwise choose $\|e\|\le1$ with $d_0(e)\ne0$, possible by homogeneity. Put $Q=d_0/d_0(e)$ and update
+\[
+ P'h=Ph+\big(h(e)-Ph(e)\big)Q .
+\]
+This fixes $h_0$ and preserves every earlier identity. It replaces each old $M_i$ by $M_i-M_i(e)Q$ and appends the site $e$ with weight $Q$. At the end $P$ fixes the span. Homogeneity gives \eqref{samplingformula}, including degree zero at the origin.
+
+\paragraph{Commutation with expectation.}
+Suppose $h(x,\omega)$ belongs to $\mathcal H_j$ for each outcome and the evaluations are integrable. The finite sum in \eqref{samplingformula} shows directly that $\E h$ and $h-\E h$ belong to the same space. For the graph recursion take the phases $\tI x\cdot X_i$. The root observable is constant in $x$. A word of length $a$ multiplies the centered parent by a product of $a$ linear forms and a scalar. Its degree increases by $a$. The cutoff in Appendix~\ref{endpoint} is independent of $x$, so the same induction applies to the last word.
+
+\paragraph{Uniform coefficient bound.}
+With $p=N+2$ the ordinary collected means therefore belong to $\sum_{j=0}^N\mathcal H_j$. The extra sum of means belongs to $\mathcal H_{N+1}$. Each evaluation of that sum on the unit ball has modulus bounded by the right side of \eqref{intfull}. Indeed every phase is bounded by the corresponding mark divided by $D$, and the first-scale charge controls the coefficient for all scales. Expand each of the finitely many $M_i$ in the ordered monomials, with coefficients $c_{ia}$. If $|h(e_i)|\le B$ then the resulting coefficient of any ordered word is bounded by $B\sum_{i,a}|c_{ia}|$. Combining repeated monomials costs at most a further fixed factor. This proves the claimed $O(\eps)$ bound for the coefficients of $A_s$.
+
+This argument applies to the polynomial factors alone. Throughout the inverse transform, the exponential and the shifted remainder are evaluated at the full frequency. Substituting sampled directions into those factors would change the residual.
+
+\newpage
+\begin{thebibliography}{12}\small
+\bibitem{J} M.~Janisch. \emph{A truncated-moment Berry--Esseen bound for dependency graphs}. \href{https://arxiv.org/abs/2611.36519}{arXiv:2611.36519}.
+\bibitem{DG} R.~Gounder and S.~Schmidt. \emph{Sharp Wasserstein bounds for dependency graphs and the structure of extremal arrays}. Companion research draft, 20 December 2026.
+\bibitem{Lean} L.~de Moura and S.~Ullrich. \emph{The Lean 4 theorem prover and programming language}. CADE 28 (2021). \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{Mathlib} The mathlib Community. \emph{The Lean mathematical library}. \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{Bonis} T.~Bonis. \emph{Stein's method for normal approximation in Wasserstein distances with application to the multivariate central limit theorem}. \href{https://arxiv.org/abs/1905.13615}{arXiv:1905.13615}.
+\bibitem{FK} X.~Fang and Y.~Koike. \emph{From $p$-Wasserstein bounds to moderate deviations}. \href{https://arxiv.org/abs/2205.13307}{arXiv:2205.13307}.
+\bibitem{FMN} V.~Féray, P.-L.~Méliot and A.~Nikeghbali. \emph{Graphons, permutons and the Thoma simplex: three mod-Gaussian moduli spaces}. \href{https://arxiv.org/abs/1712.06841}{arXiv:1712.06841}.
+\bibitem{GS} R.~Gounder and S.~Schmidt. \emph{Sharp Wasserstein rates and moment thresholds for time-varying Markov sums}. Companion research draft and Lean supplement, 20 December 2026.
+\bibitem{JL} M.~Janisch and T.~Lehéricy. \href{https://doi.org/10.1007/s10959-024-01363-z}{\emph{Berry--Esseen-type estimates for random variables with a sparse dependency graph}}. Journal of Theoretical Probability.
+\bibitem{LA} T.~Liu and M.~Austern. \emph{Wasserstein-$p$ bounds in the central limit theorem under local dependence}. \href{https://arxiv.org/abs/2307.04188}{arXiv:2307.04188}.
+\bibitem{ZX} Y.~Zhang and Q.~Xie. \emph{Wasserstein-$p$ central limit theorem rates: From local dependence to Markov chains}. \href{https://arxiv.org/abs/2601.08184v3}{arXiv:2601.08184v3}.
+\end{thebibliography}
+\end{document}

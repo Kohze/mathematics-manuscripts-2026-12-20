@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A counterexample to a conditional transport bound},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conditional transport \enspace / \enspace Verification note}\fancyhead[R]{\small Research draft \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\distc}{d_{\rm cvx}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\sg}{\Sigma_n}
+\newcommand{\err}{e_n}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tI}{\mathrm{i}}
+\newcommand{\ball}{\mathcal B}
+\title{\vspace{-22pt}A counterexample to a conditional transport bound}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{20 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+A normalized sum can have a fixed non-Gaussian law even when observing any individual summand has little effect on its distribution. We construct a single sequence with centered summands, uniformly bounded moments of each fixed order and partial-sum variance exactly $n$. Along the even lengths, the right side of the conditional transport estimate in Proposition~1 of Zhang and Xie~\cite{ZX} tends to zero while the left side stays positive.
+\end{abstract}
+\noindent\textbf{Keywords.} Normal approximation, conditional distribution, Wasserstein distance, dependent sums.
+
+\section{The estimate under examination}
+Write $U_i=X_i/\sqrt n$, $W=\sum_{i=0}^{n-1}U_i$ and $Z\sim N(0,1)$. In dimension one, equation~(5) of~\cite[Proposition~1, p.~16]{ZX} would give
+\begin{equation}\label{claim}
+ W_1(\LL(W),\LL(Z))\le C \sum_{i=0}^{n-1}
+ \E\left[|U_i|\,W_2^2\big(\LL(W),\LL(W\mid U_i)\big)\right]
+\end{equation}
+for summands with uniformly bounded second moments when $\E W=0$ and $\Var W=1$. The convention on p.~10 makes $C$ independent of $n$. Here $W_p$ is the infimum of $(\E|A-B|^p)^{1/p}$ over couplings of its arguments.
+
+\section{A single sequence}
+Let $H$ be uniform on $[-a,a]$ with $a=\sqrt3$. Independently, let $(D_k)_{k\ge0}$ be independent random variables of density $2^{-1/2}\exp(-\sqrt2\,|x|)$. Both $H$ and $D_k$ have mean zero and variance one. Set
+\[
+ b_k=\sqrt{2k+2}-\sqrt{2k},\qquad X_{2k}=D_k,\qquad
+ X_{2k+1}=-D_k+b_kH .
+\]
+The summands are centered and $|X_{2k+1}|\le |D_k|+\sqrt6$, giving the asserted moment bounds. For $S_n=\sum_{i<n}X_i$, cancellation within pairs gives
+\[
+ S_{2m}=\sqrt{2m}\,H,\qquad S_{2m+1}=\sqrt{2m}\,H+D_m .
+\]
+Consequently $\Var S_n=n$ for every $n\ge1$. At every even length $n\ge2$ the function $x\mapsto |x|$ gives the lower bound
+\[
+ W_1(\LL(W),\LL(Z))\ge \E|H|-\E|Z|
+ =\frac{\sqrt3}{2}-\sqrt{\frac{2}{\pi}}>0 .
+\]
+\newpage
+\section{The price of conditioning}
+Fix $n=2m$. Then $W=H$, and the even-indexed summands are independent of $W$. Their contributions to the sum in~\eqref{claim} vanish. Conditioning on $U_{2k+1}$ is equivalent to conditioning on $X_{2k+1}$. Write $\lambda=\LL(H)$. By Bayes' formula the conditional law $\lambda_{k,x}$ of $H$ given $X_{2k+1}=x$ has density
+\[
+ \frac{d\lambda_{k,x}}{d\lambda}(h)
+ =\frac{\exp(-\sqrt2\,|x-b_k h|)}
+ {\int\exp(-\sqrt2\,|x-b_k t|)\,\lambda(dt)} .
+\]
+For $h,t\in[-a,a]$ the logarithms of the two likelihoods differ by at most $2\sqrt6\,b_k$. The displayed density thus lies between $e^{-2\sqrt6 b_k}$ and $e^{2\sqrt6 b_k}$. If $F_{k,x}$ and $F$ are the respective distribution functions of $\lambda_{k,x}$ and $\lambda$, this gives
+\[
+ \|F_{k,x}-F\|_\infty\le e^{2\sqrt6 b_k}-1\le C_1 b_k ,
+\]
+uniformly in $x,k$, since $0<b_k\le\sqrt2$.
+
+Both distribution functions are continuous and strictly increasing on $[-a,a]$. For $0<u<1$, put $q=F_{k,x}^{-1}(u)$. The linearity of $F$ on the interval gives
+\[
+ |q-F^{-1}(u)|=2a\,|F(q)-F_{k,x}(q)|\le 2a C_1 b_k .
+\]
+Coupling by a common uniform quantile therefore gives
+\[
+ W_2^2(\lambda,\lambda_{k,x})\le 4a^2 C_1^2 b_k^2\le
+ \frac{8a^2 C_1^2}{k+1} .
+\]
+Finally $\E|U_{2k+1}|\le\sqrt{1+b_k^2}/\sqrt n\le\sqrt{3/n}$. The entire sum on the right of~\eqref{claim} is bounded by
+\[
+ \frac{C_2}{\sqrt n}\sum_{k=0}^{m-1}\frac{1}{k+1}
+ \le C_2\,\frac{1+\log m}{\sqrt{2m}}\longrightarrow 0 .
+\]
+This contradicts the positive lower bound for every fixed choice of $C$.
+
+\paragraph{Scope.}
+The example concerns equation~(5) under the hypotheses printed in version~3. The common variable $H$ is recovered exactly from any complete pair. The example supplies no counterexample to a Gaussian approximation theorem with additional mixing hypotheses. The separate manuscript on time-varying Markov sums uses a Fourier argument independent of~\eqref{claim}.
+
+\paragraph{AI assistance.}
+OpenAI tools assisted with construction, checking and writing.
+\begin{thebibliography}{1}\small
+\bibitem{ZX} Y.~Zhang and Q.~Xie. \emph{Wasserstein-$p$ Central Limit Theorem Rates: From Local Dependence to Markov Chains}. \href{https://arxiv.org/pdf/2601.08184v3\#page=16}{arXiv:2601.08184v3}, Proposition~1, equation~(5), 2026.
+\end{thebibliography}
+\end{document}

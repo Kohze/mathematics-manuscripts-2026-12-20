@@ -1,0 +1,19 @@
+$ python verify.py
+B1 in [297651693422, 297651693423] / 1000000000000
+sqrt(2) B1 in [420943061700, 420943061701] / 1000000000000
+Cubic contribution in [116049715969, 116049715970] / 1000000000000
+Cell lower estimate in [335074699836, 335074699837] / 1000000000000
+Certified square-grid lower estimate in [451124415805, 451124415806] / 1000000000000
+B2 upper estimate in [527046276694, 527046276695] / 1000000000000
+Iterated limit in [372677996249, 372677996250] / 1000000000000
+Passed. These checks cover the constants, not the limit theorems.
+Exact energy, deficit and projection tests on mixed frames: 135
+short radial tangent at trace square 0 in [432664994877, 432664994878] / 1000000000000
+short radial tangent at trace square 2 in [432863326808, 432863326809] / 1000000000000
+three-line radial tangent at trace square 0 in [450177018268, 450177018269] / 1000000000000
+three-line radial tangent at trace square 2 in [450186188165, 450186188166] / 1000000000000
+square radial tangent at trace square 0 in [503708043874, 503708043875] / 1000000000000
+square radial tangent at trace square 2 in [503709284073, 503709284074] / 1000000000000
+One active cubic axis upper bound in [449040652799, 449040652800] / 1000000000000
+Positive conorm coefficients in lexicographic descending order: [4, 16, 16, 16, 70, 89, 26, 20, 108, 171, 98, 15, 8, 54, 114, 98, 30]
+Planar separation and the homogeneous energy comparison passed.

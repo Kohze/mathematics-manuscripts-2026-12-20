@@ -1,0 +1,60 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+257a85d4f26554d1d0d62b7ee41990f2a1fe950d67e6b0592db0581f7b4d6706 TailLaw.lean
+47a4b034bf262dc6cc97b0f523e50b20771145d20ab925282a2980417844e4fb PosteriorMarkov.lean
+3e8c323561578c195dd6dfcfeb3d5039702665a466058681519da3747883003c RecoveryApplication.lean
+eb6741abc9cbe9bed290800a6d75380c5fb22a00b4eb346e521f440cbaf5178c PosteriorOutput.lean
+2ef87027abb873ff4277d5c72661fc5ded4f5fd7791571dfa8fe9ddc886b1063 PosteriorSeries.lean
+269e846454d3097c9c41615ff0bd9d0d7d30c4660d3bc9ffecbcbdc033c6ccf1 PosteriorCenter.lean
+db1cc35e0f9d51e66b96b95a49fb0cfae5e92c8896851e5412d83b283e14298f PosteriorVariance.lean
+2afb6e82e56fe2df156b676f245f9faa4b66a1569d0412856e1153618c726123 CouplingApplication.lean
+d06dffe90621749cde196a6ed4f3180da471095fac7e3b847d944209d27aa613 PosteriorGaussian.lean
+17c9cb7d3691cd9b65f03325650b80cc7b99300777c892722c0241f72f06e5a9 PosteriorUniform.lean
+'Irregular.Posterior.opIter_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.opIter_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.dens_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.opIter_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.opIter_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.opIter_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.opIter_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.opIter_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.densWalk_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.densWalk_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.dens_walk_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.dens_walk_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.dens_averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.dens_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.densGap_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.densGap_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.densGap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.op_decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.gauss_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.twice_diff_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.gauss_diff_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.adj_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.step_lip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.normal_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.gauss_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.gauss_stepOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.gauss_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.divided_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.residual_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.split_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.residual_inc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.rate_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.unit_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.telescope_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.drift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.end_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.Comparison.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.walk_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.residual_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.sum_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.uniform_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.uniform_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Irregular.Posterior.constant_log_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying PosteriorUniform
+
+Posterior replay passed. 44

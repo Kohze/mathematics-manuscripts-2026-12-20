@@ -1,0 +1,18 @@
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+5c934275222df0d8adad9d7f8553b96c83e9b65f3de8abd1811d3e8406f4206a SharpTransport.lean
+'MarkovRates.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.segment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.segment_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.convex_anchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.anchor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.pair_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.dual_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.dual_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.sharp_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovRates.atom_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SharpTransport
+Audit passed. 13 declarations. Fresh imports: False

@@ -1,0 +1,17 @@
+$ python verify.py
+SymPy 1.14.0 mpmath 1.3.0
+Square. Ordered cumulants by multiplicity of x: [0, 0, 1/8, 0] [-1, 0, 0, 0, -1]
+First potential x**2*y/48 - y/48
+Second potential -25*x**4/2304 - x**2*y**2/576 + 101*x**2/2304 - y**4/96 + 65*y**2/1536 - 95/4608
+A, B and coefficient of sqrt(2/pi) in C: 65/384 135269/5308416 1/41472
+Square sheared metric, exact for small positive shear: -(t**2 - t - 1)/(6*(t + 1))
+Right Taylor coefficients: 1/6 - t**2/6 + t**3/6 + O(t**4)
+Signs. n and n^2 times the difference W2^2 - 1/(3n). Limit 5/72 = 0.069444444444444
+16 0.0778191476461034286
+32 0.0731974621501199974
+64 0.0712385358743891133
+128 0.0703228368277243234
+256 0.0698791844270691621
+512 0.0696607244500004988
+1024 0.0695523148560299858
+Algebra and numerical regressions passed. The asymptotic proof is analytic.
