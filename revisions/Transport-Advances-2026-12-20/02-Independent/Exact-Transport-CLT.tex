@@ -1,0 +1,1243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,tikz}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{096E67}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Polynomial rates and exact costs in the multivariate central limit theorem}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink} Gaussian approximation \quad / \quad Arithmetic and transport}
+\fancyhead[R]{\small\color{ink} Revised draft \quad 20 December 2026}
+\fancyfoot[L]{\small\color{accent} Probability and transport \quad / \quad For review}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ga}{\gamma}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\ii}{\mathrm i}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\HHs}{\mathrm{HS}}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rr}{\varrho}
+\begin{document}
+{\color{ink}\LARGE\bfseries Polynomial rates and exact costs in the\\[3pt]multivariate central limit theorem\par}
+\medskip
+{\large Gaussian transport, Edgeworth approximation and arithmetic resonances\par}
+\begin{abstract}
+For normalized sums of independent copies in fixed dimension we characterize every rate $O(n^{-a/2})$ and $o(n^{-a/2})$ in Euclidean $W_q$, $a,q\ge1$. The conditions concern low moments, a tail bound and the decay of the gap $1-|\phi|^2$ at infinity. We compute the subsequential costs at the critical rate. The cost combines a divergence constraint, transport on a compact group and, for $q>1$, the distance of rare observations to a Gaussian ellipsoid. At $a=1$ the group is the usual arithmetic torus. At faster rates even a four-point scalar law can require a dense group of frequencies. We obtain a nonconstant periodic function of $\log n$ for two signs with golden-ratio weights. We also give a sharp frequency criterion for Edgeworth approximation on convex sets.
+For quadratic cost on the line we give a necessary and sufficient condition for convergence of the normalized cost, even at the critical tail size. An explicit family realizes exact cancellation between two nonconvergent contributions.
+\end{abstract}
+
+\sect{The rate problem}
+Let $X_i$ be independent copies of a centered $X\in\R^d$ with positive definite covariance $\Sigma$. Let $Z\sim\Ga=N(0,\Sigma)$ have density $g$. Throughout, dimension and the two real exponents $a,q\ge1$ are fixed and finite. Put
+\[
+ r=n^{-1/2},\qquad s=r^a,\qquad T_n=r\sum_{i=1}^n X_i,\qquad h=a+2,
+ \qquad D(t)=1-|\phi(t)|^2,\quad \phi(t)=\E e^{\ii t\cdot X}.
+\]
+The transport cost $W_q^q$ is minimum expected Euclidean distance to power $q$. Say that the \emph{frequency condition} holds automatically if $a=1$. If $a>1$ it means
+\begin{equation}\label{gap}
+ b=\frac{2}{a-1},\qquad
+ \liminf_{|t|\to\infty}|t|^b D(t)>0 .
+\end{equation}
+Its \emph{strict} version means that the limit is infinity for $a>1$, and that $D(t)>0$ for every $t\ne0$ for $a=1$.
+
+\begin{theorem}[All polynomial rates]\label{rates}
+One has $W_q(T_n,\Ga)=O(s)$ if and only if the frequency condition holds, all moment tensors of integer orders $j<h$ agree with those of $Z$, and the following bounds hold as $u\to\infty$.
+\begin{align}
+ q>1:\quad &\pr(|X|>u)=O\big(u^{-2-qa}(\log u)^{1+q(a-1)/2}\big),\label{tail}\\
+ q=1:\quad &\pr(|X|>u)=O(u^{-h}),\quad
+ \E[X^{\otimes h}\ind_{|X|\le u}]=O(1)\quad\text{if $h$ is integral}.\label{tailone}
+\end{align}
+\end{theorem}
+\newpage
+\begin{theorem}[Strict rates]\label{strict}
+One has $W_q(T_n,\Ga)=o(s)$ if and only if the frequency condition is strict, the same lower moments agree, the relevant probability bound holds with little-oh, and, for integer $h$,
+\[
+ \E[X^{\otimes h}\ind_{|X|\le u}]\longrightarrow \E Z^{\otimes h}.
+\]
+For $q>1$ the big-oh bound already gives $\E|X|^h<\infty$. At $q=1$ and even $h$ the bounded tensor condition gives this moment by positivity. At odd $h$ the signed condition can hold without it.
+\end{theorem}
+
+The exponent in \eqref{gap} comes from peaks of the characteristic function of height bounded away from zero at frequencies of order $1/s$. The logarithm in \eqref{tail} has a different origin. A Gaussian approximation at cost $s^q$ can absorb an exceptional summand up to an ellipsoid of radius close to $\sqrt{2\log(s^{-q})}$. At $q=1$ the characteristic function near zero detects an earlier obstruction. This explains the discontinuity of the tail criterion.
+
+\para{The first scale.}
+Put $R=\sqrt{2q\log(1/s)}$ and $K=\Sigma^{1/2}\overline B(0,1)$. Write
+\[
+ H=\overline{\langle x-y:x,y\in\operatorname{supp} X\rangle}
+   =E\oplus\Lambda ,
+\]
+where $E$ is a vector space and $\Lambda$ is a full lattice in $E^\perp$. This is the closed subgroup theorem in Euclidean space and uses the full affine span. Let $U$ be uniform on the centered Voronoi cell of $\Lambda$ in $E^\perp$, with $U=0$ if $E=\R^d$. For $M=\E X^{\otimes3}$ put $S=-M:\nabla^3g/6$, using full tensor contraction. Define
+\begin{align}
+ c_q(m)&=\inf\{\E|Y|^q:\E Y=m,\ Y\bmod H\text{ is Haar on }\R^d/H\},\notag\\
+ C_q&=\inf_{-\divg(gv)=S}\int c_q(v)\,d\Ga .
+ \label{rootcell}
+\end{align}
+The fields are in $L^q(\Ga;\R^d)$ and the equation is distributional.
+
+\begin{theorem}[First-order coefficient]\label{root}
+For $a=1$ and $q>1$ under \eqref{tail},
+\begin{equation}\label{first}
+ n^{q/2}W_q^q(T_n,\Ga)=C_q+n\E\dist(X,\sqrt n\,R K)^q+o(1).
+\end{equation}
+The left side tends to $C_q$ exactly when the tail bound holds with little-oh. For $q=1$ and $\E|X|^3<\infty$, $\sqrt n\,W_1(T_n,\Ga)\to C_1$. Under \eqref{tailone} alone the same formula uses a varying source given in Section~\ref{benchmark}.
+\end{theorem}
+\newpage
+In particular, at order two, writing coordinates in an orthonormal eigenbasis of $\Sigma$ with eigenvalues $\lambda_i$, we obtain
+\begin{equation}\label{quadratic}
+ C_2=\E|U|^2+
+ \frac16\sum_{ijk}\frac{M_{ijk}^2}{\lambda_i\lambda_j\lambda_k
+ (\lambda_i^{-1}+\lambda_j^{-1}+\lambda_k^{-1})}.
+\end{equation}
+For identity covariance the second term is $\|M\|_{\HHs}^2/18$, with the sum of squares over ordered triples. The first is $d/3$ for independent signs. A single sign and independent standard normals in the other coordinates give $1/3$ in every dimension. A symmetric law charging zero and the six shortest vectors of the triangular lattice of side one gives $5/36$. Indeed a sixth of its cell is a triangle $0,u,v$ with $|u|^2=|v|^2=1/3$ and $u\cdot v=1/6$, of mean square radius $(|u|^2+|v|^2+u\cdot v)/6$.
+
+\para{Beyond the first scale.}
+Take independent symmetric signs $\epsilon,\epsilon'$ and $\tau=(1+\sqrt5)/2$. For
+\[
+ X=(\epsilon+\tau\epsilon')/\sqrt{1+\tau^2}
+\]
+we will show that $W_q(T_n,\Ga)=O(n^{-1})$ for every $q$. The quantity $n^2 W_2^2(T_n,\Ga)$ equals a continuous, nonconstant periodic function of $\log n$ up to $o(1)$. The frequencies responsible for the error form, along suitable subsequences, a multiple of $\Z+\tau\Z$. The cost can be computed even though these frequencies have no shortest positive member. Section~\ref{scalar} gives the series and a general obstruction to convergence of the scalar quadratic cost.
+
+\para{Scope and organization.}
+The next two sections state the extension to Edgeworth approximations and the formula for all subsequential costs. Sections~\ref{necessary}--\ref{prelim} prove necessity and the upper rate. Sections~\ref{extract}--\ref{rare} identify the cost, including a construction of near-optimal plans. Sections~\ref{pred}--\ref{scalar} give displacements, geometric equality conditions and scalar evaluations. Section~\ref{convex} treats convex sets. Section~\ref{inverse} determines which critical tails can mask an oscillation and constructs examples.
+
+The distinction between two approximation problems is useful. A fixed number of moments may already obstruct convergence to the Gaussian at a prescribed rate. Comparing instead with a probability version of the Edgeworth expansion removes that obstruction. The frequency and tail bounds stay the same. In particular, bounded discrete variables provide tests at arbitrarily high orders without a moment-matching construction.
+
+\newpage
+\sect{Polynomial reference laws}\label{benchmark}
+We use the Fourier transform with positive sign. Write $Q(z)=z^\top\Sigma z/2$. Let the reference $\rr_n$ have the following form. Fix real polynomials $P_j$ of zero Gaussian mean for $1\le j\le a$ (integer indices). Multiply $\sum r^j P_j$ by a smooth cutoff equal to one on $|x|\le\log n$ and zero beyond $2\log n$, between zero and one, and use the density
+\[
+ g(x)\Big(1+\text{cutoff}\cdot\sum_{1\le j\le a}r^jP_j(x)\Big)
+\]
+normalized to integral one. This defines a positive density for large $n$. We write $\rr_n$ also for that density. It is uniformly $(1+o(1))g$. Removing the cutoff and normalization costs less than any power of $r$ in variation with any fixed polynomial weight. Put $B_j=e^Q\widehat{g P_j}$, a polynomial.
+
+Set $l=\lceil h\rceil-1$. Given finite absolute moments through $l$, let $L_j$ be the coefficient of $u^j$ in the formal power series
+\begin{equation}\label{formal}
+ \exp\left(Q(z)+u^{-2}\log A(u,z)\right),\qquad
+ A(u,z)=1+\sum_{k=2}^l u^k\,\E(\ii z\cdot X)^k/k!.
+\end{equation}
+The constant coefficient is one. The $L_j$ for $j<a$ are the usual Edgeworth polynomials on the Fourier side. At integer $a$, $L_a$ omits the single raw moment of order $h$. Write $\Delta=L_a-B_a$ for integer $a$ and $\Delta=0$ otherwise. Define the signed density
+\begin{equation}\label{source}
+ S_n=\ff^{-1}(e^{-Q}\Delta)
+ +\frac ns\,\E\left[g(\cdot-rX)-\sum_{k=0}^l\frac{(-r)^k}{k!}\partial_X^k g\right],
+ \qquad \partial_y=y\cdot\nabla .
+\end{equation}
+We use $\|\mu\|_{(p)}=\int(1+|x|^p)\,d|\mu|(x)$ for signed measures and densities. If $\E|X|^h<\infty$ then $S_n\to S$ in $\|\cdot\|_{(1)}$, where
+\begin{equation}\label{smoothsource}
+ \widehat S=e^{-Q}
+ \begin{cases}
+ L_a+\E(\ii z\cdot X)^h/h!-B_a,&a\text{ integral},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed Taylor's remainder at shift $y$ in this norm is bounded by $C\min(|y|^{l+1},|y|^l)$, and $n/s=r^{-h}$. This also explains the use of an unconditioned translation in \eqref{source} at the first power.
+\newpage
+\begin{theorem}[Reference laws]\label{ref}
+Theorem~\ref{rates} holds for $W_q(T_n,\rr_n)$ on replacing lower moment agreement by
+\begin{equation}\label{lower}
+ \E|X|^l<\infty,\qquad B_j=L_j\quad(1\le j<a).
+\end{equation}
+For $o(s)$ make the same replacement in Theorem~\ref{strict} and, at integer $a$, replace the last tensor condition by coefficientwise convergence
+\begin{equation}\label{lastmatch}
+ L_a(z)+\E[(\ii z\cdot X)^h\ind_{|X|\le u}]/h!\ \longrightarrow\ B_a(z).
+\end{equation}
+\end{theorem}
+The Gaussian case follows by taking all $B_j=0$. Indeed the first unmatched moment in the single-observation expansion relative to $\exp(-u^2Q)$ enters linearly two degrees earlier in \eqref{formal}, with no other contribution at that degree. The same formal comparison applies at the last truncated moment. If $\E|X|^h<\infty$, choosing all $B_j$ equal to the full Edgeworth polynomials through $a$ gives $S=0$. The inverse transforms used here are real polynomial multiples of $g$ of integral zero by conjugate symmetry and the values at zero.
+
+\para{The two errors at the first scale.}
+For a centered $X$ with identity covariance and
+$\pr(|X|>u)\sim c u^{-q-2}\log u$ with $q>1$, put $B=\sqrt n R$ at $a=1$. Then
+\[
+ n\E(|X|-B)_+^q
+ =nq B^q\int_1^\infty(v-1)^{q-1}\pr(|X|>Bv)\,dv
+ \longrightarrow\frac{c}{2q(q+1)} .
+\]
+Indeed $\log B/R^2\to1/(2q)$ and the beta integral with $v^{-q-2}$ is $1/(q(q+1))$. Multiplication by $1+\log v$ preserves integrability. Replacing $c$ in the eventual survival function by $c(1+\frac12\sin(\log\log u))$ gives the corresponding oscillatory answer evaluated at $u=B$, up to $o(1)$ by dominated convergence. The survival function is eventually decreasing. Both examples can be made spherically symmetric, starting far enough out that a bounded radial part can supply the missing variance. Then $H=\R^d$ and $M=0$. The whole cost at this scale comes from the tail.
+
+Under \eqref{tailone} alone at $a=q=1$, use \eqref{rootcell} with $S_n$ in place of $S$ and $B_1=0$. The formula is $W_1(T_n,\Ga)/r=C_1(S_n)+o(1)$. Here \eqref{source} uses the signed second-order Taylor remainder. Jumps comparable to one after normalization can contribute to it.
+\newpage
+\sect{The limiting transport problem}\label{general}
+Assume the big-oh hypotheses of Theorem~\ref{ref}. Here and below a peak center is a local minimum of $D(rz)$ in the variable $z$. From any sequence of $n$ tending to infinity one can extract a subsequence with the following data. Section~\ref{extract} proves this assertion and specifies the extraction.
+\begin{itemize}
+\item $S_n\to S$ in $\|\cdot\|_{(1)}$. If $q>1$ this is always \eqref{smoothsource}.
+\item The scaled centers $s w$ with both $|s w|$ and $nD(rw)$ bounded have a countable additive group $\Gamma\subset\R^d$ of limits. Each $\xi\in\Gamma$ has a unique such sequence of centers $w_{n,\xi}$ up to eventual equality. Put
+\begin{equation}\label{peakdata}
+ s w_{n,\xi}\to\xi,\qquad nD(rw_{n,\xi})\to H_\xi,\qquad
+ \phi(rw_{n,\xi})^n\to A_\xi,\quad |A_\xi|=e^{-H_\xi/2}.
+\end{equation}
+Uniqueness refers to bounded height and the specified limit. For fixed bounds there are only finitely many limits. We include $0$ with $w_{n,0}=0$.
+\end{itemize}
+Give $\Gamma$ the discrete topology, even when it is dense in Euclidean space. Its compact dual $G$ is the closed set of additive maps $\Gamma\to\T=\R/(2\pi\Z)$ in $\T^\Gamma$. We use additive notation, Haar probability $m_G$, and
+\[
+ [v]_\xi=\xi\cdot v\bmod 2\pi,\qquad v\in\R^d .
+\]
+Thus $[v]\in G$. There is a probability $\pi$ on $G$ satisfying $\int e^{\ii\beta_\xi}d\pi(\beta)=A_\xi$ for every $\xi$. With no independence imposed between the random variables inside the braces, define
+\begin{align}
+ c(m)&=\inf\{\E|V|^q:\E V=m,\ \alpha\sim m_G,\ \alpha+[V]\sim\pi\},\label{phasecost}\\
+ \mathcal I_q(S,\Gamma,\pi)&=\inf_{-\divg(gv)=S}\int c(v(x))\,d\Ga(x).\label{macrocost}
+\end{align}
+In particular the displacement is always a vector in $\R^d$. If $\Gamma$ has more than $d$ independent integer generators, an arbitrary pair of phases need not differ by $[V]$ for any such vector. No inverse of a rectangular frequency matrix is used in \eqref{phasecost}.
+
+\newpage
+\begin{theorem}[Exact subsequential costs]\label{profile}
+With the extraction above the cost is finite, and
+\begin{equation}\label{profileeq}
+ \frac{W_q^q(T_n,\rr_n)}{s^q}=
+ \mathcal I_q(S,\Gamma,\pi)+
+ \begin{cases}
+ \displaystyle\frac n{s^q}\,\E\dist(rX,RK)^q,&q>1,\\
+ 0,&q=1
+ \end{cases}
+ +o(1).
+\end{equation}
+Every subsequence has such a further subsequence. Under the strict frequency condition $\Gamma=\{0\}$, in which case $c(m)=|m|^q$. For $q>1$, every asymptotically optimal coupling has the same joint limiting displacement with its input and phases along the extraction. Section~\ref{pred} gives its prediction error.
+\end{theorem}
+
+\para{The first scale revisited.}
+For $a=1$ the group is precisely
+\[
+ H^*=\{\xi:\xi\cdot x\in2\pi\Z\ \text{for all }x\in H\}.
+\]
+Indeed $D$ vanishes precisely on this group. The corresponding centers are $\xi/r$ and $\pi$ is a point mass, possibly varying by subsequence through translation of the original support. Identifying $G$ with $\R^d/H$ by a dual lattice basis, the constraint reduces to a Haar class for $V$ because $\alpha+[V]$ is fixed. Conversely any such $V$ gives the required $\alpha$. Thus the cost is independent of the chosen point mass. Theorem~\ref{root} follows from \eqref{profileeq}, the tail estimates in Section~\ref{rare} and the continuity in $S$ proved below.
+
+\para{Outline of the proof.}
+We truncate the observations, retaining the smooth expansion down to the requested power in distance. The sum can still be singular. Convolving successive unmatched parts of two measures permits a frequency comparison on several scales. The peak bound supplies exponential decay for all but the first few scales of this comparison. For exact costs we recover finitely many phases by a kernel acting on the continuous reference. Correcting its average density by an ordinary transport leaves its oscillatory terms intact. We then let the number of phases grow. This order of approximation allows $\Gamma$ to have arbitrarily small nonzero frequencies.
+
+\para{Conventions.}
+Constants may depend on the law, covariance, fixed dimension and exponents. An estimate said to hold through any fixed number of derivatives permits the constant and polynomial to depend on that number. All kernel Fourier cutoffs are smooth. All limits below are as $n\to\infty$ unless indicated otherwise.
+\newpage
+\sect{What a rate forces}\label{necessary}
+Suppose $W_q(T_n,\rr_n)=O(s)$, keeping track also of the little-oh assumption. Bounded-Lipschitz tests give, uniformly on bounded $z$-sets,
+\[
+ \phi(rz)^n=e^{-Q(z)}\Big(1+\sum_{1\le j\le a}r^j B_j(z)\Big)+O(s).
+\]
+Here and in this paragraph the error is little-oh under that assumption. Since $n\log\phi(rz)\to-Q(z)$ locally uniformly by the second moment, the logarithm about the Gaussian value is unambiguous. Take it, multiply by $r^2$, then exponentiate. We obtain
+\begin{equation}\label{rootexp}
+ \phi(rz)=1+\sum_{2\le k<h}r^k V_k(z)+O(r^h)
+\end{equation}
+for polynomials $V_k$, including the $k=h$ term when $h$ is integral and we have a little-oh error. Comparing $n,z$ with $4n,2z$ shows successively $V_k(2z)=2^kV_k(z)$. Thus each $V_k$ is homogeneous of degree $k$.
+
+\para{The tail for $q>1$.}
+For a large fixed $L$,
+\[
+ \pr(|T_n|>LR)\le 2\pr(|Z|>LR/2)+O(s^q R^{-q})=O(s^q R^{-q}).
+\]
+The Gaussian term is little-oh at this scale. Write $p=\pr(|rX|>2LR)$. A hit of this size suffices if the other terms have sum of length at most $LR$. The latter event has probability $1-O(R^{-2})$ by the second moment. By Bonferroni,
+\[
+ np(1-O(R^{-2}))-n^2p^2/2\le\pr(|T_n|>LR).
+\]
+Since $np=O(R^{-2})$ already, $p=O(r^2s^q R^{-q})$. At $u=2LR/r$ this is \eqref{tail}, with the same conclusion for little-oh. The ratio of consecutive thresholds tends to one, so monotonicity fills the gaps. Now $\E|X|^h<\infty$ since $qa>a$. Comparing \eqref{rootexp} with Taylor expansion and reversing the formal calculation gives \eqref{lower} and, for the strict rate, \eqref{lastmatch}.
+
+\para{Recovering moments when $q=1$.}
+Let $2m$ be the largest even integer strictly below $h$. In each coordinate direction $e$ use \eqref{rootexp} at the finitely many integer multiples of $e$ in the trigonometric polynomial $(1-\cos t)^m$. Its zero of order $2m$ gives $\E(1-\cos(r e\cdot X))^m=O(r^{2m})$. Fatou yields $\E|X|^{2m}<\infty$, so coefficients through this order are ordinary moments with their Taylor factors.
+\newpage
+For $m\ge1$ put
+\[
+ J_m(t)=(-1)^{m+1}\left(\cos t-\sum_{j=0}^m(-1)^j t^{2j}/(2j)!\right)
+ \asymp \min(|t|^{2m+2},|t|^{2m}).
+\]
+Indeed $J_0=1-\cos t$, $J_m''=J_{m-1}$, so positivity off zero follows by integration. Taylor expansion and the leading polynomial term give the comparison. Odd coefficients in \eqref{rootexp} have zero real part by homogeneity and conjugate symmetry. Summing the real remainders along coordinates gives
+\begin{equation}\label{momentbound}
+ \E\min(|rX|^{2m+2},|rX|^{2m})=O(r^h).
+\end{equation}
+This proves the weak tail bound and hence all absolute moments of orders $<h$. For $h=2m+2$, Fatou gives the full $h$th moment, and hence the little-oh probability bound as well. If $h<2m+2$ and the assumed rate is little-oh, \eqref{momentbound} has little-oh error since an included odd term is imaginary. In both cases the stated probability bound extends to all thresholds as before.
+
+If $h=2m+1$, take the imaginary part and expand through order $h$ on $|rX|\le1$. The omission of the highest term outside the ball means we compare only with the lower polynomial there. The combined error is bounded by a constant depending on $z$ times \eqref{momentbound}. Thus the signed truncated tensor at $1/r$ is bounded, and under the stronger assumption its Taylor coefficient tends to $V_h$ by polarization. Bounds between thresholds follow by bounding the absolute moment of a shell by its outer radius to power $h$ times the tail at its inner radius. This proves \eqref{tailone}. Reversing the logarithm and exponential gives the required coefficient identities also at this endpoint.
+
+\para{The frequency obstruction.}
+At any exact period $t\ne0$, the characteristic function at $t/r$ has modulus one, while that of the reference tends to zero. A Lipschitz exponential test excludes $o(r)$. Otherwise take $|t|\to\infty$ with $D(t)\to0$ and $n=\lfloor 1/D(t)\rfloor$. The modulus at $t/r$ tends to $e^{-1/2}$ and is bounded above by
+\[
+ |\widehat\rr_n(t/r)|+|t|\,W_q(T_n,\rr_n)/r .
+\]
+The first term tends to zero. If $a>1$, the product $|t|D(t)^{(a-1)/2}$ must be bounded below, and must tend to infinity for a little-oh rate. Exact periods repeat at arbitrary integer multiples. This proves the claimed necessity in all cases.
+\newpage
+\sect{The central approximation}\label{central}
+Assume the big-oh hypotheses of Theorem~\ref{ref} from now on. Use $B$ for $rX$ conditioned on $|rX|\le L$, with $L=\eta R$ if $q>1$ and $L=M_0\ge1$ fixed if $q=1$. The small fixed $\eta$ will be specified by estimates below. Let $\mu_n$ be the law of the sum of $n$ copies of $B$. Fix an even smooth function $\chi$ equal to one in a neighborhood of zero and supported on a sufficiently small ball. Write $\chi_r^\vee$ for the inverse transform of $\chi(rz)$.
+
+\begin{lemma}[Low frequencies]\label{low}
+There are probability densities $p_n=(1+o(1))g$ uniformly in relative error such that
+\begin{equation}\label{loweq}
+ \|(\mu_n-p_n)*\chi_r^\vee\|_{(q)}=o(s^q).
+\end{equation}
+For $q>1$, $(p_n-\rr_n)/(sg)\to S/g$ in $L^q(\Ga)$ with $S$ from \eqref{smoothsource}. For $q=1$ the same assertion holds in $\|\cdot\|_{(1)}$ before division by $g$ along subsequences with $S_{n,M_0}\to S_{M_0}$, using $S_{M_0}$ in place of $S$. Here
+\[
+ S_{n,M_0}=S_n+\frac ns\,\E[g(\cdot-B)-g(\cdot-rX)] .
+\]
+For fixed $M_0$ this family is relatively compact in $\|\cdot\|_{(1)}$, and $\|S_{n,M_0}-S_n\|_{(1)}\le C M_0^{1-h}$. In particular the uncut $S_n$ are relatively compact at $q=1$.
+\end{lemma}
+\begin{proof}
+For $q>1$ put $\nu=2+qa$ and $p_*=1+q(a-1)/2$. Tail integration gives for $0\le j<\nu$, $t\ge1$,
+\begin{equation}\label{tailscale}
+ n\E[|rX|^j\ind_{|rX|>t}]\le C_j s^q t^{j-\nu}\log^{p_*}(t/r).
+\end{equation}
+In particular the changes of raw moments through $l$, multiplied by $n$, are $o(s)$. At $q=1$ the corresponding bound for $j<h$ is $C_j s t^{j-h}$. Since $\|g(\cdot-y)-g\|_{(1)}\le C|y|$ by differentiation for small shifts and translation otherwise, we get the stated cutoff error, also accounting for normalization. At $q=1$,
+\[
+ n\E|B|^{l+1}=O_{M_0}(s)\quad(h\notin\Z),\qquad
+ n\E|B|^{h+1}=O_{M_0}(s)\quad(h\in\Z)
+\]
+by integration. In the integer case $n\E B^{\otimes h}=O_{M_0}(s)$ by the signed hypothesis.
+\newpage
+Consider
+\[
+ F=n(\E e^{\ii z\cdot B}-1),\qquad D_0=F+Q,\qquad
+ D_*=n(\E e^{\ii z\cdot B}-A(r,z)).
+\]
+Thus $D_0$ is $D_*$ plus the terms of degrees $3,\ldots,l$ of $nA$. We describe each multiplier as an operator applied after Fourier inversion. A factor $(\ii z)^\alpha e^{\ii z\cdot y}$ is a signed derivative followed by translation by $y$. Taylor expansion through $\lfloor h\rfloor$ with integral remainder, keeping the signed coefficient at order $h$ if integral, gives the following bounds.
+\begin{itemize}
+\item At $q=1$, $D_*$ is a finite sum of mixtures of such derivatives of positive order, with shifts bounded by $M_0$ and total absolute coefficients $O_{M_0}(s)$. The same representation applied to $g$ and divided by $s$, plus the fixed polynomial correction, gives $S_{n,M_0}$. A compact set of translates of Gaussian derivatives is compact in $\|\cdot\|_{(1)}$. Its mixtures with bounded total coefficients are totally bounded by finite nets, proving compactness.
+\item At $q>1$, on $|B|\le1$ the same total bound holds, with the differences of the lower raw moments accounted for over the whole conditional law. For $j=\lfloor h\rfloor+1$ use $n\E[|B|^j\ind_{|B|\le1}]=o(s)$ by dominated convergence at moment $h$. Coefficients from the remainder on $|B|>1$ are $O(s^q\poly(1+R))$ by \eqref{tailscale} at $t=1$ and $|B|\le L$. All shifts have length at most $L$. The order $h$ term, when present, divided by $s$ has its full moment limit.
+\end{itemize}
+In particular $D_*=O(s)\poly(1+|z|)$, $D_0=O(r)\poly(1+|z|)$, and $F$ has a polynomial bound. These estimates hold through any fixed number of real derivatives, since powers of the larger shifts can be absorbed in the logarithmic factors.
+
+Choose an integer $J>qa+2$. Form a signed Schwartz density $p$ of integral one by
+\[
+ P=D_0+\sum_{j=2}^J(-1)^{j+1}r^{2j-2}F^j/j,\qquad
+ \widehat p=e^{-Q}\sum_{j=0}^J P^j/j! .
+\]
+On $|z|\le r^{-\epsilon}$ for small fixed $\epsilon>0$, $r^2F$ and $P$ tend uniformly to zero. Expanding $n\log(1+r^2F)$ then the exponential gives error
+$O(r^{2J}+r^{J+1})\poly(1+|z|)e^{-Q}$, also after fixed differentiation by the convergent series and the bounds on the factors.
+\newpage
+Between this window and $|z|\le c/r$ for small $c$, the required derivative integrals are exponentially small. The conditional laws of $B/r$ have uniformly integrable squared norms and covariance tending to $\Sigma$, so symmetrization and the second-order expansion give $|\E e^{\ii z\cdot B}|\le1-c' r^2 |z|^2$. Differentiation removes only a fixed number of factors at polynomial cost in $1/r$. Thus \eqref{loweq} holds for $p$ by inversion and integration by parts through an integer order exceeding $d+q$.
+
+\para{The coefficient and positivity.}
+In $\widehat p$ the part independent of $D_*$ agrees through $r^a$ with $e^{-Q}(1+\sum_{1\le j\le a}r^j L_j)$ by \eqref{formal}. The single linear term is $e^{-Q}D_*$ up to terms with an additional factor $r$ or higher. The remaining monomials have at least two factors $D_*$. These comparisons are algebraic in a fixed finite expansion. For $q>1$ and a fixed derivative of $g$,
+\[
+ \left\|\frac{\partial^\alpha g(\cdot-y)}{g}\right\|_{L^q(\Ga)}
+ \le C\exp(C'|y|^2)
+\]
+by completing the square. A monomial has shifts of length at most $N L$ for a fixed $N$. Terms using a shift from $|B|>1$ have total coefficients $O(s^q\poly(1+R))$. Choose $\eta$ small so even after this exponential loss their norm is $o(s)$. Terms using only bounded shifts have uniform bounds. This proves the claimed first correction in norm by \eqref{lower} and the preceding estimates. For $q=1$ all shifts are fixed in size and we get $(p-\rr_n)/s=S_{n,M_0}+o(1)$ in the weighted norm directly.
+
+All nonconstant terms relative to $g$ on $|x|\le L_0 R$ are bounded by $Cr\poly(1+R)\exp(C L_0 R N L)=o(1)$ after a further decrease of $\eta$, also for fixed $M_0$. Here first impose $N\eta<1$, then take $L_0$ large enough that all shifted Gaussian derivatives outside this ball have $\|\cdot\|_{(q)}=o(s^{q+2d+2})$ there, and finally decrease $\eta$. Replace $p$ outside by $g$ and normalize. This costs $o(s^{q+2d+2})$ in weighted variation and preserves the first correction by norm convergence, or compactness at $q=1$. The omitted polynomial reference tails have arbitrarily small polynomial order by taking $L_0$ sufficiently large. Convolution with $\chi_r^\vee$ is bounded in this weighted norm. This proves the lemma.
+\end{proof}
+\newpage
+\sect{Frequency packing and successive smoothing}\label{pack}
+Let $c_0>0$ be small enough that $\chi=1$ on $|t|\le c_0$. Write $\Phi_n(z)=\phi(rz)^n$. The square root of $D$ is subadditive since with $X'$ an independent copy and $\Delta X=X-X'$,
+\[
+ 2D(t)=\E|e^{\ii t\cdot\Delta X}-1|^2 .
+\]
+For $a>1$ there is no nonzero zero, since its multiples would contradict \eqref{gap}. Thus $D(t)\ge c\min(|t|^2,|t|^{-b})$ by the covariance expansion and compactness.
+
+\begin{lemma}[Peak bound]\label{packing}
+For $a>1$, $B\ge1$ and $U>0$,
+\begin{align}
+ &\operatorname{vol}\{z:c_0/r\le|z|\le U/s,\ nD(rz)\le B\}
+ \le C B^{d/2}(1+U B^{1/b})^d .\label{volume}
+\end{align}
+The set is empty unless $B\ge c U^{-b}$. For any fixed $\lambda>0$ this gives
+\begin{equation}\label{highint}
+ \int_{c_0/r\le|z|\le U/s} e^{-\lambda nD(rz)}\,dz
+ \le C_\lambda(1+U)^d e^{-c_\lambda U^{-b}}.
+\end{equation}
+For $a=1$ the same statements hold with $(1+U B^{1/b})^d$ replaced by $(1+U)^d$, the integral bounded by $C_\lambda(1+U)^d$, and emptiness for $U<c_0$.
+\end{lemma}
+\begin{proof}
+Any two points in \eqref{volume} have $nD$ at their difference in the rescaled variable at most $4B$. Their distance is therefore at most $C\sqrt B$ or at least $c s^{-1}B^{-1/b}$, using $r^{2/b}=s/r$. Choose a maximal family with mutual distances greater than $C\sqrt B$. Count it by disjoint balls using the latter separation, then cover the original set by the former balls. For a single point with $|rz|\ge c_0$, the lower bound is $D(rz)\ge c|rz|^{-b}$, proving emptiness. Sum exponential weights over integer height intervals, retaining half the exponential for the lower threshold. For $a=1$ use the same dichotomy with the second separation $c/r$ by the local covariance bound. The proof also bounds the \emph{number} of separated centers by the packing factor without $C B^{d/2}$.
+\end{proof}
+Both $|\Phi_n|$ and $|\widehat\mu_n|$ are bounded by $C\exp(-c nD(rz))$, since $n\pr(|rX|>L)$ stays bounded. The proof uses $|u|\le1-(1-|u|^2)/2$ for $|u|\le1$ and the single-factor change in total variation.
+\newpage
+Take an even Schwartz probability density $\kappa$ with smooth transform supported in the unit ball, for example the normalized square of the inverse transform of a real even bump in the half ball. Write $\kappa_t(x)=t^{-d}\kappa(x/t)$. For probabilities $\mu,\nu$ put $\sigma=\mu-\nu$. Given $0<\epsilon<1$ and $T_j=2^j\epsilon$, stop at the first $J$ with $T_Js\ge r/c_0$. Define
+\begin{equation}\label{deltas}
+ \delta_n(T)=\|(\sigma-\sigma*\chi_r^\vee)*\kappa_{Ts}\|_{L^1(dx)} .
+\end{equation}
+
+\begin{lemma}[Transport by successive smoothing]\label{multiscale}
+If $\|\sigma*\chi_r^\vee\|_{(q)}=o(s^q)$, then
+\begin{equation}\label{multi}
+ \frac{W_q(\mu,\nu)}s\le
+ C\epsilon+C\sum_{j=0}^{J-1}T_j\,\delta_n(T_j)^{1/q}+o(1).
+\end{equation}
+If both first moments are uniformly bounded, then
+\begin{equation}\label{supbound}
+ \delta_n(T)\le C\left(\int_{c_0/r\le|z|\le 1/(Ts)}
+ |\widehat\sigma(z)|\,dz\right)^{1/(d+1)}
+ \qquad(T\le T_J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Convolve both measures by $\kappa_{\epsilon s}$, at cost $C\epsilon s$ on each side. Keep their common part fixed. Convolve only the two excesses by the next kernel, cancel the new common part and repeat. After stage $j$ the difference is $\sigma$ convolved with the product of the kernels in the convolution algebra. Its variation is at most $\delta_n(T_j)+o(s^q)$ by using the last kernel first and bounding the low part separately. Moving both excesses at the next scale costs at most $C T_{j+1}s$ times the $q$th root of this bound. The low errors after division by $s$ sum to $o(s)\sum T_j=o(1)$.
+
+At the last stage only the low part remains by Fourier support. The sum of the kernel widths is $O(r)$, so their convolution has bounded $q$th moment by Minkowski. The remaining weighted variation is $o(s^q)$, and coupling the excesses independently costs $o(s)$. This proves \eqref{multi}. For \eqref{supbound} the integral controls the uniform norm by inversion. The absolute first moment of the signed density in \eqref{deltas} is bounded. Integrate over a ball and optimize its radius using the first moment outside it.
+\end{proof}
+\newpage
+\sect{The upper rate and the strict criterion}\label{prelim}
+\begin{lemma}[Smooth corrections]\label{flow}
+For densities $f_0,f_1\ge\delta g$ of equal finite mass and finite $q$th moments, $q>1$, if $f_1-f_0=-\divg(gv)$, then
+\[
+ W_q(f_0,f_1)\le\delta^{1/q-1}\|v\|_{L^q(\Ga)} .
+\]
+An error $g e$ of integral zero can be included by adding $C\|e\|_{L^q(\Ga)}$ inside the norm bound. For $q=1$ the corresponding bound is $\|v\|_{L^1(\Ga)}+\|ge\|_{(1)}$, without a lower bound.
+\end{lemma}
+\begin{proof}
+Use linear interpolation of the densities and flux $gv$ in the dynamic bound [1, Theorem 8.3.1], normalizing the mass if necessary. The action is at most $\delta^{1-q}\int |v|^q\,d\Ga$. For the error, $\nabla f\mapsto\int f e\,d\Ga$ has bound $C\|e\|_q$ on gradients in $L^{q/(q-1)}(\Ga)$ by Gaussian Poincaré. For this last inequality, compare $f(Z)$ to $f(Z')$ for independent normals and integrate the derivative along $Z\cos t+Z'\sin t$, $0\le t\le\pi/2$. Position and velocity are independent. Hahn--Banach and duality give a field of the asserted norm and divergence. For $q=1$ use Kantorovich--Rubinstein duality and integration by parts with smooth Lipschitz tests anchored at zero, using cutoffs.
+\end{proof}
+
+Apply Lemma~\ref{multiscale} to $\mu_n,p_n$. The first moments are bounded by the conditional second moments of the sum and Lemma~\ref{low}. The contribution of $\widehat p_n$ on $c_0/r\le|z|\le1/(\epsilon s)$ is negligible. Indeed the signed approximation has Gaussian decay times a fixed polynomial and the correction in variation is $o(s^{q+2d+2})$. More directly, in \eqref{deltas} the correction costs $o(s^{q+2d+2})$ uniformly in $T$, and can be removed before \eqref{supbound}. Thus by \eqref{highint} the dyadic sum is bounded for fixed $\epsilon$ and its part with $T_j\ge L_1$ tends uniformly to zero in limit superior as $L_1\to\infty$. At $a=1$ the number of terms is bounded. Under the strict frequency condition, the integral of $|\widehat\mu_n|$ on each such fixed window tends to zero. Indeed no sequence there can have $nD(rz)$ bounded, by strictness and compactness away from the origin. Use half the exponential in Lemma~\ref{packing} to integrate. Let $\epsilon\downarrow0$ in this case.
+\newpage
+We conclude that $W_q(\mu_n,p_n)=O(s)$, and $o(s)$ under strictness. Lemmas~\ref{low} and \ref{flow} bound $W_q(p_n,\rr_n)=O(s)$. For $q>1$ it is $o(s)$ when the last coefficient vanishes. For $q=1$, if the probability bound is little-oh and \eqref{lastmatch} holds when applicable, then $\|S_n\|_{(1)}\to0$. To see this, split the Taylor remainder in \eqref{source} at $|rX|=1$. Above one, the cost is bounded by $C(n/s)\E[|rX|^l\ind_{|rX|>1}]=o(1)$. Below one use the first integer order strictly greater than $h$ for the remainder, after keeping the signed term at $h$ if integral. Integration of the little-oh bound gives $o(1)$ for this scaled remainder, and the retained term cancels the fixed polynomial by \eqref{lastmatch}. Thus
+\[
+ \limsup W_1(p_n,\rr_n)/s\le C M_0^{1-h}
+\]
+under these assumptions.
+
+Finally couple by resampling the exceptional observations independently from the conditional law. For $q=1$ the expected cost is at most $Cs M_0^{1-h}$ by tail integration. Take $M_0\to\infty$ after the row limit. For $q>1$,
+\begin{equation}\label{hits}
+ \lambda=n\pr(|rX|>\eta R)=O(s^q R^{-q}),\qquad
+ n\E[|rX|^q\ind_{|rX|>\eta R}]=O(s^q).
+\end{equation}
+This follows from \eqref{tailscale}, since $2p_*=\nu-q$. Both estimates are little-oh under a little-oh probability bound. Given a hit count $j$, the power cost of the replacements is bounded by $C j^q$ times the sum of the conditional $q$th moments inside and outside the cutoff. The binomial count has $q$th moment $O_q(\lambda)$ and its contribution from $j\ge2$ is $O_q(\lambda^2)$, by the binomial probabilities. This proves the claimed upper rates in Theorem~\ref{ref} and hence Theorems~\ref{rates} and \ref{strict}.
+
+\para{A useful consequence.}
+The cost of every conditional row is bounded at the scale $s$. We shall use this bound once to establish the existence of an admissible coupling of the phases. At $q=1$ the first moment of such a limit can be smaller than the limiting costs. The proof of the precise lower bound at this endpoint will accordingly use a dual argument.
+\newpage
+\sect{The group of limiting peaks}\label{extract}
+First note that the Hessian $\nabla^2 D(t)=\E[(\Delta X)^{\otimes2}\cos(t\cdot\Delta X)]$ tends to $2\Sigma$ uniformly as $D(t)\to0$. Truncate $|\Delta X|$ first and use $\E(1-\cos(t\cdot\Delta X))=D(t)$ on the bounded part. Also $|\nabla D|\le C\sqrt D$ by Cauchy--Schwarz. Subadditivity of $\sqrt D$ gives a fixed small ball around every point of sufficiently small deficit on which the Hessian is uniformly positive. For $nD(rz)\le B$ with $B$ fixed, the function $u\mapsto nD(ru)$ therefore has a unique minimum $w$ in that ball in $ru$, with
+\begin{equation}\label{convexpeak}
+ |z-w|\le C\sqrt B,\qquad
+ nD(ru)\ge nD(rw)+c|u-w|^2
+\end{equation}
+in a smaller ball. Indeed the gradient at $z$ is $O(\sqrt B)$ and the ball in $u$ has radius of order $1/r$.
+
+For each positive integer $L$ consider the set of triples
+\[
+ (s w,nD(rw),\Phi_n(w)),\qquad |s w|\le L,\quad nD(rw)\le L
+\]
+at local minima. For large $n$ its cardinality is bounded depending on $L$. Two different centers are separated in $s w$ by at least $c L^{-1/b}$ when $a>1$, or $c$ when $a=1$, since the close alternative of the packing argument would put them in the same convex ball. Extract simultaneous Hausdorff limits of these finite sets, together with a limit of $S_n$ by Lemma~\ref{low}. Use their increasing union. At any common first coordinate the triple is unique by separation at the larger bound. Centers approximating a triple are unique for large $n$ at each fixed bound admitting it. This proves the assertions concerning bounded windows in \eqref{peakdata}. The modulus follows by taking logarithms of $1-D$.
+
+\para{Addition of centers.}
+At two frequencies $u,v$ with $D(u)+D(v)=O(r^2)$,
+\[
+ \nabla D(u+v)-\nabla D(u)-\nabla D(v)=o(r).
+\]
+In the sine addition error the absolute value before multiplication by $\Delta X$ is bounded by the product of the two exponential increments. On $|\Delta X|\le M$ use Cauchy--Schwarz to obtain $O(Mr^2)$. On its complement bound one increment by two and use Cauchy--Schwarz with the tail second moment. Take $M\to\infty$ last.
+\newpage
+Subadditivity and \eqref{convexpeak} now give closure of $\Gamma$ under addition and
+\begin{equation}\label{summoves}
+ w_{n,\xi}+w_{n,\xi'}-w_{n,\xi+\xi'}=o(1).
+\end{equation}
+In detail the sum has bounded height and gradient $o(1)$ in $z$, so its nearest minimum differs by $o(1)$. Symmetry gives negation. If $a=1$, the scaled limits are exactly the zeros of $D$ and the centers are the corresponding exact multiples of $1/r$. Under the strict condition there is only zero.
+
+For every fixed $\xi\in\Gamma$,
+\begin{equation}\label{peakshape}
+ \Phi_n(w_{n,\xi}+z)\ \longrightarrow\ A_\xi e^{-Q(z)}
+ \quad\text{locally uniformly in }z.
+\end{equation}
+Indeed put $t=rw_{n,\xi}$ and $c=\phi(t)$. Then
+\[
+ \frac{\E X e^{\ii t\cdot X}}c=o(r),\qquad
+ \frac{\E XX^\top e^{\ii t\cdot X}}c=\Sigma+o(1).
+\]
+For the first expression, after multiplying by $|c|^2$, the imaginary part is $\nabla D(t)/2=0$. The real part is $\E X(\cos(t\cdot\Delta X)-1)$, bounded on $|X|\le M$ by $M D(t)$ and on its complement by $C\sqrt{D(t)}$ times the root tail second moment. The second assertion follows by truncation since the phase differs from its mean by $O(r)$ in $L^2$. Expanding $\phi(t+rz)/c$ to second order with a uniform little-oh remainder by the finite second moment proves \eqref{peakshape}.
+
+For each $y\in\R^d$ let $A_n(y)$ be the tuple $(w_{n,\xi}\cdot y\bmod 2\pi)_{\xi\in\Gamma}$, choosing arbitrary values for centers before they are defined. This tuple lives in the product torus. By \eqref{summoves} and tightness all limiting tuples for tight inputs lie in $G$. For $Z_n\sim\rr_n$,
+\begin{equation}\label{joint}
+ (Z_n,A_n(Z_n))\Rightarrow\Ga\otimes m_G,\qquad
+ (T_n,A_n(T_n))\Rightarrow\Ga\otimes\pi .
+\end{equation}
+Test with a spatial exponential times any character in finitely many coordinates. The frequency is determined up to $o(1)$ by \eqref{summoves}. Every nonzero scaled center diverges in ordinary frequency, giving zero for the first law by Gaussian decay and convergence in variation. For the second use \eqref{peakshape}. Compactness of the product and density of characters prove the statements and existence of $\pi$. The same second convergence holds for $\mu_n$ by \eqref{hits} or the fixed cutoff estimate.
+\newpage
+\begin{lemma}[Exhaustion of a frequency window]\label{exhaust}
+For each $U>0$ the sum $\sum_{0<|\xi|\le 2U}|A_\xi|$ is finite. For $a>1$ it is at most $C(1+U)^d e^{-cU^{-b}}$ and for $a=1$ it vanishes for small $U$. In $c_0/r\le|z|\le U/s$ the transform of $\mu_n$ can be approximated in $L^1(dz)$ by the profiles
+\begin{equation}\label{modes}
+ \sum_{\xi\in F} A_\xi e^{-Q(z-w_{n,\xi})}
+\end{equation}
+for finite $F$ increasing to $\{\xi:0<|\xi|\le2U\}$, with error tending to zero in the order $n$ then $F$.
+\end{lemma}
+\begin{proof}
+The separated-center count of Lemma~\ref{packing} passes to the limit at each fixed height, using slightly enlarged bounds. At $a>1$ nonzero limiting points satisfy $H_\xi\ge c|\xi|^{-b}$ by \eqref{gap}. This proves the summability claims. In the indicated window the part with $nD(rz)>B$ costs $O_U(e^{-cB})$ by using half the exponential bound. The remaining set lies in finitely many balls of fixed radius $C\sqrt B$ about centers of height at most $B$, with scaled limits of norm at most $U$. The center at zero cannot occur for large $n$. Formula \eqref{peakshape} holds for $\widehat\mu_n$ as well, uniformly on bounded translates, by the total variation change. For clarity, include all centers of limiting height at most $B+1$ and norm at most $2U$. Enlarge the ordinary ball radii to $L\ge C\sqrt B$. Their interiors are eventually disjoint. On them use local convergence, and outside them use the preceding high-deficit bound and Gaussian tails of \eqref{modes}. Let $L$ then $B$ tend to infinity. Absolute summability controls any additional terms or alternative exhaustion.
+\end{proof}
+
+\para{Basic feasibility.}
+The upper rate for $\mu_n$ and \eqref{joint} allow a joint limit of $(Z_n,A_n(Z_n),A_n(Y_n),(Y_n-Z_n)/s)$ in a bounded-cost coupling with $Y_n\sim\mu_n$. Its phases $\alpha,\beta$ have the required laws and satisfy $\beta=\alpha+[V]$ with $V$ the limiting displacement, by $s w_{n,\xi}\to\xi$. Lower semicontinuity gives finite $q$th moment. Translating $V$ by $u$ and $\alpha$ by $-[u]$ preserves the two phase marginals and adjusts the mean. Consequently $c$ is finite, convex by mixing and
+\[
+ |m|\le c(m)^{1/q}\le |m|+c(0)^{1/q},\qquad
+ |c(m)^{1/q}-c(m')^{1/q}|\le |m-m'|.
+\]
+\newpage
+\sect{The lower bound for the central problem}\label{lowersec}
+The next argument applies to $(\mu_n,p_n)$, with $S$ replaced by $S_{M_0}$ for the conditional problem at $q=1$. At $q>1$ it also applies after replacing both measures by
+\begin{equation}\label{replacement}
+ \mu_n'=(1-\theta_n)\mu_n+\theta_n\omega_n,\qquad
+ p_n'=(1-\theta_n)p_n+\theta_n\omega_n
+\end{equation}
+where $\theta_n=o(1)$ and $\omega_n$ is a probability density, provided that
+$(p_n'-\rr_n)/(sg)\to S/g$ in $L^q(\Ga)$. Their difference is a scalar multiple of the old one. The lower bound of $p_n'$ by $(1-o(1))g$ persists and the first moments are bounded, by the assumed norm estimate and the nonnegativity in \eqref{replacement}. Their rate bound follows from the same common part and Lemma~\ref{flow}. Denote the pair in use by $(\mu,p)$ and the limiting source by $S$ in Sections~\ref{lowersec}--\ref{finishcentral}.
+
+For smooth bounded tests $f$ with bounded first two derivatives,
+\begin{equation}\label{weakmacro}
+ s^{-1}\int f\,d(\mu-\rr_n)\longrightarrow \int fS\,dx .
+\end{equation}
+To see this first use smooth compact tests and the low approximation. For general $f$ with all positive-order derivatives bounded and at most linear growth, convolution with $\chi_r^\vee$ changes $f$ by $O_N(r^N)$ for every fixed $N$, by vanishing moments and Taylor expansion. This proves \eqref{weakmacro} for these tests directly. The version for bounded first two derivatives follows by smooth convolution approximation of the gradient uniformly and the rate bound. We use only smooth tests with all positive-order derivatives bounded.
+
+Take a joint limit as above in couplings of bounded scaled cost. For $q>1$ the first moments of the displacements are uniformly integrable. Testing \eqref{weakmacro} on compact functions and taking first differences yields
+\[
+ -\divg(gv)=S,\qquad v(x)=\E[V\mid Z=x].
+\]
+Both phase marginals conditional on $Z$ are prescribed by \eqref{joint} since the two spatial variables coalesce in probability. Hence
+\begin{equation}\label{lowercentral}
+ \liminf s^{-q}W_q^q(\mu,\rr_n)\ \ge\ \E|V|^q\ \ge\ \mathcal I_q(S,\Gamma,\pi)
+\end{equation}
+along a subsequence realizing the lower limit in optimal couplings. The same argument bounds every limit in nearly optimal couplings. Feasible fields of finite cost exist by Lemma~\ref{flow} for $q>1$. At order one we need a different passage to the limit.
+\newpage
+\subsection{Duality at order one}
+Any density $S$ of integral zero with $\|S\|_{(1)}<\infty$ admits an integrable flux. Indeed the vector density
+\[
+ F(x)=\int_0^1 x\,t^{-d-1} S(x/t)\,dt
+\]
+has $L^1$ norm at most $\int |x|\,|S(x)|\,dx$ and $-\divg F=S$ by integration along segments. Divide by $g$ to obtain a feasible field. It follows using the root inequality for $c$ that $\mathcal I_1$ is one-Lipschitz in $S$ for $\|\cdot\|_{(1)}$, for fixed phase data.
+
+Write $L(z)=\inf_m(c(m)-z\cdot m)$ at $q=1$. For $|z|\le1$ it lies in $[0,c(0)]$ and outside the ball equals $-\infty$. We claim
+\begin{equation}\label{dual1}
+ \mathcal I_1=\sup_f\left\{\int f S\,dx+\int L(\nabla f)\,d\Ga\right\},
+\end{equation}
+where $f(0)=0$, $\Lip(f)<1$ and all positive-order derivatives are bounded. Indeed $N=\{w:\divg(gw)=0\}$ is closed in $L^1(\Ga)$. The infimum of $\int c(v)\,d\Ga$ on each coset is convex and Lipschitz on the quotient. By separation it equals its biconjugate. The conjugate integral is obtained by taking successive finite maxima over rational vectors containing zero and measurable tie breaking. Thus the slopes belong to $N^\perp$ with essential norm at most one. Testing against $g^{-1}(\partial_j\varphi\,e_i-\partial_i\varphi\,e_j)$ shows zero distributional curl. Mollify and integrate from the origin to obtain a one-Lipschitz potential by a locally uniform limit. Conversely such gradients annihilate $N$ by mollification and cutoffs. The concave upper semicontinuous function $L$ is continuous in the open ball and converges radially to its value at each boundary point by concavity. Contract the potential slightly first and then convolve, using dominated convergence. Integration by parts with $F$ is valid by cutoff. This proves \eqref{dual1}.
+
+For $|z|<1$ we further have
+\begin{equation}\label{dual2}
+ L(z)=\sup_{p\in C(G)}\left\{
+ \int_G \inf_{u\in\R^d} (|u|-z\cdot u-p(\alpha+[u]))\,dm_G(\alpha)
+ +\int_G p\,d\pi\right\}.
+\end{equation}
+Indeed this is the transport dual on $G$ for cost $\inf\{|u|-z\cdot u:\alpha+[u]=\beta\}$, infinite if there is no lift. The cost is lower semicontinuous by coercivity. A minimizing lift on the finite domain can be chosen measurably.
+\newpage
+For details, on each bounded cost level the candidate lifts lie in a fixed ball. The minimum over any compact subset of that ball is lower semicontinuous in $(\alpha,\beta)$ by compactness, with infinity allowed. Repeated subdivision into closed cubes, choosing the first subcube retaining the finite minimum, gives a Borel lift. Thus the transport value equals the infimum over the variables of \eqref{phasecost} without the mean constraint, with the linear term subtracted. Approximate the cost from below by increasing bounded continuous costs on the compact product, for instance by truncated infimal convolutions with multiples of the metric. Their transport values converge by weak compactness of couplings. Ordinary continuous-cost duality followed by maximizing the first potential pointwise gives \eqref{dual2}. The reverse inequality is immediate.
+
+Fix a test $f$ from \eqref{dual1}. For any prescribed accuracy the functions $p$ in \eqref{dual2} can be chosen as a bounded continuous family $p_z$ on the compact slope ball $|z|\le\Lip(f)$, each a trigonometric polynomial with a common finite list of characters. Indeed for fixed $p$ the infimum is continuous by uniform coercivity there. Use continuity of $L$, a finite cover, a partition of unity and concavity of the displayed objective in $p$. Approximate finitely many functions uniformly by characters. The resulting polynomials extend continuously to the product torus by taking real parts of finite coordinate expressions.
+
+For a coupling of $Z_n\sim\rr_n$ and $Y_n\sim\mu$, write $U_n=(Y_n-Z_n)/s$. Subtract
+\[
+ \frac{f(Y_n)-f(Z_n)}s+
+ p_{\nabla f(Y_n)}(A_n(Y_n))
+\]
+from $|U_n|$. Bound the result below by minimizing over $Y_n=Z_n+su$ for fixed $Z_n$. All minimizers lie in a fixed ball since $\Lip(f)<1$ and the polynomials are bounded. On that ball the first difference can be replaced uniformly by $\nabla f(Z_n)\cdot u$ and the phase increment in the finitely many coordinates by $[u]$, up to $o(1)$ by \eqref{peakdata}. The slope in $p$ can also be evaluated at $Z_n$. By \eqref{joint} the lower limiting expectation is at least the first integral in \eqref{dual2} averaged over $z=\nabla f(Z)$. Add the subtracted terms back using \eqref{weakmacro} and \eqref{joint}. Send the approximation error to zero and take the supremum over $f$ to prove the lower bound in \eqref{lowercentral} for $q=1$.
+
+The role of the two potentials is distinct. A spatial test imposes the divergence equation. Its slope then enters a transport dual for the phases, in which the source and target can both be diffuse. The argument does not require uniform integrability of the scaled displacements at order one.
+\newpage
+\sect{Recovering phase transport from the continuous input}\label{construct}
+We prove the upper bound. Fix a feasible field $v$ within an arbitrary tolerance of the infimum in \eqref{macrocost}. There are conditional laws of $(\alpha,V)$ given $x$ with the phase marginals of \eqref{phasecost}, mean displacement $v(x)$ and cost arbitrarily close to $\int c(v)\,d\Ga$. To see this approximate $v$ in $L^q$ by a finite simple field, choose near-optimal laws at the finitely many values, then translate $V$ and $\alpha$ in opposite directions as in Section~\ref{extract} to restore the mean. Minkowski's inequality and the root inequality for $c$ control the error. Denote the resulting cost by $I$.
+
+Choose a finitely generated subgroup of $\Gamma$ with integer basis $\xi_1,\ldots,\xi_k$. Such a basis exists since the subgroup is torsion-free. The vectors can be linearly dependent over $\R$. Write $B$ for the matrix of these rows, and $W_n$ for the matrix of rows $w_{n,\xi_j}$. A character of index $m\in\Z^k$ has frequency $\xi=B^\top m$, zero only for $m=0$. Consequently the projected $\alpha$ has Haar law on $\T^k$ by the character criterion. The projected output has Fourier coefficients $A_{B^\top m}$.
+
+\para{Finite smoothing of the phases.}
+Add the same independent noise to both projected phases, with density a product of Fejér kernels of order $N$ relative to Haar measure. Its coefficients are $\lambda_m=\prod_{j=1}^k(1-|m_j|/N)_+$. The displacement and its cost do not change. Given the new input $u\in\T^k$, its conditional law of displacement has the form
+\begin{equation}\label{kernel}
+ K_x(u,dy)=\sum_m e^{-\ii m\cdot u}K_{x,m}(dy),\qquad
+ \int e^{\ii (B^\top m)\cdot y}K_{x,m}(dy)=\lambda_m A_{B^\top m}.
+\end{equation}
+Indeed average the old joint law of $(\alpha,V)$ against the Fejér density at $u-\alpha$, retaining $V$. This is a probability kernel for every $u$, and integration against $e^{\ii m\cdot u}$ gives the identity. For $m=0$ its mean is $v(x)$.
+
+For fixed subgroup and $N$, approximate this kernel so that the coefficients are finite smooth mixtures in $x$ of fixed finite measures supported on a bounded ball. Require the whole kernel to equal the point mass at zero outside a compact $x$-set. For any $\epsilon_0>0$ the approximation, denoted by the same symbols, can have
+\begin{align}
+ &\|m_0-v\|_{L^q(\Ga)}\le\epsilon_0,\qquad
+ m_0(x)=\int y K_{x,0}(dy),\qquad
+ \iint |y|^q K_{x,0}(dy)\,d\Ga(x)\le I+\epsilon_0,\notag\\
+ &\sum_{m\ne0}\int\left|\int e^{\ii (B^\top m)\cdot y}K_{x,m}(dy)
+             -\lambda_m A_{B^\top m}\right|\,d\Ga(x)\le\epsilon_0.
+ \label{kererr}
+\end{align}
+\newpage
+Here and below the sums are over the finite Fourier support unless indicated. First replace displacements by zero for large $|x|$ or $|y|$, preserving the marginal of $u$. This changes the mean in $L^q$ by Jensen and integrability, and the finitely many bounded tests by arbitrarily little. Round the remaining displacements to a finite net, keeping zero fixed. Convolve the resulting coefficient functions of $x$ against a smooth compact probability mollifier. The operations preserve positivity and normalization, and the finite bounded coefficient functions converge in every finite Gaussian $L^p$ by compact support of their differences from the constant kernel. This proves \eqref{kererr}.
+
+\para{The actual map of measures.}
+For a fixed $0<\delta<1/2$, leave a fraction $\delta$ of $\rr_n$ unchanged. From the rest send $x$ to $x+s y$ according to $K_x(W_n x,dy)$, reducing phases modulo $2\pi$. Its total scaled power cost is at most $(1-\delta)(I+\epsilon_0)+o(1)$ by \eqref{joint} or the Riemann--Lebesgue lemma on the finitely many nonzero frequencies. The output density is
+\begin{align}
+ f_n(x)&=f_{0,n}(x)+(1-\delta)\sum_{m\ne0} e^{-\ii(W_n^\top m)\cdot x} f_{m,n}(x),\label{finiteout}\\
+ f_{m,n}(x)&=\int e^{\ii s(W_n^\top m)\cdot y}\rr_n(x-s y)K_{x-s y,m}(dy),\quad m\ne0,\notag\\
+ f_{0,n}(x)&=\delta\rr_n(x)+(1-\delta)\int\rr_n(x-s y)K_{x-s y,0}(dy).\notag
+\end{align}
+These formulas follow by translation for each atom of the finite net. The nonzero envelopes $f_{m,n}$ have fixed compact support and bounds through every derivative, for the fixed construction. They converge in $L^1$ to $g(x)\int e^{\ii(B^\top m)\cdot y}K_{x,m}(dy)$ by $sW_n\to B$. The density $f_{0,n}$ has integral one. Taylor expansion on a fixed compact gives
+\[
+ f_{0,n}=\rr_n-(1-\delta)s\divg(gm_0)+o(s)g
+\]
+with uniform relative error as displayed. Outside that compact it equals $\rr_n$ exactly. We used convergence of $\rr_n$ and its derivatives on compact sets.
+
+\para{Changing just the average density.}
+Put $f_n^*=f_n-f_{0,n}+p$. This is a probability for all large $n$. Indeed $f_n\ge\delta\rr_n$, $p\ge(1-o(1))g$ and $f_{0,n}\le(1+o(1))g$, so $f_n^*\ge\delta g/2$. By Lemma~\ref{flow},
+\begin{equation}\label{average}
+ \limsup \frac{W_q(f_n,f_n^*)}s
+ \le C\delta^{1/q-1}\big(\epsilon_0+\delta\|v\|_{L^q(\Ga)}\big).
+\end{equation}
+Indeed the leading flux is $g(v-(1-\delta)m_0)$ and the error has the norm of Lemma~\ref{low}, or of the replacement assumption.
+\newpage
+\sect{Matching the remaining frequencies}\label{finishcentral}
+Apply Lemma~\ref{multiscale} to $\sigma=\mu-f_n^*$. The low hypothesis follows from \eqref{loweq}. Indeed $\mu-p$ has the required estimate, and every nonzero term of \eqref{finiteout} has Fourier transform rapidly decreasing with all fixed derivatives away from $W_n^\top m$, whose norm is comparable to $1/s$. For $a>1$ it is outside the low ball by a distance at least $c_m/s$ eventually. For $a=1$ all nonzero limiting frequencies belong to the discrete group $H^*$, and we take the support of $\chi$ smaller than half the shortest nonzero length, if present. Inversion and integration by parts now give the required weighted variation for these terms to any prescribed power.
+
+Extend the multipliers $\lambda$ by zero to all of $\Gamma$ outside the finite support, writing $\lambda_\xi$ for $\lambda_m$ when $\xi=B^\top m$. For $T>0$ put
+\[
+ E(T)=\sum_{0<|\xi|\le 2/T} |A_\xi|\big(1-(1-\delta)\lambda_\xi\big).
+\]
+We claim for each fixed $T$,
+\begin{equation}\label{fixedT}
+ \limsup_n\delta_n(T)\le C E(T)^{1/(d+1)}+C\epsilon_0 .
+\end{equation}
+The constant can be taken independent of the finite construction. To see this, replace the nonzero envelopes in \eqref{finiteout} by $g(x)\lambda_\xi A_\xi$. This changes the filtered $L^1$ norm by at most $C\epsilon_0+o(1)$ by \eqref{kererr}. On the indicated high window the Fourier transform of the resulting signed difference has limiting upper $L^1(dz)$ norm at most $C E(T)$. Indeed Lemma~\ref{exhaust} applies to $\mu_n$, and the signed Gaussian approximation for $p_n$ contributes $o(1)$ there. The common density in \eqref{replacement} cancels and $1-\theta_n\to1$. The shifts $W_n^\top m$ and $w_{n,\xi}$ differ by $o(1)$ by \eqref{summoves}, so their Gaussian profiles differ by $o(1)$ in $L^1$. Frequencies outside $2/T$ in the fixed construction cost $o(1)$.
+
+For uniformity of constants, integrate the resulting uniform spatial bound on a ball of radius $M$ and charge the original filtered difference outside it by $C/M$. Its absolute first moment has a bound independent of the construction in limit superior. Indeed the measures $\mu,f_n^*$ are probabilities, $\mu$ has bounded first moment and $f_n^*$ is within $O(s)$ of $\rr_n$ by \eqref{average} and the constructed plan, for fixed choices. This gives $C M^d E(T)+C/M+C\epsilon_0$. Optimize in $M$ to prove \eqref{fixedT}.
+\newpage
+For fixed finite support, once $T$ exceeds four divided by its smallest nonzero frequency length, all its added terms in \eqref{finiteout} are negligible throughout $|z|\le1/(Ts)$, through every required derivative. More explicitly, on the larger ball of radius $2/(Ts)$ a term and its derivatives have bound $C_{N,F}s^N$ for every $N$ by the compact smooth envelopes. Inversion with the filter costs only polynomial factors in $1/s$ since $T s=O(r)$. Thus their contribution to the dyadic sum beyond this fixed threshold tends to zero. If the support is trivial there are no such terms. In that range \eqref{highint} and \eqref{supbound} bound the limiting tail of the dyadic sum for $\mu-p$ just as in Section~\ref{prelim}. It follows that for each fixed construction we may sum the fixed-$T$ limits in \eqref{multi}. For $a=1$ there are only finitely many relevant $T_j$.
+
+Take the limit in $n$ first. For fixed $\epsilon,\delta$ and finite support, let $\epsilon_0\to0$. The error $C\epsilon_0$ in \eqref{fixedT} is needed only below the fixed support threshold just described. For the other terms one can use \eqref{fixedT} without this error, or use the summable bound of Section~\ref{prelim} and dominated convergence on the dyadic series. We get
+\begin{align}
+ \limsup_n \frac{W_q(\mu,\rr_n)}s
+ &\le I^{1/q}+C\delta^{1/q}\|v\|_{L^q(\Ga)}+C\epsilon
+ +C\sum_{j\ge0}T_j E(T_j)^{1/(q(d+1))} .\label{lastupper}
+\end{align}
+Choose finitely generated subgroups exhausting the countable $\Gamma$, and within each choose the Fejér order sufficiently large that $\lambda_\xi\to1$ at every fixed $\xi$. For example include the first $k$ elements in an enumeration and approximate their multipliers to within $1/k$. By Lemma~\ref{exhaust}, for fixed $\epsilon$ the series is dominated by a summable one independent of the construction. Exhaust the frequencies and then let $\delta\downarrow0$. This removes the last sum by dominated convergence. Finally let $\epsilon\downarrow0$ and take the infimum over plans and fields.
+
+We have proved the central equality
+\begin{equation}\label{centralcost}
+ W_q^q(\mu,\rr_n)/s^q\to\mathcal I_q(S,\Gamma,\pi).
+\end{equation}
+For $q>1$ all asymptotically optimal displacements divided by $s$ have uniformly integrable $q$th powers. Indeed any weak limit has moment at least the right side by \eqref{lowercentral}, hence exactly that value by lower semicontinuity. Weak convergence with moment convergence gives the assertion on each extracted subsequence.
+\newpage
+\sect{Adding the exceptional observations}\label{rare}
+For $q=1$, \eqref{centralcost} along each further subsequence where $S_{n,M_0}$ converges differs from the formula with the uncut source limit by at most $C M_0^{1-h}$, by Lemma~\ref{low} and the flux bound for differences of sources. The resampling error has the same bound after division by $s$. Take $M_0\to\infty$ to prove \eqref{profileeq}. In particular the first-scale formula using the varying $S_n$ follows by compactness, since the phase cell is unchanged by translations.
+
+Let $q>1$ and fix the cutoff fraction $\eta$ as before, smaller than half the inradius of $K$. Write $N$ for the number of hits $|rX_i|>\eta R$. Recall \eqref{hits}. Couple the observations to a transport plan conditionally on their sum. Along a subsequence realizing the limiting scaled cost and limiting scaled tail, take a joint weak limit with the phases. The smooth tests \eqref{weakmacro} still hold on compact tests because the probability of any hit is $O(\lambda)=o(s)$. The event $N=0$ alone therefore contributes at least $\mathcal I_q$ to the limiting scaled cost. Indeed first bound the displacement power by a fixed truncation in the weak limit, omitting the event of vanishing probability, then increase the truncation and apply the argument of \eqref{lowercentral}.
+
+On $N=1$ write $T_n=J+B'$ for the exceptional observation $J$ and the remaining sum. The latter has bounded conditional $q$th moment uniformly. More generally the same holds for any partial sum of the conditioned variables. For every fixed real vector $u$, the exponential moments of such sums are bounded. The third-order Taylor error for the exponential costs at most $C_u n\E|B|^3 e^{|u|\eta R}=o(1)$ by the finite third moment, and total drift and variance are bounded. Use both signed coordinate directions.
+
+For any fixed $0<\zeta<1/2$ and $Z_n\sim\rr_n$,
+\[
+ |T_n-Z_n|\ge\dist(J,(1+\zeta)RK)-|B'|-\dist(Z_n,(1+\zeta)RK).
+\]
+On the event the second term has $L^q$ norm $O(\lambda^{1/q})=o(s)$. The last term has unconditional $q$th moment $o(s^q)$ since $\rr_n\le2g$ and $\exp(-(1+\zeta)^2R^2/2)=o(s^q R^{-C})$ for each fixed $C$. The first term has $q$th integral
+\[
+ (1-\lambda/n)^{n-1}n\,\E\dist(rX,(1+\zeta)RK)^q .
+\]
+Changing the radius to $R$ changes its $L^q$ norm by $O(\zeta R\lambda^{1/q})=O(\zeta s)$. Now use \eqref{hits} and let $\zeta\downarrow0$. This gives the full lower bound, including a tail term that may oscillate.
+\newpage
+\para{The upper coupling.}
+Construct $T'$ equal to $T_n$ on $N=0$. On $N=1$ project $J$ in Euclidean distance onto $(1-\zeta)RK$ and add an independent uniform vector in the unit ball. On $N\ge2$ replace the sum by an independent draw from $\mu_n$. Conditional on $N=j$ the exceptional sum costs at most $j^q\E[|rX|^q\mid |rX|>\eta R]$ for positive hit probability. The simultaneous hits contribute $o(s^q)$ by the binomial estimate in Section~\ref{prelim} and the bounded moments of the other sums. The omitted background and added noise on one hit have combined $L^q$ norm $O(\lambda^{1/q})$. The same radius comparison therefore gives
+\begin{equation}\label{project}
+ \E|T_n-T'|^q\le n\,\E\dist(rX,RK)^q+O(\zeta s^q)+o_\zeta(s^q).
+\end{equation}
+
+The law of $T'$ is the first measure in \eqref{replacement} with $\theta_n=\pr(N=1)$. The added density $\theta_n\omega_n$ is bounded by $C\lambda$ and supported within unit distance of $(1-\zeta)RK$. Its norm after division by $g$ in $L^q(\Ga)$ is at most
+\[
+ C\lambda(1+R)^{d/q}
+ \exp\left(\frac{q-1}{2q}((1-\zeta)R+C)^2\right)=o_\zeta(s)
+\]
+because $q-(q-1)(1-\zeta)^2>1$. The removed fraction of $p_n$ costs $O(\lambda)$ in this norm. Thus \eqref{centralcost} applies with the same $S$. Couple $T'$ optimally to $Z_n$ and glue conditionally on $T'$. The intermediate displacement has $L^q$ norm $o(s)$ on $N\ge1$ by uniform integrability of its scaled powers. The displacement in \eqref{project} vanishes on the complementary event. The costs therefore add in power up to $o_\zeta(s^q)$ by the triangle inequality restricted to the exceptional event. Send $\zeta\downarrow0$. This completes the proof of Theorem~\ref{profile}.
+
+\para{When the tail disappears.}
+By \eqref{hits}, a little-oh bound in \eqref{tail} suffices to remove the tail term. Conversely take $L$ larger than twice the outer radius of $K$. On $|rX|>LR$ the distance to $RK$ is at least $|rX|/2$. A vanishing scaled tail term implies $\pr(|X|>LR/r)=o(r^2 s^q R^{-q})$. Interpolate consecutive thresholds as in Section~\ref{necessary}. This proves also the equivalence in Theorem~\ref{root}.
+\newpage
+\sect{The limiting displacement}\label{pred}
+For $q>1$ we can identify the joint law of the whole limiting plan. Use the extraction of Section~\ref{extract}.
+
+\begin{theorem}[Prediction from the input]\label{prediction}
+There is a measurable function $V_*(x,\alpha)$, unique up to $\Ga\otimes m_G$-null sets, such that in every coupling of $Z_n\sim\rr_n$ and $T_n$ with power cost optimal up to $o(s^q)$,
+\[
+ (Z_n,A_n(Z_n),(T_n-Z_n)/s)
+ \ \Rightarrow\ (Z,\alpha,V_*(Z,\alpha)),\qquad (Z,\alpha)\sim\Ga\otimes m_G.
+\]
+If $F_j$ are bounded continuous functions of $x$ and finitely many coordinates in the product torus converging to $V_*$ in $L^q(\Ga\otimes m_G)$, then
+\begin{align}
+ \lim_{j\to\infty}\limsup_n
+ \left|\E\left|\frac{T_n-Z_n}{s}-F_j(Z_n,A_n(Z_n))\right|^q
+ -\frac n{s^q}\E\dist(rX,RK)^q\right|=0 .
+ \label{predict}
+\end{align}
+Such approximations always exist.
+\end{theorem}
+\begin{proof}
+Put $U_n=(T_n-Z_n)/s$. In any joint limit along a further subsequence where the scaled tail converges, Section~\ref{rare} and equality in \eqref{profileeq} give
+\begin{equation}\label{uievent}
+ \E|V|^q=\mathcal I_q,\quad
+ \E[|U_n|^q\ind_{N=0}]\to\mathcal I_q,\quad
+ \E[|U_n|^q\ind_{N\ge1}]=\frac n{s^q}\E\dist(rX,RK)^q+o(1).
+\end{equation}
+The joint limit minimizes expected power among laws of $(Z,\alpha,V)$ with the indicated input marginal, the prescribed conditional law of $\beta=\alpha+[V]$ given $Z$, and the prescribed divergence of the conditional mean. Indeed these constraints yield the lower bound \eqref{macrocost}.
+
+We prove determinism without assuming a finite number of generators. Disintegrate a minimizer into kernels $P_{x,\alpha}(dv)$. For a fixed $u\in\R^d$ sample, given $(x,\alpha)$, independent $v,w$ from $P_{x,\alpha}$ and $P_{x,\alpha+[u]}$ respectively. Both pairs of starting point and displacement have the original law, by invariance of Haar measure. Whenever it decreases cost, exchange the two endpoints by replacing the pair of displacements by $w+u,v-u$. Choose one of the resulting two starting points and its displacement with equal probabilities.
+\newpage
+This preserves the input marginal, the conditional endpoint law and the mean displacement given $x$. Minimality implies almost surely
+\[
+ |v|^q+|w|^q\le |w+u|^q+|v-u|^q .
+\]
+Take $u=t e$ for a fixed unit vector $e$ and $t\downarrow0$. The pair of displacements converges in law to two conditionally independent samples from the same kernel at $(x,\alpha)$. For bounded continuous product tests this follows by continuity of translation in $L^1(\Ga\otimes m_G)$ applied to each conditional expectation, itself a consequence of density of continuous functions. The difference quotients converge locally uniformly in $v,w$ because the power is continuously differentiable. Hence
+\[
+ \big(|w|^{q-2}w-|v|^{q-2}v\big)\cdot e\ge0
+\]
+for the limiting pair, with the vector defined as zero at zero. Use both signs of each coordinate. Strict convexity forces $v=w$ almost surely. Thus the kernels are point masses. Mixing any two minimizers proves uniqueness since the mixture must also be deterministic.
+
+The joint limit is now identified on every subsequence. By \eqref{uievent}, $U_n\ind_{N=0}$ converges in law with its $q$th moment, so its powers are uniformly integrable. For fixed $F_j$ the error on $N=0$ tends to $\|V_*-F_j\|_q^q$. On the other event boundedness shows that subtracting $F_j$ changes the power expectation by $o(1)$ by Minkowski and the rate bound. This proves \eqref{predict}. Approximation follows by compact truncation, density of continuous functions and the algebra of finite-coordinate characters.
+\end{proof}
+
+\para{The first scale.}
+For a lattice quotient one can give a predictor without the outer approximation limit. At $a=1$ the class of $(T_n-Z_n)/r$ modulo $H$ equals that of $(nr x_*-Z_n)/r$ for any $x_*\in\operatorname{supp}X$. There is a slope $z\in L^{q/(q-1)}(\Ga;\R^d)$ such that one may predict by any measurable minimizer of
+\begin{equation}\label{rootpred}
+ |y|^q-z(Z_n)\cdot y\quad\text{over}\quad
+ y\in(nr x_*-Z_n)/r+H .
+\end{equation}
+The prediction error in power equals the tail term of \eqref{predict} up to $o(1)$ along the full sequence. At $q=2$ the slope is $2\nabla\psi$ below. In particular for symmetric signs this rounds the Gaussian input to the nearest allowed grid point, which need not give the exact binomial probabilities at any fixed $n$.
+\newpage
+\begin{proof}[Justification of \eqref{rootpred}]
+As in \eqref{dual1}, the infimum of $\int c_q(v)\,d\Ga$ on each coset of the divergence-free subspace in $L^q(\Ga)$ is a continuous convex function of the coset. Continuity follows from the root inequality and Minkowski. Separate its open strict epigraph at the relevant graph point. Pulling back a supporting functional yields the slope $z$ annihilating the subspace and satisfying
+\[
+ C_q=\int (z\cdot v-c_q^*(z))\,d\Ga
+\]
+for any feasible $v$, where $c_q^*$ is the convex conjugate. As before, finite rational maxima give the integral conjugate. The negative conjugate is the average, over a Haar class, of the minimum of the tilted power in that class. Indeed dropping the mean constraint gives the lower bound by pointwise minimization, and a measurable minimizing choice with bounded size at each fixed slope attains it.
+
+For fixed slope first minimize over the vector space $E$ at a fixed transverse vector in $E^\perp$. The minimizer is unique and continuous by strict convexity and local uniform coercivity. The remaining minimum is a strictly convex function of the transverse vector by interpolating optimal pairs. For any two different lattice translates, equality occurs on a set of transverse measure zero. On each line in their difference direction the increment of a strictly convex function is strictly increasing. Countably many pairs suffice. Enumerate the lattice in a measurable fundamental domain to give a Borel choice. At uniqueness it is continuous in the slope and the class by coercivity and local lifting. In the absence of a lattice there is just one minimization over the vector space. Comparison with a bounded cell representative gives
+\[
+ |y|^q\le C(1+|z(Z_n)|^{q/(q-1)})
+\]
+for any choice. These bounds are uniformly integrable since $\rr_n\le2g$.
+
+In every subsequential limit the class of the displacement is Haar conditional on $Z$. Equality of the central cost forces equality in the pointwise tilted minimum by the dual identity. Adjoining $z(Z_n)$ preserves joint weak convergence by continuous approximation in Gaussian probability, again using $\rr_n\le2g$. The phase of the class is an exact function of the scaled displacement. The continuous mapping theorem with the null tie set thus gives joint convergence of the actual and predicted displacements to the same limit. Uniform integrability on $N=0$ and \eqref{uievent} on its complement prove the assertion.
+\end{proof}
+
+The finite-coordinate formulation in Theorem~\ref{prediction} avoids a choice of representative of a merely measurable function evaluated at points that may lie outside its limiting support. Even on the first scale a weak limit with independent noise is consistent with prediction of that noise from the input up to vanishing scaled error, provided the tail term vanishes.
+\newpage
+\sect{Quadratic transport and equality at other powers}\label{geometry}
+For $q=2$ translating an admissible displacement by $u$ and the input phase by $-[u]$ gives
+\[
+ c(m)=|m|^2+c(0).
+\]
+In fact $c(0)$ is also the minimum without the mean constraint by centering. At $a=1$ the centered displacement minimizing the cell cost takes the shortest representative of a Haar class, so $c(0)=\E|U|^2$. Ties occur only on cell boundaries. At every scale the smooth contribution is the least squared norm of a field with $-\divg(gv)=S$. For polynomial $S/g$ let $\psi$ be the centered polynomial solving $-\divg(g\nabla\psi)=S$. Existence follows by the Hermite expansion below. Its gradient is orthogonal to the divergence-free subspace by testing with cutoffs of $\psi$, so the smooth energy is $\int\psi S\,dx$. The law of the limiting displacement given $Z$ is that of $\nabla\psi(Z)$ plus an independent centered cell displacement. Indeed translating to mean zero leaves a minimizing phase plan, unique by the exchange proof of Section~\ref{pred} with the spatial variable omitted.
+
+Suppose $h=k$ is integral and $S=(-1)^k M:\nabla^k g/k!$ for a symmetric tensor $M$. This holds in the Gaussian comparison with matching lower moments and a finite $k$th moment, with $M=\E X^{\otimes k}-\E Z^{\otimes k}$. In covariance eigen-coordinates set $z_j=x_j/\sqrt{\lambda_j}$ and
+\[
+ H_I(z)=(-1)^k e^{|z|^2/2}\partial_{i_1}\cdots\partial_{i_k} e^{-|z|^2/2},
+ \qquad I=(i_1,\ldots,i_k).
+\]
+Then
+\begin{align}
+ \psi(x)&=\frac1{k!}\sum_I
+ \frac{M_I H_I(z)}{(\prod_{j\in I}\lambda_j)^{1/2}\sum_{j\in I}\lambda_j^{-1}},\notag\\
+ \int|\nabla\psi|^2\,d\Ga
+ &=\frac1{k!}\sum_I
+ \frac{M_I^2}{(\prod_{j\in I}\lambda_j)\sum_{j\in I}\lambda_j^{-1}} .
+ \label{energy}
+\end{align}
+All products and sums within an index count repetitions. Indeed $-g^{-1}\divg(g\nabla)$ multiplies $H_I$ by the indicated sum of inverse eigenvalues by one-dimensional differentiation, and the polynomials span by their leading monomials. The inner product of two order-$k$ Hermite tensors is the sum over all $k!$ matchings of the indices by integration by parts. Contracting the symmetric coefficients yields \eqref{energy}, including \eqref{quadratic}.
+\newpage
+\begin{theorem}[Which gradients work for other powers?]\label{rank}
+Suppose $\Sigma=I_d$, $\Gamma=\{0\}$, $k\ge3$, and $S=(-1)^k M:\nabla^k g/k!$. Let $1\le q<\infty$ with $q\ne2$. The quadratic field $\nabla\psi$ minimizes the $q$-power cost if and only if $M=0$ or the polynomial $M[x,\ldots,x]$ is a nonzero multiple of
+\[
+ \begin{cases}
+ (u\cdot x)^k& k\text{ odd, for a unit vector }u,\\
+ |\Pi x|^k& k\text{ even, for an orthogonal projection }\Pi .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+For rank one the field is parallel to $u$ and depends only on $u\cdot x$. Testing the divergence equation against functions of this coordinate forces the conditional component of every feasible field to equal that of $\nabla\psi$. This is scalar uniqueness since a Lebesgue integrable constant flux vanishes. Cutoffs justify the tests by integrability. Jensen proves minimality.
+
+For a projection, the polynomial $\psi$ depends only on the projected coordinates and is invariant under rotations and reflections within the range. This follows also by contraction in its Hermite formula. Project a competitor onto this space, condition on these coordinates, then average the field equivariantly over their orthogonal group. Its cost cannot increase. This preserves the projected equation by testing and symmetry. The difference from the projected quadratic field is radial with zero Gaussian divergence. If the dimension of the range is $j$, the radial component $w(t)$ satisfies $(t^{j-1}e^{-t^2/2} w(t))'=0$ away from zero by radial tests. Integrability at infinity forces the constant to vanish. The averaging argument is valid in $L^1$ as well, using polar coordinates and the invariance of Haar measure. This proves sufficiency.
+
+Conversely, on the open set where $\nabla\psi\ne0$, minimality under smooth compactly supported flux perturbations of zero divergence forces $|\nabla\psi|^{q-2}\nabla\psi$ to have zero curl. Test with pairs of crossed derivatives. This works also at $q=1$ since the variations can be confined to that open set. As $q\ne2$ it follows that $d(|\nabla\psi|^2)\wedge d\psi=0$ identically by polynomiality if $M\ne0$. Let $P$ be the leading homogeneous part of $\psi$ and $Q_0=|\nabla P|^2$. The top degree gives $dQ_0\wedge dP=0$. Contract with the Euler vector field to obtain
+\[
+ (2k-2)Q_0\,dP=kP\,dQ_0 .
+\]
+Thus $Q_0^k=cP^{2k-2}$ on a ball where both are nonzero and hence as polynomials with $c>0$.
+\newpage
+Unique factorization implies that every irreducible factor of $P$ occurs with multiplicity divisible by $k/\gcd(k,2)$. For odd $k$ this forces a power of a real linear form. For even $k$ we have $P=c_1 A^{k/2}$ with $A$ a real homogeneous quadratic. The identity then implies $|\nabla A|^2=c_2 A$ for a nonzero real $c_2$, for example by taking the ratio on a ball where $A\ne0$ and extending the polynomial identity. Writing $A=x^\top Lx$ for symmetric $L$ yields $4L^2=c_2 L$. Its nonzero eigenvalues are equal. Since $P$ is proportional to $M[x,\ldots,x]$, this proves the necessity.
+\end{proof}
+
+\para{A strict inequality at the first scale.}
+For identity covariance with a nonzero absolutely continuous component and a finite $(q+2)$nd moment, the cubic field gives the leading upper bound in Bonis [2, Corollary 1, (5)] for $q\ge2$. Theorem~\ref{rank} tests equality of this coefficient. Take two independent exponential coordinates of mean one shifted by $-1$, with $q=4$. Write $a_0=x^2-1$, $b_0=y^2-1$, $P=(x-y)a_0b_0$ and
+\[
+ w=(\partial_yP-yP,xP-\partial_xP).
+\]
+Then $\divg(gw)=0$ and $\nabla\psi=(a_0,b_0)/3$. Gaussian integration gives
+\begin{align*}
+ \int|\nabla\psi-tw|^4\,d\Ga
+ =128/81-640t/27+144128t^2/9-3885056t^3+760471104t^4.
+\end{align*}
+At $t=1/1000$ this yields $C_4<1.56944<128/81$ without solving the nonlinear minimization.
+
+\para{An even-order example.}
+Take $X$ uniform on the sphere of radius $\sqrt d$ in dimension $d\ge2$. Its first three moments agree with those of the standard normal, while its fourth moment tensor differs by a nonzero rotationally invariant tensor, as the squared norm is constant. The characteristic function tends to zero at infinity by the density of each one-dimensional projection and rotational symmetry. Thus at $a=2$ the arithmetic group is trivial. The radial quadratic-transport field is optimal for every power by Theorem~\ref{rank}. By contrast, a smooth symmetric product law with standardized coordinates, at least two nonzero fourth cumulants and all moments finite has leading polynomial $\sum_j c_j x_j^4$ with at least two nonzero coefficients. This cannot be a multiple of the square of a projection quadratic. Sign symmetry would force that quadratic to be diagonal, and squaring it would give a mixed term.
+\newpage
+\sect{The scalar formula and oscillations at fast rates}\label{scalar}
+For $d=1$ all the costs in \eqref{phasecost} can be evaluated using a primitive on the phase group. Let $u\sim m_G$. In the series below use dyadic bands at infinity and an ordinary absolute sum near zero. Put
+\begin{equation}\label{primitive}
+ P(u)=\sum_{\xi\in\Gamma\setminus\{0\}}\frac{A_\xi}{-\ii\xi}e^{-\ii u_\xi}.
+\end{equation}
+This is real by conjugate symmetry. The series converges in every finite $L^p$ for $p\ge1$. Near zero use the exponential estimate of Lemma~\ref{exhaust} on shrinking dyadic bands, or discreteness at $a=1$. On $L\le|\xi|<2L$ with $L\ge1$, the coefficient absolute sum is bounded by $C$ and the squared sum by $C/L$ by that lemma. The band therefore has bounded uniform norm and $L^2$ norm at most $C/\sqrt L$ by orthogonality. Interpolation gives summability in each finite $L^p$. All bounds hold also after multiplying coefficients by numbers of modulus at most one.
+
+\begin{theorem}[One-dimensional phase transport]\label{primitivecost}
+For $d=1$,
+\begin{equation}\label{one}
+ c(m)=\int_G |m-P(u)|^q\,dm_G(u),\qquad
+ \mathcal I_q=\int_\R c\left(-\frac1{g(x)}\int_{-\infty}^x S(t)\,dt\right)d\Ga(x).
+\end{equation}
+In particular the arithmetic contribution to the quadratic cost is
+\begin{equation}\label{series}
+ c(0)=\sum_{\xi\ne0}\frac{\exp(-H_\xi)}{\xi^2}\quad(q=2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The divergence equation determines the displayed mean field because a constant integrable flux vanishes. First smooth the target on $G$ by a probability with a nonnegative trigonometric polynomial density and mix in a small positive Haar fraction. Use the Fejér densities in Section~\ref{construct} pulled back by projection, whose coefficients vanish outside the chosen subgroup by orthogonality. The resulting target has positive density $p$ depending on a finite basis of characters. Its primitive $P_0$ is \eqref{primitive} with the corresponding multipliers. If $\partial$ denotes differentiation along $u\mapsto u+[t]$, then $\partial P_0=p-1$. Adding the same independent smoothing phase to both endpoints of any plan for the original target produces a plan of unchanged mean and cost for the smoothed target.
+\newpage
+For the smooth problem sample $\beta$ with density $p$, put $V=m-P_0(\beta)$ and $\alpha=\beta-[V]$. Then $\alpha$ is Haar. Indeed on a basis torus $\T^k$ the map is
+\[
+ u\longmapsto u+\xi(P_0(u)-m),\qquad \xi=(\xi_1,\ldots,\xi_k)^\top ,
+\]
+with Jacobian determinant $1+\partial P_0=p>0$. It is a bijection since solving for the inverse at $v$ reduces to the unique real root of $t-m+P_0(v+\xi t)=0$, a strictly increasing function with limits of opposite signs. The substitution formula gives the Haar image. On the full group, characters outside this subgroup have zero integral under the image by orthogonality, since the multiplier depends only on the chosen characters. Moreover
+\[
+ \int F(P_0)p\,dm_G=\int F(P_0)\,dm_G
+\]
+for continuous $F$, integrating the derivative along the flow of an antiderivative composed with $P_0$. Thus the mean is $m$ and the power cost has the form in \eqref{one}.
+
+For optimality let $f$ be a differentiable convex cost on $\R$ with continuous derivative. Write $t_*(u)$ for the unique root of $t-m+P_0(u+[t])=0$. For fixed $u$ the function
+\[
+ t\longmapsto f(t)-\int_0^t f'(m-P_0(u+[z]))\,dz
+\]
+is minimized at $t_*(u)$ since its derivative has the sign of $t-m+P_0(u+[t])$ in the weak sense. The expected integral being subtracted is identical for all feasible plans of mean $m$. In fact approximate the continuous function $f'(m-P_0)$ uniformly by trigonometric polynomials. A constant term integrates to that constant times the mean. Every nonconstant character has a primitive along the flow, so its integrated expectation is fixed by the two endpoint laws. The approximation error is bounded by the uniform error times the absolute first moment of each plan. Apply this to $f(t)=|t|^q$ for $q>1$, and approximate $|t|$ by $(t^2+\varepsilon^2)^{1/2}$ at the endpoint.
+
+Exhaust the group by the finite multipliers of Section~\ref{finishcentral} and send the Haar fraction to zero. The targets converge weakly by their Fourier coefficients and the primitives converge in every finite $L^p$ by the band bounds. Smoothing a competitor proves the lower bound. Conversely the smooth optimal plans have uniformly bounded higher moments by the same bounds and the substitution identity. A weak limit preserves both marginals, the displacement relation, mean and cost. This proves \eqref{one}, and Parseval gives \eqref{series}.
+\end{proof}
+\newpage
+\subsection{A convergence criterion at the critical exponent}
+When $a=1$ the centered scalar cell is an interval. At $a>1$ a different phenomenon occurs even with all moments. We give an exact criterion for convergence at $q=2$.
+
+\begin{theorem}[No constant at a critical frequency bound]\label{oscillation}
+Let $d=1$, $a>1$, $q=2$, and suppose the big-oh conditions of Theorem~\ref{ref} hold with a little-oh probability bound. Then $W_2^2(T_n,\rr_n)/s^2$ converges if and only if the frequency condition is strict. More precisely, for any extraction with nonzero group $\Gamma$, replacing $n$ by $n'=\lfloor v n\rfloor$ with $v>0$ gives arithmetic contribution
+\begin{equation}\label{laplace}
+ v^{a-1}\sum_{\xi\ne0}\frac{e^{-v H_\xi}}{\xi^2}.
+\end{equation}
+The formula also holds when $n'/n\to v$.
+\end{theorem}
+\begin{proof}
+At a strict bound only the fixed smooth term remains. Otherwise there are $|t|\to\infty$ with $D(t)\asymp |t|^{-b}$ by \eqref{gap} and failure of strictness. Take $n=\lfloor1/D(t)\rfloor$. The centers near $t/r$ have bounded heights and scaled absolute frequencies bounded above and away from zero by \eqref{convexpeak}. This produces a nonzero group on an extraction.
+
+At $n'$ all local minima in the original frequency variable $rz$ are unchanged. The heights are multiplied asymptotically by $v$ and the scaled frequencies by $v^{(1-a)/2}$. Each bounded window in one sequence is contained in an enlarged bounded window in the other, so the full limiting group and all its heights transform by these rules. Phases may require a further extraction but do not enter \eqref{series}. The smooth coefficient is fixed by \eqref{smoothsource}. This proves \eqref{laplace} without choosing any new subsequence.
+
+The function in \eqref{laplace} cannot be constant. Otherwise the Laplace transform of $\sum_{\xi\ne0}\xi^{-2}\delta_{H_\xi}$ is $C v^{1-a}$, the transform of $C t^{a-2}\,dt/\Gamma_{\rm E}(a-1)$ with $\Gamma_{\rm E}$ Euler's gamma function. Both measures are finite after multiplication by $e^{-t}$ by the band estimates and $a>1$. Their images under $t\mapsto e^{-t}$ would have the same polynomial moments and hence be equal by uniform approximation on $[0,1]$. A nonzero atomic measure cannot equal this continuous measure. Thus two choices of $v$ give different subsequential costs.
+\end{proof}
+\newpage
+\subsection{Two signs and the golden ratio}
+Let $\tau=(1+\sqrt5)/2$, $\sigma^2=1+\tau^2$ and $X=(\epsilon+\tau\epsilon')/\sigma$ with independent symmetric signs. Take $a=2$ and compare with the standard Gaussian. Then
+\[
+ \phi(t)=\cos(t/\sigma)\cos(\tau t/\sigma),\qquad
+ \kappa_4=\E X^4-3=-2(1+\tau^4)/\sigma^4 .
+\]
+If $u=t/(\pi\sigma)$, the deficit is comparable to the sum of the squared distances of $u,\tau u$ to the nearest integers $l,p$. For $l\ne0$, $|\tau l-p|\ge c/|l|$ when the difference is bounded, since $(p-\tau l)(p+l/\tau)=p^2-pl-l^2$ is a nonzero integer. This proves \eqref{gap} with $b=2$. The moments through order three agree with the Gaussian, so $W_q=O(1/n)$ for every finite $q$.
+
+Let $F_0=0$, $F_1=1$, $F_{j+1}=F_j+F_{j-1}$, and suppose $n/F_j^2\to v>0$ with $j\to\infty$. Then
+\begin{align}
+ n^2 W_2^2(T_n,\Ga)&=\frac{\kappa_4^2}{96}+\mathcal P(v)+o(1),\notag\\
+ \mathcal P(v)&=\frac{v}{\pi^2\sigma^2}
+ \sum_{(m,k)\in\Z^2\setminus\{0\}}
+ \frac{\exp\!\left(-\frac{\pi^2 v}{5\sigma^2}(m-k/\tau)^2\right)}
+ {(m+\tau k)^2} .\label{golden}
+\end{align}
+To verify all frequencies, bounded scaled position and bounded height imply $|l|=O(F_j)$ and $|\tau l-p|=O(1/F_j)$. Use the integer basis
+\[
+ (l,p)=m(F_j,F_{j+1})+k(F_{j+1},F_{j+2}),
+\]
+whose determinant is $\pm1$ by the recurrence. The map $(m,k)\mapsto(l/F_j,F_j(\tau l-p))$ has uniformly bounded inverse. Indeed $F_{j+1}/F_j\to\tau$ and $\tau F_j-F_{j+1}=(-1)^{j+1}\tau^{-j}$ with $F_j\tau^{-j}\to1/\sqrt5$. Thus $m,k$ remain bounded and every fixed pair produces a peak. Near that pair the minimum of the deficit is
+\[
+ \min_{u\ \text{near }l}\pi^2\big((u-l)^2+(\tau u-p)^2\big)+O(F_j^{-4})
+ =\pi^2(\tau l-p)^2/\sigma^2+O(F_j^{-4})
+\]
+by Taylor expansion on the $O(1/F_j)$ neighborhood containing the minimizer.
+\newpage
+Hence the group comprises $\pi\sigma(m+\tau k)/\sqrt v$ with heights $\pi^2 v(m-k/\tau)^2/(5\sigma^2)$. This proves \eqref{golden} by \eqref{energy} and \eqref{series}. Replacing $j$ by $j+1$ gives $\mathcal P(v)=\mathcal P(v/\tau^2)$. The function is continuous by the Laplace representation on compact subintervals of $(0,\infty)$ and nonconstant by Theorem~\ref{oscillation}. In particular, choosing $j$ with $F_j^2\le n<F_{j+1}^2$ and using $F_j^2\sim\tau^{2j}/5$ gives the full sequence formula
+\begin{equation}\label{periodic}
+ n^2W_2^2(T_n,\Ga)=\kappa_4^2/96+\mathcal P(5n)+o(1).
+\end{equation}
+Indeed on each subsequence the ratio $n/F_j^2$ has a further positive finite limit. Apply \eqref{golden}, continuity and periodicity. The function of $\log n$ has period $2\log\tau$.
+
+\para{The geometry of this example.}
+For even $n$ all limiting Fourier coefficients are positive. On the two basis coordinates the limiting target $\pi$ is the law modulo $2\pi$ of
+\[
+ \frac{\pi\sqrt v}{\sqrt5\,\sigma}(1,-1/\tau)\,Z,\qquad Z\sim N(0,1).
+\]
+This follows from its Fourier coefficients. The displacement, on the other hand, moves the phases along $(1,\tau)$. These two lines in $\R^2$ are orthogonal. Their images in the torus are dense. A scalar orbit can carry a transport of finite cost to a target supported on the image of the other line by Theorem~\ref{primitivecost}. In particular, replacing these data by just one closest approximate period can lose part of the leading constant. For odd $n$ the signs of the Fourier coefficients can change by a translation, which has no effect on \eqref{series}.
+
+\para{Numerical evaluation.}
+Formula \eqref{golden} is slowly convergent if summed over squares in $\Z^2$. Section~\ref{checks} describes a faster summation by orbits of multiplication by the golden ratio. The nonconstancy proof uses only uniqueness of Laplace transforms. It is independent of the numerical size of the variation.
+\newpage
+\sect{A sharp frequency criterion on convex sets}\label{convex}
+We give a second application of the packing estimate. It is convenient here to use an absolute moment assumption. Assume $\E|X|^h<\infty$ and let $\rr_n$ be the full probability Edgeworth reference through $a$ as in Section~\ref{benchmark}. Write $\Delta_{\rm hs}$ and $\Delta_{\rm cv}$ for the suprema of $|\pr(T_n\in C)-\rr_n(C)|$ over half-spaces and convex Borel sets, respectively.
+
+\begin{theorem}\label{convexthm}
+The following are equivalent:
+\[
+ \Delta_{\rm hs}=O(s),\qquad \Delta_{\rm cv}=O(s),\qquad
+ \text{the frequency condition holds}.
+\]
+Replacing both rates by $o(s)$ gives equivalence to the strict condition. The same statements hold with the ordinary signed Edgeworth measure in the comparison.
+\end{theorem}
+\begin{proof}
+The signed formulation differs by a superpolynomial error. For necessity use the frequencies of Section~\ref{necessary}. If $|\Phi_n(z)|$ stays bounded below at $|z|\to\infty$, project onto $z/|z|$. Multiply the scalar exponential at frequency $|z|$ by a smooth cutoff on $[-2M,2M]$ equal to one on $[-M,M]$. By the second moment and the Gaussian bound for the reference the change in either integral is $O(M^{-2})$ uniformly in direction. Fix $M$ large. Integration by parts in the projected distribution functions then gives $c\le C_M(1+|z|)\Delta_{\rm hs}$ since $\widehat\rr_n(z)\to0$. This gives the same necessary conditions.
+
+For sufficiency condition the observations at $|rX|\le1$. This changes the sum in variation by $o(s)$ by the finite $h$th moment. Use $\mu_n$ for this conditional sum. Lemma~\ref{low} with power one, $M_0=1$, and the matching polynomial gives
+\[
+ \|(\mu_n-\rr_n)*\chi_r^\vee\|_{(1)}=o(s)
+\]
+because $\|S_{n,1}\|_{(1)}\to0$ by the finite moment. At high frequencies we need a derivative version of Lemma~\ref{packing}. For each fixed multi-index $\alpha$,
+\begin{equation}\label{deriv}
+ |\partial^\alpha\widehat\mu_n(z)|
+ \le C_\alpha(1+nD(rz))^{C_\alpha}\exp(-c nD(rz)).
+\end{equation}
+Indeed, for the factor $p(z)=\E e^{\ii z\cdot B}$, $n|\nabla p|\le n|\E B|+n(\E|B|^2)^{1/2}(1-|p|^2)^{1/2}\le C(1+\sqrt{nD(rz)})$. Here the conditional variance of the phase differs from the original one by $O(1/n)$.
+\newpage
+For derivative orders at least two use $|B|\le1$ and $n\E|B|^2\le C$. Differentiate the product, assigning one power of $n$ to each differentiated factor. The remaining factors supply the exponential decay as in Section~\ref{pack}.
+
+Fix $\epsilon>0$ and let $\zeta_{\epsilon s}$ be a smooth probability density supported in the ball of radius $\epsilon s$, obtained by dilation of a fixed compact bump. The high part of $(\mu_n-\rr_n)*\zeta_{\epsilon s}$ has Fourier transform
+\[
+ h_n(z)=(1-\chi(rz))(\widehat\mu_n(z)-\widehat\rr_n(z))\widehat\zeta(\epsilon s z).
+\]
+It is the divergence of a field $J$ with Fourier transform $\ii z h_n(z)/|z|^2$. We claim for every fixed $N$,
+\begin{equation}\label{cvflux}
+ |J(x)|\le C_{\epsilon,N}s(1+|x|)^{-N}
+\end{equation}
+with $o_\epsilon(s)$ in place of $C_{\epsilon,N}s$ under strictness. Use the signed polynomial density for the reference in this Fourier argument, changing the smoothed law by $o(s)$ in variation. All fixed derivatives of its transform have Gaussian decay times polynomials. For the other terms use \eqref{deriv} and split into dyadic annuli $U/2\le s|z|\le U$. The multiplier and all necessary derivatives cost $C_\alpha s/U$ there since $|z|\ge c_0/r$. Derivatives of the bump transform are bounded by $C_{\epsilon,L}(1+U)^{-L}$. Absorb the height powers by half the exponential and use \eqref{highint}. The bound for the integral of each derivative on the annulus is at most
+\[
+ C_{\epsilon,L}\frac{s}{U}(1+U)^{d-L}
+ \begin{cases}
+ e^{-cU^{-b}},&a>1,\\
+ \ind_{U\ge c_0},&a=1.
+ \end{cases}
+\]
+It is dyadically summable for large $L$. Under strictness each fixed annulus contributes $o(s)$ by the argument of Section~\ref{prelim}. Invert and integrate by parts to prove \eqref{cvflux}.
+
+The integral of $\divg J$ over any convex set is $O_\epsilon(s)$ uniformly, or $o_\epsilon(s)$ under strictness. One can simply integrate $\partial_j J_j$ on each line parallel to $e_j$. Only two endpoints occur, and their bounds integrate over the perpendicular space for $N>d$. The low part contributes $o(s)$ in variation. Thus the smoothed comparison has the asserted orders at fixed $\epsilon$.
+\newpage
+For removal of the smoothing, the mass of either boundary layer of width $2\epsilon s$ for $\rr_n$ is $O(\epsilon s)$ uniformly over convex sets. Here is a direct proof avoiding any boundary regularity assumption. For an outer enlargement use the cube $[-t,t]^d$ with $t=2\epsilon s$ and add its coordinate segments one at a time. At each step the sections parallel to that coordinate are intervals and length increases by at most $2t$ on each line, so the Gaussian mass increase is $O(t)$ by a bound on the conditional density. For inner erosion subtract the same segments successively, retaining those points whose translated segment lies in the preceding convex set. The mass losses have the same bound. The density of $\rr_n$ is bounded by $2g$. Open and closed variants follow by arbitrarily small extra width, and lower-dimensional convex sets have zero Gaussian mass.
+
+For a set $C$ squeeze $\mu_n(C)$ between the smoothed probabilities of the inner erosion and outer enlargement by the noise ball. Compare those with the smoothed reference, then with $\rr_n(C)$ using the layer estimate. This proves $O(s)$ at fixed $\epsilon$, and in the strict case gives $\limsup\Delta_{\rm cv}/s\le C\epsilon$. Send $\epsilon\downarrow0$.
+\end{proof}
+
+\para{A scalar consequence.}
+For a centered standardized variable with finite fourth moment, the error after the cubic Edgeworth term is $O(n^{-1})$ in Kolmogorov distance exactly when $\liminf_{|t|\to\infty}|t|^2 D(t)>0$. Indeed the term of order $1/n$ is bounded in that distance. For a little-oh assertion one must include the fourth-order correction unless it vanishes. This version at the endpoint retains no logarithmic loss. The proof identifies the same frequency obstruction for half-spaces and arbitrary convex sets, and for transport of every fixed power when the corresponding tail hypotheses hold.
+
+\para{Why the moment assumption is different.}
+Theorem~\ref{convexthm} asks only for the full single-observation expansion through $h=a+2$. At power one the rate and sharp cost also cover weak moments by keeping the signed truncated coefficient. For higher powers, a finite $h$th moment may leave too much distant mass. Formula \eqref{profileeq} measures that error whenever the corresponding rate bound holds.
+\newpage
+\sect{The size and period of the oscillation}\label{checks}
+Here are an exact mean, a rapidly convergent Fourier series and numerical enclosures for \eqref{golden}. Write
+\[
+ L=2\log\tau,\qquad \omega=2\pi/L,\qquad c=\pi^2/(5\sigma^2),
+ \qquad x=m+\tau k,\quad y=m-k/\tau,\quad N=xy .
+\]
+Thus $N=m^2+mk-k^2$ is a nonzero integer for $(m,k)\ne0$. Use representatives $\mathcal R$ with $1\le x<\tau$ for the orbits under multiplication by $\pm\tau^j$. Sign contributes a factor two. Along each orbit $y^2$ is multiplied by $\tau^{-2j}$. With $\Gamma_{\rm E}$ Euler's gamma function,
+\begin{align}
+ \mathcal P(v)&=\sum_{j\in\Z} a_j e^{\ii j\omega\log v},\notag\\
+ a_j&=\frac{10}{\pi^4 L}\Gamma_{\rm E}(1-\ii j\omega)
+ \sum_{\mathcal R}\frac{(cy^2)^{\ii j\omega}}{N^2},
+ \qquad a_0=\frac{4}{15\sqrt5 L}.
+ \label{goldfour}
+\end{align}
+Indeed $v e^{-c v y^2}/(\pi^2\sigma^2 x^2)=5(c v y^2)e^{-c v y^2}/(\pi^4 N^2)$. Periodize $t\mapsto e^t\exp(-e^t)$ at spacing $L$. Integration on the line after $u=e^t$ gives the gamma factor divided by $L$. Absolute convergence follows from the mass computation below and $|\Gamma_{\rm E}(1-\ii u)|^2=\pi u/\sinh(\pi u)$ for $u\ne0$, by Euler's reflection formula.
+
+\para{The orbit mass.}
+We record the elementary evaluation $\sum_{\mathcal R}N^{-2}=2\pi^4/(75\sqrt5)$. The ring $\Z[\tau]$ is Euclidean in the absolute norm $|N|$. For a quotient in $\mathbb Q(\sqrt5)$ round both coefficients in the basis $1,\tau$ to nearest integers, leaving absolute norm at most $3/4$. The units are precisely $\pm\tau^j$. For a representative with $|N|=1$, $|k|=|x-y|/\sqrt5\le(\tau+1)/\sqrt5<2$. Checking $k=0,\pm1$ in the representative interval leaves only $x=1$.
+
+Thus the sum is over nonzero ideals, since every ideal is principal and the index of a principal ideal is $|N|$ by the determinant of multiplication. Modulo a prime $p$, the defining polynomial $t^2-t-1$ splits into two different linear factors for $p\equiv\pm1\bmod5$, is irreducible for $p\equiv\pm2$, and has a repeated root for $p=5$.
+\newpage
+For $p\ne5$ its roots are $-(z+z^{-1})$ for primitive fifth roots $z$ in a splitting field. Frobenius fixes such a sum precisely when it takes $z$ to $z$ or $z^{-1}$. This proves the classification, including $p=2$. In the split case the two distinct maximal ideals over $p$ have index $p$, in the irreducible case the only one has index $p^2$, and in the repeated case the only one has index $p$, by the quotient ring description. Each nonzero prime ideal lies over a rational prime since the quotient is finite. Unique factorization now gives the Euler product $\zeta(2)\sum_{j\ge1}\chi_5(j)/j^2$, where $\chi_5$ is $1,-1,0$ on the two residue pairs and the zero class respectively. The second factor is
+\[
+ \frac{\pi^2}{25}\left(\csc^2(\pi/5)-\csc^2(2\pi/5)\right)
+ =\frac{4\pi^2}{25\sqrt5}
+\]
+by the partial fraction expansion of $\csc^2$. This gives the asserted mass. Since the contribution of the unit alone exceeds the sum over the other representatives, every coefficient in \eqref{goldfour} is nonzero. In particular $L$ is the least positive period in $\log v$.
+
+\para{Enclosures.}
+The accompanying interval calculation gives $0.12391316<a_0<0.12391317$, $0.000044<2|a_1|<0.000045$, and $\sum_{|j|\ge2}|a_j|<2.5\cdot10^{-9}$. It also gives
+\[
+ 0.12386920<\mathcal P(1.2)<0.12386922,\qquad
+ 0.12395528<\mathcal P(1.8)<0.12395530 .
+\]
+For $j=1,2$ sum over $|k|\le20000$, taking $m=\lceil 1-\tau k\rceil$ and checking $x<\tau$. Bound the missing mass by subtracting the finite positive sum from the exact mass. For $j\ge3$ use the gamma modulus above. Even after multiplying by $j^2$ the successive majorants have ratio at most $(4/3)^3 e^{-\pi\omega/2}$. The charge $\kappa_4^2/96=3/200$ must be added to $\mathcal P$ for the full power cost.
+\begin{center}
+\begin{tikzpicture}[x=11cm,y=0.024cm,font=\small]
+\draw[ink!20] (0,-45) -- (1,-45) (0,45) -- (1,45);
+\draw[ink!60] (0,0) -- (1,0);
+\draw[ink!65] (0,-52) -- (0,52);
+\foreach \x/\lab in {0/0,.25/{1/4},.50/{1/2},.75/{3/4},1/1}
+ \node[below,text=ink] at (\x,-51) {\(\lab\)};
+\foreach \y in {-45,0,45} \node[left,text=ink] at (0,\y) {\(\y\)};
+\draw[very thick,accent,samples=140,domain=0:1,smooth,variable=\t]
+ plot ({\t},{-23.054*cos(360*\t)-38.120*sin(360*\t)});
+\end{tikzpicture}\par
+\footnotesize\color{ink}One period of $10^6(\mathcal P(v)-a_0)$ against $\log v/L$, drawn with the rounded first harmonic.
+\end{center}
+\newpage
+\sect{Recovering critical tails from transport costs}\label{inverse}
+
+The little-oh tail assumption in Theorem~\ref{oscillation} matters. We now allow the full big-oh bound. We first recover a tail from a limiting cost when the arithmetic contribution is constant. We then invert the sum of the two varying terms for scalar quadratic cost. The next section gives a family in which each term oscillates but their sum converges.
+
+Assume $\Sigma=I_d$, $q>1$ and the big-oh hypotheses of Theorem~\ref{ref}. Put
+\[
+ \nu=2+qa,\qquad \delta=\nu-q,\qquad
+ R(n)=\sqrt{qa\log n},\qquad B(n)=\sqrt n R(n).
+\]
+For real $t$ large let $\theta(t)$ be determined by $B(e^{\theta(t)})=e^t$ and put
+\[
+ f(t)=\frac{e^{\nu t}\pr(|X|>e^t)}{R(e^{\theta(t)})^\delta},
+ \qquad t_n=\log B(n),\qquad
+ \mathcal K_q f(t)=q\int_1^\infty(y-1)^{q-1}y^{-\nu}f(t+\log y)\,dy .
+\]
+Thus $2t=\theta(t)+\log(qa\theta(t))$, $\theta'(t)\to2$ and $\theta''(t)\to0$. The tail condition is precisely boundedness of $f$. Write
+$L_n=s^{-q}W_q^q(T_n,\rr_n)$.
+
+\begin{theorem}[A converse at the tail threshold]\label{tailiff}
+If $a=1$ or the frequency condition is strict, let $C_0$ denote the fixed central cost in Theorem~\ref{profile}. Then $L_n$ converges if and only if $f(t)$ has a limit $\ell$ as $t\to\infty$. In this case
+\[
+ \lim L_n=C_0+q\,{\rm B}(q,\nu-q)\,\ell ,
+\]
+where $\mathrm B$ is the beta integral. This includes all real $q>1$ and every fixed dimension.
+\end{theorem}
+
+\begin{proof}
+Layer integration gives, with $R=R(n)$,
+\begin{align}
+ \frac n{s^q}\E\dist(rX,RK)^q
+ &=q\int_1^\infty (y-1)^{q-1}y^{-\nu}
+ \left(\frac{\theta(t_n+\log y)}{\theta(t_n)}\right)^{\delta/2}
+ f(t_n+\log y)\,dy \notag\\
+ &=\mathcal K_q f(t_n)+o(1).\label{tailconvolution}
+\end{align}
+Here $n^{1+qa/2}R^\nu=B(n)^\nu$, and the extra ratio raised to its power is bounded by $C(1+\log y)^{\delta/2}$. The error follows by domination. At $a=1$ translations of the phase target do not change the cost. With strict frequency condition the group is trivial. Thus Theorem~\ref{profile} gives $L_n=C_0+\mathcal K_q f(t_n)+o(1)$ in either case. The integral operator is convolution against an integrable kernel in logarithmic coordinates, so it takes bounded functions to uniformly continuous ones by continuity of translations in $L^1$. Extend $f$ boundedly on the left. As $t_{n+1}-t_n\to0$, a limit of the convolution on this mesh is a limit at infinity. Evaluation for convergent $f$ follows by domination.
+
+\para{Injectivity on bounded functions.}
+If $\mathcal K_q h$ vanishes on the line for bounded measurable $h$, change variables $x=e^t$, $z=xy$ to obtain
+\[
+ \int_x^\infty (z-x)^{q-1}z^{-\nu}h(\log z)\,dz=0
+ \qquad (x>0).
+\]
+For integer $q$, differentiate $q$ times in distributions. Otherwise put $k=\lceil q\rceil$ and integrate this identity in $x>w$ against $(x-w)^{k-q-1}$. Fubini applies since $k<\nu$. The inner beta integral gives a nonzero constant times the same equation of order $k$, and $k$ derivatives recover $h=0$ almost everywhere.
+
+\para{From an averaged limit to a pointwise limit.}
+For any $t_j\to\infty$, the functions $f(t_j+u)$ have a subsequence converging almost everywhere on the whole line to a bounded $f_\infty$. Indeed after multiplication by
+\[
+ e^{-\nu u}\big(\theta(t_j+u)/\theta(t_j)\big)^{\delta/2}
+\]
+they are nonincreasing and locally uniformly bounded. Use diagonal selection at rational points and monotonicity on each compact interval. The multiplier tends locally uniformly to $e^{-\nu u}$. If the convolution has a limit, dominated convergence gives $\mathcal K_q f_\infty$ equal to this constant on the entire line. Injectivity forces $f_\infty$ to be the indicated constant $\ell$ almost everywhere. Squeezing the monotone functions between values on both sides of zero shows $f(t_j)\to\ell$ on this subsequence. The same squeeze works whenever the limiting function has a continuous representative. This proves necessity.
+\end{proof}
+
+\subsection{An arithmetic term without subsequences}
+Now let $d=1$, $q=2$ and $a>1$. Write $C_{\rm sm}=\int |\nabla\psi|^2\,d\Ga$ for the smooth energy from Section~\ref{geometry}. Fix $c_0$ as in Lemma~\ref{packing}. For $u$ large put $N=e^u$ and define
+\begin{equation}\label{spectralproxy}
+ A(u)=\frac{N^{a-1/2}}{\sqrt\pi}
+ \int_{|y|\ge c_0}|\phi(y)|^{2N}\,\frac{dy}{y^2}.
+\end{equation}
+
+\begin{lemma}\label{proxy}
+The function $A$ and all fixed-order derivatives are bounded at infinity, and
+\begin{equation}\label{unextracted}
+ L_n=C_{\rm sm}+A(\log n)+\mathcal K_2 f(t_n)+o(1).
+\end{equation}
+In particular the set of subsequential limits is a closed interval.
+\end{lemma}
+\begin{proof}
+On the real $N$ scale use $r=N^{-1/2}$ and $s=N^{-a/2}$. With $y=rz$ the integral becomes
+\[
+ \frac1{\sqrt\pi}\int_{|rz|\ge c_0}
+ \frac{|\phi(rz)|^{2N}}{(sz)^2}\,dz .
+\]
+For derivatives first work in \eqref{spectralproxy}, where the cutoff is fixed. A derivative of any fixed order adds a polynomial in $N\log|\phi(y)|$, with the product defined to be zero at zeros of $\phi$. Local domination justifies differentiation. The product is bounded in absolute value by $C_j e^{-N D(y)/2}$. On $U/2<|sz|\le U$ the contribution is at most
+$C_j U^{-2}(1+U)e^{-c U^{-b}}$ by Lemma~\ref{packing}, whose proof applies to real $N$. The bound sums over all dyadic $U$.
+
+At integer $N=n$, pass to any extraction of Section~\ref{extract}. On a fixed annulus in $sz$ with no limiting frequency on its boundary, Lemma~\ref{exhaust} applies to $\Phi_n$ by the same proof as for $\widehat\mu_n$. Indeed it has the stated exponential envelope and the local limits \eqref{peakshape}. One can first keep finitely many disjoint bounded neighborhoods of centers and then let their radii and height cutoff increase. The squared modulus has the same tail control, and each retained neighborhood contributes in the limit
+\[
+ \frac{|A_\xi|^2}{\sqrt\pi\,\xi^2}\int_\R e^{-z^2}\,dz
+ =\frac{e^{-H_\xi}}{\xi^2}.
+\]
+The annular bounds allow both ends to be removed. This is precisely \eqref{series}. Hence \eqref{unextracted} follows along every extraction, and therefore on the full sequence. Boundedness and vanishing successive differences follow from the derivative bound and uniform continuity of the convolution. A bounded real sequence with this property visits every intermediate level between its lower and upper limits arbitrarily closely along a subsequence.
+\end{proof}
+
+\begin{theorem}[Inverse formula including cancellation]\label{inversefull}
+Write $D_t=d/dt$ and
+\[
+ \mathcal L_\nu=\tfrac12(\nu-1-D_t)(\nu-2-D_t).
+\]
+For any real constant $C$, under the hypotheses of Lemma~\ref{proxy},
+\begin{equation}\label{inverseanswer}
+ L_n\longrightarrow C_{\rm sm}+C
+ \quad\Longleftrightarrow\quad
+ f(t)=\mathcal L_\nu\big[C-A(\theta(t))\big]+o(1).
+\end{equation}
+More generally one may replace $C$ by a bounded $C^3$ function $C(u)$ with bounded first three derivatives, evaluating $C$ at $\log n$ on the left and $\theta(t)$ on the right. On the left this means $L_n-C_{\rm sm}-C(\log n)\to0$.
+\end{theorem}
+\begin{proof}
+For $\lambda>0$ define $R_\lambda h(t)=\int_0^\infty e^{-\lambda u}h(t+u)\,du$. Then
+\[
+ \mathcal K_2=2(R_{\nu-2}-R_{\nu-1})=2R_{\nu-2}R_{\nu-1}.
+\]
+Integration by parts gives $R_\lambda(\lambda-D_t)h=h$ for bounded differentiable functions with bounded derivative on a right half-line. Thus the proposed right side without its error, say $g_*(t)$, is bounded, has bounded derivative and solves $\mathcal K_2 g_*=(C-A)\circ\theta$. Sufficiency follows. Necessity gives $\mathcal K_2(f-g_*)\to0$ first on the mesh and then everywhere. Take translates as in Theorem~\ref{tailiff}, extracting also locally uniform convergence of the translates of $g_*$ by equicontinuity. Injectivity identifies the two limits almost everywhere. The continuous representative of the second limit permits the monotone squeeze at zero, proving the claim.
+\end{proof}
+
+The proof uses only an $o(1)$ approximation to the arithmetic contribution. Thus one may replace $A$ by any bounded smooth function with bounded first three derivatives giving \eqref{unextracted}. No derivative of an unknown $o(1)$ term is taken.
+
+\subsection{How accurately can the tail be recovered?}
+The inverse has a sharp loss of precision even when the arithmetic contribution is known exactly. We state it for the convolution itself. Any error in replacing the observed cost by that convolution must also be included before applying the estimate.
+
+\begin{proposition}[Sharp stability exponent]\label{taubstable}
+Let $q>1$, $\nu=2+qa$, $a\ge1$. Suppose $0\le f\le M$ and $e^{-\nu t}f(t)$ is nonincreasing on a right half-line, as for the normalized tail above. Let $g_*$ have absolute value and Lipschitz constant bounded by $M$. If $t-1$ belongs to that half-line and
+\[
+ \sup_{v\ge t-1}|\mathcal K_q(f-g_*)(v)|\le\varepsilon\le1,
+\]
+then $|f(t)-g_*(t)|\le C_{q,\nu,M}\varepsilon^{1/(q+1)}$. No larger exponent holds uniformly, even for smooth periodic profiles with a common Lipschitz bound.
+\end{proposition}
+\begin{proof}
+Put $k=\lceil q\rceil$ and use the forward kernel
+$K_{p,\beta}(u)=p(1-e^{-u})^{p-1}e^{-(\beta-p)u}$ for $u>0$, zero otherwise, acting by $h(v)\mapsto\int K_{p,\beta}(u)h(v+u)\,du$. Thus $\mathcal K_q$ uses $K_{q,\nu}$. For $\lambda=k-q>0$, composition with $K_{\lambda,\nu-q}$ gives a positive constant times $K_{k,\nu}$ by the beta integral in Theorem~\ref{tailiff}. Equivalently, on the variable $x=e^v$ the two integrals successively apply powers $q-1$ and $\lambda-1$ to the same weighted tail, since the intermediate power of $x$ cancels. For integer $q$ omit this step. The inverse for $K_{k,\nu}$ is $\prod_{j=1}^k(\nu-j-D_v)/k!$, by $k$ differentiations as in the injectivity argument.
+
+Let $\zeta_h$ be a smooth probability bump dilated to width $h\le1$, supported just to the left or just to the right of $t$. Test $f-g_*$ against it by moving the inverse operator onto the bump. For integer $q$ the resulting $L^1$ norm is $O(h^{-k})$. In the fractional case one must also convolve the differentiated bump with the complementary kernel. Its part within $2h$ of zero has mass $O(h^\lambda)$, costing $O(h^{\lambda-k})$. Use a smooth cutoff there. On the remaining part move the derivatives onto the kernel. Its derivatives of order $j\le k$ have $L^1$ norm $O(h^{\lambda-k})$, by the bound $C_j u^{\lambda-1-j}$ near zero and exponential decay at infinity, including the cutoff derivatives. Thus in either case the average is bounded by $C\varepsilon h^{-q}$. The adjoint kernels only extend the test support to the right. All integrations follow by Fubini with integrable kernels and derivatives after splitting.
+
+Monotonicity and the bound on $f$ imply that $f(t)$ exceeds the left average of $f$ by at most $C h$ and is below the right average by at most $C h$. Apply the Lipschitz bound to $g_*$ and take $h=\varepsilon^{1/(q+1)}$, using a limit for zero error. For sharpness take $g_*=1$ and $f(v)=1+m^{-1}\cos(mv)$ with $m$ a large integer. These satisfy the hypotheses and can be used as normalized tails sufficiently far out since the logarithmic derivative of $R(e^{\theta(v)})^\delta$ tends to zero. The convolution multiplier has modulus
+\[
+ q\,|{\rm B}(q,\nu-q-\ii m)|
+ =\Gamma_{\rm E}(q+1)
+ \left|\frac{\Gamma_{\rm E}(\nu-q-\ii m)}{\Gamma_{\rm E}(\nu-\ii m)}\right|
+ \sim\Gamma_{\rm E}(q+1)m^{-q}
+\]
+by Stirling's formula. At a cosine maximum the discrepancy is $m^{-1}$ whereas the observed error is of order $m^{-q-1}$.
+\end{proof}
+
+\sect{Which cost curves are possible?}\label{attainable}
+Here we vary the tails while keeping the arithmetic mechanism and the first four moments fixed. In particular we obtain an exact lower endpoint for a convergent normalized cost despite an oscillating arithmetic term.
+
+Fix a positive irrational $\alpha$ with $\inf_{l\ge1}l\,\dist(\alpha l,\Z)>0$ and let $\sigma^2=1+\alpha^2$. Consider
+\begin{equation}\label{family}
+ X=(U+\alpha\epsilon)/\sigma,\qquad
+ \E U^2=1,\quad \E U^4=3+2\alpha^4,
+\end{equation}
+where $\epsilon$ is an independent fair sign, and $U$ is symmetric on the even integers, with positive masses at $0,2$. Assume $3+2\alpha^4>4$. Require $\pr(|U|>x)=O(x^{-6}\log^2 x)$. These laws are standardized, symmetric and have fourth moment three. Thus for $a=q=2$ and Gaussian comparison the smooth contribution vanishes.
+
+\para{The common arithmetic term.}
+Use \eqref{spectralproxy} for the bounded law $(\epsilon'+\alpha\epsilon)/\sigma$ with two independent signs, and denote the resulting function by $A_\alpha$. Its arithmetic contribution works unchanged in \eqref{unextracted} for every law \eqref{family}. Indeed, writing $y=\pi\sigma z$, the deficit is comparable to
+$\dist(z,\Z)^2+\dist(\alpha z,\Z)^2$. For the $U$ factor use periodicity, the two positive masses and unit variance. For the other use the cosine. This gives the frequency bound with $b=2$ by the condition on $\alpha$. Near simultaneous integers $l,p$ the deficit is
+\[
+ \pi^2\big((z-l)^2+(\alpha z-p)^2\big)
+ +O\big((z-l)^4+(\alpha z-p)^4\big)
+\]
+for both laws, by the fourth moments. Use the same small cutoff, since changing it within a fixed compact interval away from zero costs exponentially little. In each fixed annulus of scaled frequencies first restrict to $nD\le M$ for either law. The union has bounded volume in the ordinary sum frequency by Lemma~\ref{packing}, and the two deficits differ by $O_M(n^{-2})$ there. Thus the integrals of their $n$th complementary powers differ by $o(1)$ there. On the remainder split the exponential as in Lemma~\ref{exhaust} and let $M\to\infty$. The dyadic bounds of Lemma~\ref{proxy} finish the comparison.
+
+\begin{theorem}[Attainable profiles]\label{curves}
+Let $C$ be bounded and uniformly continuous on a right half-line. Set
+\[
+ h(t)=C(\theta(t))-A_\alpha(\theta(t)),\qquad
+ \mathcal D=\tfrac12(6-D_t)(5-D_t)(4-D_t).
+\]
+There exists a single law \eqref{family} such that
+\begin{equation}\label{targetprofile}
+ n^2 W_2^2(T_n,\Ga)=C(\log n)+o(1)
+\end{equation}
+if and only if for every nonnegative smooth compactly supported test $\varphi$,
+\begin{equation}\label{positive}
+ \liminf_{t\to\infty}\langle \mathcal D h(t+\cdot),\varphi\rangle\ge0 .
+\end{equation}
+The derivatives are distributional. In particular for $C$ constant, the possible limits form the closed ray
+\begin{equation}\label{ray}
+ [C_\alpha,\infty),\qquad
+ C_\alpha=\limsup_{u\to\infty}
+ \frac{(6-2D_u)(5-2D_u)(4-2D_u)}{120}A_\alpha(u).
+\end{equation}
+\end{theorem}
+\begin{proof}
+\para{Necessity.}
+The mesh argument following \eqref{tailconvolution} gives $\mathcal K_2 f-h\to0$ at infinity. Now $\mathcal D\mathcal K_2 f=(6-D_t)f$, and
+$e^{-6t} f(t)=\pr(|X|>e^t)/(4\theta(t))^2$ is nonincreasing. Testing the difference after moving all derivatives to the test function proves \eqref{positive}.
+
+\para{Smoothing with a decreasing error.}
+We give details because a pointwise derivative test on the proposed curve would exclude some continuous curves. Extend $h$ boundedly and uniformly continuously to the line. Let $h_j$ be its convolution with a nonnegative smooth probability bump of radius $1/j$ obtained by dilation of one fixed bump. Then $\|h_j-h\|_\infty\to0$, $\|h_j^{(k)}\|_\infty=O_k(j^k)$, and for each $j$ there is $T_j$ beyond which $\mathcal D h_j\ge-1/j$ by \eqref{positive}. Choose increasing $b_j\ge\max(T_j,T_{j+1},j)$ with $b_{j+1}-b_j\ge j^5$. On $[b_j,b_{j+1}]$ interpolate from $h_j$ to $h_{j+1}$ using a smooth nondecreasing cutoff in the normalized interval coordinate, constant near the ends. The resulting smooth $H$ satisfies
+\[
+ H-h=o(1),\qquad \mathcal D H\ge-o(1).
+\]
+Indeed each derivative falling on a cutoff costs at least a factor $j^{-5}$ and leaves at most two derivatives of a mollification. All derivatives through order three grow at most polynomially in $t$.
+
+\para{Building a decreasing survival function.}
+Put $f_0=\mathcal L_6 H$ and $m_0=\mathcal D H=(6-D_t)f_0$. Then $\mathcal K_2 f_0=H$ and $f_0=R_6 m_0$ by integration by parts with exponentially decaying kernels. In fact $f_0$ is bounded. The negative part of $m_0$ tends to zero, and its positive part has uniformly bounded mass on unit intervals far to the right. To see the latter, test $m_0$ with translates of a fixed nonnegative smooth bump dominating the indicator of a unit interval, moving derivatives to the bump and using boundedness of $H$. Summing the resulting exponential series proves boundedness of $f_0$, and also $f_0\ge-o(1)$.
+
+Write $\lambda(t)=6-2\theta'(t)/\theta(t)$, eventually at least five. There is a bounded nonincreasing right-continuous function $\eta\ge0$ tending to zero such that $F=f_0+\eta\ge0$ and
+$(\lambda-D_t)F\ge0$ in distributions. Indeed take a decreasing majorant of
+\[
+ (f_0)_-+(m_0)_-+|6-\lambda||f_0| ,
+\]
+using its supremum on $[t,\infty)$, which is right-continuous by continuity of the displayed function. The derivative of $\eta$ is a nonpositive measure. Consequently
+\[
+ S_*(x)=x^{-6}(4\theta(\log x))^2 F(\log x)
+\]
+is an eventual right-continuous nonincreasing survival function and $\mathcal K_2 F=h+o(1)$. The extra $\eta$ permits points of equality in the positivity test.
+
+\para{Realization on the required support.}
+For a large cutoff $M$ use the positive measure on $(M,\infty)$ of tail $S_*(x)$ there. For each draw $y$ from this subprobability, assign equal signs to the nearest even integer to $\sigma y$ in absolute value. The assigned mass, second and fourth moments tend to zero with $M$ by tail integration. Supply the remaining moments of $U$ on $0,\pm2,\pm 2k$ for a fixed integer $k$ with $4k^2>3+2\alpha^4$. At zero tail mass, the shares of the second moment at the two positive radii are positive and sum to one, with their weighted average of $4,4k^2$ equal to $3+2\alpha^4$. Their combined probability is at most $1/4$. The linear system therefore continues to give strictly positive probabilities after the small tail adjustment.
+
+Rounding and adding the second sign change the absolute value in the $X$ units by at most $(1+\alpha)/\sigma$. This leaves the normalized integrated tail unchanged up to $o(1)$ even for discontinuous $F$. Indeed the cost being integrated is $n^2(x-B(n))_+^2$. For a fixed shift bound $D$ the integrated difference is bounded by
+\[
+ C_D n^2\int_{B(n)-D}^\infty (1+x)\,d\mu_*(x)
+ =O_D(n^2 B(n)^{-5}\log^2 B(n))=o(1),
+\]
+where $\mu_*$ denotes the original tail measure. Bounded atoms do not enter. Equation~\eqref{tailconvolution} and the common arithmetic term now prove \eqref{targetprofile}.
+
+\para{The endpoint.}
+For constant $C$, the derivative in \eqref{positive} is an equicontinuous function of the translate variable, by Lemma~\ref{proxy} and the bounds on derivatives of $\theta$. Testing with arbitrarily small fixed bumps is thus equivalent to a nonnegative pointwise limit inferior. In differentiating up to order three we may replace $\theta'$ by two and higher derivatives by zero at a cost $o(1)$. This gives exactly \eqref{ray}.
+\end{proof}
+
+\subsection{The golden ratio and an explicit cancellation threshold}
+Take $\alpha=\tau$ as in \eqref{golden}. We may use $A_\tau(u)=\mathcal P(5 e^u)$ by \eqref{periodic}, after removing the smooth term $3/200$ of the two-sign law. In particular
+\begin{equation}\label{goldthreshold}
+ C_\tau=\max_{u\in[0,L]}
+ \frac{(6-2D_u)(5-2D_u)(4-2D_u)}{120}\mathcal P(e^u),
+ \qquad 0.12493185<C_\tau<0.12493189.
+\end{equation}
+Translation by $\log5$ does not change the maximum. This threshold exceeds $\max\mathcal P$, which is less than $0.124$ by Section~\ref{checks}. Positivity of the missing cost alone is insufficient. For example $C=0.1245$ exceeds every arithmetic value but cannot be the limit for any law in this family.
+
+For a direct construction at any $C\ge C_\tau$ put
+\[
+ F_*(u)=\tfrac12(5-2D_u)(4-2D_u)(C-\mathcal P(5e^u)).
+\]
+Then $(6-2D_u)F_*\ge0$, so $F_*\ge0$ by integrating with the forward exponential kernel. Use
+$S_*(x)=x^{-6}(4\theta(\log x))^2 F_*(\theta(\log x))$ and the same rounding and moment completion. This tail decreases even at the endpoint, since
+\[
+ -6+\theta'(t)(3+2/\theta(t))=-2/(1+\theta(t))<0
+\]
+and $F_*'\le3F_*$. The convolution of $F_*\circ\theta$ gives $C-\mathcal P(5e^{\theta(t)})+o(1)$ by the chain rule in Theorem~\ref{inversefull}. The arithmetic term and the tail term have different subsequential values individually, while $n^2W_2^2\to C$. For example, $C=0.125$ is attainable. Thus deleting the little-oh tail assumption from Theorem~\ref{oscillation} would give a false statement.
+
+\para{Checking the enclosure.}
+Multiply the coefficients $a_j$ in \eqref{goldfour} by
+$M_j=(6-2\ii j\omega)(5-2\ii j\omega)(4-2\ii j\omega)/120$ and put $z_j=M_j a_j$. For $j\ge3$ use the absolute mass from Section~\ref{checks} in the gamma bound. Including $|M_j|$ the successive majorants have ratio at most $(4/3)^4 e^{-\pi\omega/2}$. The resulting absolute tail for both signs is below $10^{-10}$. Set $m_j=2|z_j|$ and $w=\overline{z_1}/|z_1|$. At $w$ the first two harmonics plus mean give $a_0+m_1+2\operatorname{Re}(z_2 w^2)$. At chord distance $r$ from $w$ the first harmonic loses $m_1 r^2/2$ and the second gains at most $2m_2 r$. Hence the remaining possible increase is at most $2m_2^2/m_1$. Interval arithmetic in \texttt{cancellation.py} gives \eqref{goldthreshold} with these allowances.
+
+\newpage
+\sect{Relation to previous work and limitations}\label{literature}
+The mean central limit theorem of Esseen [3] and the scalar power constants of Rio [4] give the first-scale formula in classical moment ranges. Jirak [5, Theorem 2.13] treats scalar orders at least two under a finite $(q+2)$nd moment, including costs with logarithmic augmentation. Our logarithm is in the probability bound for the input. Esseen's work on remainder criteria [7] provides context for the signed truncated moments. Bobkov [8] studies transport rates and Edgeworth approximation on the line. In several dimensions Bonis [2] gives an upper estimate involving the cubic tensor and small differences. His Corollary 1 gives the cubic bound alone under an absolutely continuous component. Section~\ref{geometry} addresses exactness of that coefficient.
+
+At fast rates the frequency issue is related to Bobkov [9, Theorem 1.1], who characterizes polynomial scalar Kolmogorov approximation up to logarithmic factors. Dolgopyat and Fernando [10] study discrete scalar Edgeworth expansions and error terms under arithmetic and generic hypotheses. Song [11] gives uniform results under weak Cramér conditions. Section~\ref{convex} concerns a single fixed law, includes the critical equality of exponents and states a converse from half-spaces. It gives no uniformity over families of changing laws. Formula \eqref{one} is related to the primitive formula on a circle in Graham [12, Proposition 2]. The phase target here can live on a higher-dimensional compact group while the displacement is constrained to one real direction.
+
+The ellipsoid cost for a large observation is related to the preprint [6] on dependency graphs, which treats a subcritical moment regime. No result from that preprint is used here. In \eqref{profileeq} the ellipsoid, divergence and arithmetic terms can contribute simultaneously.
+
+\para{Checks and limitations.}
+The scripts supplied with this draft evaluate \eqref{goldfour} with interval arithmetic, check the fourth-power perturbation and verify Gaussian and cell identities. They do not verify the compactness, inversion or recovery arguments. The proof assumes a fixed dimension, identical independent observations and a nonsingular covariance throughout. In general dimension we leave the compact-group transport in variational form. The literature comparison is targeted and priority has not been established. This research draft was developed with OpenAI assistance and has not been externally reviewed.
+\newpage
+{\large\bfseries\color{ink}References}\par
+\medskip
+\setlength{\parskip}{8pt}
+\small\raggedright
+[1] L. Ambrosio, N. Gigli and G. Savaré. \emph{Gradient Flows in Metric Spaces and in the Space of Probability Measures}. Birkhäuser, Theorem 8.3.1. \href{https://www2.stat.duke.edu/~sayan/ambrosio.pdf}{Book text}.\par
+[2] T. Bonis. \emph{Improved rates of convergence for the multivariate central limit theorem in Wasserstein distance}. \href{https://arxiv.org/abs/2305.14248}{arXiv:2305.14248}, Corollary 1 and discussion following (5).\par
+[3] C.-G. Esseen. \emph{On mean central limit theorems}. Kungl. Tekn. Högsk. Handl. Stockholm 121 (1958).\par
+[4] E. Rio. \href{https://emis.maths.tcd.ie/EMIS/journals/EJP-ECP/article/download/1609/1609-5485-1-PB.pdf}{\emph{Asymptotic constants for minimal distance in the central limit theorem}}. Electronic Communications in Probability 16 (2011), 96--103.\par
+[5] M. Jirak. \emph{Optimal Cramér-type moderate deviation principles, optimal transport and weak dependence}. \href{https://arxiv.org/abs/2612.02925}{arXiv:2612.02925}, Theorem 2.13.\par
+[6] R. Gounder and S. Schmidt. \emph{Gaussian transport bounds for dependency graphs of growing degree}. \href{https://github.com/Kohze/gaussian-transport-growing-graphs/releases/tag/v0.1.0}{Research preprint}, 2026.\par
+[7] C.-G. Esseen. \href{https://doi.org/10.1007/BF02589530}{\emph{On the remainder term in the central limit theorem}}. Arkiv för Matematik 8, no. 2.\par
+[8] S. G. Bobkov. \href{https://doi.org/10.1007/s00440-017-0756-2}{\emph{Berry--Esseen bounds and Edgeworth expansions in the central limit theorem for transport distances}}. Probability Theory and Related Fields.\par
+[9] S. G. Bobkov. \href{https://doi.org/10.1007/s10959-017-0770-4}{\emph{Central Limit Theorem and Diophantine Approximations}}. Journal of Theoretical Probability 31 (2018), 2390--2411.\par
+[10] D. Dolgopyat and K. Fernando. \emph{An error term in the Central Limit Theorem for sums of discrete random variables}. \href{https://arxiv.org/abs/2303.10235}{arXiv:2303.10235}.\par
+[11] K. Song. \emph{A uniform-in-$P$ Edgeworth expansion under weak Cramér conditions}. \href{https://arxiv.org/abs/1806.01431}{arXiv:1806.01431}.\par
+[12] C. Graham. \emph{Irregularity of distribution in Wasserstein distance}. \href{https://arxiv.org/abs/1910.14181}{arXiv:1910.14181}, Proposition 2.\par
+\end{document}
