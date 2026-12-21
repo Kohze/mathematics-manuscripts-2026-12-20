@@ -1,0 +1,11 @@
+Python 3.11.5 numpy 1.26.4 scipy 1.11.1 sympy 1.14.0
+Exact Fourier determinant squared in probability coordinates 253125/16777216
+Pentagon Jacobian singular values [2.19880707 1.27916818 0.63559123 0.48859877]
+Nearby probabilities [0.19227576 0.20648524 0.19983443 0.19265109 0.20875348] third tensor error 9.31389476331636e-17
+Covariance eigenvalues [0.10552925 1.36796878]
+Lower-left block residual 4.25626709987147e-16 determinant 0.9999999999999999
+Independent-cluster equality through degree eight [1, 0, 12, 18, 396, 1740, 22170, 160650, 1747788]
+Unit variance moments 4,6,8 at 4 waves 2.625 10.0 46.416015625
+Unit variance moments 4,6,8 at 16 waves 2.90625 13.6328125 86.67861938476562
+Unit variance moments 4,6,8 at 64 waves 2.9765625 14.65087890625 100.16515970230103
+Unit variance moments 4,6,8 at 128 waves 2.98828125 14.8248291015625 102.56089001893997

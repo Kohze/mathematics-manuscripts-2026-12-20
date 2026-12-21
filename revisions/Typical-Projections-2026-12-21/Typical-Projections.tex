@@ -1,0 +1,421 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{086861}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Typical projection loss and Gaussian transport displacements}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gaussian approximation \quad / \quad Typical projection loss}
+\fancyhead[R]{\small\color{accent}21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research draft \quad / \quad For independent review}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks
+\linespread{1.10}\emergencystretch=3em
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\pstart}[2]{\pdfbookmark[1]{#2}{#1}\sect{#1 \quad #2}}
+\begin{document}
+\pdfbookmark[1]{Overview}{front}
+{\color{ink}\LARGE\bfseries Typical projection loss and Gaussian limits\\[3pt]of optimal transport displacements\par}
+\medskip
+{\large A finite-support central limit theorem at exceptional sample sizes\par}
+\bigskip
+
+\textbf{Abstract.} For a fixed finite-support central limit problem we study the difference between optimizing a vector coupling and optimizing each projection separately. A preceding paper gave a sharp upper factor $\sqrt{1+\Logstar n}$ and a specially constructed example. Here we show that the full order occurs for almost every parameter in natural families, and determine the least support size for unbounded loss against the matching Gaussian. The minimum is five in the plane and $2d+2$ in dimensions $d\ge3$.
+
+There is also a limit theorem for the transport itself. In the regime of unbounded amplification over the Fourier distance, the normalized quadratic displacement has only Gaussian subsequential limits and is asymptotically independent of the starting Gaussian. In the typical families one can prescribe any covariance on a subsequence while \emph{all} proper projected distances disappear at the same scale. In a rank-one construction we compute every finite power cost, including the first.
+
+\sect{The planar conclusion}
+Start with five points near a regular pentagon. Choose the probabilities near $1/5$ to cancel the third central moment, and center and whiten. For Lebesgue almost every such configuration the following is a consequence of the proposed proofs. Fix a positive number $\sigma$ and a unit vector $e$. There is a sequence of sample sizes on which, with
+\[
+ a_n=\sqrt{\Logstar n}/n,\qquad
+ S_n=n^{-1/2}\sum_{j=1}^n X_j,\qquad Z\sim N(0,I_2),
+\]
+we have for each fixed $1\le p<\infty$
+\[
+ \sup_{|u|=1} W_p(u\cdot S_n,u\cdot Z)=O_p(1/n),
+ \qquad
+ W_p(S_n,Z)/a_n\longrightarrow \sigma\|N(0,1)\|_p .
+\]
+Under a quadratic optimal coupling the joint limit of $(Z,(S_n-Z)/a_n)$ is $(Z,\sigma e G)$ with $G$ a standard normal independent of $Z$. In particular projecting that coupling onto $e$ costs much more than optimizing on that line.
+
+\para{Status.} Research draft for independent review. The work uses the finite-support estimates in [1] and the classical exponential mixing theorem [2]. The sample sizes used in the proof are very large. Almost every parameter does not mean almost every sample size. All probability statements about couplings below concern their laws.
+\newpage
+\pstart{1}{The statements}
+Write $\Logstar n$ for the least number of natural logarithms reducing $n$ to at most one. Let $Z$ be standard Gaussian in fixed dimension $d$, with density $g$. Use Euclidean Wasserstein distances, and let
+\[
+ M_{p,n}=\sup_{E\subsetneq\R^d} W_p(P_E S_n,P_E Z),\qquad
+ D_n=\sup_{z\ne0}\frac{|\E e^{\ii z\cdot S_n}-e^{-|z|^2/2}|}{|z|}.
+\]
+The supremum for $M_{p,n}$ is over proper linear subspaces with orthogonal projections $P_E$. For $d\ge2$ it suffices to take hyperplanes. By a coupling, $D_n\le M_{1,n}\le W_1(S_n,Z)$ in those dimensions.
+
+\para{Theorem 1 (Gaussian displacement).} Let the $X_j$ be independent copies of one centered isotropic finite-support law. Along a sequence with $b_n=W_2(S_n,Z)$ and $b_n/D_n\to\infty$, every subsequence has a further subsequence on which
+\begin{equation}
+ (Z,(S_n-Z)/b_n)\ \Rightarrow\ (Z,H^{1/2}G),
+ \qquad H\ge0,\quad\operatorname{tr}H=1,
+ \tag{1}
+\end{equation}
+in any couplings with $\E|S_n-Z|^2=b_n^2+o(b_n^2)$. Here $G$ is a standard Gaussian vector independent of $Z$. Section 3 describes $H$ from the input. Second moments converge. This assertion also covers $d=1$, with $H=1$.
+
+\para{Theorem 2 (prescribed displacement).} Let $d\ge2$. Consider either family below, fixing the law once its parameter has been chosen.
+\begin{itemize}
+\item Choose a uniform random orthonormal $d$-frame in $\R^{d+1}$ and project the uniform law on the $2d+2$ points $\pm\sqrt{d+1}\,e_j$ onto the frame. Use $s_n=n^{-(d+1)/(2d)}$.
+\item In the plane use the pentagon family on page one, with the local choice of probabilities specified in Section 12. Use $s_n=1/n$.
+\end{itemize}
+For almost every parameter, for \emph{every} nonzero positive semidefinite matrix $H$, there is a subsequence on which, writing $a_n=s_n\sqrt{\Logstar n}$,
+\begin{equation}
+ M_{p,n}\asymp_p s_n,\qquad W_1(S_n,Z)\asymp a_n,\qquad
+ W_2^2(S_n,Z)/a_n^2\to\operatorname{tr}H,
+ \tag{2}
+\end{equation}
+and (1) holds with $a_n$ in place of $b_n$ and the prescribed $H$. For $H=\sigma^2 e e^\top$ one can also arrange $W_p(S_n,Z)/a_n\to\sigma\|N(0,1)\|_p$ for every fixed $1\le p<\infty$ on the same sequence. Constants may depend on the law and $H$. No adjustment of the law with $n$ is allowed.
+\newpage
+\pstart{2}{The frequency input}
+\para{Theorem 3 (support threshold).} For centered isotropic laws in $d\ge2$, the least number of atoms permitting unbounded $W_1(S_n,Z)/M_{1,n}$ is five for $d=2$ and $2d+2$ for $d\ge3$. At that number the order $\sqrt{\Logstar n}$ is possible even with the denominator $M_{p,n}$ for any fixed finite $p$. The upper bound for every fixed finite law is [1, Theorem A].
+
+We specify the part of [1] used here. Take a centered isotropic finite law that is a projection $G_0^\top U$ of an isotropic lattice law in $\R^m$, $m\ge d$, via an isometry $G_0$. Here the support differences of $U$ generate a full lattice. Every finite law has such a lift by using a categorical variable with its covariance whitened [1, Section 2]. Let $\Lambda_0$ be the reciprocal lattice in angular units, consisting of $\ell$ for which $e^{\ii\ell\cdot U}$ is a.s.\ constant. Extend the frame to an orthogonal matrix. Write $O$ for its transpose, with the physical coordinates first. For each $\ell\ne0$ in $\Lambda_0$ put
+\[
+ (w,y)=\sqrt n\, O\ell\in\R^d\times\R^{m-d},\qquad
+ b_\ell=(\E e^{\ii\ell\cdot U})^n e^{-|y|^2/2}.
+\]
+Use the list
+\[
+ \JJ_n=\{\ell\ne0:\ |y|\le\log n,\quad
+ D_n |w|\le\min(\tau,e^{-|y|^2/4})\}
+\]
+for a sufficiently small fixed $\tau$. Write $\rho_n$ for the reference density, initially $g$. More generally we will allow the corrected reference of [1, Section 1], using its transform instead of the Gaussian in $D_n$, and a reference variable $Z_n\sim\rho_n$. Thus $\rho_n/g=1+o(1)$ uniformly, with a polynomial correction of bounded degree and coefficients $O(n^{-1/2})$ cut off outside a logarithmic ball.
+
+The following inputs follow from [1, Sections 3--11]. First $D_n\gtrsim n^{-m/(2d)}$ and $D_n|w|\gtrsim e^{-|y|^2/2}$ for $|y|\le 3\log n$. The lattice $(D_n w,y)$ has uniform positive separation. Second $\#\JJ_n=O(1+\Logstar n)$, and the number of retained indices in any height interval $[T,e^{\eta T^2}]$ is uniformly bounded for all large $T$ and some fixed $\eta>0$. Third, with
+\[
+ P=\sum_{\JJ_n} b_\ell e^{-\ii w\cdot x},\quad
+ \Psi=\sum_{\JJ_n} b_\ell |w|^{-2} e^{-\ii w\cdot x},\quad
+ \EE=\sum_{\JJ_n}|b_\ell|^2/|w|^2 ,
+\]
+the density $f=\rho_n+g(P-\int Pg)$ differs in $W_p$ from the sum law by $O_p(D_n)$. Moreover $W_p\asymp_p D_n+\sqrt{\EE}$ and $W_2^2\sim\EE$ when $\EE/D_n^2\to\infty$.
+\newpage
+\pstart{3}{The quadratic displacement follows a gradient}
+All order notation for the distances is deterministic; a subscript on an order symbol indicates dependence of the constant. Write $V=\nabla\Psi$ and
+\begin{equation}
+ H_n=\frac1{\EE}\sum_{\JJ_n}
+        \frac{|b_\ell|^2}{|w|^2}\,\frac{ww^\top}{|w|^2}.
+ \tag{3}
+\end{equation}
+This matrix has trace one when the energy is positive. We show that its limit points are exactly the covariances in Theorem 1.
+
+Suppose $\sqrt{\EE}/D_n\to\infty$. Omit terms with $|y|\le B$ for large fixed $B$, and use subscripts $B$ for the remaining potential, gradient and model. This changes the energy by $O_B(D_n^2)$ and costs $O_B(D_n)$ in every fixed $W_p$ by [1, Sections 5 and 10]. The Hessian of $\Psi_B$ is bounded by $\delta_B\to0$, uniformly in $n$, by separation and summing $e^{-|y|^2/2}$ in the cylinder $D_n|w|\le\tau$. Gaussian integration and separation of the physical frequencies by $c\sqrt n$ give
+\begin{align}
+ \E|V_B(Z_n)|^2&=(1+o_B(1))\EE,\notag\\
+ \int\Psi_B (f_B-\rho_n)&=(1+o_B(1))\EE .
+ \tag{4}
+\end{align}
+Here $o_B(1)$ tends to zero as $n\to\infty$ at fixed $B$. Indeed the first formula follows by pairing opposite frequencies under $g$ and using uniform relative convergence. The second follows by integration by parts using $-\Delta\Psi_B=P_B$; the term with $\nabla g$ is $o_B(\EE)$ by the Gaussian $L^4$ bounds of [1, (14)--(15)] and the factor $O(n^{-1/2})$ in the potential norm.
+
+Given any coupling in Theorem 1, glue a coupling of $S_n$ to $Y_B\sim f_B$ with $\|S_n-Y_B\|_2=O_B(D_n)$. Thus $\|Y_B-Z_n\|_2^2\sim\EE$. Taylor expansion in (4) gives
+\[
+ \E[V_B(Z_n)\cdot(Y_B-Z_n)]\ge
+ (1-\delta_B/2+o_B(1))\EE.
+\]
+Expanding a square, then restoring the omitted terms in $L^2$, gives
+\[
+ \limsup_n \E|S_n-Z_n-V(Z_n)|^2/\EE\le\delta_B .
+\]
+Letting $B\to\infty$ proves the approximation. No pointwise regularity of an optimal map has been used. In particular it suffices to study the distribution of $V$ evaluated at a Gaussian. Replacing $\rho_n$ by $g$ in this distribution, including the joint input, costs $o(1)$ in variation. All fixed power moments of $V/\sqrt{\EE}$ are bounded by [1, Section 8].
+\newpage
+\pstart{4}{Why the gradient limit is Gaussian}
+Select a subsequence on which $H_n\to H$. We prove convergence of all mixed moments of $(Z,V(Z)/\sqrt{\EE})$ to the product of the Gaussian moments with covariances $I$ and $H$. Mere separation of pairs of frequencies would not give this assertion. Products of three or more modes require an additional argument.
+
+Fix a maximum moment degree $r\ge2$ and omit a bounded initial height range as in Section 3. This changes normalized moments by $o(1)$ since each omitted amplitude in the normalized gradient is $O(D_n/\sqrt{\EE})$. Sort the remaining indices by height $|y|$. Separate consecutive clusters whenever the height increases by a factor greater than $L=8r$. Each cluster contains at most $C_r$ indices. Indeed the count on $[T,e^{\eta T^2}]$ is bounded by a fixed $C$. Starting at sufficiently large $T$, even $C$ successive factors $L$ stay in that interval.
+
+Every relation involving at most $r$ signed frequencies splits into relations internal to the clusters. To see this, a vanishing sum of physical frequencies forces the lifted sum to vanish, since its height is at most $r\log n$ and a nonzero lifted vector has length at least $c\sqrt n$. Split at a cluster gap with lower maximum height $t$. If the lower sum is nonzero its scaled physical length is at least $c\exp(-r^2t^2/2)$. This uses the same bound as (8) of [1] at heights up to $r\log n$; above $(\log n)/2$ the polynomial lower bound on $D_n$ and the lattice length already suffice. The upper sum has scaled physical length at most $r\exp(-L^2t^2/4)$, too small. Both must vanish. Apply this at every gap.
+
+For a precise independent comparison, assign to each cluster its own independent Haar point on the dual of the lattice $\Lambda_0$ regarded as a discrete group. In the gradient replace $e^{-\ii w\cdot Z}$ by evaluation of the character indexed by $\ell$ at that point. Opposite indices are conjugate. In any product through degree $r$, Haar averaging retains exactly the internal relations. Gaussian averaging, even against a fixed input polynomial, retains the same terms times the mean of that polynomial, up to an exponentially small error. Indeed a nonzero lifted sum has physical length at least $c\sqrt n$ by the height cap. The sum of absolute normalized coefficients in a product is at most $(\#\JJ_n)^{r/2}$ up to a constant by Cauchy--Schwarz.
+
+The independent cluster vectors are centered, their covariances sum to $H_n+o(1)$ and their maximum norm is $O_r(D_n/\sqrt{\EE})\to0$. Thus their moments through degree $r$ converge to the Gaussian ones. For instance in any scalar projection the log moment generating function on a fixed complex disk equals its quadratic part plus a remainder bounded by a constant times the maximum norm times the sum of variances. Differentiate and polarize. This comparison can be made for each $r$ separately. Gaussian moment determinacy and Section 3 prove Theorem 1, including convergence of second moments. \hfill$\square$
+\newpage
+\pstart{5}{A general parameter family}
+Let $m=d+k$, $k\ge1$. Use $s=n^{-m/(2d)}$ and $t=\tfrac12\log n$. The rescaled lattice of Section 2 is
+\begin{equation}
+ \{(s w,y)\}=a_t O\Lambda_0,\qquad
+ a_t=\operatorname{diag}(e^{-kt/d}I_d,e^t I_k).
+ \tag{5}
+\end{equation}
+The parameter will be a real $k$ by $d$ matrix $A$ in an open set. The lift and reference may depend on $A$ but are fixed with $n$ except for the allowed reference corrections. Assume the low-frequency error is $O(s)$ on every fixed ball and, more precisely,
+\begin{equation}
+ \sup_{0<|z|\le c\sqrt n}
+ \frac{|\widehat\mu_n(z)-\widehat\rho_n(z)|}{|z|}=O(s)
+ \tag{6}
+\end{equation}
+for small $c>0$. This holds for the symmetric inputs of Theorem 2 by Taylor expansion since $m\le2d$. It also holds for the pentagon family by vanishing third tensor. For general $m$ one can take the positive Edgeworth reference through any integer power $J$ of $n^{-1/2}$ with $J+1\ge m/d$. Expand the log transform near zero, exponentiate through order $J$, invert against $e^{-|z|^2/2}$ and cut off as in [1]. On $|z|\le\log n$ the error divided by $|z|$ is bounded by $C n^{-(J+1)/2}(1+|z|)^C e^{-|z|^2/2}$ before the cutoff, by Taylor's theorem and vanishing at zero. Outside that ball up to $c\sqrt n$ the Gaussian bounds suffice. The cutoff costs less than any power by weighted variation.
+
+Suppose the starting lattice can be written
+\begin{equation}
+ O\Lambda_0=h(A)\,B(A)\,u_A\Lambda,\qquad
+ u_A=\begin{pmatrix} I_d&0\\-A&I_k\end{pmatrix},
+ \tag{7}
+\end{equation}
+where $\Lambda$ is a fixed unimodular lattice, $h>0$ is smooth, and $B$ is a smooth block upper triangular matrix of determinant one with blocks $d,k$. All metric arguments can be restricted to compact parameter boxes in the open set and then exhausted countably. In particular $0<h_-\le h\le h_+$ and the norms of $B,B^{-1}$ are bounded on each box.
+
+\para{Theorem 4.} Under (5)--(7), for Lebesgue almost every $A$ all conclusions of Theorem 2 hold with this $s$, the chosen reference and its projections, for $d\ge2$. The results about full cost and quadratic displacement also hold in dimension one. In the rank-one assertion, for every $p>1$ an asymptotically optimal $p$-coupling at this scale has the same joint weak limit with converging $p$th moments. In particular the indicated subsequence does not depend on $p$.
+
+The proof occupies Sections 6--11. The parameter is a matrix of dimension $kd$; no randomization of the samples is used to establish the metric assertion.
+\newpage
+\pstart{6}{Hitting small lattice neighborhoods}
+Let $\mathcal X=\mathrm{SL}_m(\R)/\mathrm{SL}_m(\Z)$ with Haar probability $\nu$. For a unimodular lattice $L$ in a fixed compact subset put
+\[
+ \mathcal B_\delta(L)=\{g'L:\ g'\in\mathrm{SL}_m(\R),\ \|g'-I\|_{\op}<\delta\}.
+\]
+For small $\delta$ and $T\ge4$, on any compact parameter box the Lebesgue measure of those $A$ for which
+\[
+ a_j B(A)u_A\Lambda\notin \mathcal B_\delta(L)
+ \quad\text{for all integers }T/2\le j\le T
+\]
+is at most $C\delta^{-C_1}/T$ with fixed constants uniform in $L$.
+
+\textit{Proof.} Use the exponential correlation estimate of Kleinbock--Margulis [2, Corollary 3.5] for smooth compactly supported functions. In that statement take the group modulo its finite center, which is contained in the integer lattice, and the irreducible nonuniform lattice given by the integer group modulo the center. The diagonal distance grows at least linearly in $|j|$ by its exponential operator norm. Thus the centered correlations at time $j$ are bounded by $C e^{-c|j|}$ times fixed finite Sobolev norms. Only the correlation estimate is used; the approximation of targets is done here directly.
+
+Choose a nonnegative smooth bump bounded by one on the space, supported in $\mathcal B_{\delta/3}(L)$, with integral at least $c\delta^{m^2-1}$ and required norms at most $C\delta^{-C'}$. Such bumps follow by scaling in group coordinates, with uniform injectivity and smooth Jacobian bounds on a compact target set. The variance of the sum of its translates over the indicated integer interval is at most $CT\delta^{-2C'}$ by summing correlations. Chebyshev bounds the probability of no hit for a Haar initial point by $C\delta^{-C''}/T$.
+
+To pass to the parameter box, multiply $B(A)u_A$ on the left by a random determinant-one block upper triangular $b$ within $c_0\delta$ of the identity, using normalized smooth coordinate volume there. The joint image in the group has bounded density $O(\delta^{-C'''})$ on a compact set. Indeed multiplication of a block upper triangular matrix and $u_A$ is a smooth coordinate chart wherever the lower right block is invertible: the negative inverse of the lower right block times the lower left block recovers $A$. Multiplication by $B(A)$ in the upper triangular factor is smooth with bounded inverse Jacobian here. Right translation to the base lattice and passage to the quotient have bounded finite multiplicity on compact sets. Finally $a_j b a_{-j}$ stays within $C c_0\delta$ of the identity for $j\ge0$. If the perturbed point hits the smaller neighborhood the original one hits the larger, for sufficiently small $c_0$. The stated bound follows after integrating. \hfill$\square$
+\newpage
+\pstart{7}{Prescribing the directions}
+Fix a nonzero positive semidefinite $H$, let $\beta=\sqrt{\operatorname{tr}H/2}>0$, and choose $N$ unit vectors $v_1,\ldots,v_N$ with
+\begin{equation}
+ \frac1N\sum_{j=1}^N v_jv_j^\top\to H/\operatorname{tr}H,\qquad
+ |\det(v_{j_1},\ldots,v_{j_d})|\ge e^{-C_d N^3}
+ \tag{8}
+\end{equation}
+for distinct indices. In the rank-one case require all vectors within $e^{-N^3}$ of $e$. Indeed start with eigenvectors repeated in proportions approximating the eigenvalue weights and perturb each in a spherical cap of radius $e^{-N^3}$. Its area is at least $c_d e^{-(d-1)N^3}$. Avoid the neighborhoods of width $e^{-3dN^3}$ of the spans of at most $d-1$ previously selected vectors. Each has area at most $C_d e^{-3dN^3}$ by enclosing it in a slab about a hyperplane through the origin. There are only polynomially many, so Gram--Schmidt gives (8). For $d=1$ the sign may be fixed. To obtain all $H$ simultaneously later, at each $N$ use a finite $e^{-3N^3}$ net of the sphere and rational proportions of denominator $N$ for at most $d$ starting directions. Perturb within half the stated cap radius. A net of positive values of $\beta$ of mesh $1/N$ in $[1/N,N]$ suffices. The resulting number of choices is at most $e^{C_d N^3}$. They cover the prescription by taking a sequence of choices with $\beta_N\to\beta$. In what follows write $\beta$ also for the chosen value at step $N$.
+
+Choose integers $q_1,\ldots,q_N$ by taking the smallest power of two at least $N^5$ for $q_1$, then the smallest power of two at least $\exp(C_2 q_j^2)$ for $q_{j+1}$, where $C_2>10(1+h_+^2)$. Put $Q=q_N$. For a trial scale $h'\in[h_-,h_+]$, define
+\[
+ b_j'=\exp(-(h')^2 q_j^2/2),\qquad \delta=e^{-C_3 Q^2},
+ \qquad C_3>10 C_2 .
+\]
+We construct a unimodular target lattice of the form
+\begin{equation}
+ L=\{(p+Fq,q):p\in\Z^d,\ q\in\Z^k\},\qquad
+ F=(f,F')\in\R^{d\times k}.
+ \tag{9}
+\end{equation}
+The matrices $F$ will be uniformly bounded, hence these targets lie in a fixed compact set. Our aim is to arrange $N$ pairs with physical components approximately $\pm b_j' v_j/\beta$ and transverse components approximately $\pm h' q_j e_1$ after multiplication by $h'$.
+\newpage
+\pstart{8}{The targets and their competitors}
+Take $f_1=(a_1,0,\ldots,0)/q_1$ with $a_1$ an odd integer nearest to $q_1(\sqrt2-1)$. For $1\le j<N$ choose $f_{j+1}$ with denominator $q_{j+1}$ and odd first numerator within $C_d/q_{j+1}$ of
+\[
+ f_j+\frac{b_j'}{h'\beta q_j}v_j .
+\]
+This is possible by coordinate rounding. Define $f=f_N+b_N' v_N/(h'\beta q_N)$. Each $f_j$ has exact denominator $q_j$ and
+\begin{equation}
+ h' q_j(f-f_j)=b_j'\big(v_j/\beta+O(e^{-c q_j^2})\big).
+ \tag{10}
+\end{equation}
+Indeed subsequent increments and the current rounding error sum to $O_d((1+N)/q_{j+1})$ before multiplication by $q_j$, by the growth choice. The last identity has zero error at $j=N$.
+
+For $k>1$ choose $F'$ with entries in $[0,1]$ so that
+\begin{equation}
+ \dist(fq^{(1)}+F' q',\Z^d)\ge c(1+|q|)^{-C_4}
+ \quad(q=(q^{(1)},q')\in\Z^k,\ q'\ne0).
+ \tag{11}
+\end{equation}
+For a uniformly random matrix the expression before taking distance is uniform modulo one for each such $q$, since $q'$ has a nonzero integer coordinate. Take $C_4d>k$ and then $c$ small. The union bound on all excluded events is less than one, uniformly in $f$.
+
+We record the estimates needed after perturbation. Write $(x,y)=h R(p+Fq,q)$ where $|h-h'|\le\delta$, $\|R-I\|\le 2\delta$. Consider $|x|\le C_5$ for any fixed $C_5$ and $|y|\le Q^2$. The $N$ principal pairs are $q=\pm q_j e_1$, $p=\mp q_j f_j$. At them
+\begin{equation}
+ x=\pm b_j'(v_j/\beta+O(e^{-c q_j^2})),\qquad
+ e^{-|y|^2/2}=b_j'(1+O(e^{-c Q^2})).
+ \tag{12}
+\end{equation}
+All other nonzero points in the indicated region satisfy
+\begin{equation}
+ \sum{}'\frac{e^{-|y|^2/2}}{|x|}\le C,
+ \tag{13}
+\end{equation}
+uniformly for $\beta$ in any fixed compact positive interval. To prove this one can first work with $h' L$. The changes in both coordinates are $O(\delta(1+Q^2))$ since $|q|\le C(1+Q^2)$. The changes in the exponent are $O(\delta(1+Q^4))$. All the lower bounds on lengths used below exceed $e^{-C_3 Q^2/2}$ for large $N$, so the changes are harmless, enlarging the fixed physical bound by one.
+\newpage
+For each $q$ there are only $O(1)$ allowed $p$. Equation (11) and Gaussian decay handle $q'\ne0$. At $q=0$ nonzero points are bounded away from zero. For $q=\pm l e_1$, $1\le l\le C(1+Q^2)$, it suffices to bound the nearest integer distance to $lf$. All other $p$ have distance at least $1/2$. For $l\le c_0\sqrt{q_1}$ the distance is at least $c'/l$. Indeed the integer norm of $l\sqrt2$ minus its nearest integer gives $\dist(l\sqrt2,\Z)\ge c/l$, the rounding costs at most $l/q_1$ and (10) gives an exponentially small additional error. Take $c_0$ small. For $c_0\sqrt{q_1}<l<q_1$ the odd numerator gives distance at least $1/(2q_1)$, sufficient by Gaussian decay. These bounds give a uniform sum below $q_1$.
+
+For $q_j\le l<q_{j+1}$, or $q_N\le l\le C(1+Q^2)$ in the last interval, first take $l\le e^{(h')^2 q_j^2/4}$. If $q_j$ does not divide $l$, compare with $lf_j$ to get distance at least $1/(2q_j)$. Otherwise, with $l=a q_j$, (10) gives distance at least $c a b_j'$ for $\beta$ in a compact interval. Excluding $a=1$, the weighted sums are bounded respectively by
+\[
+ C q_j \sum_{l\ge q_j}e^{-(h')^2l^2/2},
+ \qquad C\sum_{a\ge2}a^{-1}e^{-(h')^2(a^2-1)q_j^2/2}.
+\]
+Both are summable over $j$. For $e^{(h')^2 q_j^2/4}<l<q_{j+1}$ use $f_{j+1}$ to obtain the lower bound $1/(2q_{j+1})$. The sum is bounded by $C q_{j+1}\exp(-c e^{(h')^2 q_j^2/2})$, again summable. The last interval has no such large subrange.
+
+This proves (13).
+
+\para{A second precaution.} A target only controls lattice points up to a height depending on the precision of the visit. We must also exclude much higher accidental peaks. The next section does so before selecting the visiting time.
+\newpage
+\pstart{9}{Visiting the targets without higher resonances}
+Take $T=\lceil\delta^{-C_6}\rceil$, where $C_6$ is fixed sufficiently large. At each $N$ use a mesh of width $\delta$ for $h'$ on the compact interval. For each mesh value and each choice in Section 7 fix one target (9). Their total number is at most $C\delta^{-1}e^{C_dN^3}$. By Section 6 and the union bound the measure of parameters missing at least one of these targets between $T/2$ and $T$ at integer times is at most
+\[
+ C e^{C_d N^3}\delta^{C_6-C_1-1}.
+\]
+Take $C_6>C_1+3$. This is summable. Use the first Borel--Cantelli lemma. For almost every parameter all required visits are available at all sufficiently large $N$.
+
+There is a second summable exceptional set. For integer $j\in[T/2,T]$ set $n_j$ nearest to $e^{2j}$ and $t=\tfrac12\log n_j$. The scaling change $a_{t-j}$ is $I+O(e^{-2j})$, so the visited lattices, including the scalar $h$, have the form in Section 8 with perturbation at most $2\delta$. We claim that for almost every parameter eventually at \emph{all} these rounded times,
+\begin{equation}
+ Q^2<|y|\le\log n_j\quad\Longrightarrow\quad
+ |x|> e^{-|y|^2/4}
+ \tag{14}
+\end{equation}
+on the nonzero lattice points $(x,y)$ of (5).
+
+Indeed fix $j$ and an integer height band $l\le |y|<l+1$ up to $\log n_j$. For $(p,q)$ in the fixed lattice $\Lambda$ of (7), the event $|x|\le e^{-l^2/4}$ forces
+\[
+ |q-Ap|\le C(l+1)e^{-t},\qquad
+ |p|\le C\big(e^{kt/d-l^2/4}+(l+1)e^{-t}\big)
+\]
+by the block upper triangular form of $B$. Nonzero points here have $|p|\ge c>0$ for large $j$, by separation of $\Lambda$ and boundedness of $A$. Absorb the last small term. For fixed $p,q$ the measure in the box satisfying the first bound is at most $C((l+1)e^{-t}/|p|)^k$ by integrating one coordinate in each row of $A$ along $p$. Also $|q|\le C'|p|$ for the candidate points. The sum of $|p|^{-k}$ over those with $c\le |p|\le U$, $|q|\le C'|p|$ is $O(U^d)$ by dyadic counting in the fixed full lattice. Thus the measure of the band event is at most $C(l+1)^k e^{-d l^2/4}$. Summing over $l\ge Q^2-1$ and the at most $T$ choices of $j$ gives $C T e^{-c Q^4}$, summable since $\log T=O(Q^2)$. This proves (14).
+\newpage
+\pstart{10}{Reading the cost at a visit}
+Fix a parameter outside the two null sets. Take targets approximating the desired covariance, choosing $h'$ within $\delta$ of its true $h$, and one visiting time at each large $N$. Put $n=n_j$ there. Then
+\begin{equation}
+ \Logstar n=N+o(N).
+ \tag{15}
+\end{equation}
+Indeed $e^{q_i}\le q_{i+1}\le e^{2C_2 q_i^2}$ for large $N$. For an upper bound choose $C'>4C_2+1$; then $C'q_{i+1}^2\le\exp(C' q_i^2)$ for large $q_i$. Iteration gives $\Logstar Q=N+o(N)$ since $\Logstar(C' q_1^2)=o(N)$. Passing from $Q$ to $T$ then to $n$ changes this count by a bounded amount.
+
+The lattices at the visits lie in a fixed compact set after including the bounded scalar factors. Thus there are $O_C((1+l)^m)$ vectors with $|x|\le C$ and $|y|\le l$, uniformly. By (13)--(14), for each fixed $C$,
+\begin{equation}
+ \sum_{\substack{\ell\ne0,\ |x|\le C,\ |y|\le\log n\\
+              \text{outside principal pairs}}}
+ \frac{e^{-|y|^2/2}}{|x|}=O_C(1).
+ \tag{16}
+\end{equation}
+For $|y|>Q^2$ this follows from the count with remaining weight $e^{-|y|^2/4}$. The principal ratios are $\beta+o(1)$ uniformly, for the limiting prescribed $\beta$. Recall $x=s w$.
+
+We have $D_n\asymp s$. The lower bound is in Section 2. For the upper bound apply (6) on the low ball, use the denominator alone beyond $1/s$, and use the Gaussian peak bound of [1, Sections 3 and 6] in between. In detail the absolute transform is at most $e^{-c\dist((z,0),\sqrt n O\Lambda_0)^2}$ and is negligible if that distance exceeds $\log n$. Otherwise a nonzero center has $|w|\asymp |z|$, $s|w|\le2$, and the Taylor expansion on the lifted ball gives modulus at most $2 e^{-|y|^2/2}$. The reference transform is superpolynomially small there. Use (12) and (16). This proves the upper bound.
+
+All principal pairs are in $\JJ_n$, since $D_n |w|\le C|x|$, the principal heights grow uniformly and are $O(Q)\ll\log n$. Equations (12) and (16) now show
+\[
+ \EE=(2\beta^2+o(1))N s^2,\qquad
+ H_n=\frac1N\sum_{j=1}^N v_jv_j^\top+o(1).
+\]
+Apply Theorem 1 and (15). For any hyperplane at most $d-1$ principal directions have distance less than $e^{-2C_dN^3}$ to it, by (8), (12) and expansion of the determinant. All other principal terms are attenuated by $\exp(-|P_{E^\perp}w|^2/2)$ upon projection, negligible since $|w|\gtrsim\sqrt n$. The projected comparison is detailed next.
+\newpage
+\para{Projected costs.} We use the density model of Section 2. First remove every nonprincipal harmonic at total $W_p$ cost $O_p(s)$ by (16) and the oscillatory estimate of [1, Section 5]. The amplitudes of all harmonics on the list have small total sum, so the intermediate densities, normalized as in Section 2, stay above $g/2$. This gives the model
+\[
+ f_*=\rho_n+g(P_*-\bar P_*),
+ \quad P_*=\sum_{\rm principal} b_\ell e^{-\ii w\cdot x},
+ \qquad \bar P_*=\int P_* g.
+\]
+It is $O_p(s)$ from $\mu_n$, which also bounds the error after projection. The projected reference is uniformly $(1+o(1))$ times the projected Gaussian. Each projected harmonic is the Gaussian density on the subspace times the plane wave of frequency $P_Ew$ times the attenuation just given. For the at most $d-1$ exceptional pairs the projected frequency length is comparable to $|w|$, hence their total cost is $O_p(s)$ by (12) and the same oscillatory estimate. All others have total amplitude less than every polynomial order, and may be charged directly by the Gaussian error estimate [1, (11)] using exponent $\max(p,2)$. This proves $M_{p,n}=O_p(s)$ also for corrected references. The lower bound follows from $D_n$, completing (2).
+
+\pstart{11}{Rank one at every finite power}
+Fix the rank-one targets. Define $V_*=\nabla\Psi_*$ as in Section 2, retaining the principal pairs. Write $a_n=s\sqrt{\Logstar n}$. The displacement field $V_*/a_n$ evaluated at $Z_n$ tends jointly with $Z_n$ to $(Z,\sigma e G_1)$ in the sense of Section 4, with all fixed moments; here $G_1$ is a scalar standard normal independent of $Z$. Indeed the discarded terms cost $O(s)$ in every Gaussian norm by (16). The reference has $1+o(1)$ relative error. We have
+\begin{equation}
+ \|P_*\|_\infty=o(1),\qquad
+ \max_{\rm principal}|w|\le C s^{-1}e^{-cN^{10}}.
+ \tag{17}
+\end{equation}
+Both follow from (12) and $q_1\ge N^5$. Thus the linear transport estimate of [1, Sections 5 and 10] yields
+\[
+ \limsup W_p(S_n,Z_n)/a_n\le \sigma\|G_1\|_p .
+\]
+Indeed use the flux $gV_*$ between $\rho_n$ and $f_*$. The residual $x\cdot V_*$ and centering term are repaired by a second integration by parts and the Gaussian flux bound at any fixed power $p>1$, at cost $O_p(\sum |b_\ell|/|w|^2)=o(a_n)$ over the principal terms. The lower density ratio tends uniformly to one. For $p=1$ take the upper bound at exponents decreasing to one. The coupling cost between $f_*$ and $\mu_n$ is $o(a_n)$.
+\newpage
+We detail the lower bound since a test on the single direction $e$ cannot detect the limit. Set $T_n=e\cdot V_*/a_n$. For every fixed bounded Lipschitz $F:\R\to\R$ we construct smooth potentials $\psi_n$ with
+\begin{equation}
+ \sup_x|\nabla\psi_n(x)-eF(T_n(x))|\to0,\qquad
+ a_n\|\nabla^2\psi_n\|_\infty\to0 .
+ \tag{18}
+\end{equation}
+Each frequency can be oriented toward $e$ with angular error $O(e^{-N^3})$ by (8) and (12). Order the positive representatives by decreasing length. Consecutive length ratios are at least $e^{cN^{10}}$ by the denominator construction. Thus $T_n$ is a sum of $N$ shifted sines of linear phases, each of amplitude $O(1/\sqrt N)$.
+
+On the $N$-torus approximate $F$ of that sine sum by convolution with the product of Fejér kernels of order $N^3$. The uniform error is at most $C_F\sqrt N\log(N)/N^3$ since the mean absolute circular displacement of a kernel of order $m$ is $O(\log(m)/m)$ by its bound $C\min(m,1/(m t^2))$ for $|t|\le\pi$. There are at most $(2N^3+1)^N$ modes of bounded coefficient. After substitution, every nonconstant frequency $w'$ is a nonzero integer combination dominated by its largest participating frequency. Its line makes angle $O(e^{-N^3})$ with $e$. Replace $e$ in each vector coefficient by its projection onto that line. This produces a gradient, using a linear potential for the constant term. The total uniform change is $O_F((2N^3+1)^N e^{-N^3})$. The Hessian is bounded by $C_F(2N^3+1)^N N^4\max |w|$. This proves (18) by (17).
+
+Integration by parts and the same residual flux estimate as for the upper bound give
+\begin{equation}
+ \frac1{a_n}\int\psi_n\,d(\mu_n-\rho_n)
+   =\int F(T_n) T_n g+o(1)\ \longrightarrow\ \E F(\sigma G_1)\sigma G_1 .
+ \tag{19}
+\end{equation}
+Here the flux error can be taken in $L^2(g)$ and the potentials have uniformly bounded Lipschitz constants. Equation (19) with $|F|\le1$ and Lipschitz approximations to the sign proves the first-power lower bound.
+
+For $p>1$ let $U_n=(S_n-Z_n)/a_n$ in any sequence of couplings of bounded scaled $p$th power cost. Taylor expansion in (19) is legitimate with only these moments. On $|U_n|\le M$ use the Hessian estimate in (18), and bound the complement by $C_F\E[|U_n|\ind_{|U_n|>M}]$ uniformly. Hence any weak limit $(T,U)$ of $(T_n(Z_n),U_n)$ satisfies $\E[e\cdot U\mid T]=T$, where $T$ has law $\sigma G_1$.
+\newpage
+Jensen and lower semicontinuity yield $\liminf\E |U_n|^p\ge\E|T|^p$. Equality forces $U=eT$ almost surely by strict convexity. Including the starting variable in the weak limit and using Section 4 proves the claimed independence and convergence of $p$th moments for asymptotically optimal couplings. This finishes Theorem 4. \hfill$\square$
+
+\pstart{12}{The two families of observations}
+\para{The projected cross-polytope.} Put $m=d+1$ and let $U$ be uniform on $\{\pm\sqrt m\,e_i\}_{i=1}^m$. Its support differences span a full lattice. Its covariance is identity. For almost every projection frame the column space is the graph of some $A:\R^d\to\R$, and the induced distribution of $A$ is absolutely continuous. For example take the columns of an $m$ by $d$ independent standard Gaussian matrix and orthonormalize them. The top square block is invertible almost surely and, given this block, the lower row times its inverse has a density. The choice of orthonormal coordinates in the output is immaterial because every $H$ is allowed. Take the smooth orthonormal frame of the graph and its smooth orthonormal complement, obtained by normalizing the columns of $\binom{I}{A}$ and $\binom{-A^\top}{I}$. Their combined transpose $O$ has determinant one and its bottom row annihilates the graph, so $O=B(A)u_A$ as in (7). Normalize the covolume of the fixed reciprocal lattice by a scalar $h$. This proves (7); (6) follows from symmetry. Almost surely all projected vertices are distinct, since a coincidence requires a fixed nonzero difference to be perpendicular to the frame.
+
+\para{The five-point law.} Let $x_1,\ldots,x_5$ be the vertices of a regular pentagon on the unit circle, with uniform probabilities. Write $\mu=\sum p_i x_i$. The third central tensor $\sum p_i(x_i-\mu)^{\otimes3}$ vanishes by the sums of roots of unity, and the covariance is $I/2$. Allow real perturbations $a_i$ of the probabilities with $\sum a_i=0$. Differentiating the cubic contraction in direction $u$ gives
+\[
+ \sum_i a_i\big[(u\cdot x_i)^3-\tfrac32 |u|^2(u\cdot x_i)\big].
+\]
+On unit directions with argument $t$, each bracket equals
+$\tfrac14\cos(3(t-\theta_i))-\tfrac34\cos(t-\theta_i)$, with $\theta_i$ the vertex argument. If the derivative vanishes, the discrete Fourier coefficients at $\pm1,\pm3$ vanish. These exhaust all nonzero residues modulo five. Thus all $a_i=0$. More explicitly, in the four nonconstant complex Fourier coordinates and with $a_5=-\sum_{j=1}^4 a_j$, the squared determinant modulus is $5^5\,3^4/8^8$. Subtract the last column of the five-point Fourier matrix from the others and expand along the constant row, then apply the four Fourier weights. Both spaces have real dimension four, so the implicit function theorem supplies locally unique smooth positive probabilities near uniform canceling the third central tensor for arbitrary nearby positions. Covariance stays positive definite.
+\newpage
+Fix three affinely independent vertices and use them as affine coordinates $0,e_1,e_2$. The remaining two positions form the rows of a matrix $A$. The four-by-two matrix of differences is $L=\binom I A$. We can use the implicit probabilities in these coordinates since the zero tensor condition is affine invariant. Whitened versions of any two affinely equivalent centered laws are orthogonally equivalent. This reduces almost every nearby configuration to almost every $A$ by the smooth invertible coordinate change with the first three vertices as the other parameters.
+
+Use the categorical lift of [1]. If $Q$ is the covariance of the vector taking values $0,e_1,\ldots,e_4$ with the chosen probabilities, then $G_0=Q^{1/2}L(L^\top QL)^{-1/2}$ and $\Lambda_0=2\pi Q^{1/2}\Z^4$. Choose a smooth local orthogonal completion with positive determinant. The lower block rows of $O Q^{1/2}$ annihilate $L$, giving (7) by extraction of the scalar determinant factor and right multiplication by $u_A^{-1}$. The determinant-normalized factor is smooth and block upper triangular with invertible diagonal blocks. Vanishing third moment gives (6) at $s=n^{-1}$. This proves Theorem 2. \hfill$\square$
+
+\pstart{13}{Why fewer atoms cannot work}
+If the third moment tensor is nonzero, a fixed small Fourier test gives $D_n\gtrsim n^{-1/2}$ by the cubic Taylor coefficient. A nonzero period gives the same by testing at that period times $\sqrt n$. In either case the list of Section 2 is empty for sufficiently small $\tau$, because every admissible nonzero physical length is at least $c\sqrt n$. Thus $W_p=O_p(D_n)$ by [1]. We can restrict attention to vanishing third tensor without a period.
+
+Suppose there are $s_0$ atoms. The linear evaluations on the support span a $d$-space orthogonal in the weighted probability inner product to the span of quadratic evaluations. The latter has dimension equal to the rank of the family $xx^\top$ over the support and is at least $d$ by taking independent points. Hence $s_0\ge2d$. If equality holds, use a nonsingular change of variables to make $d$ independent points the coordinate vectors. Then every $xx^\top$ is diagonal, so the support lies on the axes. Each axis needs two nonzero points by centering. The first and third equations show that the two positions are opposite with equal probabilities. Thus a nonzero period exists. This already rules out four or fewer planar atoms.
+
+For $d\ge3$ take $s_0=2d+1$ and make the same change of variables. Now the off-diagonal parts of $xx^\top$ span dimension at most one. If all vanish, at least one axis has exactly two nonzero points, giving a period as before by projection onto that coordinate. The presence of an atom at zero only reduces the available count.
+\newpage
+If some $x$ has three or more nonzero coordinates, every non-axis point is proportional to it. Indeed all pair products are proportional, determining the same nonzero coordinate set and all coordinate ratios by comparing pairs using a third index. The tensors of order three along the $d$ axes and this additional line are linearly independent by a mixed coefficient. Vanishing of their weighted sum therefore requires at least two nonzero points on each line. This exceeds $2d+1$.
+
+Otherwise every non-axis point lies in the same coordinate two-plane, since all nonzero off-diagonal parts are proportional. In that plane the two linear and at least three independent quadratic evaluations are orthogonal as spaces by the third tensor. They vanish on all other axes and at the origin. Hence at least five nonzero atoms lie in the plane. The other $d-2$ axes need at least two each, forcing exactly two on each. As $d\ge3$, one of these axes again gives a nonzero period. Invertible changes preserve existence of a period via the inverse transpose. The examples of Theorem 2 complete the proof of Theorem 3. \hfill$\square$
+
+\pstart{14}{Scope and proof dependencies}
+\textbf{The meaning of typical.} The assertions quantify over a fixed parameter chosen outside a null set. The times are then chosen according to that parameter and the requested covariance. We have not proved that a generic choice of all five probabilities and all five positions exhibits amplification. In fact nonzero skewness prevents it. In the planar family the probabilities are determined by the positions.
+
+\textbf{Different couplings.} For a rank-one target the $e$-component of the scaled joint displacement has positive limiting second moment, although a new coupling of the two scalar marginals achieves vanishing scaled cost. For general $H$ the proof identifies the limit for quadratic optimal transport. It makes no claim that the same coupling minimizes all powers.
+
+\textbf{Sources of the argument.} The finite-support transport estimates and their proofs are in [1]. The input from homogeneous dynamics is the exponential correlation estimate [2]. The error corrected in [3] concerns approximation of other targets; Section 6 constructs its own smooth bumps. The use of lattices for the error in a discrete central limit theorem has important precedents, in particular Dolgopyat and Fernando [4] for scalar distribution functions. The metric comparison question is related to the general projection inequalities of Bobkov and G\"otze [5] and Niles-Weed and Shkrob [6].
+
+\textbf{Independent review priorities.} Check the decomposition of exact character relations in Section 4, the compact-box thickening in Section 6, the treatment of the very first denominator in Section 8, the simultaneous large-height exclusion in Section 9 and the uniform gradient approximation in Section 11. None of the finite numerical checks can verify a conclusion involving infinitely many lattice visits.
+\newpage
+\pstart{15}{Reading and verification guide}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
+\toprule
+Claim & Dependency\\ \midrule
+Gaussian displacement & Sections 2--4 use [1] and a moment argument. No lattice mixing theorem is required for this part.\\[5pt]
+Typical amplification & Sections 5--10 use the lattice hitting bound and separate control of higher accidental frequencies.\\[5pt]
+All finite powers for rank one & Section 11 constructs bounded-gradient tests adapted to the sum of waves. Testing only the limiting direction would lose the effect.\\[5pt]
+Five planar atoms & The implicit probability map in Section 12 removes the skew term that would otherwise dominate the arithmetic scale.\\[5pt]
+Minimum support size & Section 13 gives the obstruction. The attaining laws require the existence part of the preceding argument.\\
+\bottomrule
+\end{tabular}
+
+\sect{Computational companion}
+The supporting script checks the derivative at the regular pentagon, solves for the nearby probabilities of a perturbed configuration and verifies the graph factorization. It also checks the moment-count mechanism in a small set of separated integer waves. The numerical conditioning of the local inverse and covariance is reported separately from the exact algebra. No claim is made to simulate the asymptotic hitting times in the proof.
+
+\sect{References}
+{\small
+[1] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/projection-loss-2026-12-21}{Projection loss in the finite-support central limit theorem}. Research draft, 21 December 2026. Sections 2--11.\par
+[2] D. Y. Kleinbock and G. A. Margulis. \href{https://arxiv.org/pdf/math/9812088}{Logarithm laws for flows on homogeneous spaces}. Inventiones Mathematicae 138 (1999), 451--494. Corollary 3.5 in the linked version.\par
+[3] D. Y. Kleinbock and G. A. Margulis. \href{https://doi.org/10.1007/s00222-017-0751-3}{Erratum to Logarithm laws for flows on homogeneous spaces}.\par
+[4] D. Dolgopyat and K. Fernando. \href{https://arxiv.org/abs/2303.10235}{An error term in the central limit theorem for sums of discrete random variables}.\par
+[5] S. G. Bobkov and F. G\"otze. \href{https://arxiv.org/abs/2412.10276}{Quantified Cram\'er--Wold continuity theorem for the Kantorovich transport distance}.\par
+[6] J. Niles-Weed and J. Shkrob. \href{https://arxiv.org/abs/2608.13374}{Nearly sharp comparison results for sliced and max-sliced Wasserstein distances}.\par}
+\bigskip
+{\small\color{accent}Prepared with OpenAI assistance. Proofs and priority await independent review.}
+\end{document}
