@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{096E67}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Audit of the golden-ratio cancellation threshold}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Transport asymptotics \quad / \quad Scalar proof audit}
+\fancyhead[R]{\small\color{accent}21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research note \quad / \quad Check of equations (61)--(65)}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\law}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\color{ink}\LARGE\bfseries Does the quotient solve the minimization problem?\par}
+\medskip
+\textbf{Verdict.} The quotient gives a logarithmic average. It is too small to be the limiting constant in the family of equation (61) of the revised \emph{Polynomial rates and exact costs} draft. The threshold in (65) survives this audit. Pages 2--3 check the optimization, and pages 4--7 derive the required scalar transport expansion without invoking the draft's general compact-group transport theorem.
+
+\sect{1 \quad Fixing the problem}
+Set $\tau=(1+\sqrt5)/2$, $\sigma^2=1+\tau^2$ and let $\epsilon$ be an independent fair sign. For independent copies of $X=(U+\tau\epsilon)/\sigma$, put $T_n=n^{-1/2}\sum_{i=1}^n X_i$ and $\gamma=N(0,1)$. The random variable $U$ is symmetric on the even integers, with positive masses at $0,2$, and
+\[
+ \E U^2=1,\quad \E U^4=3+2\tau^4,\qquad
+ \Prb(|U|>x)=O(x^{-6}\log^2 x).
+\]
+Thus $\E X^2=1$ and $\E X^4=(3+2\tau^4+6\tau^2+\tau^4)/\sigma^4=3$. The quantity minimized is the \emph{limit} of $n^2 W_2^2(T_n,\gamma)$ over fixed laws for which it converges. Varying the law with $n$, minimizing a subsequential limit, and taking a logarithmic average are different problems.
+
+Write $L=2\log\tau$ and define $A(u)=\PP(e^u)$, with
+\[
+ \PP(v)=\frac{v}{\pi^2\sigma^2}
+ \sum_{(m,k)\in\Z^2\setminus\{0\}}
+ \frac{\exp[-\pi^2v(m-k/\tau)^2/(5\sigma^2)]}{(m+\tau k)^2}.
+\]
+It is $L$-periodic in $\log v$ by the index change $(m,k)\mapsto(k,m+k)$, which scales $m+\tau k$ by $\tau$ and $m-k/\tau$ by $-1/\tau$. The positive series and its fixed derivatives converge locally uniformly by the orbit argument in the companion note. Put $B_n=2\sqrt{n\log n}$. The scalar expansion needed below is
+\begin{equation}\label{base}
+ n^2W_2^2(T_n,\gamma)=A(\log(5n))+n^2 H(B_n)+o(1),
+ \qquad H(x)=\E(|X|-x)_+^2 .
+\end{equation}
+\sect{2 \quad A decisive check before optimizing}
+Take $n_j$ nearest to $1.8F_j^2$, with $F_j$ the Fibonacci numbers. Since $5F_j^2\sim\tau^{2j}$, any limit $C$ in (1) must satisfy
+\[
+ C\ \ge\ \PP(1.8)\ >\ 0.12394807743746\
+ >\ \frac{2}{15\sqrt5\log\tau}=0.12391316317426\ldots .
+\]
+The strict lower bound uses only 130,012 positive terms. The script \texttt{direct.py} sums $0\le k\le5000$, $|m-\lfloor k/\tau\rfloor|\le6$, keeping only $m>0$ at $k=0$ and doubling by symmetry. Omitted terms can only increase the sum. This rejects the quotient without differentiating the series or computing its maximum.
+\newpage
+\sect{3 \quad Necessity from a sign of the third derivative}
+The previous check uses only $H\ge0$. There is a stronger constraint. As a distribution on $x>0$,
+\[
+ -H'''=2\law(|X|)\ge0 .
+\]
+Indeed two derivatives of $(y-x)_+^2$ give twice the indicator $x<y$ and a third gives a negative point mass with weight two. This yields a direct way to check both the sign and the normalization in equation (65).
+
+Suppose the left side of (1) tends to $C$. Let $n_j$ tend to infinity with $\log(5n_j)\bmod L\to u$. Such sequences exist for every $u$ by rounding $e^{u+jL}/5$. For fixed $r>0$ one has
+\begin{equation}\label{scaled}
+ n_j^2 H(r B_{n_j})\ \longrightarrow\
+ r^{-4}\big[C-A(u+2\log r)\big].
+\end{equation}
+To see this, take sample sizes nearest to $(r^2\pm\eps)n_j$ for $0<\eps<r^2$. Their cutoff ratios approach $\sqrt{r^2\pm\eps}$. Apply (1) at those sizes, use monotonicity of $H$ and send $\eps\downarrow0$. This proof does not differentiate an asymptotic error.
+
+On compact subintervals of $r>0$ the left sides of (2) are uniformly bounded by monotonicity and the limit at the left endpoint. Thus the convergence also holds in distributions. Every left side has nonpositive third derivative, so the same is true of the smooth limit. Put $D=d/du$. Differentiating $r^{-b}g(u+2\log r)$ once gives $-r^{-b-1}(b-2D)g(u+2\log r)$. Three applications at $r=1$ give
+\[
+ 0\le (6-2D)(5-2D)(4-2D)(C-A(u)).
+\]
+In particular
+\begin{equation}\label{peak}
+ C\ge C_*=\max_{0\le u\le L} Q(u),
+ \qquad Q(u)=\frac{(6-2D)(5-2D)(4-2D)}{120}A(u).
+\end{equation}
+The denominator is $6\cdot5\cdot4$. The factor two multiplying each derivative comes from the square-root sample-size scaling. All derivatives integrate to zero over a logarithmic period, so $Q$ and $A$ have the same mean. The companion threshold calculation evaluates that mean by grouping units in $\Z[\tau]$, giving $4/(15\sqrt5 L)$.
+
+\sect{4 \quad Checking the numerical threshold}
+In the notation $t=\pi^2 e^u/(5\sigma^2)$ and $z=t(m-k/\tau)^2$, differentiating a summand replaces $5e^{-z}$ by $e^{-z}(1+z+z^2/2+z^3/3)$. Direct summation at $t=1.7981915$ alone gives $C_*>0.12492698$. The separate interval certificate for the global maximum gives
+\[
+ \boxed{C_*=0.12493186651706367104444724083684459738\ldots}.
+\]
+This numerical value is for the squared cost. No two-sign fourth-cumulant contribution is added in (1), because $\E X^4=3$ in this family.
+\newpage
+\sect{5 \quad Attainability including equality}
+The inequality in (3) must also suffice. We give an explicit construction and check the moment correction on the even integers. Put $a(u)=A(\log 5+u)$, take any $C\ge C_*$ and set
+\[
+ G(u)=\tfrac12(5-2D)(4-2D)(C-a(u)).
+\]
+By (3), $(6-2D)G\ge0$. Hence $e^{-3u}G(u)$ is nonincreasing with limit zero at infinity, so $G\ge0$. Let $\theta(t)>0$ solve $2t=\theta(t)+\log(4\theta(t))$. Then $\theta'=2\theta/(1+\theta)$ and $\theta(\log B_n)=\log n$. For $x$ sufficiently large prescribe the survival function
+\[
+ S(x)=x^{-6}(4\theta(\log x))^2G(\theta(\log x)).
+\]
+It tends to zero and is nonincreasing. Indeed $G'\le3G$ and the derivative in $\log x$ is bounded above by $[-6+\theta'(3+2/\theta)]S=-2S/(1+\theta)$. This remains valid at zeros of $G$.
+
+Use the positive measure $\mu$ with this tail above a large cutoff. For the unrounded tail the integrated cost is
+\begin{align*}
+ n^2\int (x-B_n)_+^2\,d\mu(x)
+ &=2n^2\int_{B_n}^\infty (x-B_n)S(x)\dd x\\
+ &=2\int_0^\infty (e^{-4z}-e^{-5z})G(\log n+2z)\dd z+o(1)\\
+ &=C-a(\log n)+o(1).
+\end{align*}
+For the second line put $x=B_ne^z$. The ratio $\theta(\log B_n+z)/\log n$ tends to one for fixed $z$ and is bounded by $1+2z$ for large $n$. The phase differs from $\log n+2z$ by $o(1)$ for fixed $z$. Bounded periodic derivatives give dominated convergence. The last line follows by integration by parts twice, since the forward kernel $e^{-bz}$ inverts $b-2D$ on functions of $u+2z$ and the convolution of the two kernels at $4,5$ is their difference.
+
+For a tail draw $x$, round $\sigma x$ to the nearest even integer and choose its sign fairly to define the tail of $U$. After adding the independent $\tau\epsilon$ and dividing by $\sigma$, the change in absolute value is at most $(1+\tau)/\sigma$. With this bound denoted by $d$, the error is at most
+\[
+ O\left(n^2\int_{B_n-d}^\infty(1+x)\,d\mu(x)\right)
+ =O(n^2 B_n^{-5}\log^2 B_n)=o(1).
+\]
+The rounded tail's mass and second and fourth moments tend to zero as the initial cutoff grows. Supply the residual mass and moments on $0,\pm2,\pm6$. Before the tail is added the shares of the second moment at 2 and 6 are $(36-b)/32$ and $(b-4)/32$, with $b=3+2\tau^4=16.7082\ldots$. Both are positive and total probability off zero is at most $1/4$. The linear system stays strictly feasible after a sufficiently small tail adjustment. Fix that cutoff once for all $n$. This proves that the possible constant limits are exactly $[C_*,\infty)$.
+\newpage
+\sect{6 \quad Scalar verification of (1). Truncation and the normal cost}
+We now prove (1) directly. Write $\phi$ for the characteristic function of $X$, $g,\Phi$ for the standard normal density and distribution function. Set
+\[
+ R=2\sqrt{\log n},\qquad T=4R,\qquad \eta=10^{-3}.
+\]
+A hit is $|X_i|>\eta B_n$. Let $V$ have the conditional law of $X/\sqrt n$ without a hit and $Y$ the sum of $n$ independent copies of $V$. Put $p=n\Prb(|X|>\eta B_n)=O(n^{-2}/R^2)$. Let $J$ have law $X/\sqrt n$ conditional on a hit (set $J=0$ if $p=0$). Tail integration gives
+\[
+ p\,\E |J|^j=O(n^{-2}R^{j-2})\qquad(0\le j<6).
+\]
+All constants may depend on the fixed law and $\eta$. In particular $n\E V^2=1+O(n^{-2})$, $n\E V^4=3/n+O(n^{-2}R^2)$, and $n\E |V|^5=O(n^{-3/2})$. Odd moments vanish.
+
+\textbf{Central estimates.} For $K(u)=\log\E e^{uY}$ and $|u|\le2T$ the sum of the tilted third absolute centered moments is $O(n^{-1/2} e^{2T\eta R})=O(n^{-0.46})$, since each normalizing denominator is at least one by symmetry. Thus $|K'''(u)|=O(n^{-0.46})$. Integration gives
+\[
+ |K(u)-u^2/2|+|K'(u)-u|+|K''(u)-1|=O(n^{-0.4}).
+\]
+For $F$ the distribution function of $Y$, it follows that
+\begin{equation}\label{rel}
+ |F(x)-\Phi(x)|\le O(n^{-1/3})\min(\Phi(x),1-\Phi(x))\qquad (|x|\le T).
+\end{equation}
+Indeed, for $0\le x\le T$ tilt by $u=x$. The \href{https://arxiv.org/abs/1111.6554}{Berry--Esseen inequality} and the preceding estimates compare the tilted distribution to $N(x,1)$ within $O(n^{-0.4})$ in uniform distribution-function distance. The test $e^{-x(y-x)}{\bf1}_{y>x}$ has variation at most two and normal integral comparable to $1/(1+x)$. Undo the tilt by multiplying by $e^{K(x)-x^2}$. The closed endpoint works also, giving (4) by symmetry. For $|x|>T$ both tail probabilities are bounded by $C e^{T^2/2-T|x|}$ by the exponential inequality.
+
+\textbf{Exact scalar cost.} Set $I(v)=g(\Phi^{-1}(v))$, with zero endpoints. For any distribution function $F_0$ with finite second moment,
+\begin{equation}\label{cost}
+ W_2^2(F_0,\gamma)=2\int_\R D_x(F_0(x))\dd x,\quad
+ D_x(v)=I(\Phi(x))-I(v)-x(v-\Phi(x)).
+\end{equation}
+In the \href{https://arxiv.org/pdf/1806.10493#page=3}{monotone coupling}, the product expectation is $\int I(F_0(x))\dd x$ by integrating over levels, first for a bounded variable and then by clipping. The second-moment difference is $-2\int x(F_0(x)-\Phi(x))\dd x$. This proves (5). Here $I'=-\Phi^{-1}$ and $D_x''=1/I$. By (4), concavity of $I$ and its endpoint values, the integrand $2D_x(F(x))$ on $[-T,T]$ is $(1+O(n^{-1/3}))(F-\Phi)^2/g$. Outside this range the integral is $o(n^{-2})$ by the tail bound and $|I(v)-I(w)|\le |v-w|^{1/2}$ from $\|I'\|_2=1$.
+\newpage
+\sect{7 \quad Scalar verification of (1). The central peaks}
+Write $\Psi(z)=\E e^{izY}$. Completing the square gives $1/g(x)=2\int_\R e^{2ux-2u^2}\dd u$. For $|x|\le T$ truncating at $|u|\le T$ loses a relative $O(e^{-T^2/2})$. Beyond $T$ use $|F-\Phi|\le C e^{9T^2/8-3T|x|/2}$ by tilting at $3T/2$ and $\max_{|u|\le T}(2ux-2u^2)\le T^2/2+2T(|x|-T)$. The weighted squared tail is $O(T e^{-T^2/4})$. Thus by (5), integration by parts of the distribution functions and Plancherel, with $\zeta=z-iu$,
+\[
+ W_2^2(Y,\gamma)=\frac{1+o(1)}{\pi}
+ \int_{-T}^T e^{-2u^2}\int_\R
+ \frac{|\Psi(\zeta)-e^{-\zeta^2/2}|^2}{z^2+u^2}\dd z\dd u+o(n^{-2}).
+\]
+On $|z|\le\log n$ Taylor expansion through degree four and the moment estimates on page 4 give
+\[
+ \log\Psi(\zeta)=-\zeta^2/2+
+ O\left(n^{-2}(|\zeta|^2+R^2|\zeta|^4)+n^{-3/2}e^{T\eta R}|\zeta|^5+n^{-2}|\zeta|^6\right).
+\]
+The term $3/n$ cancels the quadratic term of the logarithm. The contribution is $o(n^{-2})$ by Gaussian integration. On $\log n<|z|\le c\sqrt n$ for fixed small $c$, the tilted characteristic function has modulus at most $e^{-c' z^2}$ after division by $e^{K(u)}$. Indeed retain two independent observations in a fixed bounded set of the unscaled variable with positive truncated difference variance. Their tilted weights stay bounded below and $1-\cos w\ge c''w^2$ there for small $c$.
+
+For larger $z$ put $D(y)=1-|\phi(y)|^2$. For the tilt by $u$, the deficit $d_u=1-|\E e^{(u+iz)V}/\E e^{uV}|^2$ satisfies, uniformly in $z$,
+\[
+ n d_u=(1+o(1))nD(z/\sqrt n)+o(1).
+\]
+Use the two-copy formula for the deficit, integrating $1-\cos(z(V-V'))$. Conditioning costs $O(p)$ after scaling by $n$. On $|V|,|V'|\le n^{-1/8}$ the tilt density is $1+o(1)$ uniformly, and off this set the scaled contribution is $O(n e^{2T\eta R}n^{-3/2})=o(1)$ by fourth moments. Hence $|\Psi(z-iu)|^2=e^{2K(u)}(1-d_u)^n$. On $nD\le M$ this equals $e^{u^2}(e^{-nD}+o_M(1))$, and everywhere it is at most $C e^{u^2-nD/2}$.
+
+\textbf{Counting peaks.} With $b=z/(\pi\sigma\sqrt n)$ the deficit is comparable to $\|b\|_{\Z}^2+\|\tau b\|_{\Z}^2$, by the masses at 0 and 2, the second moment and the cosine factor. Here $\|\cdot\|_{\Z}$ denotes distance to the integers. On $b_*/2<|z|/n\le b_*$, $|z|\ge c\sqrt n$, the set $nD\le M$, $M\ge1$, has length at most $C\sqrt M(1+b_*\sqrt M)$ and is empty unless $M\ge c'/b_*^2$. Indeed $\|l\tau\|_{\Z}\ge c_1/|l|$ for nonzero integers $l$ since $(l\tau-p')( -l/\tau-p')$ is a nonzero integer for the nearest integer $p'$. Distinct nearest integer labels of $b$ differ by at least $c_2\sqrt{n/M}$, each occupying length $O(\sqrt M)$ in $z$. For label zero use $|b|\ge c/(\pi\sigma)$ and $b_*\ge c/\sqrt n$.
+\newpage
+\sect{8 \quad Scalar verification of (1). Peak weights and tail cost}
+Summing the preceding length bound over integer heights shows that the scaled high-frequency integral on a dyadic annulus is bounded by $C b_*^{-2}(1+b_*)e^{-c'/b_*^2}$ after integration in $u$, a summable bound. On a fixed annulus the part above height $M$ tends uniformly to zero as $M$ grows. The normal term in the Fourier difference is negligible here. Replacing $z^2+u^2$ by $z^2$ has relative error $o(1)$. Since $\int e^{-u^2}\dd u=\sqrt\pi$, the resulting formula is
+\[
+ n^2W_2^2(Y,\gamma)=\frac1{\sqrt\pi}\int_{|z|\ge c\sqrt n}
+ \frac{e^{-nD(z/\sqrt n)}}{(z/n)^2}\dd z +o(1).
+\]
+Take $n/F_j^2\to v>0$. At bounded height in a fixed annulus the nearest integers $(l,p')$ to $(b,\tau b)$ have the form $m(F_j,F_{j+1})+k(F_{j+1},F_{j+2})$ with bounded integer $m,k$. This basis has determinant $\pm1$ and the map to $(l/F_j,F_j(\tau l-p'))$ has bounded inverse by the Fibonacci formula. In fact $F_j(\tau l-p')=(-1)^{j+1}F_j\tau^{-j}(m-k/\tau)$, while $l/F_j=m+k F_{j+1}/F_j$. Locally the deficit equals
+$\pi^2[(b-l)^2+(\tau b-p')^2]+O((b-l)^4+(\tau b-p')^4)$ by the individual variances and fourth moments. Center at $z_0$ corresponding to $b_0=(l+\tau p')/\sigma^2$. Then
+\[
+ z_0/n\to\pi\sigma(m+\tau k)/\sqrt v,\qquad
+ nD((z_0+w)/\sqrt n)\to w^2+\frac{\pi^2v}{5\sigma^2}(m-k/\tau)^2
+\]
+for fixed $w$, using $F_j\tau^{-j}\to1/\sqrt5$. Distinct retained centers separate. Integration over bounded heights, then removal of both cutoffs by the annular bounds, gives $\PP(v)$ since $\int e^{-w^2}\dd w=\sqrt\pi$. Choose annulus endpoints off the countable limiting centers. Selecting $F_j^2\le n<F_{j+1}^2$ and extracting subsequences proves $n^2W_2^2(Y,\gamma)=A(\log(5n))+o(1)$.
+
+\textbf{Reinserting hits.} Replace the full sum law by $(1-p)\law(Y)+p\law(J)$. The squared transport error is $O(p)+o(n^{-2})=o(n^{-2})$. Match the common no-hit mass, and on a single hit drop the background of bounded second moment. With $N$ hits, $\E[N{\bf1}_{N\ge2}\mid i\text{ hit}]\le2p$, so multiple hits and unmatched mixture mass cost $O(p^2+p^2\E J^2)$. The mixture is within $O(n^{-1})$ of the normal by independent replacement and the central estimate.
+
+Write $H_0$ for the distribution function of $(1-p)\gamma+p\law(J)$. The mixture cost equals $W_2^2(Y,\gamma)+W_2^2(H_0,\gamma)+o(n^{-2})$. Indeed the mixture distribution function is $H_0+(1-p)(F-\Phi)$. On $[-T,T]$ the rectangle of increments $H_0-\Phi$ and $(1-p)(F-\Phi)$ about $\Phi$ stays at least half the normal tail from either endpoint. In (5) the mixed difference is thus at most $C n^{-1/3}|H_0-\Phi|$ by (4) and $I(v)\ge c\min(v,1-v)$. Its integral is $O(n^{-1/3}p(1+\E|J|))=o(n^{-2})$. Scaling $F-\Phi$ by $1-p$ changes its own cost by $O(p W_2^2(Y,\gamma))$ on this range. Outside it use the same square-root estimate as on page 4.
+
+\newpage
+\sect{9 \quad Cost of the normal mixture}
+We finish (1) by verifying
+\[
+ W_2^2(H_0,\gamma)=p\,\E (|J|-R)_+^2+o(n^{-2})=H(B_n)+o(n^{-2}).
+\]
+The last equality uses $p=n\Prb(|X|>\eta B_n)$, $J=X/\sqrt n$ on a hit and $B_n=\sqrt n R$.
+
+For the lower bound label the hit component in any coupling to $Z\sim\gamma$ by conditional sampling. On the hit event,
+\[
+ (|J|-R)_+\le |J-Z|+(|Z|-R)_+ .
+\]
+The second term has unconditional second moment $O(g(R)/R^3)=o(n^{-2})$ by direct Gaussian tail integration. The target squared norm $p\E(|J|-R)_+^2$ is $O(n^{-2})$, giving the lower bound by the triangle inequality in $L^2$.
+
+For the upper bound fix $0<\delta<1/2$ and replace $J$ in the mixture by its projection onto $[-r,r]$ for $r=(1-\delta)R$. The root mean square change is at most
+\[
+ \big[p\,\E (|J|-R)_+^2\big]^{1/2}+\delta R\sqrt p
+ =H(B_n)^{1/2}+O(\delta/n).
+\]
+The projected mixture differs from $\Phi$ by at most $p$ everywhere. On $[-r,r]$ its distribution function lies between $(1-p)\Phi$ and $1-(1-p)(1-\Phi)$. Concavity of $I$ gives $I\ge(1-p)g(x)$ on the segment from $\Phi(x)$ to that value. Equation (5) bounds this part of the squared cost by
+\[
+ C p^2 r/g(r)=O\big(p^2 R\, n^{2(1-\delta)^2}\big)=o_\delta(n^{-2}).
+\]
+Outside the interval the discrepancy is exactly $p$ times the smaller normal tail, apart from endpoints of measure zero. The same curvature bound gives $O(p^2)$ upon integration there since the square of the smaller normal tail divided by $g$ is integrable. The projected mixture is therefore at distance $o_\delta(n^{-1})$ from the normal. Send $n\to\infty$ and then $\delta\downarrow0$. This completes the separate scalar derivation of (1).
+
+\sect{10 \quad Scope of the conclusion}
+The two-sign variable $(\epsilon'+\tau\epsilon)/\sigma$ in the earlier example has fourth cumulant $-2(1+\tau^4)/\sigma^4$, giving the extra smooth cost $3/200$ in the draft. It has no adjustable tail. It is not a member of the family on page 1. In the unrestricted class even a Gaussian observation is allowed and the infimum is zero.
+
+The new derivation checks only the scalar setting on page 1. It is an analytical audit, not a formal verification or a review of the full multivariate theorem. The enclosed direct numerical check is a lower bound. The high-precision value uses the separate companion calculation. Neither a simple closed form nor irrationality of the peak follows from this audit.
+\end{document}

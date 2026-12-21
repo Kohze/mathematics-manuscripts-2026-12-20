@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{096E67}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={The golden-ratio threshold and its rational approximations}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Transport asymptotics \quad / \quad Threshold calculation}
+\fancyhead[R]{\small\color{accent}21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research note \quad / \quad Companion to equation (65)}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\begin{document}
+{\color{ink}\LARGE\bfseries The golden-ratio threshold and its rational approximations\par}
+\medskip
+This note evaluates the expression in equation (65) of the revised draft \emph{Polynomial rates and exact costs in the multivariate central limit theorem}. It concerns the particular family in Section 19. The evaluation does not require the probabilistic limit theorems. Identifying the value with the minimum in that family still depends on those theorems.
+\[
+ \boxed{\displaystyle C_\tau=0.12493186651706367104444724083684459738412174050212\ldots}
+\]
+If $C_\tau=p/q$ for integers $p,q$ with $q>0$, then $q>10^{51}$. The argument below proves this finite exclusion. Irrationality and the existence of other closed forms remain open in this calculation.
+
+\sect{1 \quad A positive series}
+Set $\tau=(1+\sqrt5)/2$, $L=2\log\tau$, $\omega=2\pi/L$. For $(m,k)\in\Z^2$ put $x=m+\tau k$, $y=m-k/\tau$. A prime on a sum omits the origin. Define
+\begin{align*}
+ P(z)&=1+z+\tfrac12 z^2+\tfrac13 z^3,\\
+ F(t)&=\frac{t}{\pi^4}\sum_{m,k}'\frac{e^{-t y^2}P(t y^2)}{x^2},\qquad t>0 .
+\end{align*}
+Then $C_\tau=F(t_*)$, where $t_*$ is the unique critical point in $(1.79,1.81)$ and is a global maximum. Numerically $t_*=1.79819153108417650950905364179\ldots$.
+
+Indeed set $t=\pi^2 v/(5(1+\tau^2))$ in the draft's arithmetic sum. It becomes $5t\sum' e^{-t y^2}/(\pi^4 x^2)$. With $D=t\,d/dt$, applying $(6-2D)(5-2D)(4-2D)/120$ gives exactly $F$. Multiplication by $\tau$ permutes the lattice, taking $(x,y)$ to $(\tau x,-y/\tau)$, so $F(\tau^2 t)=F(t)$. The orbit expansion on the next page justifies differentiation. The stationarity equation is the same sum with $P$ replaced by
+\[
+ P(z)+z(P'(z)-P(z))=1+z+\tfrac12z^2+\tfrac56 z^3-\tfrac13 z^4.
+\]
+\sect{2 \quad Why a familiar quotient appears nearby}
+The average of $F$ over one period in $\log t$ is the exact quotient
+\[
+ \frac4{15\sqrt5\,L}=0.12391316317426060797\ldots .
+\]
+The peak exceeds this average by about $0.001018703343$. Also $1/8-C_\tau=0.00006813348293632896\ldots$. The fraction $1146/9173$ falls short by about $1.26\times10^{-9}$, well outside the certified interval.
+\newpage
+\sect{3 \quad Certifying the global maximum}
+Choose orbit representatives $1\le x<\tau$ under sign and multiplication by powers of $\tau$. Write $N=xy$. The draft evaluates their total weight
+$B=\sum_{\rm reps}N^{-2}=2\pi^4/(75\sqrt5)$. For clarity, this follows from norm-Euclidean division in $\Z[\tau]$ by rounding both coefficients, with absolute norm of the error at most $3/4$. The units are $\pm\tau^j$ since in the representative interval $|N|=1$ implies $|k|\le(\tau+1)/\sqrt5<2$ and only $x=1$ survives. Thus the sum counts nonzero ideals by squared inverse norm. Factoring $X^2-X-1$ modulo primes gives the Euler product $\zeta(2)L(2,\chi_5)$ for the quadratic character modulo five. Pairing residues and summing inverse squares gives $L(2,\chi_5)=4\pi^2/(25\sqrt5)$.
+
+For each orbit the original undifferentiated summands are translates of $e^u\exp(-e^u)$ with $u=\log(t y^2)$, weighted by $10/(\pi^4 N^2)$ including both signs. The periodized function and every fixed derivative converge uniformly on compact sets by the exponential and superexponential ends. The orbit weights sum absolutely. Integration with $z=e^u$ now gives the Fourier coefficients of $F$ in $\omega\log t$,
+\[
+ b_j=\frac{10}{\pi^4 L}
+ \frac{(6-2ij\omega)(5-2ij\omega)(4-2ij\omega)}{120}
+ \Gamma(1-ij\omega)\sum_{\rm reps}\frac{(y^2)^{ij\omega}}{N^2}.
+\]
+In particular $b_0$ is the mean on page 1. The unit term implies a lower bound $2-B>0$ for the modulus of the orbit sum at $j=1$. The upper bound for any $j$ is $B$. By the \href{https://dlmf.nist.gov/5.4.E3}{gamma modulus identity} and recurrence, for $j\ge2$,
+\[
+ \frac{|b_j|}{|b_1|}\le \frac{B}{2-B}j^{7/2} e^{-(j-1)\pi\omega/2}
+ \le 2 j^4\,20000^{1-j}.
+\]
+Thus $\sum_{j\ge2}j^2|b_j|/|b_1|<0.01$ by a geometric bound. Translate the angle to give $F=b_0+A\cos\theta+R(\theta)$ with $A=2|b_1|$. Both $|R'|$ and $|R''|$ are below $0.01 A$. A critical point must have $|\sin\theta|<0.01$. The two resulting arcs have opposite strict curvature, and each contains just one stationary point by the endpoint derivative signs. There is exactly one maximum per period. The narrow bracket on page 3 has positive derivative on the left and negative on the right, and lies in $(1.79,1.81)$. Its maximum is consequently global. The other critical point is half a period away to within $2\arcsin(0.01)$ in angle, hence outside this interval.
+
+An alternative exact evaluation uses $\theta_0=0$ and
+$\theta_{n+1}=\arcsin(R'(\theta_n)/A)$. This map has Lipschitz constant below $0.011$ on the maximum arc. Its limit gives the maximizing angle without a search over a period.
+\newpage
+\sect{4 \quad Fast evaluation with rigorous error bounds}
+Put $\beta=\pi/\sqrt5$, choose a split $a=\beta$ or $5/4$, and write
+\[
+ Q(z)=\tfrac52-\tfrac{25}4z+3z^2-\tfrac13z^3,\quad
+ W(b)=e^{-b^2}-\sqrt\pi\, b\,\operatorname{erfc}(b),\qquad w=\beta^2 y^2/t .
+\]
+A rapidly convergent form is
+\begin{align*}
+ \pi^4 F(t)={}&t\left(\sum_{m,k}'\frac{e^{-a x^2-t y^2}P(t y^2)}{x^2}-a\right)\\
+ &+2\beta\sqrt{at}\sum_{m,k} W(\beta|x|/\sqrt a)\,e^{-w}Q(w).
+\end{align*}
+The second sum includes zero. To derive this identity, before applying the differential operator split $1/x^2=\int_0^\infty e^{-u x^2}\dd u$ at $a$. On $(0,a)$ include the origin, then subtract its integral $a$. The lattice has covolume $\sqrt5$ and dual the same lattice reflected in one coordinate and scaled by $1/\sqrt5$, by direct inversion. Applying \href{https://dlmf.nist.gov/1.8.iv}{Poisson summation} to the Gaussian gives the factor $\beta/\sqrt{ut}$ and the new exponential $e^{-\beta^2 x^2/u-w}$. The integral of $u^{-1/2}e^{-\beta^2 x^2/u}$ from zero to $a$ is $2\sqrt a\,W(\beta |x|/\sqrt a)$. All integrations here have nonnegative summands. Differentiating the resulting expressions gives the two polynomials above.
+
+For $1.78<t<1.82$, $a,\beta^2/a,t,\beta^2/t$ all lie between one and two. We use $0\le W(b)\le e^{-b^2}$ and $1/x^2\le y^2$ off the origin since $xy$ is a nonzero integer. For $r=x^2+y^2\ge m^2+k^2$ each combined nonzero summand for $F,DF,D^2F$ is bounded by $10^6(1+r)^6 e^{-r}$. To check the coefficients use $P\mapsto P+z(P'-P)$ and $Q\mapsto Q/2-z(Q'-Q)$ twice, as in the script. On shell $j=\max(|m|,|k|)\ge19$ use $r\ge j^2$ and monotonicity of the bound there. The shell majorants have ratio at most $(20/19)^{13}e^{-39}<1/2$. Consequently retaining $|m|,|k|\le18$ loses at most
+\[
+ 16\cdot19\cdot10^6(1+19^2)^6e^{-19^2}<10^{-130}.
+\]
+\texttt{certify.py} uses 512-bit ball arithmetic. Newton steps merely locate a trial midpoint. The certificate checks opposite signs of $DF$ at offsets $\pm10^{-112}$, then evaluates the whole enclosing interval with outward rounding. Both splits pass. The first 105 decimal places of the maximum, truncated and grouped in blocks of five, are
+\begin{center}\ttfamily
+0.12493 18665 17063 67104 44472 40836 84459\\
+\phantom{0.}73841 21740 50212 25164 49306 47659 13141\\
+\phantom{0.}20410 86033 16926 14515 46763 67890 89531
+\end{center}
+\newpage
+\sect{5 \quad What the digits rule out}
+Let $b$ be the 105-digit integer on the preceding page. The entire interval $[b/10^{105},(b+1)/10^{105}]$ lies strictly between the two fractions
+\begin{align*}
+ \frac{p_1}{q_1}&=\frac{76906357642628756055594894429266534620704454464893}
+ {615586397503511181986211991872454521703200806959278},\\[4pt]
+ \frac{p_2}{q_2}&=\frac{64703529267194539807862591146966458519535281702239}
+ {517910530523908284717314044613603663661534388156837}.
+\end{align*}
+Their cross determinant $p_2q_1-p_1q_2$ equals one. If $p/q$ is strictly between them, then both integers $p q_1-p_1 q$ and $p_2 q-p q_2$ are positive. Multiplying by $q_2,q_1$ respectively and adding proves $q\ge q_1+q_2>10^{51}$. These comparisons are exact integer calculations.
+
+\sect{6 \quad Testing algebraic expressions}
+For a list $V$ consider a quotient of two integer linear combinations of its entries, with nonzero denominator. The height is the largest absolute integer coefficient across both combinations. Write $\ell=\log\tau$. The script \texttt{relations.py} certifies the following conservative exclusions.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Candidate form & Excluded height through\\
+\midrule
+Integer polynomial root of degree at most 2 & $10^{32}$\\
+Integer polynomial root of degree at most 4 & $10^{19}$\\
+Integer polynomial root of degree at most 8 & $10^{10}$\\
+Quotient with $V=(1,\sqrt5,\pi,\ell,\sqrt5\,\ell)$ & $10^9$\\
+Quotient with $V=(1,\pi,\pi^2,\pi^4,\sqrt5,\ell)$ & $10^7$\\
+Quotient with $V=(1,\sqrt5,\pi,\pi^2,\ell,\sqrt5\,\ell,\pi\ell,\sqrt5\,\pi^2)$ & $10^5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For polynomial tests set $u=(1,C_\tau,\ldots,C_\tau^d)$. For quotient tests use $u=(V,C_\tau V)$. For $n$ entries choose integers $a_i$ certified to satisfy $|10^{100}u_i-a_i|<1$. If an integer relation of height $H$ exists, the corresponding nonzero combination of rows $(e_i,a_i)$ has squared length at most $(n+n^2)H^2$. The program changes row basis by an integer matrix of determinant $\pm1$, verified exactly. For the new basis, ratios of consecutive leading Gram determinants give the squared lengths of the orthogonalized rows. Every nonzero integer combination has squared norm at least the minimum of these ratios, by projection at its last nonzero coefficient. Thus the exclusions use exact integer bounds after rounding. No assumption about algebraic independence is needed.
+
+\textbf{Reproduction.} Run \texttt{python -B relations.py} with \texttt{python-flint 0.9.0}. It calls \texttt{certify.py} and prints the certificates recorded in \texttt{results.txt}. This calculation does not test unrestricted expressions or prove transcendence.
+\end{document}
