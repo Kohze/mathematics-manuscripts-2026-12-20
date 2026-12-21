@@ -1,0 +1,653 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{086861}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={An exact two-scale formula for finite-support transport costs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gaussian approximation \quad / \quad Vector transport}
+\fancyhead[R]{\small\color{accent}21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research draft \quad / \quad For independent review}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks
+\linespread{1.10}\emergencystretch=3em
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\pstart}[2]{\pdfbookmark[1]{#2}{#1}\sect{#1 \quad #2}}
+\begin{document}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HHaar}{\mathfrak m}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\dt}{\,dt}
+\newcommand{\filt}{\widehat\kappa}
+\newcommand{\mexp}{\mathrm e}
+\pdfbookmark[1]{Overview}{front}
+{\color{ink}\LARGE\bfseries An exact two-scale formula for\\[3pt]finite-support transport costs\par}
+\medskip
+{\large Vector central limit errors at a single sample size\par}
+\bigskip
+
+\textbf{Abstract.} For independent copies of a finite-valued vector, we propose a relative asymptotic formula for the Wasserstein distance between the normalized sum and the matching normal law, at every fixed finite power. The formula also allows smooth corrections to the normal density. Its input consists of cumulants and a positive trigonometric polynomial on a fixed-dimensional torus. It applies without taking a subsequence and allows the observation direction to change with the sample size.
+
+One optimization takes place on the torus. The displacement there is constrained to follow the physical observation plane, even if its image is dense. A second optimization assigns a mean displacement at each Gaussian location to supply the smooth correction. The two problems interact through this prescribed mean. For the quadratic cost their contributions add as squares with an error small compared with the square of the Fourier distance.
+
+\sect{Why a separate cell problem is useful}
+For a lattice sum there can be order-one oscillations of the density after smoothing at the transport scale. Linearizing these oscillations can give the wrong cost. The construction below retains the nonlinear transport of the entire short Fourier expansion. At the same time the reference density varies on a much larger spatial scale. We prove that the local transport can be averaged without losing the constraints on its mean.
+
+The torus has dimension at most one less than the number of atoms when one uses the categorical lift. The number of Fourier coefficients specified in the problem grows at most as a power of $\log n$. No enumeration of the support of the sum is required to define the torus cost. Solving this continuous optimization can still be difficult.
+
+\sect{Reading map}
+Sections 1--3 state the formula. Sections 4--7 give the analytic preparations. Sections 8--10 give the lower bound. Sections 11--14 construct couplings in the reverse direction. Sections 15--18 give the quadratic refinement, examples and a separate proof for changes of reference. Section 19 completes the additive estimate at power one.
+
+\para{Status.} Research draft prepared for independent review. The true limiting constants need not converge with the sample size. The assertion is an equivalent with a specified, possibly varying, coefficient. The argument builds on the Fourier estimates in [1] and the scalar calculation in [2].
+
+\newpage
+\pstart{1}{The input}
+Let $V$ take finitely many values on $\Z^m$ with support differences generating that group. Write $a=\E V$, $Q=\operatorname{Cov}V>0$. For an isometry $G:\R^d\to\R^m$ let
+\[
+ X=G^\top Q^{-1/2}(V-a),\qquad S_n=n^{-1/2}\sum_{i=1}^n X_i,\qquad
+ \mu=\Law(S_n).
+\]
+Here the $X_i$ are independent copies. Every centered isotropic finite law is included. For atoms $x_0,\ldots,x_m$ assign the categorical variable the values $0,e_1,\ldots,e_m$ with the corresponding probabilities. Then $G=Q^{1/2}M$ works for $M$ with rows $(x_i-x_0)^\top$. Keep $V$ fixed but allow $G$ to vary with $n$.
+
+Let $g$ denote the standard Gaussian density in $\R^d$. Use the Gaussian reference or the density $\rho$ proportional to $g(1+\chi(z/L)P_n(z))$ with $L=\log n$. The real polynomials $P_n$ have bounded degree, zero Gaussian mean and coefficients $O(n^{-1/2})$. The smooth cutoff $0\le\chi\le1$ equals one on the unit ball and vanishes outside the ball of radius two. Set
+\[
+ D=\sup_{\xi\ne0}\frac{|\widehat\mu(\xi)-\widehat\rho(\xi)|}{|\xi|},
+ \qquad\widehat\mu(\xi)=\int e^{\ii\xi\cdot z}\,d\mu(z).
+\]
+This is at most every $W_p(\mu,\rho)$ by a coupling. The Euclidean $W_p$ is the infimum of the $L^p$ length of a displacement between the laws. Always $1\le p<\infty$.
+
+Complete $G$ to an orthogonal matrix $(G,G_\perp)$ and put
+\[
+ W=2\pi\sqrt n\, Q^{1/2}G,\quad Y=2\pi\sqrt n\, Q^{1/2}G_\perp,\quad
+ w_\ell=W^\top\ell,\quad y_\ell=Y^\top\ell\quad(\ell\in\Z^m).
+\]
+The angles are $\theta_n(z)=Wz+2\pi n a$ on $\T^m=\R^m/(2\pi\Z^m)$ with Haar probability $\HHaar$. The angular derivative in the observed directions will be $D W^\top\nabla_\theta$. The factor $D$ measures physical displacements in units of the Fourier distance. When $m=d$, omit the transverse coordinates throughout.
+
+\para{Smooth expansion.} Use the usual multivariate Gaussian density expansion $g(1+E_n)$ through order $n^{-m/2}$. To be precise, expand the transform near zero by the cumulants of $X$. Keep powers of $n^{-1/2}$ from one through $m$ in the exponential after removing $e^{-|\xi|^2/2}$. Replace $(\ii\xi)^\alpha$ by the probabilists' multivariate Hermite polynomial $H_\alpha=(-1)^{|\alpha|}g^{-1}\partial^\alpha g$. This defines $E_n$ with zero Gaussian mean.
+
+\newpage
+\pstart{2}{A problem on a torus}
+Use a real even Schwartz probability density $\kappa$ in each required dimension whose Fourier transform vanishes outside the unit ball. One can square and normalize the inverse transform of a real even smooth bump supported in the half ball. Fix
+\[
+ A=20(m+2)(p+2),\qquad B=10(m+2)(A+2),\qquad \delta=L^{-A}.
+\]
+Define
+\begin{align}
+ h(\theta)&=1+\sum_{\ell\ne0} h_\ell e^{-\ii\ell\cdot\theta},\notag\\
+ h_\ell&=(1-\delta)e^{-|y_\ell|^2/2}\filt(Dw_\ell/L^A)\filt(y_\ell/L^B),
+ \qquad l_n=\frac{1-\delta}{D}(E_n-P_n).
+ \tag{1}
+\end{align}
+The density $h$ is at least $\delta$. Indeed the multiplier without $1-\delta$ is the transform of a sum of independent noises, namely a transverse standard Gaussian pushed by $Y$, and the two smooth noises pushed by $DW/L^A$ and $Y/L^B$, all reduced modulo $2\pi$. Mix its distribution with Haar mass $\delta$. Only finitely many modes occur since $(W,Y)$ is invertible. Section 4 bounds their number and the coefficients of $l_n$.
+
+For $b\in\R^d$, define $c_n(b)$ to be the infimum of
+\begin{equation}
+ \left(\int_0^1\int_{\T^m} |v_t|^p\,dr_t\dt\right)^{1/p}
+ \tag{2}
+\end{equation}
+over weakly continuous probability paths $r_t$ from $\HHaar$ to $h\HHaar$ with measurable velocities $v_t\in\R^d$ and vector flux $j_t=v_t r_t$, subject to
+\begin{equation}
+ \partial_t r_t+\divg_\theta(DW j_t)=0,\qquad
+ \int_0^1\int_{\T^m} dj_t\dt=b .
+ \tag{3}
+\end{equation}
+Equations of continuity and divergence are distributional. We often identify measures with their densities, using Haar measure on the torus. The constraint uses the integral of the physical flux before reduction modulo periods. The direction restriction in (3) is essential also when $DW\R^d$ is dense modulo periods.
+
+\para{The second optimization.} Write
+\begin{equation}
+ I_n=\inf_{b}\|c_n(b(\cdot))\|_{L^p(g)},\qquad
+ b\in L^p(g;\R^d),\qquad -\divg(g b)=g l_n .
+ \tag{4}
+\end{equation}
+The smooth equation in (4) prescribes a divergence, leaving every divergence-free adjustment available. Each $c_n$ is even, $1$-Lipschitz and at least $|b|$, with convex $p$th power. These facts and feasibility are proved in Section 5.
+
+\newpage
+\pstart{3}{Main results}
+\para{Theorem 1 (all finite powers).} In the setting of Sections 1--2, uniformly over the isometry $G$ at fixed lift and reference bounds,
+\begin{equation}
+ W_p(\mu,\rho)=(1+o(1))D I_n,\qquad \liminf_n I_n\ge1 .
+ \tag{5}
+\end{equation}
+In fact for every fixed $1\le p<\infty$ we have
+\[
+ W_p(\mu,\rho)=D I_n+o(D)
+\]
+even when $I_n$ is unbounded. The first-power argument in Section 19 handles possible concentration of the flux.
+
+\para{Theorem 2 (quadratic splitting).} For $p=2$, write $l_n=\sum_{|\alpha|>0}l_\alpha H_\alpha$. Then
+\begin{equation}
+ \frac{W_2^2(\mu,\rho)}{D^2}
+ =c_n(0)^2+\sum_{|\alpha|>0}\frac{\alpha!}{|\alpha|}\,l_\alpha^2+o(1).
+ \tag{6}
+\end{equation}
+In particular the error in the original squared cost is $o(D^2)$ even if $W_2/D$ diverges. The first term can be written as a static transport cost with no constraint on the mean. Sections 5 and 15 give the proofs.
+
+\para{How to interpret the formula.} The parameters in (1) specify a finite Fourier cutoff and a positivity margin. They regularize the arithmetic part so the formula is meaningful even for projections having extraordinarily small nonzero values of $|w_\ell|$ at large transverse height. Formula (5) implies independence of the leading asymptotic from the chosen kernels in the stated class. Section 16 explains how to avoid computing $D$ in the inputs by using a direct finite list and a polynomial norm.
+
+\para{Relation to previous estimates.} The comparison theorem in [1] gives the scale of $W_p$ and an equivalent for $W_2^2$ in a regime where $W_2/D\to\infty$. The scalar argument of [2] obtains an explicit series for all sample sizes by monotone transport. Our objective here is to keep the nonlinear vector cost at every scale. The proof uses the classical dynamic estimate [3] and two operations on the continuity equation. Pushing a path to the observed torus gives a lower bound. Conversely, substituting the phases $\theta_n(z)$ in a torus path gives a physical path after correcting for the derivatives in $z$.
+
+The resulting coefficient can vary with the sample size. Different subsequences can have different costs even with fixed low-order cumulants [2, Section 20].
+
+\newpage
+\pstart{4}{Bounds used in the proof}
+Put $s=n^{-m/(2d)}$. Constants are uniform for the data of Theorem 1. We write $L^C$ for a fixed power of $\log n$, changing from line to line. For quantities such as $n^{-1/2}L^C$ the exponent may be large but is always fixed independently of $n$.
+\begin{align}
+ c s\le D\le C n^{-1/2},\qquad
+ |w_\ell|&\ge c\sqrt n,\quad
+ D|w_\ell|\ge c e^{-|y_\ell|^2/2}
+ \quad(\ell\ne0,\ |y_\ell|\le 3 L^B),\tag{7}\\
+ \#\{\ell: D|w_\ell|\le U,\ |y_\ell|\le T\}
+ &\le C(1+U)^d(1+T)^{m-d}.
+ \tag{8}
+\end{align}
+Here the height range may be increased by any fixed factor. For clarity we recall the proof from [1, Section 3]. The modulus of the characteristic function of $Q^{-1/2}(V-a)$ is one precisely on $2\pi Q^{1/2}\Z^m$ and decays at least as a Gaussian in the distance from that lattice by compactness and Taylor expansion. The $n$th power at $G\xi/\sqrt n$ has the analogous bound at scale $\sqrt n$. The lifted vectors $(w_\ell,y_\ell)$ have separation $c\sqrt n$, so in the indicated range $|w_\ell|\ge c'\sqrt n$ off zero. Evaluating at $\xi=w_\ell$ gives modulus $e^{-|y_\ell|^2/2}(1+O(n^{-1/2}L^{3B}))$ by Taylor expansion and translation by a lifted period.
+
+A nonzero point with $|y|\le1$, $|w|\le C/s$ exists by applying the volume principle to the half-dilate of this cylinder, since the lattice covolume is $(2\pi)^m n^{m/2}\sqrt{\det Q}$. This yields $D\ge cs$ by the preceding evaluation. For $|y|\le L/2$ the reference transform is negligible at the evaluated frequency by removal of its spatial cutoff. Above this height the polynomial lower bound already suffices. For $D\le C n^{-1/2}$ use the Taylor estimate $C n^{-1/2}|\xi|^3 e^{-c|\xi|^2}$ against the Gaussian on $|\xi|\le c'\sqrt n$, the denominator beyond that ball, and weighted variation for the correction. The rescaled lattice $(Dw,y)$ now has uniform positive separation, proving (8).
+
+On $|\xi|\le1$ the expansion defining $E_n$ has transform error $O(n^{-(m+1)/2})$. Comparing with the reference and using equivalence of norms on a fixed polynomial space gives
+\[
+ \|E_n-P_n\|_{\rm coeff}\le C D,\qquad \|l_n\|_{\rm coeff}\le C ,
+\]
+where the norm is the sum of absolute coefficients. The Gaussian Fourier transform identifies these finite polynomial spaces invertibly.
+
+\newpage
+\pstart{5}{Properties of the cell cost}
+For a centered trigonometric polynomial $u$ with only nonzero physical frequencies define
+\[
+ \BB(u)=\sum_{\ell\ne0}\frac{|u_\ell|}{D|w_\ell|}.
+\]
+It is possible to solve $-\divg_\theta(DW j)=u$ with zero average and $\|j\|_\infty\le\BB(u)$, by taking coefficients $-\ii w_\ell u_\ell/(D|w_\ell|^2)$ for the convention in (1). Thus two torus densities at least $\eta>0$ with difference $u$ can be joined at cost at most $\eta^{1/p-1}\BB(u)$ with mean zero by linear interpolation. Equations (7)--(8) give $\BB(h-1)\le L^C$. This proves feasibility at mean zero with polynomial logarithmic bound. We use concatenation of paths throughout. The cost of the concatenation is at most the sum of the two costs by allocating time in proportion to them, and integrated currents add. Paths may be parametrized with instantaneous $L^p$ speed at most their cost plus an arbitrary error. Indeed reparametrize by the integral of the speed plus a positive constant, normalized to the unit interval.
+
+Mixing paths and using convexity of $|j|^p/r^{p-1}$ gives convexity of the $p$th power of $c_n$. Reflection of positions and velocities gives evenness and hence the minimum at zero. Jensen gives $c_n(b)\ge|b|$. Translating the path at time $t$ by $(t-1)DW e$ adds $e$ to the velocity, preserves both ends, and gives
+\begin{equation}
+ |c_n(b+e)-c_n(b)|\le |e|,\qquad
+ c_n(b)^2=c_n(0)^2+|b|^2\quad(p=2).
+ \tag{9}
+\end{equation}
+The quadratic identity follows by using the translation in both directions and integrating the cross term.
+
+\para{Static interpretation at every power.} Equivalently minimize $\|U\|_p$ subject to
+\[
+ \Theta\sim\HHaar,\qquad \Theta+DW U\sim h\HHaar,\qquad \E U=b,
+\]
+with arbitrary dependence. Straight paths and conditional averaging give (2) at no greater cost. Conversely convolve any feasible path on the torus with smooth strictly positive approximate identities, smoothing its flux by the same kernel. The action does not increase by Jensen. The velocity is smooth in space with time-integrable Lipschitz bound since the denominator has a positive lower bound for each fixed smoothing. Its ordinary flow transports the smoothed marginals by uniqueness for the smooth continuity equation. The initial measure remains Haar. At fixed $n$, the smoothed final density tends uniformly to $h$, and the difference tends to zero in $\BB$ by its fixed finite Fourier list. Both densities are at least $\delta$. Append the linear repair just proved, of zero mean and vanishing cost, also realized by smooth flow. Integrate the physical velocities on each trajectory through both stages. The mean is exactly $b$, and Minkowski and Jensen bound the displacement norm by the sum of the two costs. Taking the infimum proves the claim without requiring compactness at $p=1$.
+
+\newpage
+\pstart{6}{A real density with the prescribed oscillations}
+Write $\chi_n(z)=\chi(z/L)$. Define a probability density
+\begin{equation}
+ f=\rho+g\big(h(\theta_n(z))-1+D\chi_n(z) l_n(z)-\beta_n\big)
+ \tag{10}
+\end{equation}
+where $\beta_n$ centers the bracket against $g$. Here $\beta_n$ is smaller than every inverse polynomial by (7), the Gaussian transform and the cutoff. The density is at least $\delta g/2$ for large $n$. We claim that
+\begin{equation}
+ W_p(f,\mu)\le\delta^{1/p} W_p(\mu,\rho)+O_p(D L^{-A/2}).
+ \tag{11}
+\end{equation}
+We recall the flux estimate for use here and below. If two probabilities have densities at least $\sigma g$ and difference $-\divg(gv)+g e$, then for $1<p<\infty$ the distance is at most
+\[
+ \sigma^{1/p-1}\big(\|v\|_{L^p(g)}+C_p\|e\|_{L^p(g)}\big).
+\]
+Indeed use the linear path with flux $gv$ and the dynamic inequality [3, Theorem 8.3.1]. The centered error is also a divergence by the Gaussian Poincaré inequality in the conjugate space and Hahn--Banach. For this Poincaré bound, compare independent Gaussians along $Z\cos t+Z'\sin t$ and integrate the derivative, whose velocity is independent of the current point. For upper estimates of errors at $p=1$ the result at $p=2$ suffices. For entire paths at $p=1$ we use Lipschitz duality, testing the continuity equation and bounding $W_1$ by the integrated absolute flux.
+
+For a polynomial $P$ of bounded degree with coefficient norm $b$, a term $g P e^{-\ii w\cdot z}$ with $|w|\ge1$ has a flux and a remainder with norms $O_p(b/|w|)$. Use $v=-\ii w P e^{-\ii w\cdot z}/|w|^2$ and differentiate. Only the sum of remainders must have mean zero. We use conjugate pairs throughout.
+
+To prove (11), convolve $\mu$ with the physical noise of density $\kappa$ at width $\lambda=D/L^A$, at cost $O_p(\lambda)$. Then mix with $\rho$ in proportion $\delta$, which by coupling gives the stated first term up to $O_p(\lambda)$. For the convolved density before mixing we use the expansion in [1, Sections 6--7] with this smaller width. We spell out the estimates needed to justify the change.
+
+\newpage
+Up to an error of arbitrarily small polynomial order in variation weighted by $1+|z|^{\max(p,2)}$, the convolved density is
+\begin{align}
+ &g(z)(1+P_{0,n}(z))\notag\\
+ &\quad +g(z)\!\sum_{\substack{\ell\ne0,\ |y_\ell|\le L\\D|w_\ell|\le L^A}}
+ e^{-|y_\ell|^2/2-\ii\ell\cdot\theta_n(z)}
+ \big(\filt(\lambda w_\ell)+P_{\ell,n}(z)\big),
+ \tag{12}\\
+ &\|P_{0,n}-E_n\|_{\rm coeff}\le C(n^{-(m+1)/2}+\lambda^2),\qquad
+ \|P_{\ell,n}\|_{\rm coeff}\le Cn^{-1/2}L^C.\notag
+\end{align}
+The degrees and constants may depend on the requested precision. In Fourier space consider the disjoint regions $|(\xi-w_\ell,y_\ell)|\le L$. Outside, the product transform and any fixed number of derivatives are smaller than every power on the polynomially large filter support. Differentiation removes only boundedly many factors. Within each region translate by the lifted period, use the phase in (12), and Taylor-expand the log transform at the origin. The resulting Gaussian in $\xi-w_\ell$ carries the displayed height factor. Expand the small exponential correction and the filter at $\lambda w_\ell$ to sufficiently high orders, then invert each polynomial Gaussian. The filter coefficients vanish for $\lambda|w_\ell|>1$ and the first derivative vanishes at zero by evenness. The remainders can be made arbitrarily small polynomially in $L^1$ in frequency with any fixed number of derivatives by increasing the orders. Extending the packets beyond their regions costs Gaussian tails in $|(\xi-w_\ell,y_\ell)|$. There are at most polynomially many regions meeting the filter support. Inversion and integration by parts now give the weighted variation assertion. This argument also shows that the unfiltered expansion has zero polynomial mean apart from the constant one.
+
+After mixing, keep the displayed expansion inside $|z|\le L$, replace by $g$ outside and normalize. This costs $o(D L^{-A/2})$ by coupling the exceptional masses and choosing the precision sufficiently high. On the ball the leading expression differs from $g h(\theta_n(z))$ by $o(\delta)g$, by (7)--(8), the polynomial bounds and the filter estimate $|1-\filt(y/L^B)|\le C|y|^2/L^{2B}$. Terms above height $L$ are negligible even summed to $L^B$. Thus the replaced density is at least $\delta g/2$.
+
+For the comparison to (10) the cutoff and normalization errors have arbitrarily small polynomial order also in Gaussian norms after division by $g$. Use the flux estimate of Section 6. The zero packet error is $O(n^{-1/2}D)$ before the factor at most $2/\delta$. The nonzero polynomial errors cost $O(n^{-1/2}D L^C)$ by (7)--(8). The transverse filter change costs $O(D L^{Ad+m+2-2B})$ before that factor by the same count up to height $L$. This proves (11).
+
+\newpage
+\pstart{7}{A common smoothing of the angles}
+We shall further convolve on the torus by the probability kernel $K$ with multipliers
+\[
+ K_\ell=\filt(Dw_\ell/L^B)\filt(y_\ell/L^B).
+\]
+The support list $\mathcal S$ given by $D|w_\ell|,|y_\ell|\le L^B$ has at most $L^C$ terms by (8). It includes the support of $h$. On the doubled list all nonzero physical frequencies have length at least $c\sqrt n$. Moreover
+\begin{equation}
+ \BB(K*h-h)\le C L^{-5A},\qquad
+ \|K*h-h\|_\infty\le C L^{-5A}.
+ \tag{13}
+\end{equation}
+Use $|1-K_\ell|\le C L^{-2B}((D|w_\ell|)^2+|y_\ell|^2)$ and sum over $D|w|\le L^A$, $|y|\le L$ by (7)--(8). The larger heights have a superpolynomially small sum, even dividing by $D|w|$. This proves (13) with the choices in (1).
+
+Let $\varphi$ be the constant one or a fixed nonnegative Schwartz function with $m_\varphi=\int\varphi g>0$. Weight the probability densities $\rho$ and $f$ by $\varphi$, normalize separately, push them to $\theta_n(z)$ and convolve with $K$. Their new densities $r^0,r^1$ satisfy
+\begin{equation}
+ r^0=1+u_0,\qquad r^1=K*h+u_1,\qquad
+ \|u_i\|_\infty+\BB(u_i)\le C_\varphi n^{-1/2} L^C.
+ \tag{14}
+\end{equation}
+Indeed, for each nonzero coefficient on the list, test the weighted physical density against the conjugate exponential. In the initial density the integral decays faster than any polynomial by integration by parts, using the bounds on $P_n$. At the final time the only nonsmall term before normalization is $m_\varphi h_\ell$. Every different index gives a nonzero frequency on the doubled list, hence arbitrary polynomial decay. Both normalizations equal $m_\varphi+O_\varphi(n^{-1/2})$. The resulting multiplier error of order $O_\varphi(n^{-1/2})$ on the oscillating part is bounded in $\BB$ by (7)--(8). This proves (14).
+
+Consequently these endpoints can be connected to the specified cell endpoints with zero total mean and cost $O_\varphi(L^{-3A})$, by the linear path estimate and the lower bounds $\delta/2$. This remains true if we first mix both $r^i$ with Haar mass $n^{-1/4}$, by the polynomial logarithmic bounds. In particular no exact physical resonance occurs in the corrections being inverted.
+
+\newpage
+\pstart{8}{Pushing a physical coupling to the torus}
+Put $R_n=W_p(\rho,f)/D$. We give a rough bound sufficient here so that the transfer does not require the sharp comparison theorem of [1]. Repeat (12) with smoothing width $D/\tau$ for a small fixed $\tau>0$. The Fourier list has $D|w|\le\tau$ and $|y|\le L$. By (7) the minimum height of its nonzero points tends uniformly to infinity as $\tau\downarrow0$, and by (8) the sum of $e^{-|y|^2/2}$ over that list is below $1/10$ for small enough $\tau$. Hence replacement outside the spatial ball by $g$ and normalization give a density at least $g/2$, without mixing. The smoothing and replacement cost $O_p(D)$. In the comparison with $\rho$ the zero packet costs $O(D)$. Each leading oscillatory term costs at most $C D$ in the flux estimate by (7), the smaller polynomial pieces are negligible by (12), and the list has $O(L^m)$ points. Thus $W_p(\rho,\mu)/D\le C_p L^m$.
+
+By (11) and the choice of $A$,
+\begin{equation}
+ R_n\le C_p L^m,\qquad
+ |R_n-W_p(\rho,\mu)/D|=o(L^{-2m}).
+ \tag{15}
+\end{equation}
+In particular the difference of the squares is $o(1)$.
+
+Take an optimal coupling from $Z_0\sim\rho$ to $Z_1\sim f$ and write $U=(Z_1-Z_0)/D$, $Z_t=Z_0+t D U$. The path of phases $\theta_n(Z_t)$ satisfies (3) with the conditional average of $U$ as velocity. Convolve the path and flux by $K$, contracting the action by Jensen. The two endpoint corrections of Section 7 and minimality at zero give
+\begin{equation}
+ c_n(0)\le R_n+O(L^{-3A}).
+ \tag{16}
+\end{equation}
+In fact the mean after correction is $\E U$. This global estimate holds independently of the size of the smooth correction.
+
+\para{The local form.} We next work on a subsequence where $R_n$ stays bounded. Write $M_t=\E\varphi(Z_t)$. Then $M_t=m_\varphi+O_\varphi(n^{-1/2})$ uniformly, by (7) and the Lipschitz bound. Reweight the joint paths by $\varphi(Z_t)/M_t$ at each time, push to the angles and convolve with $K$. Let $r_t,j_t$ denote these torus densities and fluxes, with the velocity $U$ before conditional averaging. Their action is bounded by
+\begin{equation}
+ \int_0^1\frac{\E[\varphi(Z_t)|U|^p]}{M_t}\dt ,
+ \tag{17}
+\end{equation}
+by conditional Jensen. Their continuity equation has a signed source from differentiating the weights. Before angular convolution it is the pushforward at the current angles of the original path measure with multiplier
+\[
+ D\,\nabla\varphi(Z_t)\cdot U/M_t-\varphi(Z_t) M_t'/M_t^2,\qquad
+ M_t'=D\,\E[\nabla\varphi(Z_t)\cdot U].
+\]
+This multiplier has zero integral and $L^1$ size $O_\varphi(D)$ at every time. Thus each source coefficient after convolution has this bound and is supported on $\mathcal S$.
+
+\newpage
+\pstart{9}{The smooth constraint survives localization}
+Mix this reweighted path with a stationary Haar component of mass $n^{-1/4}$, scaling its old flux by the complementary factor. Remove the remaining source by the zero-mean Fourier inverse in Section 5. Since $|w|\ge c\sqrt n$ on the nonzero list, the added flux is bounded by $C_\varphi n^{-1/2}L^C$ uniformly. Its cost on the mixed path is $o(1)$ by the lower bound on the density and Minkowski's inequality. Adding the endpoint repairs of Section 7 proves that $c_n$ at the resulting mean is at most the $p$th root of (17) plus $o_\varphi(1)$. The resulting mean is
+\[
+ b_{n,\varphi}=(1-n^{-1/4})\int_0^1\frac{\E[\varphi(Z_t)U]}{M_t}\dt.
+\]
+Only the endpoints of the physical path needed Fourier control. The interior law may be singular before smoothing and mixing.
+
+By (9) and (16) extract a further subsequence on which $c_n$ converges locally uniformly to a $1$-Lipschitz function $c$ with
+$|b|\le c(b)\le |b|+c(0)$. Also assume $l_n\to l$ coefficientwise. The vector measures
+\[
+ J_n(\varphi)=\int_0^1\E[\varphi(Z_t)U]\dt
+\]
+have uniformly bounded variation. Extract a limit $J$ weakly against continuous functions vanishing at infinity. For smooth compactly supported tests $\psi$ we have
+\begin{equation}
+ \int\nabla\psi\cdot dJ_n=D^{-1}\int\psi(f-\rho)
+       \longrightarrow\int\psi g l ,
+ \tag{18}
+\end{equation}
+by the fundamental theorem of calculus and (10), integrating the waves by parts to arbitrary order. Thus $-\divg J=g l$. This statement permits a singular limiting current. For any of the Schwartz weights above,
+\begin{equation}
+ m_\varphi\, c\big(J(\varphi)/m_\varphi\big)^p
+ \ \le\ \liminf_n\int_0^1\E[\varphi(Z_t)|U|^p]\dt .
+ \tag{19}
+\end{equation}
+Indeed $b_{n,\varphi}\to J(\varphi)/m_\varphi$ and the mass normalization in (17) is asymptotically constant. The same subsequence works for all these weights by weak convergence of the measures.
+
+\para{Passing to a field.} We use the Gaussian averaging operator
+$P_r u(x)=\E u(rx+\sqrt{1-r^2}Z)$, $0<r<1$, $Z\sim g$. Its symmetric kernel $k_r(x,z)$ with respect to $g(z)\,dz$ is a Schwartz function of $z$ for fixed $x$, of Gaussian integral one. This follows directly by writing the ratio of the two Gaussian densities.
+
+\newpage
+\pstart{10}{The lower bound and stability of the smooth problem}
+Use $\varphi(z)=k_r(x,z)$ in (19) and put $b_r(x)=J(k_r(x,\cdot))$. Integrating against $g(x)$, Fatou's lemma and invariance give
+\begin{equation}
+ \|c(b_r)\|_{L^p(g)}\le \liminf_n R_n .
+ \tag{20}
+\end{equation}
+Moreover $-\divg(g b_r)=g P_r l/r$. Indeed for compactly supported smooth $\psi$, Fubini gives
+\[
+ \int g b_r\cdot\nabla\psi
+ =\int P_r(\nabla\psi)\cdot dJ
+ =r^{-1}\int\nabla P_r\psi\cdot dJ
+ =r^{-1}\int g\psi P_r l .
+\]
+The extension of (18) to the decaying test $P_r\psi$ follows by cutoff since $J$ is finite. We now correct the polynomial right side.
+
+For a polynomial $l=\sum_{\alpha\ne0} l_\alpha H_\alpha$ define
+\[
+ \Phi_l=\sum_{\alpha\ne0}\frac{l_\alpha H_\alpha}{|\alpha|},
+ \qquad T l=\nabla\Phi_l .
+\]
+Then $-\divg(g T l)=g l$ by the Hermite identity. The operator is continuous from this fixed coefficient space to every finite $L^p(g)$. As $r\uparrow1$ we have $P_r l/r\to l$ coefficientwise by polynomial Gaussian integration. Adding $T(l-P_r l/r)$ to $b_r$ costs $o(1)$ by the Lipschitz bound. Denote by $I(c,l)$ the problem (4) with these limiting data. Equation (20) proves $I(c,l)\le\liminf R_n$.
+
+\para{Stability.} On any subsequence with the above convergences we have $I_n\to I(c,l)$. Indeed the feasible sets are translates by $T(l_n-l)$, which tends to zero in $L^p(g)$. Almost minimizers have bounded $L^p$ norms, by $c_n(b)\ge|b|$ and the competitor $T l_n$. For all $b$, $|c_n(b)-c(b)|\le C$ since both functions lie between $|b|$ and $|b|+C$. On bounded sets of fields in $L^p(g)$ the $L^p$ norm of this difference after composition tends uniformly to zero. First restrict to $|b|\le M$ by local uniform convergence. The remaining set has Gaussian measure $O(M^{-p})$, so the bound $C$ suffices. This proves the assertion, including $p=1$.
+
+It remains to give a reverse construction. We cannot directly use a local displacement depending arbitrarily on the fast phases. Its mean must supply exactly the smooth divergence in (4), and evaluating a density at the phases needs quantitative control.
+
+\newpage
+\pstart{11}{Choosing smooth mean fields}
+For any centered polynomial $l$ and $1\le p<\infty$ the feasible fields in (4) can be approximated in $L^p(g)$ by fields
+\begin{equation}
+ b=T l+g^{-1}q,\qquad
+ q\in C_c^\infty(\R^d;\R^d),\qquad \divg q=0 .
+ \tag{21}
+\end{equation}
+Here is a duality proof. If $F\in L^{p'}(g)$ annihilates all such $g^{-1}q$, its distributional curl is zero, by taking differences of partial derivatives of a test function in pairs of coordinates. It is the gradient of a locally Sobolev function $u$. Indeed mollify on increasing balls and integrate the resulting smooth curl-free fields there. Normalize the potentials by their average on a fixed interior ball. Local Poincaré bounds applied to differences give convergence locally in $W^{1,1}$ and identify the gradient. For $p'=\infty$ the resulting potential is Lipschitz. This also covers dimension one by direct integration.
+
+If $v\in L^p(g)$ and $\divg(gv)=0$, it follows that $\int g v\cdot F=0$. For $p'<\infty$ first truncate $u$ in value, then cut off on increasing balls and mollify there. The gradients approximate $F$ in $L^{p'}(g)$ by the Sobolev chain rule, integrability of $F$, and boundedness of each truncated potential. For $p'=\infty$ use the same operations with uniformly bounded gradients and almost everywhere convergence, then dominated convergence against $g|v|$. Hahn--Banach proves (21).
+
+Suppose first $c_n(0)$ stays bounded, $c_n\to c$ locally uniformly and $l_n\to l$. Given $\epsilon>0$ choose (21) with cost at most $I(c,l)+\epsilon$. Use $b_n=T l_n+g^{-1}q$. Approximate $b$ on a large compact ball by finitely many constant vectors $b_i$ with a smooth nonnegative partition of unity $\lambda_i(z)$, so that $|b(z)-b_i|\le\epsilon$ on each interior support. Include a weight with $b_0=0$ outside the ball, using an overlap in an outer annulus where the Gaussian $L^p$ norm of $1+|b|$ is small. This is possible by first covering a slightly larger ball and multiplying its partition by a compact cutoff.
+
+For each $i$ take a cell path at mean $b_i$ within $\epsilon$ of its optimum, with instantaneous speed bounded by that optimum plus $2\epsilon$ as in Section 5. For each fixed $z$ translate this path by $(t-1)DW(b_n(z)-b_i)$ and add $b_n(z)-b_i$ to its velocity. Mix the resulting pairs of densities and fluxes with the weights $\lambda_i(z)$. Each translated pair has the prescribed endpoints and integrated mean $b_n(z)$.
+
+\newpage
+\pstart{12}{Product paths and their evaluation}
+The $p$th root of the action of these pairs, integrated also in $g(z)\,dz$, has upper limit at most $I(c,l)+C\epsilon$. Indeed use convexity of the action under mixing and Minkowski on the product including the index $i$. The cost of the $i$th translated path is at most $c_n(b_i)+2\epsilon+|b_n-b_i|$, and $|c_n(b_i)-c_n(b_n)|\le |b_i-b_n|$. The weighted $L^p$ norm of the errors is small by the choice of ball, convergence of $b_n$, and the partition. Finally $\|c_n(b_n)\|_p\to\|c(b)\|_p$ by Section 10.
+
+We shall also use the construction with a single cell path of mean zero and the shift to $b_n=T l_n$, even if $c_n(0)$ is large. In that case the unshifted speed is at most $c_n(0)+L^{-3A}$, which is bounded by a power of $L$ by Section 5. The product cost is at most $c_n(0)+O(1)$. Both constructions have the same regularity after the following steps.
+
+\para{Smoothing and cutoff.} Convolve the pairs in $\theta$ with $K$. With weight $(1-\eta)\chi_n(z)$ use the resulting paths and with the remaining weight use the constant Haar path with zero flux, where
+\[
+ \eta=n^{-1/(8(p+1))}.
+\]
+Denote the new densities and fluxes by $r_t(z,\theta),j_t(z,\theta)$. These operations do not increase the integrated action. At each $z$ we have (3) with the new data
+\begin{align}
+ r_0&=1,\quad r_1=1+(1-\eta)\chi_n(K*h-1),\quad r_t\ge\eta,
+ \notag\\
+ \int_0^1\int j_t\,d\HHaar\dt&=(1-\eta)\chi_n b_n .
+ \tag{22}
+\end{align}
+The Fourier coefficients in $\theta$ of $r_t,j_t$ and their first two derivatives in $z$ are bounded by $L^C$ uniformly for almost every $t$. Indeed the number of modes is at most $L^C$. Each unsmoothed flux has bounded variation at time $t$ at most its instantaneous speed. On $|z|\le2L$ the fields $b_n$ and their derivatives have polynomial logarithmic bounds. In each Fourier mode differentiation of the translation brings down only $D w_\ell$, of length at most $L^B$. Outside the cutoff the path is constant. These estimates apply for fixed choices in the approximating partition, with constants allowed to depend on them.
+
+\para{Averaging claim.} Write $H_t=|j_t|^p/r_t^{p-1}$, with the density factor one at $p=1$. Then
+\begin{equation}
+ \int g(z)H_t(z,\theta_n(z))\,dz
+ =\int g(z)H_t(z,\theta)\,dz\,d\HHaar(\theta)+O(n^{-1/4}L^C).
+ \tag{23}
+\end{equation}
+
+\newpage
+\pstart{13}{Averaging and the physical continuity equation}
+For (23) take independent standard normals $Z,Z'$ in $\R^d$ and $U'$ in $\R^{m-d}$. Set $r=C_0\sqrt{(\log n)/n}$ and
+\[
+ Z_*=(Z+rZ')/\sqrt{1+r^2},\qquad
+ \Theta_*=\theta_n(Z)+r Y U'\pmod{2\pi}.
+\]
+Conditionally on $Z_*$ each nonconstant coefficient of $\Theta_*$ has modulus
+\[
+ \exp\left(-\tfrac12 r^2\big(|w_\ell|^2/(1+r^2)+|y_\ell|^2\big)\right)
+ \le e^{-c C_0^2|\ell|^2\log n}.
+\]
+Thus the conditional density differs uniformly from one by an arbitrarily small polynomial order if $C_0$ is large. This is the vector version of [2, Section 6]. Replacing $(Z,\theta_n(Z))$ by $(Z_*,\Theta_*)$ changes $r_t,j_t$ in $L^1$ by $O(n^{-1/2}L^C)$, by the derivative bounds for the external coordinate and $|y_\ell|\le L^B$ in the phase shift. The nonlinear action function has Lipschitz bound $C_p L^C\eta^{-p}$ on these ranges, by $r_t\ge\eta$. The same bounds control its supremum. This proves (23). It is important that only the transverse noise is applied to the phases themselves.
+
+\para{A physical path.} Evaluate $r_t,j_t$ at $(z,\theta_n(z))$, using a superscript $*$ for this operation. The preliminary density and flux are
+\[
+ f_t^0=\rho+g(r_t^*-1),\qquad J_t^0=D g j_t^* .
+\]
+They start at the correct density. The fast part of the divergence of $J_t^0$ cancels $\partial_t f_t^0$ exactly by the conditional continuity equation in (3). The residual is
+\begin{equation}
+ \partial_t f_t^0+\divg_z J_t^0
+   =D\sum_{\ell\in\mathcal S} \divg_z(g j_{t,\ell}(z)) e^{-\ii\ell\cdot\theta_n(z)} ,
+ \tag{24}
+\end{equation}
+where $j_{t,\ell}$ are the Fourier coefficients, with no phase included. This calculation holds in distributions in time because after convolution there are only finitely many modes, and the density coefficients are absolutely continuous in time by (3). Translations, cutoff and the partition preserve that property.
+
+For the zero mode add to the density the correction $-D\int_0^t\divg_z(g j_{u,0})\,du$, of size at most $Dg L^C$. At $t=1$ it equals $-D(1-\eta)\divg_z(g\chi_n b_n)$, which by (4) is $(1-\eta)Dg\chi_n l_n$ plus a term supported in the outer annulus.
+
+\newpage
+\pstart{14}{Completing the reverse construction}
+For each nonzero mode in (24) put $a_{t,\ell}=g^{-1}\divg_z(g j_{t,\ell})$. This scalar and its first derivatives are bounded by $L^C$ on the cutoff ball and vanish outside. Add the flux
+\[
+ Dg\sum_{\ell\in\mathcal S\setminus0}
+       \frac{-\ii w_\ell}{|w_\ell|^2} a_{t,\ell} e^{-\ii\ell\cdot\theta_n(z)}.
+\]
+Differentiating the phase cancels the corresponding term in (24). The added flux and the remaining residual from derivatives on the coefficients are bounded by $Dg\,n^{-1/2} L^C$ by (7). Subtract the time integral of this residual from the density. The resulting real pair $(f_t,J_t)$ satisfies the physical continuity equation exactly, has mass one by integration, and starts at $\rho$. All corrections are supported in the cutoff ball. The density satisfies uniformly
+\[
+ f_t/g=r_t^*+O(n^{-1/2} L^C),\qquad r_t^*\ge\eta.
+\]
+Thus it is positive for large $n$. The paths are narrowly continuous, as follows also by the finite Fourier representation and the integrable bounds. Applying the dynamic estimate or Lipschitz duality, (23) and Minkowski gives
+\begin{equation}
+ W_p(\rho,f_1)/D\le
+ \left(\int_0^1\int g(z) H_t(z,\theta)\,dz\,d\HHaar\dt\right)^{1/p}
+    +o(L^{-2A}).
+ \tag{25}
+\end{equation}
+Indeed the relative density error is $O(n^{-1/2}\eta^{-1} L^C)$ and the added normalized flux has cost $O(n^{-1/2}\eta^{1/p-1} L^C)$. The action is at most polynomial logarithmic after integration, and a fixed positive power of $n^{-1}$ dominates every required inverse logarithmic power.
+
+\para{Endpoint.} By (22) the only oscillatory mismatch to (10) apart from the small residual correction is $K*h-h$, the $\eta$ fraction, and the spatial cutoff tails. Both final densities are at least $\delta g/3$ by (22) and the uniform errors. The cost of the first difference is at most $C D\delta^{-1}\BB(K*h-h)$ by Section 6, using (13). For the second use $C D\delta^{-1}\eta \BB(K*h-1)$. The outer annulus terms are negligible in Gaussian norms since the coefficients are bounded by $L^C$. The smooth $\eta D l_n$ error, the centering term and the residual correction cost $o(D L^{-2A})$ by the same estimate, with all remainders centered together. Hence (25) holds with $f$ in place of $f_1$.
+
+\newpage
+\pstart{15}{The equivalents and the quadratic refinement}
+If $c_n(0)$ stays bounded, the single-path upper construction gives $R_n=O(1)$. On any subsequence extract further limits of $c_n,l_n$ as in Section 9. Sections 9--10 give the lower bound by $I(c,l)$, and (25) with Sections 11--12 gives the upper bound $I(c,l)+C\epsilon$. Send $\epsilon$ to zero and use stability. This proves $R_n-I_n=o(1)$ in this case.
+
+If $c_n(0)\to\infty$, (16) and the one-path construction place $R_n$ between $c_n(0)-o(1)$ and $c_n(0)+O(1)$. The same bounds hold for $I_n$ by (9) with $T l_n$. For $p>1$ the upper differences are actually $o(1)$. Symmetrize the mean-zero near-minimizing path by mixing it with its reflection. This cannot increase its action. In estimating the cost after the drift translation one may therefore average $|v+b|^p$ and $|v-b|^p$. For $r=\min(p,2)$ the result is at most
+\[
+ |v|^p+C_p\big(|b|^p+|b|^r |v|^{p-r}\big).
+\]
+Use Taylor expansion away from $|v|\le 2|b|$ and the triangle inequality inside. The unshifted path is independent of the Gaussian location, and $b=T l_n$ has all fixed moments bounded. The extra integrated cost is $O_p(1+c_n(0)^{p-r})$ before taking the $p$th root. Since $r>1$ the increment after taking the root tends to zero. This applies both to (4) and to (25). By subsequences, (15) and $W_p\ge D$, this proves (5) and the additive statement for $p>1$. Section 19 completes the additive estimate for $p=1$.
+
+\para{The exact quadratic terms.} Write $b_n=T l_n$. Orthogonality to all fields $v$ with $\divg(gv)=0$ holds by approximation of $\Phi_{l_n}$ by compactly supported tests in the Gaussian gradient norm. Hermite orthogonality and (9) give
+\begin{equation}
+ I_n^2=c_n(0)^2+\|b_n\|_{L^2(g)}^2,\qquad
+ \|b_n\|_{L^2(g)}^2=\int g\,\Phi_{l_n} l_n
+       =\sum_{\alpha\ne0}\alpha! l_\alpha^2/|\alpha|.
+ \tag{26}
+\end{equation}
+The single-path upper construction, using the exact integrated quadratic translation identity, has squared product cost at most this expression plus $o(1)$ by (16) and (15). Equation (25) preserves this accuracy after squaring. For the lower bound at this precision we remove the smooth gradient from the starting point of the physical coupling.
+
+\newpage
+Take an optimal coupling as in Section 8 for $p=2$. Put $\phi_n=\chi_n\Phi_{l_n}$ and $b_n^*=\nabla\phi_n$ in this paragraph. Its difference from $b_n$ has arbitrarily small polynomial order in fixed Gaussian norms. All fixed derivatives of $\phi_n$ are bounded by $L^C$. Taylor's theorem and (10) imply
+\[
+ \E[b_n^*(Z_0)\cdot U]
+ =D^{-1}\int\phi_n(f-\rho)+O(D L^C R_n^2)
+ =\|b_n\|_2^2+o(1),
+\]
+where the norm on the right is Gaussian. The oscillatory terms vanish at the required rate by repeated integration by parts using (7). Also $\E|b_n^*(Z_0)|^2=\|b_n\|_2^2+o(1)$. Consequently
+\[
+ \E|U-b_n^*(Z_0)|^2=R_n^2-\|b_n\|_2^2+o(1).
+\]
+Push the straight segment from $Z_0+D b_n^*(Z_0)$ to $Z_1$ to the angles and convolve by $K$. Its initial density still satisfies the small-error conclusion of (14) for the constant weight. Indeed each nonzero coefficient before smoothing is an integral against $\rho$ of a phase with exponent, up to sign and constant,
+\[
+ |w_\ell|\, e_\ell\cdot(z+D b_n^*(z)),\qquad e_\ell=w_\ell/|w_\ell|.
+\]
+The derivative of the expression following $|w_\ell|$ along $e_\ell$ is at least $1/2$ for large $n$. All further derivatives are polynomial logarithmic. Repeated integration by parts in that direction thus gives arbitrary polynomial decay uniformly over the list. Use (7) for division by $D|w_\ell|$. The endpoint repairs still cost $O(L^{-3A})$. Minimality at zero now gives $c_n(0)^2\le R_n^2-\|b_n\|_2^2+o(1)$. With (15) and the upper bound this proves Theorem 2. \hfill$\square$
+
+\pstart{16}{Computing a scale without an extremum over frequencies}
+The following finite input can replace $D$ throughout the definitions and the equivalents. With $s=n^{-m/(2d)}$, use
+\[
+ D_* =s+\|E_n-P_n\|_{\rm coeff}
+     +\max_{\substack{\ell\ne0,\ |y_\ell|\le L\\ |w_\ell|\le2/s}}
+                   e^{-|y_\ell|^2/2}/|w_\ell|,
+\]
+taking the empty maximum to be zero. Equations (7) and the coefficient bound give $D_*\le CD$. For the reverse inequality, frequencies above $1/s$ cost at most $2s$ in the Fourier quotient. On the ball $|\xi|\le c\sqrt n$ use the Taylor expansion near zero.
+
+\newpage
+More explicitly on $|\xi|\le L$ the remainder after the order $m$ expansion is bounded by
+\[
+ C n^{-(m+1)/2}|\xi|(1+|\xi|)^C e^{-c'|\xi|^2}.
+\]
+This follows by the analytic log expansion, using vanishing at zero. Up to $c\sqrt n$ outside this ball the Gaussian bounds suffice. The reference cutoff costs arbitrarily small polynomial order in the quotient by weighted variation. Between $c\sqrt n$ and $1/s$, a contribution larger than every fixed negligible remainder must be within lifted distance $L$ of a nonzero lattice vector. There $|\xi|\asymp|w_\ell|$ and the modulus is bounded by $2e^{-|y_\ell|^2/2}$ by the same expansion as in (12). This gives $D\le C D_*$. All estimates used in the proof persist under replacement by a comparable scale. With $D_*$ the lower bound on $I_n$ in (5) becomes a positive constant depending on the comparison, since $W_p\ge D$.
+
+\pstart{17}{Two concrete specializations}
+\para{Full lattice at power two.} Suppose $m=d$, the isometry is fixed, and the reference is Gaussian. Put $\Lambda=G^\top Q^{-1/2}\Z^d$, and let $C$ be its Voronoi region at the origin. Then
+\begin{equation}
+ n W_2^2(S_n,Z)\ \longrightarrow\
+ \frac1{|C|}\int_C |x|^2\,dx+\frac{\|\kappa_3(X)\|_{\rm HS}^2}{18}.
+ \tag{27}
+\end{equation}
+Indeed now $\ker(W\bmod 2\pi)=n^{-1/2}\Lambda$. The static cost without a mean constraint equals $c_n(0)$ at the second power by (9). Multiplying by $D\sqrt n$ identifies it with the quadratic Wasserstein distance on $\R^d/\Lambda$ from uniform measure to a mixture concentrated near the origin. The change of coordinates is the isomorphism induced by $W/\sqrt n$. The endpoint noise has physical scale $D\sqrt n/L^A\to0$, and the Haar fraction $\delta$ tends to zero. Each pair of torus points can be joined using a shortest lift, with ties resolved by a fixed enumeration. Hence the squared limit for this term is the average squared radius of $C$. The polynomial term follows from (26). The first density term has coefficient $\kappa_\alpha/\alpha!$ at $H_\alpha$ for $|\alpha|=3$ after multiplication by $\sqrt n$, and $\sum_{|\alpha|=3}\kappa_\alpha^2/\alpha!=\|\kappa_3\|_{\rm HS}^2/6$. This proves (27).
+
+\para{A cancellation example.} In dimension two take independent coordinates. The first is a standardized centered Bernoulli of parameter $1/5$, the second a symmetric random sign. The lattice sides are $5/2,2$ and the only nonzero third cumulant entry equals $3/2$. Thus the limit in (27) is $41/48+1/8=47/48$. Including the first density correction in the reference removes exactly $1/8$ at this scale.
+
+\newpage
+\para{The first power as a linear constraint.} At $p=1$ the cell has the alternative formula
+\begin{equation}
+ c_n(b)=\inf\left\{\|J\|_{\tv}:
+       -\divg_\theta(DW J)=(h-1)\HHaar,\quad \int dJ=b\right\},
+ \tag{28}
+\end{equation}
+over finite vector measures with Euclidean total variation. Integrating a path in time gives one inequality. Conversely convolve $J$ with smooth probability approximate identities on the torus. The mean is unchanged and the required correction to the divergence is a trigonometric polynomial with $\BB$ tending to zero for fixed $n$, since $h$ has finite support away from resonances except for the constant. Correct with the zero-mean inverse of Section 5. Using this smooth flux on the linear density path gives the reverse inequality because the path density is bounded below. Formula (28) applies even when a sequence of short displacements might have no uniformly integrable first moments after normalization.
+
+\pstart{18}{Changing the reference without solving the cell again}
+There is a useful identity that does not require the lattice hypotheses. Let $\sigma,\nu$ be any probabilities with finite second moments, let $\phi$ have Lipschitz gradient with constant $K$, and put $\sigma'=(I+\nabla\phi)_\#\sigma$. Write $R=W_2(\sigma,\nu)$ and $b=\|\nabla\phi\|_{L^2(\sigma)}$. Then
+\begin{equation}
+ \left| W_2^2(\sigma',\nu)-R^2-b^2+2\int\phi\,d(\nu-\sigma)\right|
+ \le K(R+2b)^2 .
+ \tag{29}
+\end{equation}
+For an optimal coupling $(X,Y)$ of $\sigma,\nu$, expand the square of $Y-X-\nabla\phi(X)$. Taylor expansion of $\phi$ gives the upper bound with $KR^2$. Conversely lift an optimal coupling of $\sigma',\nu$ by drawing $X$ conditionally on $X+\nabla\phi(X)$. Now $\|Y-X\|_2$ lies between $R$ and $R+2b$ by the triangle inequality. Expand the same square to obtain the lower bound. No invertibility of the perturbation map is necessary.
+
+\para{Cancellation across references.} In the finite-support setting take two references $\rho_i$ with polynomials $P_i$, $i=1,2$, and write $D_{\max}$ for the larger of the two Fourier distances. Define
+\[
+ \mathcal Q(P)=\sum_{\alpha\ne0}\frac{\alpha!}{|\alpha|}\,P_\alpha^2
+ \quad\text{for } P=\sum P_\alpha H_\alpha,\quad P_0=0 .
+\]
+Then
+\begin{align}
+ W_2^2(\rho_1,\mu)-W_2^2(\rho_2,\mu)
+ &=\mathcal Q(E_n-P_1)-\mathcal Q(E_n-P_2)
+     +o(D_{\max}^2).
+ \tag{30}
+\end{align}
+
+\newpage
+To prove (30) one may use the same physical scale $D_{\max}$ for both applications of the proof of (6). Indeed the spacing lower bounds, count, polynomial coefficient estimates, density expansion, endpoint comparisons, and the upper bound in (15) remain valid with the larger denominator. The quadratic proof only uses those estimates and the one-path construction, with no lower estimate for $R_n$ required. The torus density and its displacement operator are then identical. Subtraction gives (30), since $(1-\delta)^2$ can be replaced by one on the polynomial terms at the stated precision.
+
+\para{A second proof.} Apply (29) with $\sigma=\rho_1$, $\nu=\mu$, and $\phi=\chi_n\Phi_{P_2-P_1}$. Then $b^2=\mathcal Q(P_2-P_1)+o(D_{\max}^2)$ and $K\le C D_{\max} L^C$. To compute the integral in (29), the polynomial expectation under $\mu$ is given by the Gaussian expansion through order $m$ up to $O(n^{-(m+1)/2})$ for each fixed monomial. This follows by differentiating the analytic transform at zero, or expanding moments in cumulants. All cutoff tails are negligible by the uniform sub-Gaussian bounds. Hence
+\[
+ \int\phi\,d(\mu-\rho_1)
+ =\int g\,\Phi_{P_2-P_1}(E_n-P_1)+o(D_{\max}^2).
+\]
+The right side of (29) is $o(D_{\max}^2)$ by (15).
+
+It remains to justify replacing the pushed reference by $\rho_2$. The map $z\mapsto z+\nabla\phi(z)$ is a smooth bijection for large $n$, since the Lipschitz constant of the perturbation is below one and the inverse is obtained by contraction. On the ball of radius $3L$, its inverse differs from $z-\nabla\phi(z)$ by $O(D_{\max}^2 L^C)$. Taylor expansion of the density and Jacobian, relative to $g$, gives
+\[
+ \frac{d\sigma'}{g\,dz}
+ =\frac{\rho_1}{g}-g^{-1}\divg(g\nabla\phi)
+    +O(D_{\max} n^{-1/2}L^C).
+\]
+Here first and second derivatives of $\rho_1$ divided by $g$ are polynomial logarithmic on the ball, and replacing $\rho_1$ by $g$ in the linear perturbation incurs the displayed error. On the inner ball the divergence term supplies $P_2-P_1$. Annular terms have negligible Gaussian norm, and outside the large ball the map is identity. Both densities are at least $g/2$ for large $n$. The Gaussian flux estimate gives $W_2(\sigma',\rho_2)=O(D_{\max} n^{-1/2}L^C)$. Substitution in (29) and expansion of the quadratic form give (30) independently of the cell construction. \hfill$\square$
+
+\para{Implication.} Relative to the fully corrected reference $P_2=E_n$, the extra squared cost at any permitted reference is the Gaussian polynomial energy to the precision of (30). This remains meaningful even when the arithmetic cost oscillates along the full sequence.
+
+\newpage
+\pstart{19}{Additive precision at the first power}
+Here we complete the first-power assertion also when $R_n$ grows. The lack of uniform integrability of the normalized displacement requires some care. Both estimates will work directly with the finite problems, with no passage to a limiting current.
+
+Write $c=c_n$, $c_0=c_n(0)$ and $d_n(b)=c(b)-c_0$. By Section 5 with $p=1$, this is a convex, nonnegative, $1$-Lipschitz function satisfying
+\[
+ |b|-c_0\le d_n(b)\le |b|,\qquad c_0\le C L^m .
+\]
+The bound on $c_0$ is (15)--(16). Fix $0<r<1$. Use $b_r(x)=J_n(k_r(x,\cdot))$ with the actual current in Section 9. For $|x|\le M=\sqrt{8(m+2)\log L}$, the localization proof in Sections 7--9 gives
+\begin{equation}
+ c(b_r(x))\le\int_0^1\E[k_r(x,Z_t)|U|]\dt+o(1)
+ \tag{31}
+\end{equation}
+uniformly on the ball. We give the error details because the total cost is allowed to be unbounded.
+
+The function $k_r(x,z)$ in $z$ is a Gaussian with a shifted center, bounded by $C_r e^{|x|^2/2}$ by completing the square. For fixed $r$ its Schwartz seminorms of each fixed order are bounded on this range of $x$ by a power of $L$. Its Gaussian integral is exactly one. Thus $M_t=1+O_r(n^{-1/2}L^C)$ using (15). The source size in Section 8 is $O_r(D L^C)$ and the correction costs $O_r(n^{-1/2}L^C)$ at power one. The endpoint integrations by parts in (14) lose only logarithmic powers in the polynomially small errors. The term in (13) is independent of the weight. The change in the mean from the normalization and the added Haar mass is $O_r(n^{-1/4}L^C)$ by (15), as is the corresponding error from changing (17) to the right side of (31). This proves (31) by the Lipschitz property.
+
+Outside the ball use $c(b_r(x))\le c_0+|b_r(x)|$ and bound $|b_r(x)|$ by the integral on the right of (31) without any error. Integrating gives
+\[
+ \int g\,c(b_r)\le R_n+o(1)
+\]
+since $c_0$ times the Gaussian mass outside the ball is $o(1)$. The absolute current may concentrate in the tails. Its full contribution is included in this estimate.
+
+\newpage
+As in Section 10, now using the exact current equation, we have
+\[
+ -\divg(g b_r)=\frac{g}{rD}\,P_r((f-\rho)/g).
+\]
+The right side divided by $g$ differs from $P_r l_n/r$ by $o(1)$ in $L^2(g)$ at fixed $r$. Indeed the cutoff and centering errors are negligible, and $P_r$ multiplies the modulus of each wave by $\exp(-(1-r^2)|w_\ell|^2/2)$ before evaluating it at $r x$. Use (7)--(8). The difference has mean zero and may be corrected by a field of $L^2(g)$ norm $o(1)$ using the flux estimate of Section 6. The further polynomial correction $T(l_n-P_r l_n/r)$ has $L^1(g)$ norm tending uniformly to zero as $r\uparrow1$. Thus $\limsup_n (I_n-R_n)\le0$.
+
+\para{The reverse inequality.} We construct near minimizers of (4) whose derivatives grow at most polynomially in $L$ on $|z|\le2L$. Put $B_n=T l_n$ and choose a feasible $b$ with cost at most $I_n+1/L$. Write $q=g(b-B_n)$, a divergence-free $L^1$ vector density. Its $L^1$ norm is $O(L^m)$ by the competitor $B_n$ and the bound on $c_0$.
+
+Let $\pi$ be the nearest-point projection onto the closed ball of radius $M$ from (31). Push the current $q$ by this map, defining the vector measure $Q$ by
+\[
+ \int F\cdot dQ=\int F(\pi z)\cdot D\pi(z)\,q(z)\,dz .
+\]
+Here $D\pi$ denotes the Jacobian, defined almost everywhere. It has operator norm at most one. Testing against gradients gives $\divg Q=0$ by the chain rule. In detail the pullback of a smooth compact test is bounded Lipschitz. It can be cut off and mollified with bounded gradients converging almost everywhere, so it is allowed against $q\in L^1$. The pushforward equals $q$ inside the ball. Its remaining part $Q_\partial$ is supported on the sphere and has total variation at most $\int_{|z|>M}|q|$.
+
+Put $b^{\rm int}=b$ inside the ball, $B_n$ outside. This keeps the absolutely continuous part of $gB_n\,dz+Q$. We have
+\begin{equation}
+ \int g\, d_n(b^{\rm int})+\|Q_\partial\|_{\tv}
+ \le\int g\,d_n(b)+o(1).
+ \tag{32}
+\end{equation}
+Indeed, on the outside $|q|\le g(d_n(b)+c_0+|B_n|)$ and $d_n(B_n)\le|B_n|$. The resulting Gaussian tail error tends to zero uniformly by the choice of $M$ and the bounded polynomial coefficients of $B_n$.
+
+\newpage
+\para{Repairing the boundary measure.} Convolve $Q$ in $\R^d$ with a nonnegative smooth probability bump $\psi_\lambda$ supported in the ball of radius $\lambda=L^{-m-3}$. Use the feasible smooth field
+\[
+ \widetilde b_n=B_n+g^{-1}(\psi_\lambda*Q).
+\]
+We verify that no excess cost is introduced in (32). For a vector $u$ and $a>0$, the function $a\,d_n(u/a)$ is $1$-Lipschitz in $u$ and $c_0$-Lipschitz in $a$. Indeed a supporting slope $s$ of $d_n$ at $y$ satisfies $|s|\le1$ and
+\[
+ -c_0\le d_n(y)-s\cdot y\le0
+\]
+by the lower bound and the tangent inequality at zero. Taking the supremum of the supporting affine functions in perspective form gives the Lipschitz estimates. Applying Jensen to the convolved density $g_\lambda=\psi_\lambda*g$ gives
+\[
+ \int g_\lambda\, d_n\left(
+   \frac{\psi_\lambda*(g b^{\rm int})}{g_\lambda}\right)
+ \le\int g\,d_n(b^{\rm int}).
+\]
+Replacing $g_\lambda$ by $g$ in both places costs $O(c_0\lambda)$ by the preceding Lipschitz estimate. In the numerator replace the convolved $gB_n$ by the original $gB_n$ at cost $O(\lambda)$ using the uniform $L^1$ bound on its derivatives. Adding $\psi_\lambda*Q_\partial$ costs at most $\|Q_\partial\|_{\tv}$. The resulting numerator is exactly $g\widetilde b_n$. Equation (32) therefore proves
+\[
+ \int g\,c_n(\widetilde b_n)\le I_n+o(1).
+\]
+
+All derivatives up to order two of $\widetilde b_n$ on $|z|\le2L$ are bounded by $L^C$. Indeed the convolution is supported in the ball of radius $M+1$, where $1/g$ and its first two derivatives have such bounds, and the bump derivatives and $\|Q\|_{\tv}$ also have polynomial logarithmic bounds. On $|z|\le 2L$ use a smooth partition on a regular grid fine enough to approximate these fields by constants to within $1/L$ on each support. A mesh $L^{-C'}$ for a sufficiently large fixed $C'$ suffices, using translates of a smooth bump normalized by their sum. The number of functions, their derivatives through order two and the chosen constants are all bounded by powers of $L$.
+
+Use these constants in Sections 11--14 with near optimality error $1/L$ for each cell. The partition is needed only on the support of $\chi_n$. All estimates there allow arbitrary fixed powers of $L$ in the derivative bounds, and the weighted cost before averaging is at most $I_n+o(1)$ by the pointwise approximation. The endpoint mean is exact by translation to $\widetilde b_n$. Equation (25) gives $\limsup_n(R_n-I_n)\le0$. This proves the claimed additive result at $p=1$. \hfill$\square$
+
+\newpage
+\pstart{20}{Review and reproducibility}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
+\toprule
+Assertion & Point to audit\\ \midrule
+All powers & The kernel $K$ smooths the interior path before the source is inverted. Dividing by $D|w|$ costs little because the source already contains $D$ and each physical frequency is large.\\[5pt]
+First power & Sections 9--10 allow a singular limiting current. Section 19 proves (32) including the variation of the boundary measure created by projecting the current.\\[5pt]
+Reverse construction & In (23) the Gaussian coordinate and the transverse phases are perturbed separately. The smooth divergence in (24) has a mean that must be retained.\\[5pt]
+Squared costs & Subtraction of the smooth gradient from the initial position permits an error $o(D^2)$, stronger than relative equivalence if $W_2/D$ diverges.\\[5pt]
+Change of reference & Equation (30) can be checked by the separate argument using (29). The transport identity (29) itself is valid for arbitrary laws of finite second moment.\\
+\bottomrule
+\end{tabular}
+
+\sect{Computational companion}
+The script checks the two-coordinate example by independent one-dimensional quantile integrals. For the numerical comparison it clips the negative tail of the first Edgeworth density and renormalizes. This differs from the smooth cutoff reference by less than every polynomial order in fixed transport distances, since both corrections agree on $|z|\le L$ for large $n$ and the remaining tails have Gaussian decay times a polynomial. At $n=65536$ the computed difference of the two scaled squared costs is $0.125004725$. The script also tests a tilted observation matrix with a nearly transverse frequency and checks the signs of the flux identities. The exact algebra and finite numerical tests have distinct roles. Neither establishes the asymptotic transfer or priority.
+
+\sect{References}
+{\small
+[1] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/projection-loss-2026-12-21}{Projection loss in the finite-support central limit theorem}. Research draft, 21 December 2026. Theorem A and Sections 3--7.\par
+[2] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/scalar-spectrum-2026-12-21}{Exact scalar transport and the distribution of central limit errors}. Research draft, 21 December 2026. Sections 5--7 and 20.\par
+[3] L. Ambrosio, N. Gigli and G. Savar\'e. \href{https://www2.stat.duke.edu/\string~sayan/ambrosio.pdf}{Gradient Flows in Metric Spaces and in the Space of Probability Measures}. Theorem 8.3.1.\par}
+\bigskip
+{\small\color{accent}Prepared with OpenAI assistance. Proofs and novelty await independent review.}
+\end{document}

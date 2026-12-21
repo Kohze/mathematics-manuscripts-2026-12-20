@@ -1,0 +1,15 @@
+Python 3.11.5 numpy 1.26.4 scipy 1.11.1 sympy 1.14.0
+Exact cell, correction, total 41/48 1/8 47/48
+Product quantile calculations, n times squared costs
+      n     Gaussian    corrected      removed   common error
+    256  0.981405603  0.855214121  0.126191483   2.24e-03
+   1024  0.979720373  0.854432649  0.125287725   5.54e-04
+   4096  0.979304727  0.854230019  0.125074707   1.38e-04
+  16384  0.979201159  0.854182300  0.125018859   3.45e-05
+  65536  0.979175288  0.854170563  0.125004725   8.62e-06
+n=100  excluded length 6.2832e-03  min retained length 6.2832e+01  residual 4.97e-16
+n=10000  excluded length 6.2832e-06  min retained length 6.2832e+02  residual 4.58e-16
+n=1000000  excluded length 6.2832e-09  min retained length 6.2832e+03  residual 6.75e-16
+Projection of a closed current, interior -3.572114220, boundary 3.572114220
+Boundary variation 2.208061975, exterior variation before projection 4.075123332
+The quantile integrals use floating point arithmetic and truncated binomial tails.
