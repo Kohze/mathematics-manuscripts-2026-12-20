@@ -1,0 +1,1577 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\usepackage{tikz}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{086861}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Extreme values and stable laws for finite-support transport costs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gaussian approximation \quad / \quad Extremes}
+\fancyhead[R]{\small\color{accent}Logarithmic sampling \quad / \quad 21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research draft \quad / \quad For independent review}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks
+\linespread{1.29}\emergencystretch=3em
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\pstart}[2]{\pdfbookmark[1]{#2}{#1}\hypertarget{sec#1}{}\sect{#1 \quad #2}}
+\begin{document}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Del}{\Delta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sphe}{\mathbb S^{d-1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bL}{\mathsf L}
+\newcommand{\gma}{\gamma_d}
+\newcommand{\VW}{V_{\nu}}
+\newcommand{\dd}{\,d}
+\newcommand{\conv}{\Rightarrow}
+\newcommand{\mone}{\sqrt{2/\pi}}
+\newcommand{\subt}[1]{\par\medskip{\bfseries\color{ink}#1}\par}
+\newcommand{\XX}{\mathcal X_m}
+\newcommand{\cl}{\mathfrak c}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\ddt}{\,dt}
+\newcommand{\prims}{\mathcal P}
+\newcommand{\ess}{\operatorname*{ess\,inf}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sop}{\operatorname{osc}}
+\newcommand{\vspan}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\pdfbookmark[1]{Overview}{front}
+{\color{ink}\LARGE\bfseries Extreme values and stable laws for\\[2pt]finite-support transport costs\par}
+\medskip
+{\large How often do the largest central limit errors occur?\par}
+\bigskip
+
+\textbf{Abstract.} For standardized sums of independent copies of a finite-valued vector we study Wasserstein errors at the scale where the positions of the atoms matter. We allow a smooth cumulant error of the same order and treat every finite Wasserstein power.
+
+In logarithmic sample time the scaled costs have a stationary limit for almost every observation in a matrix family. We identify the limit by a transport problem on a torus, prove an exact power tail and determine its full support. The tail exponent is the dimension $d$ of the observation. The largest errors come from individual primitive lattice directions. We compute their complete profiles, including all multiples of the direction. An estimate for the remaining directions gives an integrable error even after raising costs to the critical power $d$.
+
+For an observation drawn once from a distribution with a density, a single Poisson process describes the extremes across all the chosen Wasserstein powers. It gives the joint limit of record sizes, times spent above a threshold, stable sums of high powers and a centered stable law of index one at the critical power. We give both the centering and the finite drift. The smooth correction affects that drift.
+
+The scaled $W_1$ record follows the scaled $W_2$ record with probability tending to one. The limiting sample-size ratio lies strictly between $1$ and $9/8$, with both bounds sharp. It depends only on a dimension ratio. We also obtain these laws by a second logarithmic average for a single fixed observation and recover the same profiles in a deterministic perturbation of a lattice law.
+
+\sect{One consequence}
+Let $X$ be the orthogonal projection onto a plane of a uniform point on the six vertices $\pm\sqrt3\,e_i$ in three dimensions. Write $W_n$ for the quadratic Wasserstein distance from the standardized sum to the standard Gaussian on the plane. For almost every plane,
+\[
+ \liminf_{N\to\infty}
+ \frac{\sum_{n\le N}\sqrt n\,W_n^2}{\log N\,\log\log N}
+     =\frac{3\sqrt3}{4\pi^{3/2}},\qquad
+ \limsup_{N\to\infty}
+ \frac{\sum_{n\le N}\sqrt n\,W_n^2}{\log N\,\log\log N}
+     =+\infty .
+\]
+Under a random choice of plane the ratio converges in probability to the lower value. The projection is fixed throughout the sum.
+
+\para{Status.} Research draft using the finite-size estimates of [1]. The analytic proofs and questions of priority await independent review.
+\newpage
+\pdfbookmark[1]{Results at a glance}{map}
+\sect{Results at a glance}
+The observation has dimension $d$. It comes from an integer-valued vector of dimension $m>d$. Write $k=m-d$. After the low-order cumulants are matched or corrected we study $n^{m/(2d)}W_p$ with a fixed factor determined by the lattice volume. This scaled distance at sample size $n$ is denoted by $B_{p,n}$.
+
+\medskip
+{\small\begin{tabular}{@{}p{.115\linewidth}p{.595\linewidth}p{.21\linewidth}@{}}
+\toprule
+Theorem & Question and result & Statement\\ \midrule
+A & How does the cost vary across nearby sample sizes? A stationary transport problem gives the joint law over the entire range of powers in a compact interval. & \hyperlink{sec3}{Section 3}\\[5pt]
+B & How heavy is the tail? Its exact exponent is $d$ and its coefficient is a circle integral. There is a strictly positive attained minimum. & \hyperlink{sec4}{Section 4}\\[5pt]
+C & Which growing thresholds are exceeded infinitely often? The answer is an integral test. & \hyperlink{sec5}{Section 5}\\[5pt]
+D & How high and how long are the largest errors? One Poisson process determines records, their profiles and high-power sums. & \hyperlink{sec5}{Sections 5--6}\\[5pt]
+E & What happens to the critical power $d$? A logarithmic centering leaves a stable law with an explicit finite shift. & \hyperlink{sec6}{Sections 6--7}\\[5pt]
+F & Which of $W_1$ and $W_2$ reaches its scaled record first? The quadratic record comes first in the limit. The later sample size is at most $12.5\%$ larger in the limit, with strict inequality in each dimension pair. & \hyperlink{sec42}{Section 42}\\[5pt]
+G & Can one fixed observation exhibit these laws? Average across horizons with a second logarithmic weight. & \hyperlink{sec47}{Section 47}\\[5pt]
+H & Can the record ratio be observed in a deterministic family? A small tilt of a plane containing one period gives the same two profiles. & \hyperlink{sec53}{Section 53}\\
+\bottomrule
+\end{tabular}}
+
+\sect{Reading routes}
+For the finite-sample hypotheses see \hyperlink{sec1}{Sections 1--2}. To read the analytic proof of the sharp record ratio independently, start with the series in \hyperlink{sec41}{Section 41} and continue through Section 46. For applications go to \hyperlink{sec55}{Sections 55--58}, including the certified intervals and the two-curve plot. The \hyperlink{sec59}{verification guide} gives the external inputs and the scope of the Lean proofs.
+\newpage
+\pstart{1}{The model and the scale}
+Fix integers $m=d+k$, $d,k\ge1$. Let $V$ take finitely many values on $\Z^m$ with support differences generating $\Z^m$, mean $a$ and covariance $Q>0$. Let $G:\R^d\to\R^m$ be a linear isometry and let $O\in\mathrm{SO}(m)$ have first $d$ rows $G^\top$. With independent copies of $X$ set
+\[
+ X=G^\top Q^{-1/2}(V-a),\qquad
+ \mu_n=\Law\left(n^{-1/2}\sum_{i=1}^n X_i\right).
+\]
+Thus $X$ is centered and isotropic. Use Euclidean lengths. For probability laws with finite $p$th moments, $W_p$ is the infimum of $\|Y-Z\|_p$ over joint realizations. We always take $1\le p<\infty$.
+
+The reference $\rho_n$ can be the standard Gaussian with density $g$ on $\R^d$. More generally allow the normalized density proportional to
+\[
+ g(z)\big(1+\chi_0(z/\log n)P_n(z)\big),
+\]
+where $0\le\chi_0\le1$ is smooth, one on the unit ball and zero outside twice that ball. The polynomials $P_n$ have bounded degree, zero Gaussian mean and coefficients $O(n^{-1/2})$. Use arbitrary finite-moment references at finitely many initial indices if necessary. Let $E_n$ be the Gaussian density correction through $n^{-m/2}$ in [1]. Expand the characteristic function at the origin by cumulants, removing $e^{-|\xi|^2/2}$, keeping positive powers of $n^{-1/2}$ through degree $m$ and replacing $(\ii\xi)^\alpha$ by the probabilists' Hermite polynomial $H_\alpha=(-1)^{|\alpha|}\partial^\alpha g/g$.
+
+Write
+\begin{equation}
+ \Delta=(2\pi)^m\sqrt{\det Q},\quad
+ s_n=\Delta^{-1/d}n^{-m/(2d)},\quad
+ t_n=\tfrac12\log n,\quad B_{p,n}=W_p(\mu_n,\rho_n)/s_n.
+ \tag{1}
+\end{equation}
+Throughout, assume coefficientwise convergence
+\begin{equation}
+ J_n=(E_n-P_n)/s_n\longrightarrow J . \tag{2}
+\end{equation}
+There is no speed requirement. Taking $P_n=E_n$ always works. For the uncorrected Gaussian we need all cumulant tensors of orders $r\ge3$ with $r-2<m/d$ to vanish. If equality holds for an integer $r$, that tensor gives $J$ after scaling and Hermite substitution. Otherwise $J=0$. This follows by considering the first nonzero homogeneous cumulant term.
+\newpage
+\pstart{2}{Lattices and observations}
+Let $\XX=\mathrm{SL}_m(\R)/\mathrm{SL}_m(\Z)$ carry Haar probability $\nu$. For a unimodular lattice $L$ write its vectors as $(x,y)\in\R^d\times\R^k$. Use the flow
+\[
+ a_t=\operatorname{diag}(e^{-kt/d}I_d,e^t I_k).
+\]
+The lattice attached to one observation rule is
+\begin{align}
+ L_0&=\operatorname{diag}(\Delta^{-1/d}I_d,I_k)\,2\pi O Q^{1/2}\Z^m,\notag\\
+ L_n&=a_{t_n}L_0=\{(s_n w_\ell,y_\ell):\ell\in\Z^m\},\quad
+ (w_\ell,y_\ell)=2\pi\sqrt n\, O Q^{1/2}\ell .
+ \tag{3}
+\end{align}
+Here the subscript $0$ denotes the starting lattice, also equal to $L_1$. The physical frequencies $w_\ell$ are measured in units reciprocal to $s_n$. Our choice of $s_n$ makes (3) unimodular.
+
+\para{The parameter hypothesis.} In metric statements assume
+\begin{equation}
+ L_0=B(A)u_A\Lambda,\qquad
+ u_A=\begin{pmatrix}I_d&0\\-A&I_k\end{pmatrix}. \tag{4}
+\end{equation}
+Here $\Lambda$ is a fixed unimodular lattice, $A$ ranges over an open set in $\R^{k\times d}$ and $B(A)$ is block upper triangular with determinant one. Allow measurable data, including $V,G,B,J$ and the reference sequence, depending on $A$. For each $A$ the lift and the observation are fixed as $n$ varies. We use \emph{typical} for Lebesgue almost every such $A$.
+
+There are two different probabilistic questions. First hold $A$ fixed and sample a starting time uniformly in a long interval. This gives the empirical distributions of Theorem A. Then draw $A$ once with any Lebesgue density and examine the entire long interval, including its extremes. This gives Theorems D and E. Statements of joint convergence with the parameter mean convergence against each fixed bounded measurable weight in $A$, with the limiting Poisson randomness independent of $A$.
+
+\para{Examples.} An arbitrary graph of a $d$-plane in $\R^m$ gives (4) for a fixed lifted lattice when the whitened observation space is that graph. For a law on $m+1$ points, arbitrary positive probabilities are allowed with the affine configurations in a graph chart. We verify both assertions and the uncorrected examples below.
+\newpage
+\pstart{3}{The stationary cost}
+For $L\in\XX$ let $\T_L=\R^m/(2\pi L^*)$, where $L^*$ is the integer dual lattice. The characters are $e^{\ii(x,y)\cdot\theta}$ for $(x,y)\in L$. Let $\lambda_L$ be Haar probability on the torus. Denote by $\sigma_L$ the law of $[(0,Y)]$ there, where $Y$ is standard Gaussian in $\R^k$. Square brackets indicate reduction modulo periods. The measure can be singular. Define
+\begin{equation}
+ c_p(L,b)=\inf\big\{\|U\|_p:\ \Theta\sim\lambda_L,\ 
+   \Theta+[(U,0)]\sim\sigma_L,\ \E U=b\big\}. \tag{5}
+\end{equation}
+Allow arbitrary dependence and take $\inf\emptyset=+\infty$. The displacement belongs to $\R^d$ before reduction. In particular its mean is specified in that space.
+
+The stationary cost with smooth correction $J$ is
+\begin{equation}
+ F_p(L;J)=\inf_{-\divg(gb)=gJ}
+     \left(\int_{\R^d} c_p(L,b(z))^p g(z)\,dz\right)^{1/p},\quad
+     b\in L^p(g;\R^d).
+ \tag{6}
+\end{equation}
+The divergence is distributional. This formula contains no sample-size cutoff. We prove that it is almost surely finite. For $J=0$ it is $c_p(L,0)$. At $p=2$,
+\begin{equation}
+ F_2(L;J)^2=c_2(L,0)^2+
+         \sum_{\alpha\ne0}\frac{\alpha!}{|\alpha|}\,J_\alpha^2,\qquad
+ J=\sum_\alpha J_\alpha H_\alpha . \tag{7}
+\end{equation}
+
+\para{Theorem A (empirical process).} Assume (2), (4). Interpolate $B_{p,n}$ linearly in $t_n$ and extend constantly to the left, obtaining $B_p(t)$. For typical $A$, every compact rectangle $1\le p\le P$, $|u|\le R$ has the following limit in the uniform topology. The empirical law of $(p,u)\mapsto B_p(t+u)$, with $t$ uniform on $[0,T]$, tends as $T\to\infty$ to the law of
+\[
+ (p,u)\longmapsto F_p(a_u L;J),\qquad L\sim\nu.
+\]
+The same holds for $t=t_n$, $n\le N$, with weights proportional to $1/n$. Moments of the supremum of every order $0<r<d$ converge. At a single $p,u$ all moments of order $r\ge d$ diverge to infinity.
+\newpage
+\pstart{4}{A shape, an exact tail and the lower endpoint}
+For $r\ge0$ define
+\[
+ b_p(r)=\left\|\sum_{j\in\Z\setminus\{0\}}
+           \frac{e^{-j^2r^2/2}}{\ii j}e^{\ii j U}\right\|_p,
+ \qquad U\sim\mathrm{Unif}[0,2\pi].
+\]
+The series at zero means $\pi-U$ almost everywhere. Write $v_j$ for the Euclidean unit ball volume in dimension $j$ and set
+\begin{align}
+ \omega_p(u)&=e^{ku/d} b_p(e^u),&
+ \lambda&=\frac{v_d k v_k}{2\zeta(m)}, \notag\\
+ M_p&=\max_{u\in\R}\omega_p(u),&
+ I_{p,r}&=\int_\R\omega_p(u)^r\,du\quad(r>0),\qquad I_p=I_{p,d}.
+ \tag{8}
+\end{align}
+Both ends of the profile decay at least exponentially. Define the tail constant
+\begin{equation}
+ C_p=\lambda I_p
+   =\frac{v_d}{2\zeta(m)}\int_{\R^k} b_p(|y|)^d\,dy .
+ \tag{9}
+\end{equation}
+
+\para{Theorem B (tail and support).} For every fixed $J$ as in (2),
+\[
+ \nu\{F_p(L;J)>h\}\sim C_p h^{-d}.
+\]
+More generally, on the rectangle of Theorem A let $\Phi$ be bounded and continuous on the nonnegative continuous functions, vanishing on some uniform ball about zero. Then
+\begin{equation}
+ \lim_{h\to\infty} h^d\E_\nu\Phi\left((F_p(a_uL;J)/h)_{p,u}\right)
+   =\lambda\int_{\R}\int_0^\infty
+      \Phi\left((\omega_p(u-v)/z^{1/d})_{p,u}\right)\,dz\,dv .
+ \tag{10}
+\end{equation}
+The support of $F_p(L;J)$ under $\nu$ is the whole ray
+\[
+ [\alpha_p(J),\infty),\qquad
+ \alpha_p(J)=\min_{L\in\XX}F_p(L;J)>0 .
+\]
+For \emph{every} fixed law satisfying (2), $\liminf_n B_{p,n}\ge\alpha_p(J)$. Under (4) typical observations attain this lower limit and have the whole ray as their set of finite subsequential limits.
+\newpage
+\pstart{5}{The log law and the extreme process}
+\para{Theorem C (excursions).} Under (2), (4), for a nondecreasing $f:[1,\infty)\to[1,\infty)$ and typical $A$,
+\begin{equation}
+ \limsup_n \frac{B_{p,n}}{f(t_n)}
+ =\begin{cases}
+ 0&\text{if }\displaystyle\int_1^\infty f(t)^{-d}\,dt<\infty,\\
+ +\infty&\text{otherwise.}
+ \end{cases}
+ \tag{11}
+\end{equation}
+In particular $\limsup_n\log B_{p,n}/\log\log n=1/d$. The exceptional set can depend on $f$. All finite $p$ are allowed on a common full-measure set.
+
+\para{Theorem D (extremes).} Assume (2), (4) and draw $A$ once with a Lebesgue density. Write $B_p(t)$ either for the interpolation or for $B_{p,\lfloor e^{2t}\rfloor}$ on $t\ge0$. Use a single Poisson random measure $\Pi$ of intensity $\lambda\,ds\,dz$ on $[0,1]\times(0,\infty)$, independent of $A$. Fix a finite list of intervals $D\subset[0,1]$ of positive length. Put $Z_D=\min\{z:(s,z)\in\Pi,\ s\in D\}$. Then
+\begin{align}
+ T^{-1/d}\sup_{t\in TD} B_p(t)&\conv M_p Z_D^{-1/d},\notag\\
+ T^{-r/d}\int_{TD} B_p(t)^r\,dt
+   &\conv I_{p,r}\sum_{(s,z)\in\Pi,\ s\in D} z^{-r/d}\qquad(r>d).
+ \tag{12}
+\end{align}
+The limits hold jointly with the parameter, in the uniform topology over $p\in[1,P]$ for any finite $P$, for any finite list of such $r$. In particular the maxima have Fréchet limits with distribution functions $\exp(-\lambda |D|M_p^d/h^d)$ for $h>0$. The high-power integrals have positive stable limits of index $d/r$.
+
+The maximum and the high-power integrals at the different Wasserstein powers are synchronized. For instance, for fixed $p,q,r$ with $r>d$, the ratio of the two integrals across powers $p,q$ tends in probability to $I_{p,r}/I_{q,r}$. The ratio of their maxima tends to $M_p/M_q$. The locations of the peaks need not coincide. Theorem F shows a strict ordering for the first two powers.
+\newpage
+\pstart{6}{The duration and the critical fluctuation}
+Theorem D includes the following limit. For $\Phi$ as in (10), and a bounded continuous weight $w$ on $[0,1]$, take the continuous interpolation. Jointly with (12),
+\begin{multline}
+ \int_0^T w(t/T)\,\Phi\left((T^{-1/d} B_p(t+u))_{p,u}\right)\,dt\\
+ \conv\sum_{(s,z)\in\Pi} w(s)\int_\R
+        \Phi\left((\omega_p(v+u)/z^{1/d})_{p,u}\right)\,dv .
+ \tag{13}
+\end{multline}
+For one power at one time this allows the indicator of exceeding a fixed $h>0$, also with step sampling. Thus a large excursion contributes its entire duration above the threshold.
+
+\para{Theorem E (critical power).} There is a finite drift $K_p(J)$ given by (17) below. Jointly with (12)--(13), for any fixed finite list of $p$,
+\begin{equation}
+ \frac1T\int_{TD} B_p(t)^d\,dt-|D| C_p\log T
+ \conv |D| K_p(J)+I_p\,\mathcal Z_D ,
+ \tag{14}
+\end{equation}
+where the same $\Pi$ gives the totally right-skewed stable noise of index one
+\[
+ \mathcal Z_D=\lim_{R\to\infty}\left(
+   \sum_{\substack{(s,z)\in\Pi,\ s\in D\\ z\le R}}z^{-1}
+    -\lambda |D|\log R\right).
+\]
+The part above $z=1$ after compensation converges in $L^2$ and almost surely. The part below has only finitely many points almost surely. In particular (14) gives a weak law at scale $T\log T$. For typical $A$ we also have
+\begin{equation}
+ \liminf_{T\to\infty}\frac{\int_0^T B_p(t)^d\,dt}{T\log T}=C_p,\qquad
+ \limsup_{T\to\infty}\frac{\int_0^T B_p(t)^d\,dt}{T\log T}=+\infty .
+ \tag{15}
+\end{equation}
+
+Theorems D and E hold as well for the continuous stationary process with Haar initial lattice and fixed $J$. In (12), (14), (15) the step integrals with $T=\tfrac12\log N$ can equivalently be computed by summing $B_{p,n}^r/(2n)$ for $n\le N$ with $t_n/T\in D$, including $r=d$.
+\newpage
+\pstart{7}{The finite drift and the proof strategy}
+Let $\prims(L)$ be the primitive vectors of $L$ modulo the common sign. For any primitive line $\ell=\pm(x,y)$ write
+\[
+ W_{\ell,p}=\frac{b_p(|y|)}{|x|}.
+\]
+Fix a smooth nonincreasing cutoff $0\le\psi\le1$ on $[0,\infty)$ equal to one on $[0,1]$ and zero on $[2,\infty)$. Put
+\begin{align}
+ H_p(L)&=\sum_{\ell\in\prims(L)} \psi(|x|^d)W_{\ell,p}^d,
+ & \kappa_\psi&=\int_0^\infty
+            \big(\psi(v)-\ind_{v\le1}\big)\frac{dv}{v}. \tag{16}
+\end{align}
+Both $F_p^d$ and $H_p$ have infinite Haar mean. Their difference is absolutely integrable. The drift is
+\begin{equation}
+ K_p(J)=\int_{\XX}\!\big(F_p(L;J)^d-H_p(L)\big)\,d\nu(L)
+       +\lambda\int_\R \omega_p(u)^d(\kappa_\psi+ku)\,du .
+ \tag{17}
+\end{equation}
+Changing the cutoff cancels between the two terms by the primitive mean formula. At $p=2,d=2$, (7) gives $K_2(J)-K_2(0)=\sum_{\alpha\ne0}\alpha!J_\alpha^2/|\alpha|$.
+
+\para{Three issues in the proof.} The empirical method of the scalar paper [2] starts with explicit Fourier coefficients of a displacement. For $d>1$ the divergence does not determine the displacement. We work with the nonlinear problem (5) and prove its continuity on suitable compact sets. This also handles the endpoint $p=1$.
+
+Next, one large line gives a lower bound. We match it by an upper bound with a power saving in the ratio of the two largest obstructions. This yields (10) and the integrability in (17). In transferring the estimate back to a discrete sum, a relative $o(1)$ error alone could corrupt the drift in (14). We retain a bounded additive error and prove consistency on compact sets.
+
+Finally, consecutive logarithmic times are strongly dependent. We count each primitive line at its unique crossing of $|y|=1$, prove a Poisson limit for these marked crossings, then insert the whole function $\omega_p$. For (14) the remaining small jumps require a variance estimate uniform over changes of the diagonal blocks in (4).
+\newpage
+\pstart{8}{Basic estimates for the singular endpoint}
+For the moment allow an arbitrary even target $\sigma$ in (5), using the notation $c_p(L,b;\sigma)$. Combining couplings by conditioning on the intermediate angle permits concatenation. Displacements and means add, and the cost is subadditive by Minkowski. Mixing feasible laws makes the $p$th power convex in the mean. Reflection gives evenness, hence minimality at zero. Replacing $\Theta$ by $\Theta-[(e,0)]$ and $U$ by $U+e$ preserves both marginal constraints. It follows that
+\begin{align}
+ |b|&\le c_p(L,b;\sigma)\le |b|+c_p(L,0;\sigma),\notag\\
+ |c_p(L,b;\sigma)-c_p(L,b';\sigma)|&\le |b-b'| \quad\text{when finite}. \tag{18}
+\end{align}
+At $p=2$, translating in both directions gives the exact increment $|b|^2$ in squared cost from zero to $b$. For the original target,
+\begin{equation}
+ c_p(L,0)\ge\sup_{(x,y)\in L\setminus0} e^{-|y|^2/2}/|x| .
+ \tag{19}
+\end{equation}
+Indeed, compare the expectations of the character at the two ends and use $|e^{\ii x\cdot U}-1|\le |x|\,|U|$. A vertical vector $x=0$ makes the problem infeasible.
+
+\para{Lower semicontinuity.} Use local continuous bases to identify all tori with a fixed torus. Suppose $L_i\to L$, $p_i\to p$, $b_i\to b$, and $\sigma_i$ tend weakly to $\sigma$ in these coordinates. Bounded costs give a subsequential weak limit of near-optimal joint laws. The endpoint constraints pass to this limit by tightness and convergence on compact sets. For $p>1$ a uniform moment strictly above one gives the mean, and truncation gives the lower bound on cost. At $p=1$ the limit displacement $U$ satisfies
+\[
+ \liminf_i \|U_i\|_{p_i}\ \ge\ \E|U|+|b-\E U|.
+\]
+To see this use a continuous compact cutoff $0\le f\le1$ in displacement space. Bound $\E|U_i|$ below by $\E f|U_i|+|b_i-\E fU_i|$ and let $f$ increase to one after passage to the limit. The translation above restores the missing mean at the indicated price. This proves lower semicontinuity also at one. It proves attainment in (5) whenever finite.
+\newpage
+\pstart{9}{Repairing two endpoints}
+We use the following estimate when the endpoints are continuous densities on $\T_L$ bounded below by $\eta>0$. If their difference has absolutely summable Fourier coefficients $u_{x,y}$, zero on vertical vectors, put
+\[
+ \mathcal B_L(u)=\sum_{(x,y)\in L,\ x\ne0}\frac{|u_{x,y}|}{|x|}.
+\]
+A mean-zero coupling between the densities costs at most
+\begin{equation}
+ \eta^{1/p-1}\mathcal B_L(u). \tag{20}
+\end{equation}
+For trigonometric polynomials interpolate the densities linearly and take physical flux with coefficients $-\ii x u_{x,y}/|x|^2$ for the convention $e^{-\ii(x,y)\cdot\theta}$, from initial to final. The flux has mean zero and sup norm at most $\mathcal B_L(u)$. Its divergence in the physical directions cancels the density derivative. Flowing the velocity given by flux over density gives the coupling. Integrating its $L^p$ speed proves (20). Approximate general densities by convolution with positive Fejér kernels of finite Fourier support. For finite $\mathcal B_L(u)$ the resulting displacements are bounded by $\mathcal B_L(u)/\eta$, so a weak limit preserves the mean and the cost bound even at $p=1$.
+
+From Haar to a continuous nonnegative density $h$ with absolutely summable coefficients the same construction at times $0\le t<1$ gives the bound
+\begin{equation}
+ p\,\mathcal B_L(h-1). \tag{21}
+\end{equation}
+Indeed the lower bound is $1-t$ and $\int_0^1(1-t)^{1/p-1}\,dt=p$. Take weak limits as $t\uparrow1$ using Section 8, since the initial law is Haar.
+
+\para{Smoothing.} Take a centered even Schwartz probability density $\kappa$ in each dimension whose transform vanishes outside the unit ball, for instance a normalized square of the inverse transform of a real even smooth bump in the half ball. For $\sigma=\sigma_L$ or a target obtained by averaging it over a subgroup, let $\sigma[h]$ be the law obtained by adding $[(hZ,0)]$ with $Z$ independent of density $\kappa$. This changes the cost at every mean by at most $h\|Z\|_p$ in either direction. The smoothed coefficients are multiplied by $\widehat\kappa(hx)$, so only $|x|\le1/h$ remains. Gaussian decay in $y$ makes these coefficients summable on every lattice.
+\newpage
+\pstart{10}{A uniform bound and compact sets}
+For $c>0$ define
+\[
+ R_c(x,y)=e^{-c|y|^2}/|x|,\qquad
+ \mathcal M_c(L)=\sup_{L\setminus0}R_c(x,y).
+\]
+Use infinity at a vertical vector. In $\mathcal M_c(L)$ it suffices to take primitive lines. Denote by $\mathcal N_c(L)$ the second largest value, interpreted as the supremum of the minima over pairs of distinct primitive lines. For $\nu$-almost every lattice, the maximum exists since every positive threshold leaves only finitely many vectors by the Siegel formula. For $0<c<1/2$ and $1\le p\le P$,
+\begin{equation}
+ \mathcal M_{1/2}(L)\le c_p(L,0)\le C_{c,P,m}\mathcal M_c(L).
+ \tag{22}
+\end{equation}
+Only the upper bound needs proof. Let $M=\mathcal M_c(L)<\infty$. The points $(Mx,y)$ are separated by a positive constant depending on $c$ alone. Indeed if $|y|\le1$ then $M|x|\ge e^{-c}$ for each nonzero difference. Hence the number of these points in $|Mx|\le A$, $j\le |y|<j+1$ is at most
+\[
+ C(1+A)^d(1+j)^k .
+\]
+Smooth with $h=M$ in Section 9. On the remaining set $|Mx|\le1$, we have $e^{-|y|^2/2}/|x|\le M e^{-(1/2-c)|y|^2}$. The count and (21) prove (22), including removal of the smoothing. The proof gives the same upper bound for subgroup averages.
+
+Mixing an even endpoint with Haar weight $\eta$ changes the cost at each mean by at most $\eta^{1/p}$ times its cost at zero. Couple the common fraction identically and the remaining fraction by the mean-zero coupling or its reverse. Consequently positive, physically smoothed endpoints approximate the original costs uniformly in the mean on
+\[
+ \mathcal K_{c,K}=\{L:\mathcal M_c(L)\le K\}\qquad(0<c<1/2).
+\]
+These are compact sets. The supremum over lattice vectors is lower semicontinuous in local bases, and a vector tending to zero forces $\mathcal M_c\to\infty$. Apply Mahler's criterion [8]. The same short-vector argument and (19) show that bounded costs force relative compactness. Also $\mathcal M_{1/2}$ has a positive uniform lower bound by the volume principle giving a nonzero vector of bounded length.
+\newpage
+\pstart{11}{Continuity in the lattice and the power}
+On $\mathcal K_{c,K}$ for $0<c<1/2$, the function $c_p(L,b)$ is jointly continuous for all finite $p\ge1$ and all $b$. By (22) and the uniform approximations just proved, we may use the mixed target
+\[
+ h_L\lambda_L=(1-\eta)\sigma_L[h]+\eta\lambda_L
+ \qquad(h,\eta>0,\ \eta<1).
+\]
+Its Fourier series has uniformly small tails outside bounded sets both absolutely and in $\mathcal B_L$. Use $|x|\le1/h$, the count of Section 10, and $1/|x|\le K e^{c|y|^2}$. In local coordinates bounded sets require only bounded integer indices. Hence the densities vary continuously in sup norm. Their Fejér approximations converge uniformly in both estimates.
+
+For upper semicontinuity at $(L,p,b)$ start with a feasible coupling of cost within $\eps$ of the infimum for $h_L$. Identify angles by a local basis, keeping the Haar starting point and the physical displacement. Truncate the displacement to a ball, then translate as in Section 8 to impose the desired nearby mean $b'$. This translation leaves the resulting endpoint unchanged. At the nearby lattice $L'$ use its physical action on the same initial angles, doing the truncation before the translation. Smooth the starting and ending angles by the same independent Fejér noise. The starting law stays Haar.
+
+First fix the Fejér order large enough for the target errors to be small compared with $\eta$ and $\eps\eta$. Then take the truncation radius large enough, and finally $(L',p',b')$ close enough. The finitely many output coefficients approach the smoothed target coefficients in this order, by bounded convergence at fixed indices. Their nonzero physical lengths are bounded away from zero locally. Thus the output density differs from $h_{L'}$ by less than $\eta/2$ uniformly and by an arbitrarily small amount in $\mathcal B_{L'}$. Repair by (20). The cost of the truncated displacement at $p'$ tends to its cost at $p$ for fixed truncation. The change in mean costs at most $|b'-b|$ plus the discarded first moment. This proves upper semicontinuity. Section 8 gives the other inequality.
+
+The same argument for a fixed positive trigonometric target varying through a fixed finite list requires only that the limiting lattice have no vertical vector. This simpler version will also be useful.
+\newpage
+\pstart{12}{The smooth constraint}
+Write
+\[
+ TJ=\nabla\sum_{\alpha\ne0}\frac{J_\alpha}{|\alpha|}H_\alpha .
+\]
+Then $-\divg(gTJ)=gJ$ by the Hermite equation and $\|TJ\|_{L^p(g)}\le C_{P,\deg J}\|J\|_{\rm coeff}$ for $p\le P$. From (18) we get
+\begin{align}
+ c_p(L,0)&\le F_p(L;J)\le c_p(L,0)+\|TJ\|_{L^p(g)},\notag\\
+ |F_p(L;J)-F_p(L;J')|&\le\|T(J-J')\|_{L^p(g)}
+ \quad\text{when finite}. \tag{23}
+\end{align}
+For $p=2$, $TJ$ is orthogonal to every $L^2(g)$ field $b$ with $\divg(gb)=0$ by cutting off its polynomial potential on larger and larger balls. Hermite orthogonality and Section 8 now prove (7).
+
+\para{Approximation at every finite power.} The kernel of $\divg(g\,\cdot)$ in $L^p(g)$ is the closure of $w/g$ with $w$ a smooth compactly supported divergence-free field. To see it, let $f\in L^{p'}(g)$ annihilate these fields, $p'$ conjugate to $p$. Testing ordinary coordinate curls gives $\partial_i f_j=\partial_j f_i$ in distributions. Thus $f=\nabla u$ locally and globally for a function with locally integrable first derivatives. Indeed convolve on balls, integrate the smooth curl-free fields on concentric smaller balls, normalize the potentials to have zero average there and use the ball Poincaré inequality to pass to the limit in $W^{1,1}$. Adjust constants on nested balls. This proof includes $d=1$ by integration.
+
+If $\divg(gb)=0$, then $\int gb\cdot\nabla u=0$. First replace $u$ by $R\tanh(u/R)$, then multiply by a smooth cutoff at spatial radius $S$ and mollify. On each fixed compact set the gradients converge in $L^{p'}$ for finite $p'$ and almost everywhere with uniform bounds for $p'=\infty$. The cutoff term has size at most $C R/S$ before pairing. Let $S$ and then $R$ tend to infinity by dominated convergence. This proves the assertion by Hahn--Banach. In particular (6) can be approximated arbitrarily closely by smooth feasible fields lying in every finite Gaussian $L^q$, including when $p=1$.
+\newpage
+\pstart{13}{Stability under minimization}
+For fixed $p$, (6) is lower semicontinuous in $(L,J)$ at bounded polynomial degree. The same lower bound holds with even targets $\sigma_i$ converging weakly to the target in (5) along $L_i\to L$. To see this take a subsequence of bounded costs and near-minimizing fields $b_i$. By (18) we have bounded $L^p(g)$ norms. Correct the divergence to $J$ at cost $o(1)$ by (23). Section 8 gives $c_p(L,0)<\infty$ and for each fixed $R$
+\[
+ c_p(L,b)\le c_p(L_i,b;\sigma_i)+o_R(1)\qquad(|b|\le R)
+\]
+uniformly by compactness and (18). Outside the ball the excess is at most $c_p(L,0)$. Its $L^p(g)$ norm on $|b_i|>R$ is $O(1/R)$ by Markov. This proves the lower bound without extracting limiting fields at $p=1$.
+
+On $\mathcal K_{c,K}$ the function $F_p(L;J)$ is jointly continuous in $p,L,J$. For the upper bound apply Section 11 to a fixed approximating field from Section 12 and use dominated convergence and (23). For the lower bound the preceding argument works directly if $p_i\ge p$, using monotonicity in the power. If $p_i\to p>1$ from below, correct the fields to $J$ as before. They are bounded in $L^q(g)$ for each $1<q<p$ eventually. Extract a common weak limit $b$ for a sequence $q\uparrow p$ by reflexivity and a diagonal argument. The distributional divergence passes to this limit by compactly supported tests, so it is feasible as soon as its $p$th moment is established.
+
+For each of these $q$, comparison on balls and the tail argument at $q$ give
+\[
+ \|c_q(L,b(\cdot))\|_{L^q(g)}
+ \le\liminf_i \|c_{p_i}(L_i,b_i(\cdot))\|_{L^{p_i}(g)} .
+\]
+Here the integral of $c_q^q$ is weakly lower semicontinuous by convexity and norm continuity, the latter by (18). As $q\uparrow p$, Fatou and Section 11 give the required bound and $b\in L^p(g)$. This proves continuity. The lower semicontinuity at fixed power also gives the needed measurability on all lattices.
+\newpage
+\pstart{14}{What one primitive direction costs}
+Fix $\ell=\pm(x,y)\in\prims(L)$ with $x\ne0$. Let $\sigma_\ell$ be $\sigma_L$ averaged over the kernel of its circle character, so only multiples of $\ell$ remain. We claim
+\begin{equation}
+ c_p(L,0)\ge c_p(L,0;\sigma_\ell)=W_{\ell,p}. \tag{24}
+\end{equation}
+The inequality follows by adding the same independent Haar shift from the kernel to both ends. The angle in this character must go from uniform to a wrapped centered Gaussian of standard deviation $r=|y|$. The physical displacement changes it by $x\cdot U$ before reduction. Conversely, given a real circle displacement $D$ starting at the uniform angle, use the physical displacement $Dx/|x|^2$. Start uniformly on each initial fiber and make the choice of $D$ independent of the fiber coordinate given the angle. Translations preserve uniform conditional measure, so this gives the specified averaged endpoint. It suffices to find the unrestricted minimum circle cost and achieve it at mean zero.
+
+For $r>0$, let $F$ be the cumulative function of the wrapped Gaussian on $[-\pi,\pi]$ in length units, shifted to map this interval onto itself. Thus $F(-\pi)=-\pi$ and $F'$ is the density relative to uniform probability. Its increasing inverse $T_0$ transports uniform to the wrapped law. Both functions are odd and extend by $F(s+2\pi)=F(s)+2\pi$ and likewise for $T_0$. The displacement $T_0(s)-s$ has zero mean. To prove optimality with arbitrary lifts let $h(v)=|v|^p$ and use the increasing derivative $h'$ with value zero at a corner. Take
+\[
+ \phi(s)=\int_0^s h'(u-T_0(u))\,du .
+\]
+This is periodic by oddness of the integrand. For fixed real $t$, the function $h(s-t)-\phi(s)$ is minimized at $s=F(t)$. Indeed, almost everywhere its derivative is nonpositive to the left of $F(t)$ and nonnegative to the right by monotonicity of $h'$ and $T_0$. The minimum is periodic in $t$. Integrating the resulting two-potential inequality proves the claim of optimality on the circle, even if a competitor uses multiple turns.
+
+For $r=0$ the endpoint is a point. Use the nearest lift, giving the norm of the uniform law on $[-\pi,\pi]$.
+\newpage
+\pstart{15}{The exact profile}
+For $r>0$ the crossing identity gives
+\[
+ \int_{-\pi}^{\pi}|T_0(s)-s|^p\,ds=
+ \int_{-\pi}^{\pi}|F(t)-t|^p\,dt .
+\]
+Integrate $p|s-t|^{p-1}$ between the graph of $T_0$ and the diagonal, first vertically and then horizontally. The derivative of $F(t)-t$ has Fourier coefficients $e^{-j^2r^2/2}$ at every $j\ne0$, and the primitive is odd. This gives exactly $b_p(r)$ and proves (24).
+
+Convolution of the bounded sawtooth with a wrapped normal gives the series for every $r>0$ and tends to the sawtooth in every finite $L^P$ as $r\downarrow0$. Thus $b_p$ is jointly continuous for finite $p\ge1$ and $r\ge0$. For $1\le p\le P$,
+\begin{equation}
+ e^{-r^2/2}\le b_p(r)\le C e^{-r^2/2},\qquad
+ b_p(0)=\frac{\pi}{(p+1)^{1/p}} . \tag{25}
+\end{equation}
+Use one coefficient below, convolution contraction for $r\le1$ and absolute summation above one. The constants for these bounds can be chosen independently of $P$. The profile in (8) follows without optimizing a new problem at each time. For a primitive line of the starting lattice with $|x|,|y|>0$, put
+\[
+ \tau=-\log|y|,\quad z=|x|^d |y|^k,\qquad
+ \xi=(x/|x|,y/|y|)\pmod{\pm1}.
+\]
+Then at time $t$,
+\begin{equation}
+ |x_t|^d=z e^{-k(t-\tau)},\qquad
+ W_{a_t\ell,p}=z^{-1/d}\omega_p(t-\tau). \tag{26}
+\end{equation}
+The time $\tau$ is the only one with $|y_t|=1$. Both $z$ and $\xi$ are invariant under the flow. In particular a single primitive line is counted exactly once in crossing coordinates, whatever the length of its excursion.
+
+On each compact range of powers, $\omega_p$ is jointly continuous and bounded by $C e^{-b|u|}$ with some $b>0$. These claims follow from (25). They imply that $M_p,I_{p,r}$ vary continuously in $p$ and are strictly positive. For fixed $r>0$ both are finite.
+\newpage
+\pstart{16}{Control by the two largest obstructions}
+Fix $0<c<1/2$ and $P<\infty$. Write $M=\mathcal M_c(L)$ and $N=\mathcal N_c(L)$. If $M<\infty$, choose a maximizing primitive line $\ell_0$ when one exists. Put $W_p^*(L)=\sup_{\ell\in\prims(L)}W_{\ell,p}$. For a constant $\beta>0$ depending only on $P,d$, we have
+\begin{equation}
+ 0\le c_p(L,0)-W_p^*(L)
+ \le c_p(L,0)-W_{\ell_0,p}
+ \le C M^{1-\beta}N^\beta,\qquad 1\le p\le P . \tag{27}
+\end{equation}
+When the maximum is absent we have $N=M$ and the outer estimate follows from (22). Here and below a constant may also depend on fixed dimensions and on $c$.
+
+To prove (27), take $0<\eps\le1/2$ and smooth both $\sigma_L$ and $\sigma_{\ell_0}$ at $h=\eps M$ as in Section 9. Mix each smoothed target with Haar weight $\eta=\eps^P$. The total error in comparing costs at zero is at most $C\eps M$ by (22) and $\eta^{1/p}\le\eps$. The difference of the modified densities contains only frequencies outside the selected line, with $|Mx|\le1/\eps$. Every such frequency, including nonprimitive ones, satisfies
+\[
+ \frac{e^{-|y|^2/2}}{|x|}\le N e^{-(1/2-c)|y|^2}.
+\]
+Summing by Section 10 gives a bound $C\eps^{-d}N$ for $\mathcal B_L$ of the difference. Apply (20), bounding its density factor by $\eps^{-P}$. By (24) the total error is at most
+\[
+ C(\eps M+\eps^{-d-P}N).
+\]
+Choose $\eps=\tfrac12(N/M)^{1/(d+P+1)}$ to get (27) with $\beta=1/(d+P+1)$. Two distinct primitive directions exist because $m\ge2$.
+
+Adding (23) gives the same approximation to $F_p(L;J)$ with an extra bounded term. The use of two distinct directions here is essential. Discarding all but the first Fourier coefficient of a single direction would change the constants in (8) even with no competing direction.
+\newpage
+\pstart{17}{Lattice averages including the plane}
+Let $\Xi=(\mathbb S^{d-1}\times\mathbb S^{k-1})/\{\pm1\}$ with the common sign and let $\sigma$ be the image of the product of uniform probabilities. For an even test $f$ on nonzero vectors denote by $\mathcal S f$ its sum over $\prims(L)$. We use three bounds. First, by the primitive Siegel formula [4],
+\begin{equation}
+ \E_\nu\mathcal S f=\frac{1}{2\zeta(m)}\int_{\R^m} f
+ =\lambda\int_{\R\times(0,\infty)\times\Xi} f\,d\tau\,dz\,d\sigma(\xi)
+ \tag{28}
+\end{equation}
+for nonnegative or integrable tests, with the last expression in the coordinates (26). Indeed the radial factors are $v_d\,d(|x|^d)$ and $k v_k|y|^{k-1}d|y|$, giving the stated Jacobian. Horizontal and vertical vectors are null events.
+
+Second, for even $f\in L^1\cap L^2$,
+\begin{equation}
+ \Var_\nu(\mathcal S f)\le C_m\int_{\R^m}|f|^2 . \tag{29}
+\end{equation}
+For $m\ge3$ use the primitive second moment formula [4]. For $m=2$, $\mathrm{SL}_2=\mathrm{Sp}_2$ and Theorem 1 and Remark 0.8 of [5] give this inequality by Cauchy--Schwarz and the isometry there. One first uses bounded compactly supported tests, then approximation in both norms and (28).
+
+Third, for a symmetric measurable set $E$ and a centered symmetric convex box $B$ of finite volume we have
+\begin{equation}
+ \E_\nu\sum_{\ell\ne\ell'\in\prims(L)}
+       \ind_E(\ell)\ind_B(\ell')\le C_m |E|\, |B| .
+ \tag{30}
+\end{equation}
+For $m\ge3$ the independent-vector term of [4] gives equality with a fixed factor. For $m=2$ one needs control of small probabilities without a diagonal contribution of size $|E|$. We give the short argument next. These facts are used at different stages. The variance estimate will control compensated small jumps, while (30) will exclude pairs of large lines even at adjacent crossing times.
+\newpage
+\pstart{18}{Independent lines and a useful integrable bound}
+For $m=2$, unfold the sum in the first oriented primitive vector $v$. Its intensity is $dv/\zeta(2)$. Given this vector the lattice has basis
+\[
+ v,\quad w_0+s v,\qquad w_0=v^\perp/|v|^2,\quad \det(v,w_0)=1,
+\]
+with $s$ uniform modulo one. Indeed the space with a marked primitive vector is the group modulo the integral stabilizer of the first column. In the displayed coordinates $dv\,ds$ is invariant since left multiplication preserves $dv$ and translates $s$ by a function of $v$. Normalization follows from (28). This is also the real unfolding behind [4, Theorem 2.9].
+
+Bound the count of independent second vectors by including all $av+b(w_0+s v)$ with $a,b\in\Z$, $b\ne0$. At each $b$ summing over $a$ and integrating $s$ gives exactly
+\[
+ L(b)=\int_\R\ind_B(tv+bw_0)\,dt .
+\]
+The slices of a centrally symmetric convex body have even lengths nonincreasing on $[0,\infty)$ by convexity of intervals. Thus $\sum_{b\ne0}L(b)\le\int L=|B|$. This proves (30), with room in the constant.
+
+For $h>0$ the set $R_c>h$ is covered by centered boxes
+\[
+ |x|_\infty\le h^{-1}e^{-cj^2},\qquad |y|_\infty\le j+1,\qquad j=0,1,\ldots,
+\]
+of total volume at most $C_c h^{-d}$. By (28), (30) we obtain
+\begin{equation}
+ \nu(\mathcal M_c>h)\le C_c h^{-d},\qquad
+ \nu(\mathcal N_c>h)\le C_c h^{-2d}. \tag{31}
+\end{equation}
+For $a>0$, write $U_{c,a}$ for the sum of $R_c^d$ over primitive lines with $|x|\le a$, less the largest summand, taking zero for an empty list. Equivalently take the supremum of this operation on finite sublists. It is increasing in every nonnegative entry. We claim that $U_{c,a}$ is integrable. The small entries $R_c\le1$ have finite total expectation by (28). In polar coordinates the inner integral in $|x|$ is bounded by $e^{-cd|y|^2}(\log a+c|y|^2)_+$ times a constant.
+\newpage
+\pstart{19}{An integrable error at the critical power}
+For $2^j<R_c\le2^{j+1}$, $j\ge0$, every entry left after deletion of the largest has another line with $R_c>2^j$. The expected number left in that band is at most $C 2^{-2dj}$ by (30) and the box cover. Weighting by $2^{d(j+1)}$ and summing proves the claim of Section 18.
+
+Abbreviate $M=\mathcal M_c$, $N=\mathcal N_c$. On $1\le p\le P$, (22)--(27) give
+\begin{equation}
+ \big|F_p(L;J)^d-H_p(L)\big|
+ \le C\big(1+M^{d-1}+M^{d-\beta}N^\beta
+                         +N^d+U_{c,2}\big). \tag{32}
+\end{equation}
+Indeed first take the $d$th power of the comparison with the maximizing line for $M$. The derivative of the power is bounded by $C(1+M)^{d-1}$ in the needed interval. The omitted fraction of that line in (16) costs $O(1)$ as it requires $|x|\ge1$. The sum of the others is bounded by $C U_{c,2}$ if the chosen line is present in the list defining $U_{c,2}$. If it is absent, use also $C N^d$ for the largest remaining term. The same bound holds in a tie. Take lattices where each positive threshold gives a finite list, as holds almost surely.
+
+Every term on the right is integrable. For the mixed term, $(d-\beta)/d+\beta/(2d)<1$, so choose Hölder exponents strictly within the moment ranges in (31). This proves the assertion needed in (17). It also shows that
+\begin{equation}
+ \sup_{1\le p\le P}|F_p(L;J)-W_p^*(L)|
+       \le C(1+M^{1-\beta}N^\beta)
+       \quad\text{has a moment strictly above }d .
+ \tag{33}
+\end{equation}
+Here and in (32), constants are locally uniform in the coefficients of $J$ at fixed degree.
+
+These bounds control whole compact time windows. For $|u|\le R$ and a fixed invertible block diagonal $D_0$ of determinant one, each $R_c$ at $a_uD_0L$ is bounded by $C R_{c'}$ at $L$ for some smaller $c'>0$. This comparison preserves the order statistics as upper bounds and bounds $U_{c,2}$ by $C U_{c',a}$ for some $a$. We may take rational $c'$ and integral $a$.
+\newpage
+\pstart{20}{The tail of an entire time window}
+By (33) and its window bound we can replace the process in (10) by the maximum over primitive lines with error exceeding $\eps h$ on a set of probability $o(h^{-d})$ for each $\eps>0$. For fixed $\eps>0$, having two different lines with window supremum above $\eps h$ has probability $O_\eps(h^{-2d})$, and the expectation of the number of such lines on the multiple event has the same bound. Indeed each must have $R_{c'}>c_0\eps h$ at time zero by (25). Apply (30).
+
+For a bounded Lipschitz $\Phi$ vanishing on the ball of radius $\delta>0$, take $2\eps<\delta$. Outside those exceptional sets, the functional of the scaled process differs from the sum of its values on the individual scaled profiles by at most $2\eps\Lip(\Phi)$, and only if a line has supremum at least $\delta h/2$. This event has probability $O_\delta(h^{-d})$. On the error event with just one contributing line both functionals are bounded, and on multiple events use the count estimate. Hence after multiplication by $h^d$ the difference tends to zero as $\eps\downarrow0$ after $h\to\infty$.
+
+The expectation of the sum is exactly $h^{-d}$ times the right side of (10) by (26), (28) and the substitution $z\mapsto h^d z$. The limiting measure is finite outside each ball at zero, since
+\[
+ \int_\R \sup_{\substack{|u|\le R\\1\le p\le P}}\omega_p(u-v)^d\,dv<\infty .
+\]
+This proves (10) first for bounded Lipschitz tests. Multiply the measures by a Lipschitz cutoff vanishing near zero and equal to one outside a slightly larger ball. Convergence of bounded Lipschitz tests for these finite measures, including their masses, gives weak convergence on the separable continuous-function space. This proves (10) for the stated tests.
+
+Evaluation at a single power and time gives (9) by integration in $z$, since equality to any fixed positive threshold has zero measure. More generally, replacing evaluation by the maximum on a compact selection of powers and times gives the coefficient $\lambda\int\max_{p,u}\omega_p(u-v)^d\,dv$. A minimum gives the coefficient for simultaneous exceedance. The same argument applies after division by any positive continuous threshold on that compact set.
+\newpage
+\pstart{21}{Support of the stationary distribution}
+By Sections 10, 13 and (31), the minimum in Theorem B is finite, positive and attained. Lower semicontinuity allows isolated minima below the essential infimum. We prove equality here.
+
+Suppose $F_p(L;J)<\infty$. Moving from $L$ to $a_s L$ with $s>0$ permits the following construction. In the old angle coordinates the new target has transverse standard deviation $e^s$ instead of one. Add a common independent transverse Gaussian translation of variance $e^{2s}-1$ to the initial and final angles. Multiply the physical displacement by $e^{ks/d}$ to realize the old angular increment in the new lattice. Restore the original mean by translation. Then (18) and Minkowski give
+\begin{equation}
+ F_p(a_s L;J)\le (2e^{ks/d}-1) F_p(L;J).
+ \tag{34}
+\end{equation}
+Indeed the extra mean correction is at most $(e^{ks/d}-1)|b|$, which is bounded by the same factor times the original cost. Also (19) gives $\mathcal M_{c_0}(a_sL)<\infty$ with $c_0=e^{-2s}/2<1/2$.
+
+For any lattice $L'$ with $\mathcal M_{c_0}(L')=K<\infty$, choose $c_0<c_1<1/2$. Every neighborhood of $L'$ has positive Haar mass in $\mathcal K_{c_1,4K}$. To see this multiply $L'$ by a random determinant-one matrix near identity, chosen with a density. Use the factorization
+\[
+ (x,y)\mapsto (x+Sy,y)\mapsto (D(x+Sy),\,E y+F(x+Sy)).
+\]
+Choose $S$ uniform in a matrix ball of radius $\delta$, independent of the lower block triangular factor with a density within $\delta$ of identity. These are local group coordinates. Write $(x',y')$ for the image. If $|x|>2\delta|y|$, then $|x'|\ge (1-\delta)|x|/2$. For very large $|x|$ this alone gives the claim, and for bounded $|x|$ with $|y|\ge1$, we have $|y'|\ge(1-C\delta)|y|$. The remaining bounded region has finitely many old points, none vertical. For small enough $\delta$ these cases all satisfy $R_{c_1}(x',y')\le4K$.
+\newpage
+For $|x|\le2\delta|y|$, we have $|y'|\ge(1-C\delta)|y|$. Fix $c_0<c_2<c_1$. For small enough $\delta$, failure of the required bound implies
+\[
+ |x+Sy|\le K^{-1}e^{-c_2|y|^2}.
+\]
+The law of $Sy$ has density bounded by $C(\delta|y|)^{-d}$ by rotation and scaling. Since $2\delta|y|\ge |x|\ge K^{-1}e^{-c_0|y|^2}$, the probability of failure for this vector is at most $C e^{-d(c_2-c_0)|y|^2}$. The majorant is summable on $|x|\le2|y|$ by fixed lattice separation. Each vector eventually leaves the region $|x|\le2\delta|y|$. Dominated convergence gives total failure probability tending to zero. This proves positive mass in the asserted compact set.
+
+Apply Section 13 on that set, first to $L'=a_sL$ and then let $s\downarrow0$ in (34). The minimum equals the essential infimum. For $\nu$-almost every $L$ the function $(p,u)\mapsto F_p(a_u L;J)$ is continuous on all compact rectangles by (31) and Section 19. The flow is mixing, hence ergodic, by [6]. For fixed $p,J$ a typical orbit visits below each rational level strictly above the minimum and above every rational level by (9). Its continuous range therefore meets every open interval in the interior of the ray. Each such interval has positive probability, since a visit gives a visit at a rational time and $\nu$ is invariant. This proves the claimed support.
+
+\pstart{22}{The finite-size input}
+We explain precisely the use of [1]. Let $D_n$ denote the Fourier distance
+\[
+ D_n=\sup_{\xi\ne0}
+       \frac{|\widehat\mu_n(\xi)-\widehat\rho_n(\xi)|}{|\xi|},
+ \qquad \widehat\mu_n(\xi)=\int e^{\ii\xi\cdot z}\,d\mu_n(z).
+\]
+Set $C_n=D_n/s_n$ and $l=\log n$. For each fixed power $p$ take
+\[
+ A_0=20(m+2)(p+2),\quad B_0=10(m+2)(A_0+2),
+ \quad \delta=l^{-A_0}.
+\]
+Use the even densities of Section 9 for the two cutoffs. The quantities $A_0,B_0$ here are exponents, unrelated to the parameter $A$ in (4).
+\newpage
+On the torus of $L_n$ use the probability density $h_n$ given by constant coefficient one and nonconstant coefficients
+\begin{equation}
+ (1-\delta)e^{-|y|^2/2}\widehat\kappa(C_n x/l^{A_0})
+                          \widehat\kappa(y/l^{B_0}). \tag{35}
+\end{equation}
+It is bounded below by $\delta$ by construction as the density of a convolution mixed with Haar probability. Write $c_{p,n}(b)$ for (5) with this target and let $F_{p,n}$ be (6) with $c_{p,n}$ and $(1-\delta)J_n$.
+
+\para{Consequences of the vector formula.} For each fixed observation satisfying (2) we have
+\begin{align}
+ c_0\le C_n&\le B_{p,n},\qquad
+ C_n\le C\left(1+\max_{(x,y)\in L_n\setminus0,\ |y|\le l}
+                            R_{1/2}(x,y)\right), \tag{36}\\
+ B_{p,n}&=F_{p,n}+o(C_n). \tag{37}
+\end{align}
+Here the maximum may be taken as zero if the list is empty. The first line is [1, Sections 4,16] with the fixed covolume absorbed in constants, and the elementary Fourier coupling inequality. The second is [1, Theorem 1 and Section 5]. To check the units, let $H$ have columns the basis of $L_n$ indexed by the standard lattice basis in (3). The map to the standard angle torus is $\theta\mapsto H^\top\theta$, so the physical increment in character $\ell$ is $s_n w_\ell\cdot U$. Multiply the displacements and the divergence constraint in [1] by $C_n$ to recover (35)--(37).
+
+If $C_n=O(l^2)$ we also have the stronger comparison
+\begin{equation}
+ c_{p,n}(0)-o(1)\le B_{p,n}\le c_{p,n}(0)+\|TJ_n\|_{L^p(g)}+o(1).
+ \tag{38}
+\end{equation}
+For clarity, the lower bound follows from (15),(16) in [1], multiplied by $C_n$, since $m\ge2$. For the upper bound use the single path with speed at most its cell cost plus $l^{-3A_0}$ in [1, Section 12]. Its translation by the prescribed polynomial drift costs at most $(1-\delta)\|TJ_n\|_{L^p(g)}/C_n$ in those units. Apply (25), including the endpoint estimate there, and (15) of [1], then multiply by $C_n$. All remaining errors tend to zero. No rate in the variational limit (37) is used for (38).
+\newpage
+\pstart{23}{A lower bound without genericity}
+For every observation (3) and each fixed $a>0$, there is $c_1>0$ such that
+\begin{equation}
+ |x|\ge c_1 e^{-kt_n/d}\qquad
+   ((x,y)\in L_n\setminus0,\ |y|\le l^a)
+ \tag{39}
+\end{equation}
+for large $n$. Indeed the corresponding nonzero starting vector has length bounded below and its initial transverse component is $O(l^a e^{-t_n})$.
+
+Suppose $B_{p,n}$ is bounded on a subsequence. By (36) so is $C_n$, and (37) bounds $c_{p,n}(0)$. Any short vector tending to zero in $L_n$ would have coefficient tending to one in (35), forcing $c_{p,n}(0)$ to infinity by the character test in Section 8. Thus by Mahler we can take a further subsequence with $L_n\to L$. For every fixed basis index the coefficients (35) tend to those of $\sigma_L$, since the two filters tend to one. The targets therefore converge weakly in local coordinates by trigonometric approximation. Section 13 and (37) give
+\[
+ \liminf B_{p,n}\ \ge F_p(L;J)\ \ge\alpha_p(J)
+\]
+along this further subsequence. Starting from a sequence realizing the lower limit proves the universal assertion in Theorem B.
+
+\pstart{24}{Passing from parameters to typical lattices}
+Let $\mathcal P^+$ be the block upper triangular subgroup of determinant one. In (4) enlarge the parameter probability space by drawing $C\in\mathcal P^+$ independently with a smooth density in a group chart. The lattice
+\[
+ L^\circ=C u_A\Lambda
+\]
+has law absolutely continuous with respect to $\nu$ for every density of $A$. In fact multiplication $(C,A)\mapsto Cu_A$ is a coordinate chart on the open set with invertible lower right block, by block elimination. The quotient map to lattices is locally a diffeomorphism. Consequently all the Haar almost-sure properties used below hold on this enlarged probability space. Fubini gives the corresponding conclusions for typical parameters by using a density positive throughout the open set. Introducing $C$ only serves the proof. The actual costs are functions of $A$ alone.
+\newpage
+Decompose $B(A)C^{-1}$ as an upper unit shear times a block diagonal $D_0$ of determinant one. Define
+\begin{equation}
+ L(t)=a_tD_0L^\circ,\qquad
+ L_n=\begin{pmatrix}I&e^{-(1+k/d)t_n}S\\0&I\end{pmatrix}L(t_n). \tag{40}
+\end{equation}
+The matrices $D_0,S$ are fixed with $n$, possibly depending on the enlarged sample. For each fixed $a>0$ and all corresponding points $(x,y)$ of $L(t_n)$ and $(x',y)$ of $L_n$ with $|y|\le l^a$, (39) gives
+\begin{equation}
+ |x'-x|\le C l^a e^{-t_n}|x'| . \tag{41}
+\end{equation}
+This holds also for nonzero differences obeying the height restriction. No comparison at unlimited height is asserted.
+
+By (31), invariance and Borel--Cantelli, for almost every $L^\circ$, all rational $c>0$ and all rational $r>1/d$,
+\[
+ \mathcal M_c(a_t L^\circ)=O((1+t)^r)\quad(t\ge0).
+\]
+Use integer times and the window comparison of Section 19. The same holds for $L(t)$ by a further such comparison. Along the orbit we can assume finiteness of threshold lists on every compact window for all $c>0$, again by (28) and countable bounds. Fix $c=1/8$ for the next sections and let $M(t)=\mathcal M_c(L(t))$, $N(t)=\mathcal N_c(L(t))$. Then
+\begin{equation}
+ C_n\le C(1+M(t_n))=O(l^2) \tag{42}
+\end{equation}
+by (36),(41). This allows (38) at all large sample sizes.
+
+\para{Empirical convergence of the lattices.} By Birkhoff and mixing, almost every $L^\circ$ is generic for a countable dense set of compactly supported continuous tests on $\XX$. Their time averages imply weak convergence of the empirical measures to $\nu$ since $\nu$ has mass one. The block matrix $D_0$ commutes with the flow and preserves Haar measure, so $L(t)$ has the same weak empirical limit even with this sample-dependent choice. We will apply Birkhoff also to countably many integrable majorants on the original orbit, before the block change.
+\newpage
+\pstart{25}{Comparing every large sample size}
+We prove for each fixed $p$ that almost surely
+\begin{align}
+ |B_{p,n}-W_p^*(L(t_n))|
+  &\le C(1+M(t_n)^{1-\beta}N(t_n)^\beta), \tag{43}\\
+ B_{p,n}-F_p(L(t_n);J)&\longrightarrow0
+ \quad\text{along any subsequence with bounded }M(t_n).
+ \tag{44}
+\end{align}
+The exponent in (43) can be taken from Section 16 with $P\ge p$. Constants may depend on the sampled data. We will use (43) also with (32). This extra control over (44) is needed because the moment of order $d$ is infinite.
+
+Write $M=M(t_n)$, $N=N(t_n)$. Work in $L_n$ and only with modes in (35). The bound on $R_c$ there is $2M$ by (41), even on differences of these modes. Thus the counting estimate of Section 10 holds up to the required heights with $2M$ in place of $M$. Smoothing (35) physically at $h=2M$ and using (21) as in (22) bounds $c_{p,n}(0)$ by $C M$. The same holds for averaging the target onto any primitive line.
+
+Choose a maximizing line of $M$ in $L(t_n)$ and its corresponding line in $L_n$. Outside the latter line, every retained frequency satisfies $R_c\le2N$ by (41). The proof of (27) with the two modified bounds therefore gives
+\[
+ c_{p,n}(0)\le c_{p,n}^{\rm line}(0)+C M^{1-\beta}N^\beta .
+\]
+If no multiple is retained, $c_{p,n}^{\rm line}(0)=0$. Otherwise it is at most $b_p(|y|)/|x'|$ for the generator $(x',y)$ of the line in $L_n$. Indeed the one-dimensional wrapped law is convolved with two independent circle noises and mixed with uniform. A common shift of both ends preserves the cost bound, and the uniform fraction can stay fixed. By (25),(41),(42) this upper bound differs from the original line cost by $o(1)$. Equation (38) gives the upper side of (43).
+\newpage
+\para{Lower estimate.} For $|y|^2>8\log l$ the original line cost is $O(M e^{-3|y|^2/8})=o(1)$ by (25). For smaller heights, $|x|^{-1}\le Ml=O(l^3)$ and (41) also applies to the generator in $L_n$. Project (35) onto this character. The two added circle noises have real lifts of norms bounded by
+\[
+ C(C_n|x'|l^{-A_0}+|y|l^{-B_0}).
+\]
+Removing them costs at most this much before division by $|x'|$, by reversing the noise coupling. Removing the uniform mixture costs at most $\pi\delta^{1/p}$ on the circle, since shortest lifts have length at most $\pi$. These comparisons use unrestricted circle cost, equivalently minimum real lift cost with no mean constraint. Hence by (24)
+\[
+ c_{p,n}(0)\ge\frac{b_p(|y|)}{|x'|}-
+ C\left(C_n l^{-A_0}
+       +\frac{|y|l^{-B_0}+\delta^{1/p}}{|x'|}\right)
+ \ge W_{\ell,p}-o(1).
+\]
+The errors are uniform in the indicated lines. This proves the lower side using (38).
+
+\para{Compact consistency.} On a subsequence with $M$ bounded, $L(t_n)$ and $L_n$ converge after extraction to the same $L\in\mathcal K_{c,K}$ for some $K$. Here (40) and compactness give convergence and (42) bounds $C_n$. As in Section 23, Section 13 gives the lower bound on $F_{p,n}$. For the reverse bound the functions $c_{p,n}(b)$ converge to $c_p(L,b)$ for every $b$. Indeed smooth both endpoints that replace $\sigma_L$, namely the target (35) and $\sigma_L$ itself, with a fixed small physical noise and mix with fixed small Haar weight. The resulting errors are uniformly small by the bound $CM$ and Section 10. For these modified targets the comparison of Section 11 applies verbatim. Each fixed coefficient converges. The Fourier tails and their $\mathcal B$ tails are uniformly small by (41), separation on differences and the factor $e^{-(1/2-c)|y|^2}$ on the retained list. No vertical vector exists at $L$. This proves the convergence after removing the modifications.
+
+Use any fixed near-optimal field in (6), corrected to $(1-\delta)J_n$ by (23). Dominated convergence using (18) gives the upper bound. Sections 13 and 22 now give (44) by subsequences.
+\newpage
+\pstart{26}{From a mesh to a path}
+For fixed finite $P$ take a countable dense set of powers including $1$ and $P$ for (43)--(44). In what follows it suffices to do this for integer $P$. The functions $B_{p,n}$, $W_p^*$ and $F_p$ increase weakly with $p$. Use the following consequences, valid almost surely for each compact window $|u|\le R$.
+
+First, there is $c'>0$ such that on all times $t$ with $\mathcal M_{c'}(a_tL^\circ)\le K$,
+\begin{equation}
+ \sup_{p,u}|B_p(t+u)-F_p(L(t+u);J)|\longrightarrow0
+ \qquad(t\to\infty)
+ \tag{45}
+\end{equation}
+for either sampling convention. Indeed the window enlarged by two lies in one compact set of Section 10 by the comparison in Section 19. At mesh points (44) gives convergence for each power of the dense set, uniformly over all such late mesh points by the subsequence statement. Uniform continuity of $F_p$ on that set, the flow law and vanishing mesh give the assertion at the chosen powers. A finite fine grid and monotonicity extend it uniformly to all $p$.
+
+Second, for each fixed $p$ we can use (43) at arbitrary times in the form
+\begin{equation}
+ |B_p(t)-W_p^*(L(t))|\le C\big(1+\widetilde M^{1-\beta}\widetilde N^\beta\big),
+ \qquad
+ (\widetilde M,\widetilde N)=(\mathcal M_{c'},\mathcal N_{c'})(a_tL^\circ)
+ \tag{46}
+\end{equation}
+for a smaller rational $c'>0$. Indeed the parameters of an original line at time $t$ and time $t+h$ differ by the two flow factors. The function $b_p(r)$ changes by at most $\|Z_1\|_p |r'-r|$ with $Z_1$ a real standard normal, by coupling the wrapped targets. For $r^2\le 16\log(2+t)$, $1/|x|\le M(t)e^{r^2/8}$ is polynomial in $t$, and $|h|=O(e^{-2t})$ makes the line change $o(1)$. Larger heights contribute $o(1)$ at both times by (25) and $M(t)=O((1+t)^2)$. This proves the assertion also for the interpolated costs. On a whole fixed window we can use the majorants at its center by decreasing $c'$ again.
+\newpage
+\pstart{27}{Proof of Theorem A and convergence of the remainder}
+Almost surely the original lattice $L^\circ$ is generic for all the following integrable tests and their restrictions to $\{\mathcal M_b>K\}$ with rational $b>0$ and positive integral $K$. They consist of
+\[
+ 1,\quad \mathcal M_c^r\ (0<r<d),\quad \mathcal M_c^{d-1},\quad
+ \mathcal M_c^{d-\beta}\mathcal N_c^\beta,\quad \mathcal N_c^d,\quad U_{c,a}.
+\]
+It suffices to take rational $c,r$, integral $a$ and $\beta=1/(d+P+1)$ for integral $P$. This is a countable application of Birkhoff using (31)--(32). Thus on times with any one such $\mathcal M_b>K$ the limiting upper average of each test tends to zero as $K\to\infty$.
+
+The map $L\mapsto(p,u\mapsto F_p(a_uL;J))$ is continuous on $\mathcal K_{b,K}$ for sufficiently small $b>0$ by Sections 13,19. Apply any bounded continuous test on the path space and extend this real-valued composition from the compact set to a bounded continuous function of lattices with the same bound, by the extension theorem for metric spaces. The time averages for $L(t)$ converge to the Haar integral of the extension by Section 24. The omitted contributions are small by the preceding paragraph and the block comparison, and by (31) under Haar. Apply (45) on good times. Uniform continuity relative to a compact image suffices for replacing the limiting paths by paths uniformly close to them. This proves weak convergence for continuous starting time. The bound $C(1+\mathcal M_{c'}(a_tL^\circ))$ for the window supremum follows from monotonicity and (46) at the largest power. A slightly larger rational moment gives convergence of each moment below $d$.
+
+For starting times $t_n$ use the same argument with the initial time moved to $t_n$ on $[t_n,t_{n+1})$. On good times the additional shift is negligible in (45) by uniform continuity, and bad times are covered by the enlarged window bound. The weights satisfy $t_{n+1}-t_n=1/(2n)+O(n^{-2})$. The weight error summed against any fixed power of the costs is finite by (42),(43) and monotonicity. This gives the stated weights. Finally truncate the single-time moments from below by bounded continuous tests and use (9) to get divergence at and above $d$.
+\newpage
+\para{All finite limit points.} For each fixed power, the empirical law and the support of Theorem B give visits to every open interval meeting the interior of its ray. In combination with Section 23 this proves the remaining claim of Theorem B, including the endpoint by closure. The argument works simultaneously in $p$ on the generic set for Theorem A since evaluation at each $p$ is a continuous map of paths.
+
+\para{The critical remainder.} For either sampling convention and fixed $p$,
+\begin{equation}
+ \frac1T\int_0^T \big(B_p(t)^d-H_p(L(t))\big)\,dt
+   \longrightarrow \int_{\XX}\big(F_p(L;J)^d-H_p(L)\big)\,d\nu .
+ \tag{47}
+\end{equation}
+Indeed (46) implies the analogue of (32) with $B_p(t)$ in place of $F_p$ and the majorants on the original orbit, by (27), the mean value theorem and the block comparison. The countable estimates above control the omitted times.
+
+On $\mathcal K_{b,K}$, $b<1/2$, the series for $H_p$ is continuous. The sum is confined to bounded $|x|$ and has a Gaussian tail in $|y|$ by (25) and Section 10. For bounded heights the continuous cutoff and local lattice bases give continuity of the finite sum. Apply the previous approximation to the continuous remainder on that compact set. More explicitly, one can first clip both remainders to $[-R,R]$ using the common integrable bound, then use a bounded extension for fixed $R$. To remove the clipping, use (32) and Birkhoff for the finitely many majorants and their large-value tails, included as countably many extra tests with integer cutoffs. This proves (47) without assuming that either separate integral has a finite limiting average. Subtracting at two stopping times gives the version over $TD$ with the factor $|D|$.
+
+\pstart{28}{Proof of the excursion test}
+If $\int f^{-d}<\infty$, (31) and Borel--Cantelli give $\mathcal M_c(a_j L^\circ)=o(f(j))$ at positive integers, for all rational $c>0$. Use (46) and the bounded-window comparison on $j\le t_n<j+1$. Since $f$ is nondecreasing and tends to infinity, we obtain the first case of (11). The same proof applies to the stationary process by (22)--(23).
+\newpage
+Suppose $\int f^{-d}=\infty$. For almost every $L^\circ$ the last $k$ rows of a basis matrix can be written as $C_1(\gamma,I_k)$ with $C_1$ invertible and $\gamma\in\R^{k\times d}$ typical. This follows by the block coordinates of Section 24 in group charts, since a singular lower right block is a Haar null condition. Take a fixed constant $a_0>2d/k+2$ large enough that $a_0\log 2\ge1$. Put $f_q=f(a_0\log q)$, $q\ge2$.
+
+For each positive integer $h$, the classical Khintchine--Groshev theorem [7] gives infinitely many $v\in\Z^d$, $q=|v|_\infty$, and $w\in\Z^k$ with
+\begin{equation}
+ |\gamma v+w|_\infty < (h q f_q)^{-d/k},
+ \qquad f_q\le q. \tag{48}
+\end{equation}
+Indeed the bound is monotone and the sum of $q^{d-1}(h q f_q)^{-d}$ diverges by integral comparison. Those $q$ with $f_q>q$ contribute a summable series of event measures on a unit cube and may be discarded, by uniformity modulo one for each $v\ne0$. Use the monotone classical theorem also in the case $d=k=1$. The conclusion holds for every $h$ simultaneously.
+
+The corresponding vector in $D_0L^\circ$ has initial lengths at most $Cq$ and $C(h q f_q)^{-d/k}$ in its two components. Choose $n$ nearest to $(h q f_q)^{2d/k}$. Then $t_n\le a_0\log q$ for all large $q$ at fixed $h$. In $L(t_n)$ the transverse length stays bounded by a constant independent of $h$, and the physical length is at most $C/(h f_q)$. Passing to the primitive generator only decreases both lengths. By (25) this gives a line cost at least $c_1 h f(t_n)$ with $c_1>0$ independent of $h$.
+
+The lower estimate in Section 25 is $B_{p,n}\ge W_p^*(L(t_n))-o(1)$ without the error involving the second line. Thus the limsup is infinite. For the stationary process use (24). For a common set of powers it is enough to use $p=1$ below and integral powers above. Taking $f(t)=t^{1/d}$ and $t^{1/d+\eps}$ with rational $\eps>0$ finishes the proof of Theorem C.
+\newpage
+\pstart{29}{A marked Poisson limit for crossings}
+We give the dynamical argument separately. For Haar $L^\circ$ define
+\begin{equation}
+ \Pi_T^\circ=\sum_{\ell\in\prims(L^\circ)}
+       \delta_{(\tau_\ell/T,\,T z_\ell,\,\xi_\ell)} .
+ \tag{49}
+\end{equation}
+It converges in law on $\R\times(0,\infty)\times\Xi$, with the vague topology on locally finite measures, to a Poisson measure of intensity $\lambda\,ds\,dz\,d\sigma$. The conclusion holds jointly with every fixed measurable mark of the starting sample in a Euclidean space and with an absolutely continuous change of initial law. More precisely the limit is independent of every such mark. Auxiliary random variables are allowed provided the marginal of $L^\circ$ is absolutely continuous.
+
+Our proof uses multiple mixing [6] and the pair estimate (30). Poisson approximation by mixing in the geometry of numbers is developed in [9]. We include the argument needed here because the times are consecutive, the targets carry directions, and in dimension two an independent-vector bound needs separate justification.
+
+Partition the unscaled crossing time into $[j,j+1)$ for integers $j$. For any finite family of disjoint colors consisting of radial intervals $a<Tz\le b$, $0<a<b<\infty$, and angular patches with piecewise smooth boundary, a crossing of a color in bin $j$ is a primitive line in $a_j L^\circ$ satisfying
+\[
+ e^{-1}<|y|\le1,\qquad a<T|x|^d|y|^k\le b,\qquad \xi\in E .
+\]
+Use ordinary finite unions of boxes in smooth angular charts, or individual points on zero-dimensional spheres. Such patches suffice to approximate continuous tests. All targets lie inside the centered box with $|x|_\infty\le C T^{-1/d}$, $|y|_\infty\le1$. The expected number per bin per color is $\lambda(b-a)\sigma(E)/T$ by (28).
+
+Choose at most one occupied color in a bin by fixed priority. By (30) the probability of multiple lines and the expected count on this event are $O(T^{-2})$. The resulting zero-one indicators therefore have the displayed means up to $O(T^{-2})$. The probability of a hit at two distinct bins is at most $C/T^2$, uniformly in their distance. Indeed one line cannot cross twice. Pull back the two containing boxes to the initial lattice, preserving their volumes, and apply (30).
+\newpage
+\pstart{30}{Smooth approximations for the mixing estimate}
+We record the form of [6, Theorem 1.1] we use. At any fixed order $h\ge2$ the discrepancy
+\[
+ \left|\int\prod_{i=1}^h f_i(a_{j_i} L)\,d\nu
+       -\prod_{i=1}^h\int f_i\,d\nu\right|
+ \le C e^{-\gamma\min_{i\ne l}|j_i-j_l|}
+                      \prod_{i=1}^h S_q(f_i)
+ \tag{50}
+\]
+holds for smooth compactly supported functions and some finite Sobolev order $q$ and $\gamma>0$. Use inversion to pass from the right action in [6]. The group $\mathrm{SL}_m(\R)$ is simple modulo finite center, and its lattice quotient has the required spectral gap as discussed after that theorem. Distance to identity along the flow grows at least linearly up to an additive constant by its exponential matrix norm. Section 2.2 of [6] uses derivatives weighted by fixed powers of inverse injectivity radius.
+
+Fix an integer $H>0$. Each one-bin indicator $f$ at time zero has an approximation $\tilde f$ taking values in $[0,1]$ with
+\[
+ \|\tilde f-f\|_{L^1(\nu)}=O(T^{-H}),\qquad S_q(\tilde f)\le C T^{C(H,q)}
+\]
+for each fixed $q$. First discard lattices with shortest vector below $T^{-A}$, $Am>H+1$. The probability is $O(T^{-Am})$ by Siegel. Convolve the truncated function on the left by a nonnegative smooth group kernel of integral one supported in distance $\delta=T^{-B}$ of identity, $B>H+3$. The derivatives of every fixed order are bounded by powers of $T$, by differentiating the rescaled smooth kernel in local coordinates. Discarding before convolution costs the same $L^1$ error by invariance.
+
+To control convolution of the original indicator, a change of value requires a primitive point crossing one of the target boundaries. In coordinates $(T^{1/d}x,y)$ each target is fixed and bounded away from both axes. Group displacements of size $\delta$ move relevant points by $O(T^{1/d}\delta)$ in those coordinates, by applying the estimate also to the inverse. The boundary layer has original volume $O(T^{-1+1/d}\delta)$ by the piecewise smooth patches. Use (28) and a union bound, also for the priority rule.
+\newpage
+The support after convolution is contained in the compact set of shortest length at least $T^{-A}/2$. On this set the injectivity radius is bounded below by an inverse polynomial in $T$. Here is an elementary justification. For a unimodular lattice of shortest length $s\le1$ there are $m$ independent vectors of lengths $O_m(s^{1-m})$. Indeed a translate of a cube of side $R$ contains at least $R^m$ lattice points by averaging over a fundamental region. If their differences span a proper subspace, separation bounds their count by $C_m(1+R/s)^{m-1}$. This is impossible for $R=C'_m s^{1-m}$ with $C'_m$ sufficiently large. An element of the stabilizer moving these vectors by less than $s$ fixes each of them and is identity. A group ball of radius $c_m s^m$ therefore projects injectively after decreasing $c_m$. This gives the required polynomial Sobolev bound.
+
+We need the same estimate for products of a fixed number $h$ of translates with nonnegative time offsets at most $D\log T$, including an offset zero. The support at offset zero gives the same compact restriction. Each derivative of a translated factor costs at most an additional $C e^{C D\log T}$ per order by the adjoint action. Thus for fixed $h,H,q,D$ the product still has a Sobolev bound by a fixed power of $T$. The argument in the next section chooses $D$ before asking for separation between such products.
+
+\pstart{31}{Grouping times in the factorial moments}
+Consider a joint factorial moment of total order $h$ for counts in disjoint time and color cells in a fixed bounded range of scaled time. Refine the partition first so distinct cells have disjoint bins or disjoint colors. Dropping finitely many end bins per interval has vanishing probability cost by (28). Since only one color is retained at a bin, the expansion contains only ordered tuples of distinct bins. Replace each indicator by its smooth approximation with $H>h+3$. The sum of the errors is $O_h(T^{h-H})$ by telescoping, invariance and boundedness by one.
+
+The case $h=1$ is already proved. For $h\ge2$ choose $D_1$ sufficiently large that on tuples with all gaps above $D_1\log T$ the error in replacing the integral by the product of means is $O(T^{-h-2})$ by (50). Only $O_h(T^{h-1}\log T)$ tuples are excluded. The separated contribution tends to the product of the appropriate powers of the limiting cell intensities.
+\newpage
+For the remaining tuples choose recursively $D_{i+1}>D_i$ so that for any products from groups of diameter at most $h D_i\log T$, gaps of $D_{i+1}\log T$ between group starts give mixing error at most $C T^{-h-2}$. This is possible by Section 30 for each of the finitely many orders $2,\ldots,h$. Use $h$ consecutive bands $(D_i,D_{i+1}]$ for the gaps between sorted successive times divided by $\log T$. One band is empty since there are only $h-1$ gaps. Group the tuple by joining consecutive gaps at most $D_i\log T$ for this band. There is a group with at least two members, since the tuple was excluded from the separated case.
+
+If there are $q$ groups, translate their products to their start times and apply (50), with no mixing needed for a single group. Each group mean is $O(T^{-1})$ and a nonsingleton mean is $O(T^{-2})$ by the two-bin estimate of Section 29 and $L^1$ approximation. The number of ordered tuples of this type is $O_h(T^q(\log T)^{h-q})$. Thus their total contribution is $o(1)$, including the summable mixing errors. This proves convergence of all joint factorial moments to those of independent Poisson variables. Ordinary moments follow. The limiting moments determine the law since the Poisson vector has all exponential moments. Tightness and passage of each moment to subsequential limits follow from the higher moment bounds.
+
+Return to all lines by the $O(T^{-2})$ multiple-bin estimate summed over $O(T)$ bins. The convergence of counts on finite partitions implies the random-measure assertion of Section 29. Indeed continuous tests of compact support are uniformly approximated on slightly enlarged compact sets by step functions in such cells, with bounded expected total counts by (28). This also gives tightness on compact sets by exhausting with a countable nested family.
+
+\para{Independence of the initial sample.} For fixed time $u$, starting at $a_uL^\circ$ changes (49) only by translating the time coordinates by $-u/T$. Hence a bounded continuous function of finitely many compactly supported continuous test integrals changes by $o(1)$ in $L^1(\nu)$ by (28), uniform continuity of the tests and tightness. Against a bounded weight of the initial lattice, invariance lets us replace the weight by the average of its first $n$ integer translates up to $o(1)$ for fixed $n$. Then let $n\to\infty$ by ergodicity of $a_1$ and the mean ergodic theorem. The limiting weight is its mean.
+\newpage
+Approximation extends the factorization to every $L^1(\nu)$ weight. This suffices for arbitrary bounded marks and auxiliary data under absolute continuity, by conditioning their weighted law on $L^\circ$. Tightness and approximation by products give joint convergence with Euclidean marks. In particular variable diagonal blocks in (40) can be retained as marks.
+
+\pstart{32}{The change of crossing coordinates}
+For $D_0=\operatorname{diag}(B_1,C_1)$ let
+\[
+ q(\xi)=|B_1\theta|^d |C_1\varphi|^k,\qquad
+ b(\xi)=\log|C_1\varphi|,\qquad
+ \xi=(\theta,\varphi)\pmod{\pm1}.
+\]
+The crossing coordinates for $D_0L^\circ$ are
+\begin{equation}
+ \tau'=\tau-b(\xi),\qquad z'=q(\xi)z,\qquad
+ \xi'=\left(\frac{B_1\theta}{|B_1\theta|},
+            \frac{C_1\varphi}{|C_1\varphi|}\right)\pmod{\pm1}.
+ \tag{51}
+\end{equation}
+On compact sets of blocks the factor $q$ is bounded above and below by positive constants, and $b$ is bounded. The measure $q^{-1}d\sigma$ pushes to $d\sigma$ in the new angles, in particular $\int q^{-1}d\sigma=1$. Indeed the corresponding change of variables in $\R^m$ has determinant one. Use the product measure of (28), first changing $\tau,z$ at given $\xi$.
+
+It follows from Section 31 and (51) that the marked crossings for $D_0L^\circ$ have exactly the limit (49), jointly with $D_0$ and the initial marks, with the same independence. In scaled time the bounded shift divided by $T$ tends uniformly to zero on compact sets of blocks. The other changes are continuous there and carry compact test domains into a common compact set. Exhaust by such block sets, which have probability approaching one. After the angles are forgotten the limiting random measure restricted to $[0,1]$ is $\Pi$ of Theorem D.
+
+This change of variables suffices for individual extremes. For the centered sum in (14) the cutoff on the small jumps is also changed by $q$. We keep that dependence in the compensation below. Omitting it would generally change the drift.
+\newpage
+\pstart{33}{From line profiles to maxima}
+We first replace the signal by
+\[
+ X_p(t)=W_p^*(L(t))=\sup_\ell (z'_\ell)^{-1/d}\omega_p(t-\tau'_\ell).
+\]
+Work under the enlarged initial law of Section 24, or with a Haar start and $D_0=I$. Estimates in probability on the original orbit can be proved under $\nu$ for $L^\circ$ and transferred by absolute continuity. Localize $D_0$ to any compact set. Random constants in almost-sure bounds are finite and can likewise be localized. All such restrictions can eventually be removed.
+
+On a fixed enlargement of $[0,T]$, the supremum of $\mathcal M_c(a_tL^\circ)$ is $O_{\Prb}(T^{1/d})$ by (31) and a union bound over unit intervals. For each fixed $p$, the right side of (46) after removal of its constant has a unit-interval supremum with some moment $s>d$ uniformly under $\nu$ by Section 19. Thus
+\begin{equation}
+ \sup_{\substack{1\le p\le P\\-R\le t\le T+R}}
+ T^{-1/d}|B_p(t)-X_p(t)|\ \longrightarrow 0
+ \quad\text{in probability}. \tag{52}
+\end{equation}
+Indeed first take finitely many $p$. Markov gives $O(T^{1-s/d})$ for each fixed positive threshold, after localization. Any initial finite time interval is harmless. Next, (25) and continuity imply
+\[
+ \sup_{r\ge0,\ |p-q|\le\delta}e^{r^2/8}|b_p(r)-b_q(r)|\to0
+ \quad(\delta\downarrow0)
+\]
+on the compact power range. Multiply this modulus by $\mathcal M_{1/8}(L(t))$ to bound $|X_p-X_q|$. A finite grid, monotonicity of both signals and the preceding tightness prove (52). The same proof uses (33) for the stationary assertion.
+
+For $r>d$, there is also convergence to zero in probability of
+\[
+ T^{-r/d}\int_0^T |B_p(t)-X_p(t)|^r\,dt
+\]
+for each fixed $p$. Take $d<s<r$ small enough for the unit-interval moment bound. The inequality $(\sum a_j)^{s/r}\le\sum a_j^{s/r}$ for $a_j\ge0$ reduces the expectation estimate for the majorant to $O(T^{1-s/d})$ again. Uniformity for the integrals of powers will follow by monotonicity.
+\newpage
+\pstart{34}{Removing the small profiles}
+For the scaled signal $T^{-1/d}X_p(t)$ restrict the crossings to
+\[
+ -1\le \tau'/T\le 2,\qquad
+ \eps\le Tz'\le H.
+\]
+Use zero for the supremum of an empty list. These restrictions give a tight finite number of profiles. Here are bounds for removing them, uniform over $p\le P$. Write $v=Tz$ in the original coordinates. Each scaled profile is bounded on compact block sets by
+\[
+ C v^{-1/d}e^{-b|t-\tau|}
+\]
+for some $b>0$. This bound also applies to fixed-width windows about $t$ with changed constant.
+
+Crossings in the enlarged time interval with $Tz'<\eps$ have probability $O(\eps)$ under the original Haar bound by (28). Those with $Tz'>H$ have height at most $C H^{-1/d}$. For $r>d$ their supremum to the $r$th power integrated over $[0,T]$ has Haar expectation bounded by
+\[
+ \frac{C}{T}\int_0^T\int_\R e^{-rb|t-\tau|}\,d\tau\,dt
+         \int_{c_1H}^\infty v^{-r/d}\,dv
+ \le C' H^{1-r/d}.
+\]
+We used the sum in place of the supremum and deterministic upper bounds before taking the expectation.
+
+It remains to consider crossings outside the enlarged interval with $Tz'\le H$. Their distance in original time from $[0,T]$ is at least $T/2$ for large $T$. For $0<s<d$ the sum of the $s$th powers of their maximum heights has expectation at most
+\[
+ \frac{C}{T}\int_{\dist(\tau,[0,T])\ge T/2}
+ e^{-sb\dist(\tau,[0,T])}\,d\tau\int_0^{C H}v^{-s/d}\,dv .
+\]
+This tends to zero exponentially, so any fixed power of $T$ in the error is harmless. All the preceding small-probability conclusions pass to the actual law by Section 33. These estimates show that the finite lists approximate the scaled maximum and the scaled $L^r$ norm in probability, by sending $\eps\downarrow0$ and $H\uparrow\infty$ after $T\to\infty$.
+\newpage
+\pstart{35}{Proof of Theorem D}
+Fix the two cutoffs in Section 34. In the limit list the scaled times are distinct and avoid the endpoints of the test intervals almost surely. Counts and coordinates in this finite rectangle converge by Sections 29--32, with no atoms at its boundaries. For any converging sequence of such lists the distances between distinct centers in unscaled time tend to infinity. Profiles centered outside $TD$ contribute vanishing maxima and integrals there. For each center inside, every fixed-width neighborhood eventually lies inside, and within it the other profiles vanish uniformly. After taking the limit let the width tend to infinity, using (25). This proves the claimed finite-list limits for the maxima and the integrals, uniformly in $p$ for the profile signal. These deterministic convergence statements apply to the convergent lists by the continuous mapping principle, or by almost-sure representation of the finite configurations.
+
+Removing the cutoffs is legitimate on the limit side since the probability of a point with $z<\eps$ in $[0,1]$ is $O(\eps)$ and $\int_H^\infty z^{-r/d}\,dz\to0$. Apply (52) for the maxima, and the $L^r$ estimate of Section 33 with Minkowski for the integrals at each fixed power. The integrals increase weakly with $p$ and their limit is almost surely continuous. To obtain the uniform result interpolate a finite grid in $p$. The error is bounded by the largest adjacent increment. In the limit this tends to zero in probability as the grid is refined, by uniform continuity of the limiting paths. This proves (12), also for step sampling and joint finite lists.
+
+For the restriction to $D$, the chance of no Poisson point with $z<a$ is $\exp(-\lambda |D|a)$, which yields the stated Fréchet law. The Laplace transform of $\sum_{s\in D} z^{-r/d}$ is
+\[
+ \exp\left(-\lambda|D|\int_0^\infty(1-e^{-w z^{-r/d}})\,dz\right)
+ =\exp\left(-\lambda|D|\,\Gamma(1-d/r)\,w^{d/r}\right)
+\]
+at $w\ge0$ by substitution and integration by parts. The ratios in Section 5 follow since the common factors are positive and finite almost surely.
+
+\para{Duration.} For (13) use a ball of radius $\delta$ on which $\Phi$ vanishes. Choose $H$ large enough that omitted large-$z$ profiles have height below $\delta/4$. Outside a small-probability event there are no omitted small-$z$ centers nearby, by Section 34. The time windows on which $\Phi$ can be nonzero are then confined to fixed-width neighborhoods of the remaining finite list, with width depending on $\eps,\delta,R$.
+\newpage
+For bounded Lipschitz $\Phi$ the error from small heights and (52) tends to zero after removal of the cutoffs. Indeed the above neighborhoods need only be taken for profiles of height at least $\delta/2$, whose number is tight independently of $H$, and the sup error is $O(H^{-1/d})+o_{\Prb}(1)$. For the remaining finite list integrate on each neighborhood and use the separated centers as in the proof of (12). The weight tends there to $w(s)$ and the limiting integrand is exactly the one in (13).
+
+This also proves the bounded continuous assertion. For clarity, after excluding $Tz'<\eps$, the windows of the scaled profile maximum all belong to a common compact subset of continuous functions, up to a uniformly negligible error from distant crossings. The family of translates of $\omega_p$ on the rectangle is uniformly bounded and equicontinuous in $(p,u)$ by (25) and joint continuity. Multipliers are bounded by $\eps^{-1/d}$, and a pointwise maximum preserves a common modulus. Use compactness by Arzelà--Ascoli and uniform continuity relative to this compact set, then let $\eps$ decrease. For the scalar indicator at height $h>0$, approximate from both sides by continuous functions. The limit spends zero time at equality almost surely, by integration first in $z$ against the intensity, so the two bounds agree. For step sampling at a single power the same reasoning uses (52) directly. This proves Theorem D.
+
+\pstart{36}{The integral of a full crossing}
+Write
+\[
+ h_p(u)=\omega_p(u)^d,\qquad
+ J_p^*(z)=\int_\R h_p(u)\psi(z e^{-ku})\,du\quad(z>0).
+\]
+The complete contribution to the time integral of (16) from a line of invariant $z$ is $J_p^*(z)/z$ by (26). The following estimates hold by (25).
+\begin{align}
+ 0\le I_p-J_p^*(z)&\le C z\quad(0<z\le1),\notag\\
+ J_p^*(z)&=O_a(z^{-a})\quad(z\ge1,\ a>0). \tag{53}
+\end{align}
+Indeed the first difference uses only $e^{ku}<z$, where $h_p(u)\le C e^{ku}$. For the second estimate one needs $e^{ku}\ge z/2$, where the upper tail is faster than every exponential. Positive iterates of $z\partial_z$ applied to $J_p^*$ satisfy $O(z)$ near zero and the same decay at infinity by differentiating the smooth cutoff.
+\newpage
+Put
+\begin{equation}
+ A_p^*=\int_0^\infty\frac{J_p^*(z)-I_p\ind_{z\le1}}{z}\,dz
+      =\int_\R h_p(u)(\kappa_\psi+ku)\,du .
+ \tag{54}
+\end{equation}
+For fixed $u$, changing variables $v=z e^{-ku}$ gives the inner integral $\kappa_\psi+ku$. The absolute integral is bounded by $C+k|u|$ before weighting by $h_p$, which proves the identity by Fubini.
+
+\para{Boundary estimate.} For $D$ as in Section 5,
+\begin{equation}
+ \int_{TD} H_p(L(t))\,dt=
+  \sum_{\tau_\ell\in TD}\frac{J_p^*(q_\ell z_\ell)}{q_\ell z_\ell}
+   +o_{\Prb}(T), \qquad q_\ell=q(\xi_\ell). \tag{55}
+\end{equation}
+The centers on the right are the original $\tau_\ell$, so the bounded shifts in (51) are included in the error. To prove this, localize the blocks as in Section 33. At one boundary time $t_0$ the absolute error per line is at most
+\[
+ C z^{-1}\min\big(e^{-b_0|\tau-t_0|},\,\min(1,z^{-2})\big)
+\]
+for some $b_0>0$. Use the missing tail of $h_p$ outside the distance to the boundary, adjusting for the shift, and separately the bound for a complete line in (53). For an interval add the two endpoint bounds by differencing half-line integrals.
+
+The sum has a uniformly bounded fractional moment under the original Haar estimate. For instance take the power $s=3/4$, use subadditivity, bound the minimum by a geometric mean and apply (28). The integral in $z$ is bounded by a constant times
+\[
+ \int_0^1 z^{-s}dz+\int_1^\infty z^{-2s}dz<\infty .
+\]
+The exponential factor is integrable in $\tau$ uniformly in the boundary. This proves (55) after transfer by absolute continuity. It also proves that the error is $o(T)$ almost surely on any fixed geometric sequence of $T$, by Markov and Borel--Cantelli on each compact set of blocks. The sum in (55) is almost surely finite as a value by (28) for $z\ge1$ and local finiteness for $z<1$.
+\newpage
+\pstart{37}{Compensating the small jumps uniformly}
+Fix $R\ge1$. In (55), after division by $T$ keep the part $z>R/T$ and denote this function of $L^\circ,D_0$ by $S_{T,R}(D_0)$. For the moment use Haar $L^\circ$ and a deterministic block matrix $D_0$. Its mean is
+\begin{align}
+ m_{T,R}(D_0)
+ &=\lambda |D|\int_\Xi \frac1q
+          \int_{qR/T}^\infty J_p^*(v)\frac{dv}{v}\,d\sigma \notag\\
+ &=\lambda |D|\left\{I_p\left(\log T-\log R
+      -\int_\Xi\frac{\log q}{q}\,d\sigma\right)+A_p^*\right\}+o(1).
+ \tag{56}
+\end{align}
+Use (28), (53)--(54) and $\int q^{-1}d\sigma=1$. The last error is uniform on every compact set of blocks as $T\to\infty$ at fixed $R$. For each such compact set $K$ we claim
+\begin{equation}
+ \E_\nu\sup_{D_0\in K}|S_{T,R}(D_0)-m_{T,R}(D_0)|^2
+       \le C_K/R. \tag{57}
+\end{equation}
+This step allows a measurable block choice depending on the starting sample, for which a variance bound at a fixed matrix alone would be insufficient.
+
+Work on a closed coordinate box in the smooth block subgroup, and cover $K$ by finitely many such boxes. Derivatives of every fixed order of the individual summand in the normalized sum are bounded on a box by
+\[
+ \frac{C}{Tz}\min(1,z^{-2})\ind_{\tau\in TD,\ z>R/T}
+\]
+by (53) and uniform bounds on $q$ and its derivatives. The indicators use original coordinates and are independent of the block. The displayed majorant is integrable in (28) for fixed $T,R$ and its square has integral at most
+\[
+ \frac{C}{T}\int_{R/T}^\infty z^{-2}\,dz=C/R .
+\]
+Thus the random sums have continuously differentiable versions to any prescribed finite order by uniform convergence almost surely. We may differentiate the mean as well.
+\newpage
+Apply (29) to each derivative of the individual test, including order zero. The expected squared $L^2$ norm over the coordinate box of the centered sum and each such derivative is $O_K(1/R)$ by Fubini. To bound the squared supremum use the derivatives of order at most one in each coordinate, including all their mixed derivatives. Iterating
+\[
+ |f(t)|\le |I|^{-1}\int_I |f|+\int_I |f'|
+\]
+on the intervals of the box and applying Cauchy--Schwarz gives precisely the needed bound. This proves (57). A countable exhaustion and absolute continuity allow use of its probability consequences for the actual data.
+
+\pstart{38}{The joint stable limit}
+Return to (55), normalized by $T$. For the contribution $z\le R/T$ use Section 31 with the original marked Poisson limit, denoted $\Pi^\circ$. For fixed $R$ this part converges in law jointly with the initial marks to
+\[
+ I_p\sum_{\substack{(s,v,\xi)\in\Pi^\circ\\s\in D,\ v\le R}}
+             \frac1{q(\xi)v}.
+\]
+Indeed $J_p^*(qv/T)\to I_p$ uniformly for bounded $v$ and compact blocks. Exclude first $0<v<\eps$, whose probability tends to zero with $\eps$ by (28). This convergence holds together with the finite configurations used for (12)--(13).
+
+Use (56)--(57) on the complementary part. After subtraction of $|D|C_p\log T$, up to errors tending to zero in probability as first $T$ then $R$ tend to infinity, the limit for the normalized integral of $H_p$ is therefore given by
+\begin{multline}
+ \lambda |D| A_p^* + I_p\left[
+   \sum_{\substack{(s,v,\xi)\in\Pi^\circ\\s\in D,\ v\le R}}
+                  \frac1{q(\xi)v}
+     -\lambda |D|\left(\log R+
+                 \int_\Xi\frac{\log q}{q}\,d\sigma\right)\right].
+ \tag{58}
+\end{multline}
+More precisely, for fixed $R$ replace the complementary part by its mean function. The modified statistic has limit (58). The probability of a fixed positive replacement error tends to zero in the iterated limit by (57) and absolute continuity. This does not claim that (56) is a conditional expectation when the blocks are random.
+\newpage
+Conditionally on the fixed marks in the limiting experiment, write $z=q(\xi)v$. The transformed process in the old angles has intensity $\lambda\,ds\,dz\,q^{-1}d\sigma$, so forgetting the angles gives the very same $\Pi$ as Section 32. For compact blocks and large $R$, the compensator for $1<z\le q(\xi)R$, integrated in $s\in D$, is exactly
+\[
+ \lambda |D|\int_\Xi \log(qR)\,q^{-1}d\sigma
+ =\lambda |D|\left(\log R+\int_\Xi\frac{\log q}{q}\,d\sigma\right).
+\]
+Replacing this varying upper limit in the compensated sum by $R$ changes it by a centered term of variance $O_K(1/R)$, by the Poisson variance formula integrated over the interval between $R$ and $qR$. The tail after $R$ also has variance $\lambda |D|/R$. This proves convergence of the bracket in (58) to $\mathcal Z_D$. Removing the block restriction and adding the remainder (47) gives exactly (14), with (17) by (54).
+
+For completeness the characteristic exponent of $\mathcal Z_D$ is
+\[
+ \lambda|D|\int_0^\infty
+      \big(e^{\ii t x}-1-\ii t x\ind_{x<1}\big)\,\frac{dx}{x^2}.
+\]
+It follows from $x=1/z$ and the elementary Poisson characteristic function. The Lévy measure is on the positive half-line, with scaling exponent one. This specifies the centering convention, which matters at index one. All the above replacements hold for a finite collection simultaneously by a union bound, using the original common point process. This completes the joint convergence, including the stationary case.
+
+\para{Eliminating the common noise.} For the same interval and any fixed $p,q$, it follows that
+\[
+ \frac1T\int_{TD}
+    \left(\frac{B_p(t)^d}{I_p}-\frac{B_q(t)^d}{I_q}\right)\,dt
+ \ \longrightarrow\ 
+ |D|\left(\frac{K_p(J)}{I_p}-\frac{K_q(J)}{I_q}\right)
+\]
+in probability. Indeed the limit after subtracting the displayed random drift is zero by joint convergence with the initial data. The two critical sums fluctuate even after centering, but their difference with these weights has a limit fixed by $J$.
+\newpage
+\pstart{39}{Almost sure lower and upper limits}
+We prove (15) first for fixed $p$. Take $D=[0,1]$ and $T_j=a^j$ with fixed $a>1$. In (55) drop the nonnegative terms $z\le1/T_j$. At $R=1$, (57), Chebyshev and $\sum_j(\log T_j)^{-2}<\infty$ show that the retained sum after division by $T_j$ differs from its mean function by $o(\log T_j)$ almost surely on a countable exhaustion of the block subgroup. Equations (55)--(56) and (47) give
+\[
+ \liminf_j (T_j\log T_j)^{-1}
+          \int_0^{T_j} B_p(t)^d\,dt\ge C_p .
+\]
+This holds by absolute continuity for the original enlarged data as well. Monotonicity of the integral gives the lower bound $C_p/a$ for arbitrary $T$, and we take a countable sequence $a\downarrow1$. On the other hand (14) implies convergence in probability of the ratio to $C_p$. An almost surely converging subsequence gives the opposite inequality for the lower limit.
+
+For the upper limit take $f(t)=(t\log t)^{1/d}$ for $t\ge e$, extended monotonically below $e$ with values at least one. Its integral in (11) diverges. The proof using (48) supplies, for each positive integer $h$, arbitrarily late times $t_n$ at which a line has bounded transverse length and physical length at most $C/(h f(t_n))$. This remains true throughout $[t_n,t_n+2]$ with a changed constant independent of $h$. By (25) and the uniform lower estimate of Section 25, all large mesh points there have $B_{1,j}\ge c_1 h f(t_n)$. Hence the bound holds on a subinterval of length one for either sampling convention. The stationary case uses (24) throughout the interval. Integrating gives a limsup at least $c_2 h^d$ for every $h$, as asserted.
+
+A dense set of powers suffices for the lower limit by monotonicity and continuity of $C_p$ in $p$. The same first-power lower bound works for the upper limit at every higher power. All conclusions descend to typical parameters, since the observed statistics do not use $C$ in Section 24.
+\newpage
+\para{Weights at integer sample sizes.} The summable mesh error in Section 27 applies also at and above the critical power. At an interval endpoint in the mesh sum one term may be only partly included. The term has size at most $C n^{-1}(1+\log n)^{2r}$ at order $r$ by (42)--(43), hence is bounded. This proves the equivalence claimed after (15). For an almost sure lower limit along $T=t_N$ the mesh tends to zero, so monotonicity carries (15) to those times. In particular
+\begin{equation}
+ \liminf_{N\to\infty}
+ \frac{\Delta\sum_{n\le N} n^{m/2-1}W_p(\mu_n,\rho_n)^d}
+      {\log N\,\log\log N}=C_p,\qquad
+ \limsup_{N\to\infty}\ \text{of the same ratio}=+\infty .
+ \tag{59}
+\end{equation}
+For the centered limit with denominator $\log N$ the logarithmic subtraction is $C_p(\log\log N-\log 2)$, from $T=\tfrac12\log N$. Using $C_p\log\log N$ instead reduces the limiting drift by $C_p\log 2$.
+
+\pstart{40}{A closed coefficient at planar quadratic cost}
+Suppose $d=p=2$ and $k=m-2\ge1$. By orthogonality the circle norm is
+\[
+ b_2(r)^2=2\sum_{j=1}^\infty e^{-j^2r^2}/j^2.
+\]
+Use the full transverse Gaussian integral and monotone convergence in (9). With $v_2=\pi$ this gives
+\begin{equation}
+ C_2=\frac{\pi}{2\zeta(k+2)}
+    \,2\sum_{j=1}^\infty\frac{\pi^{k/2}}{j^{k+2}}
+    =\boxed{\pi^{m/2}}. \tag{60}
+\end{equation}
+The same constant occurs in three ways. It is the coefficient of the single-time tail of the squared cost, the lower limit in (59), and the scale of the Lévy measure for the centered critical sum. For the last assertion, multiplying $\mathcal Z_D$ by $I_2$ multiplies the positive Lévy density by $I_2$, with a corresponding change of truncation convention if one rewrites the drift. The coefficient uses all multiples of the primitive line. Keeping only the pair of generators would divide (60) by $\zeta(k+2)$.
+\newpage
+\pstart{41}{The first power and a second closed coefficient}
+For $s>0$ define
+\[
+ S_a(s)=\sum_{j\ge1}j^{-2}e^{-sj^2},\qquad
+ S_o(s)=\sum_{\substack{j\ge1\\j\ {\rm odd}}}j^{-2}e^{-sj^2},
+ \qquad T_a=-S_a',\qquad T_o=-S_o'.
+\]
+Thus $T$ uses the same sums without $j^{-2}$. The subscripts distinguish all and odd indices. We have
+\begin{equation}
+ b_1(\sqrt{s})=\frac4\pi S_o(s/2),\qquad
+ b_2(\sqrt{s})^2=2 S_a(s). \tag{61}
+\end{equation}
+For the first identity the sine series $2\sum_{j\ge1} e^{-j^2s/2}\sin(jx)/j$ is nonnegative on $[0,\pi]$. It is the Dirichlet heat evolution of $\pi-x$ at time $s/2$. For example, approximate the initial data in $L^2(0,\pi)$ by smooth nonnegative functions supported in the interior. The heat maximum principle applies to each, and their sine series at positive time converge uniformly by Cauchy--Schwarz. Thus oddness on the circle allows direct integration on $[0,\pi]$. Only odd frequencies survive. The identities extend to $s=0$ by continuity, giving in particular $S_o(0)=\pi^2/8$, $S_a(0)=\pi^2/6$.
+
+By (9) and the Gaussian integral,
+\[
+ C_1=\frac{v_d(2\pi)^{k/2}}{2\zeta(m)}
+       \left(\frac4\pi\right)^d
+ \sum_{j_1,\ldots,j_d\ {\rm positive\ odd}}
+    \frac{(j_1^2+\cdots+j_d^2)^{-k/2}}{(j_1\cdots j_d)^2}.
+\]
+In particular at $d=1$ the leading coefficient is
+\begin{equation}
+ C_1=\frac{4(2\pi)^{k/2}}{\pi}
+            \big(1-2^{-(k+2)}\big)\frac{\zeta(k+2)}{\zeta(k+1)} .
+ \tag{62}
+\end{equation}
+These constants concern time averages and tails. A different pair of constants locates the largest errors. The next result gives a strict order and a sharp dimension-independent bound for their ratio.
+\newpage
+\pstart{42}{A sharp ratio for the two record locations}
+Set $\rho=k/d$ and define two elementary series quotients
+\[
+ L_1(s)=\frac{sT_o(s/2)}{S_o(s/2)},\qquad
+ L_2(s)=\frac{sT_a(s)}{S_a(s)}.
+\]
+Write $s_i$ for the unique positive solution of $L_i(s_i)=\rho$ and $u_i=\tfrac12\log s_i$ for $i=1,2$.
+
+\para{Theorem F (record times).} Under the hypotheses of Theorem D choose indices $n_i(N)\le N$ attaining the maximum of the \emph{scaled} costs $B_{i,n}$ for $i=1,2$. It suffices that the cost divided by the respective maximum tend to one in probability. Then
+\begin{equation}
+ \frac{n_1(N)}{n_2(N)}\longrightarrow\frac{s_1}{s_2}
+ \quad\text{in probability},\qquad
+ \boxed{1<\frac{s_1}{s_2}<\frac98}.
+ \tag{63}
+\end{equation}
+Both inequalities are sharp as the dimensions vary. In particular the first Wasserstein record occurs later with probability tending to one. Either $\log n_i(N)/\log N$ converges in law to the same uniform time on $[0,1]$, independent of the limiting record height. With continuous interpolation, for every rectangle of Theorem A,
+\begin{equation}
+ \sup_{p,u}\left|
+ \frac{B_p(t_{n_2(N)}+u)}{\max_{n\le N} B_{2,n}}
+    -\frac{\omega_p(u+u_2)}{M_2}\right|\longrightarrow0
+ \quad\text{in probability}. \tag{64}
+\end{equation}
+The stationary version uses almost-maximizing times $t_i\in[0,T]$ and $e^{2(t_1-t_2)}$ on the left of (63).
+
+\para{Why locating a peak suffices.} By (61),
+\[
+ \frac{d}{du}\log\omega_i(u)=\rho-L_i(e^{2u}).
+\]
+We prove below that these derivatives decrease strictly from $\rho$ to $-\infty$ and that
+\begin{equation}
+ L_1(s)<L_2(s)<L_1(9s/8)\qquad(s>0). \tag{65}
+\end{equation}
+Thus both profiles are strictly log-concave with respective unique maxima at $u_i$, and their peak locations obey (63).
+\newpage
+To justify the localization precisely, take $T=t_N$ and the crossing process of Section 32. The point of smallest $z$ with $0<s<1$ in the limiting Poisson measure is almost surely unique, strictly interior in time and separated in $z$ from the second smallest point. Its time coordinate is uniform and independent of its $z$ by the product intensity. Restrict to finite configurations as in Sections 34--35. With probability arbitrarily near one we can keep the smallest mark in a fixed compact subinterval of $(0,\infty)$, its time away from the boundary and the next mark larger by a fixed positive fraction. We can also separate the finitely many scaled times from each other and the endpoints by a fixed positive amount, decreasing it as needed.
+
+On convergent such lists only the winning profile can approach the global maximum for either power. Indeed all other peak heights have a fixed relative gap, and the winning profile has a positive relative gap off any prescribed neighborhood of $u_i$ by continuity, decay and uniqueness. Omitted heights can be made smaller than these gaps using Section 34, and (52) has vanishing error. The mesh spacing near the winning center tends to zero because its distance from time zero tends to infinity. Thus with probability tending to one the chosen times differ from the same crossing time plus $u_i$ by quantities tending to zero in probability. More formally, fix a time tolerance and an exceptional probability, choose the compact mark bounds and gaps, then the two cutoffs to meet these requirements, and last let $T$ increase. The exceptional probability is arbitrary. Since $\log n=2t_n$, this proves the stochastic part of (63). On a fixed window about the winning center all other retained profiles vanish uniformly, and omitted heights and (52) can be made arbitrarily small. The winning height in scaled units is bounded away from zero with arbitrarily high probability. This proves (64) and the uniform location law.
+
+\pstart{43}{Strict log concavity}
+Use either index set of (61), and abbreviate $S=S_a$ or $S_o$, $T=-S'$, $A(q)=qT(q)/S(q)$. The differentiated series converge locally uniformly for $q>0$. We have
+\[
+ q\,\frac{A'(q)}{A(q)}
+ =1-q\frac{\sum_j j^2 e^{-qj^2}}{\sum_j e^{-qj^2}}+A(q),
+ \qquad A(q)\ge q .
+\]
+We show that the right side is strictly positive by a telescoping inequality.
+\newpage
+Write $j_n=1+hn$, where $h=1$ or $2$, and $g_n=\exp(-q j_n^2)$. For every $n\ge1$ we have
+\[
+ j_n^2-1\le n(j_n^2-j_{n-1}^2)
+\]
+because the difference of the right and left sides is $h^2 n(n-1)$. Applying $\exp(x)>1+x$ at $x=q(j_n^2-j_{n-1}^2)$ gives the strict comparison
+\[
+ q(j_n^2-1)g_n < n(g_{n-1}-g_n).
+\]
+The right sides sum to $\sum_{n\ge0}g_n=T(q)$ by telescoping. In particular
+\[
+ q\sum_j (j^2-1)e^{-qj^2}<T(q).
+\]
+Thus $A'(q)>0$, proving the needed strict increase for $L_1(s)=2 A_o(s/2)$ and $L_2(s)=A_a(s)$. They tend to infinity by $A(q)\ge q$ and to zero at zero by $T(q)=O(q^{-1/2})$ from integral comparison.
+
+\pstart{44}{Comparing the peaks at large arguments}
+For $s\ge3/4$, factor out the first exponential in each quotient. Write $D_i=L_i(s)/s-1$. For the full series
+\[
+ \tfrac35e^{-3s}\le
+ \frac{(3/4)e^{-3s}}{1+e^{-3s}}
+ \le D_2\le\frac{e^{-3s}}{1-e^{-5s}}<\tfrac18 .
+\]
+The lower bound uses the second term in the numerator of the excess and $\sum_{j\ge2}j^{-2}\le1$ in the denominator. The upper bound uses successive gaps at least five after $j=2$. For the odd series the first gap in the exponent divided by $s$ is four and the others are at least eight. Hence
+\[
+ 0<D_1\le\frac{e^{-4s}}{1-e^{-8s}}<\tfrac35 e^{-3s}.
+\]
+The strict numerical bounds follow already from $e^{3/4}>21/10$ by the exponential series. This proves (65) on the indicated range since $L_1(9s/8)\ge9s/8$.
+\newpage
+\pstart{45}{The two theta estimates at small arguments}
+Let $0<s=t^2\le3/4$, so $t<0.87$. Put
+\[
+ a=\frac1{\sqrt\pi},\quad b=\frac3{\pi^{3/2}},\quad
+ c=\frac{2\sqrt2}{\pi^{3/2}} .
+\]
+In this section these letters are numerical constants. For $r>0$ the Gaussian summation identity gives
+\[
+ T_a(r)=\frac{\sqrt\pi}{2\sqrt r}\big(1+\eta(r)\big)-\frac12,
+ \quad \eta(r)=2T_a(\pi^2/r).
+\]
+For example, periodize $e^{-r x^2}$ with period one, compute the Fourier coefficients by the Gaussian integral and evaluate the absolutely convergent series at zero. Subtract the even indices, so $T_o(r/2)=T_a(r/2)-T_a(2r)$. This gives
+\[
+ T_o(r/2)=\frac{\sqrt{2\pi}}{4\sqrt r}\big(1-\eps(r)\big),\quad
+ \eps(r)=2T_a(v)-4T_a(4v),\qquad v=\frac{\pi^2}{2r}.
+\]
+For $0<r\le s$ we have
+\begin{align}
+ 0\le \eta(r)&\le\delta=t/1000,\notag\\
+ 0\le\eps(r),\,\eps(9r/8)&\le e=t/80 . \tag{66}
+\end{align}
+Here $e$ denotes a small error, and we write $\exp$ for the exponential in the verification. For $v\ge5$,
+\[
+ \exp(-v)\le T_a(v)
+ \le\frac{\exp(-v)}{1-\exp(-3v)},\qquad
+ 2T_a(4v)\le T_a(v).
+\]
+Thus $\eta(r)\le 3\exp(-\pi^2/t^2)$ and both odd errors are bounded by $3\exp(-4\pi^2/(9t^2))$. For each exponent $A$ used here, $\exp(-A/t^2)/t$ increases on this range. At $t=\sqrt3/2$ use $\pi>3.14$ and the positive exponential series to obtain (66). For instance $\exp(16(3.14)^2/27)>300$ and $\exp(4(3.14)^2/3)>4000$, already by summing through degree 12.
+\newpage
+\pstart{46}{The factor nine eighths}
+Integrating $-S_a'=T_a$ and $-S_o'=T_o$ from zero, with the constants in (61), yields
+\begin{align*}
+ L_1(s)&\le \frac{ct}{1-ct},
+ &
+ L_1(9s/8)&\ge\frac{bt(1-e)}{1-bt(1-e)},\\
+ \frac{bt(1-at)}{1-2bt+ab t^2}&\le L_2(s)
+ & &\le\frac{bt(1+\delta-at)}{1-2bt(1+\delta)+ab t^2}.
+\end{align*}
+For example, $S_a(s)$ lies between $\pi^2/6-\sqrt\pi\,t(1+\delta)+t^2/2$ and $\pi^2/6-\sqrt\pi\,t+t^2/2$. For the odd series integrate $T_o(r/2)/2$ in $r$. The factor $b$ in the scaled odd bound comes from $c\sqrt{9/8}=b$.
+
+All displayed denominators are positive by
+\[
+ .564<a<.565,\qquad .538<b<.539,\qquad .507<c<.509,
+\]
+which follow from $3.1415<\pi<3.1416$ and squaring. Clearing the first comparison in (65) reduces it to
+\[
+ b-c-b(a-c)t>0 .
+\]
+For the other comparison the needed inequality is
+\[
+ t\big(a-b(1-e)(1+\delta)\big)-e-\delta>0 .
+\]
+Both follow by direct bounds with $t<.87$, $e=t/80$ and $\delta=t/1000$. This proves (65) in all cases and finishes the comparison in Theorem F.
+
+\para{Sharpness.} As $s\downarrow0$, $L_1(s)\sim c\sqrt{s}$ and $L_2(s)\sim b\sqrt{s}$ by Section 45. Thus $s_1/s_2\to(b/c)^2=9/8$ as $k/d\downarrow0$. At infinity $L_i(s)\sim s$ from Section 44, so the ratio tends to one as $k/d\to\infty$. Both ranges are available for integer dimensions, for example by taking corrected references. The ratio depends on $k/d$ alone. The result concerns sample sizes for record \emph{scaled} costs. Raw Wasserstein distances include the decreasing factor $s_n$ in (1).
+\newpage
+\pstart{47}{A single fixed observation over many horizons}
+There is a stronger sampling statement than drawing the observation from a density. Keep the observation fixed, including all its smooth corrections. Now vary the \emph{horizon} $T$ over which records and integrals are computed.
+
+\para{Theorem G (empirical laws of records and critical fluctuations).} Assume (2), (4). For each fixed finite collection of the statistics in Theorems D--F, for typical $A$ their joint empirical law under
+\begin{equation}
+ \frac{\ind_{1\le T\le X}}{\log X}\,\frac{dT}{T},\qquad X\to\infty,
+ \tag{67}
+\end{equation}
+converges to the same joint law as there, with the given $J$ held fixed. For Theorem F take $N=\lfloor e^{2T}\rfloor$ and exact maximizers, or choices with relative errors tending to zero under (67). In particular (63),(64) hold in probability under (67). The analogue applies to almost every stationary start. For the sample-size record statistics one can equivalently choose $N\le N_{\max}$ with weights proportional to $1/(N\log N)$ starting at $N=2$.
+
+Thus in the original sample-size variable the distribution of records is recovered by an average on the scale of $\log\log N$. This is a different question from the almost sure limsup at individual horizons. The centering in (14) remains $|D|C_p\log T$ and its limiting random term still uses the same Poisson measure as the maxima.
+
+\para{Proof plan.} Fix $0\le\eta\le1$ and put $T_j=\exp(j+\eta)$ for positive integers $j$. We prove almost sure weak convergence of the empirical laws over $j\le n$. A Fubini argument at the end recovers (67). It suffices to do the lattice estimates for $L^\circ$ under Haar. All uses of a block change will be uniform on compact sets or made after almost sure convergence on the original orbit. In particular no regularity of $A\mapsto B(A)$ is needed.
+
+For the proof below a \emph{bin} always means a unit interval in unscaled $\tau$. The index $j$ labels a horizon, so a single statistic can involve order $T_j$ different bins.
+\newpage
+\pstart{48}{An almost sure Poisson law in the horizon variable}
+For a fixed rectangle in $(s,v,\xi)=(\tau/T_j,T_j z,\xi)$ as in Section 29, first discard the strip $|s|<j^{-4}$ and bins meeting the endpoints of its time intervals. By (28) the expected discarded count is $O(j^{-4}+1/T_j)$, summable. Make the same single-color selection per bin as before. Multiple hits also have summable probability by Section 29. The resulting counts agree with the original counts eventually almost surely on any fixed finite partition.
+
+For each fixed joint factorial moment let $Y_j$ be the corresponding product of falling factorials of counts after this selection. Section 31 gives convergence of its expectation to the Poisson factorial moment. The proof there applies to the trimmed intervals as well, since the number of bins divided by $T_j$ has the same limit and all errors are uniform in the subsets. Also $\sup_j\E Y_j^2<\infty$ by higher moments. We claim the cross-horizon bound
+\begin{equation}
+ |\operatorname{Cov}(Y_i,Y_j)|\le C e^{-j}
+ \qquad(1\le i<j,\ j-i>C_0\log(2+j)). \tag{68}
+\end{equation}
+Choose $C_0$ large enough depending on the fixed time range. The bins at the later horizon are then separated from \emph{every} earlier bin index by at least $T_j/(2j^4)$ for all sufficiently large $j$. This holds on both sides of zero in time.
+
+For a pair of summands in the two factorial expansions the total number $h$ of factors is fixed. Approximate them all at the finer accuracy $T_j^{-H}$, $H>2h+5$, irrespective of which horizon they come from. The argument of Section 30 gives Sobolev norms polynomial in $T_j$ at this accuracy. The rescaling factor of the earlier boundary is at most that of the later one. There is no lower bound on spacing required \emph{within} the earlier group.
+
+Group the combined sorted times by an empty gap band as in Section 31, using $\log T_j$ throughout, choosing the successive constants to give errors $O(T_j^{-H})$ here. No resulting group can contain times from both horizons for large $j$. Apply (50) once to the collection of groups and separately within each horizon to factor its expectation into the same group means. A lone group needs no estimate. The two factorizations differ by $O(T_j^{-H})$.
+\newpage
+There are at most $C T_j^h$ pairs of summands, so summation proves (68). This argument also applies to products of bounded real one-bin functions with the same approximation property, with repeated times combined into one function by multiplication. All mixing statements concern the Haar law before the choice of diagonal blocks.
+
+Consequently
+\[
+ \Var_\nu\left(n^{-1}\sum_{j=1}^n Y_j\right)
+          =O\big(\log(2+n)/n\big).
+\]
+Use Cauchy--Schwarz on the $O(n\log(2+n))$ remaining pairs. Chebyshev and Borel--Cantelli give convergence to the limiting factorial moment along $n=l^2$. The terms are nonnegative and $(l+1)^2/l^2\to1$, so interpolation gives the result for all $n$. This holds for countably many moments on a countable generating collection of partitions. The moment argument of Section 31 now applies to the empirical probability measures, proving for almost every starting lattice
+\begin{equation}
+ \frac1n\sum_{j\le n}\delta_{\Pi^\circ_{T_j}}
+       \ \Longrightarrow\ \Law(\Pi^\circ)
+ \tag{69}
+\end{equation}
+in the vague configuration space. Indeed the count tests on boxes with rational endpoints and a countable collection of angular patches of null boundary suffice to approximate compactly supported continuous tests by step functions. The empirical first moments on compact covers are bounded by the same convergence.
+
+\para{Changing blocks.} At a lattice satisfying (69), take any fixed block change $D_0$. Applying its continuous limiting map to the configurations preserves the Poisson law by (51). The shifts $-b(\xi)/T_j$ of scaled time are negligible in empirical probability. For any compactly supported continuous test use its modulus of continuity on a fixed enlarged compact set and tightness of the counts there. Finite initial indices have vanishing weight. This proves (69) also for the transformed configurations and, when needed, joint convergence with their original versions. The argument applies at that lattice to each of the block changes, even a sample-dependent one.
+
+\pstart{49}{Estimates for the discarded parts}
+In (52) and in its fixed-power $L^r$ version the almost sure errors after normalization tend to zero along $T_j$. Indeed the estimates with exponent $s>d$ in Section 33 are summable on these horizons. For uniformity over powers in (52) one also needs empirical tightness of $T_j^{-1/d}\sup_t \mathcal M_c(a_tL^\circ)$, with the supremum taken over the enlarged observation window. We give that argument next.
+\newpage
+We use a consequence of (29). For a nonnegative function $g_0$ of $v=T_j z$, consider
+\[
+ V_j=\sum_{\ell:\,|\tau_\ell|\le3T_j}g_0(T_j z_\ell).
+\]
+For $g_0=\ind_{0<v<H}$ or $g_0=v^{-\gamma}\ind_{v>H}$, $H>0$, $\gamma>1$, almost surely
+\begin{equation}
+ \frac1n\sum_{j\le n}V_j\longrightarrow6\lambda\int_0^\infty g_0(v)\,dv .
+ \tag{70}
+\end{equation}
+In fact the mean of each term is the right side. By (29) applied to the sum of the individual tests, the variance of the average is bounded by $C/n^2$ times the sum over $i\le j$ of
+\[
+ \int_0^\infty g_0(v)g_0(e^{j-i}v)\,dv.
+\]
+Use $v=T_i z$ and the intersection of the two time intervals. These integrals decay geometrically in $j-i$ in both cases. The square-subsequence argument proves (70). We need only countably many cutoffs and finitely many exponents.
+
+For all $c>0$, $R_c$ has the form (26) with profile $u\mapsto e^{ku/d}\exp(-c e^{2u})$. Its fixed-window supremum has the same exponential envelope as in Section 34. Contributions from $|\tau|>3T_j$ vanish uniformly in the scaled supremum and in the required $L^r$ norms almost surely. For $v\le1$ use the fractional moment bound of Section 34 with distances at least $T_j$ and summable probabilities. For $v>1$ the same exponential bound now holds deterministically for the maximum, so also for the integral after multiplying by $T_j$. These estimates apply on compact block sets to the transformed lines as well.
+
+For $|\tau|\le3T_j$, a height larger than $H$ in scaled units requires $v<C H^{-d}$. Equation (70) proves the desired empirical tightness by a union bound. It also controls configurations with $v<\eps$ and shows that the integrated $r$th-power contribution of $v>H$ vanishes in empirical probability as $H\to\infty$ for every chosen $r>d$. Use $\gamma=r/d$ in (70) and integrate the exponential envelope over all time. Thus the finite-list proof in Sections 33--35 and the record argument of Section 42 apply in empirical law.
+\newpage
+\pstart{50}{Critical fluctuations along the horizons}
+It remains to justify the compensation step (57) for the empirical laws. A uniform probability bound at each horizon does not by itself imply an almost sure bound for their empirical frequencies. Fix a coordinate box $K$ of diagonal blocks, a power $p$, an interval $D$ and an integer $R\ge1$. In (55), after division by $T_j$, the summand at $v=T_jz$ is
+\[
+ f_j(v,\xi;D_0)=\frac{J_p^*(q(\xi)v/T_j)}{q(\xi)v}.
+\]
+In this section subtract the deterministic Haar mean at each fixed $D_0$ before evaluating at a sample-dependent block. In $S_{T_j,R}-m_{T_j,R}$ we may make the following three replacements with error tending to zero uniformly on $K$ almost surely.
+
+\para{First.} Omit $v>j^4$. Its centered supremum has squared expectation at most $C_K j^{-4}$ by (57), whose bound is uniform in $T,R$. No expansion of the mean is needed here.
+
+\para{Second.} Use only full bins in $T_j D$ with $|\tau|\ge T_j/j^4$. The normalized time measure of the omitted strip and partial bins is $O(j^{-4}+T_j^{-1})$. The variance proof of Section 37 on this smaller time set acquires precisely this factor. Thus the centered errors again vanish uniformly almost surely.
+
+\para{Third.} Within the retained range $R<v\le j^4$ use the weighted contribution of a bin if there is exactly one such point there, and zero otherwise. The probability of any multiple bin is $O(j^8/T_j)$ by (30). The expected lost sum is at most $C_K j^8/T_j$ uniformly for every required derivative, since each weight and derivative is bounded by $C_K/v$ by (53). All these probabilities and losses are summable.
+
+Denote the remaining uncentered sum by $U_j(D_0)$ and its centered version by $\bar U_j=U_j-\E_\nu U_j$. It suffices to prove
+\begin{equation}
+ \limsup_{n\to\infty}\frac1n
+       \sum_{j\le n}\sup_{D_0\in K}|\bar U_j(D_0)|^2
+       \le C_K/R \qquad\text{almost surely}. \tag{71}
+\end{equation}
+The resulting empirical replacement error goes to zero in probability as $R$ increases. We prove (71) with $C_K$ independent of $R$.
+\newpage
+\pstart{51}{A moment bound with growing cutoffs}
+Let $\partial$ be any mixed derivative of order at most one per block coordinate, including order zero. The bin functions for $\partial U_j$ are uniformly bounded on $K$ and have the smooth approximation property of Section 30 at every fixed accuracy $T_j^{-H}$. To check this, at bin time the target in coordinates $(T_j^{1/d}x,y)$ is given by $e^{-1}<|y|\le1$ and
+\[
+ R<|T_j^{1/d}x|^d |y|^k\le j^4 .
+\]
+It stays away from both axes, with radius and boundary area bounded by powers of $j$. Under group perturbations of size $\delta$ its boundary layer has original volume at most $C j^{C}T_j^{-1+1/d}\delta$. This follows also by bounding the change of the two defining radial coordinates on the bounding box and using (28). Off that layer the number of hits stays fixed. At a single hit the weight variation is bounded by $C_K j^{C} T_j^{1/d}\delta$ by the chain rule, since $q$ is smooth and (53) controls logarithmic derivatives. The same holds for products of a fixed number of bin functions. Choosing the smoothing exponent larger absorbs the polynomial factors. This proves the claimed approximation, uniformly in the blocks, also at the finer accuracy $T_j^{-H}$ when comparing an earlier horizon with $j$.
+
+For a fixed $D_0$ we have, uniformly on $K$,
+\begin{equation}
+ \E_\nu|\partial\bar U_j|^2\le C_K/R+o(1),\qquad
+ \E_\nu|\partial\bar U_j|^4\le C_K(1+\log(2+j))^4 .
+ \tag{72}
+\end{equation}
+Indeed, by (28) the sum over bins of their absolute first moments is at most $C_K(1+\log(2+j))$ by integrating $1/v$ over $[R,j^4]$. The sum of their second moments is at most $C_K/R$ by integrating $1/v^2$. For the centered second moment, distinct-bin covariances at gaps exceeding $C\log T_j$ sum to $o(1)$ by (50) and smoothing. For smaller gaps use (30) to bound each absolute joint moment and the product of means by $C_K j^8/T_j^2$. There are $O(T_j\log T_j)$ such pairs. This proves the first assertion.
+\newpage
+For the fourth moment expand the uncentered product, combining repetitions at a bin. Use Section 31 with at most four distinct times. For separated times the sum of products of absolute means is bounded by the fourth power of $C_K(1+\log(2+j))$, allowing a constant for repeated factors by boundedness. For tuples with a nonsingleton group the two-bin bound $C_K j^8/T_j^2$ replaces the single-bin bound $C_K j^4/T_j$. This saves a factor $1/T_j$ up to powers of $j$, as in Section 31, which dominates every fixed power of $\log T_j$. The mixing errors are negligible after summing. The mean is at most logarithmic in $j$, giving (72) also after centering.
+
+Apply the covariance proof of (68) to the products $|\partial\bar U_i|^2,|\partial\bar U_j|^2$ for the separated horizons. Expand the two centered squares, using at most four bin factors, with repeated times combined. The factors from the means cost at most powers of $\log(2+j)$, absorbed by increasing the mixing accuracy. The error is $O_K(e^{-j})$, uniformly even when the two blocks differ. Set
+\[
+ Y_j^*=\sum_\partial\int_K|\partial\bar U_j(D_0)|^2\,dD_0
+\]
+using coordinate Lebesgue measure. Fubini gives the same covariance bound for $Y_i^*,Y_j^*$. For the other $O(n\log(2+n))$ pairs through index $n$, Cauchy--Schwarz and (72) give $O_K((1+\log(2+n))^4)$ per pair. Therefore
+\[
+ \Var_\nu\left(n^{-1}\sum_{j\le n}Y_j^*\right)
+       \le C_K (1+\log(2+n))^5/n .
+\]
+This is summable along $n=l^2$. Apply the square-subsequence argument and the first bound of (72), using nonnegativity for interpolation. Finally the box inequality of Section 37 controls each squared supremum by $C_K Y_j^*$. This proves (71).
+
+\para{Conclusion at geometric horizons.} Use a countable cover by boxes and intersect the full-measure events for integral $R$. Formula (55) holds almost surely on our sequence by its fractional moment estimate. For fixed $R$, (69) and the estimates with small $v$ give the empirical version of (58). By (71) we may let $R$ tend to infinity just as in Section 38. The remainder (47) converges along all horizons. This proves the joint empirical limit at $T_j$.
+\newpage
+\pstart{52}{Recovering continuous horizons}
+For almost every lattice the preceding empirical limit holds for almost every offset $\eta$ by Fubini. For a fixed finite collection use a countable convergence-determining set of bounded continuous test functions on its separable state space. Integrate their empirical averages over $\eta\in[0,1]$ by dominated convergence. This gives uniform integration of $\log T$ over $[1,n+1]$, equivalent to (67) since the two partial endpoint intervals have bounded length. For continuous times any assertion about the probability of large relative errors follows by the same argument with bounded error indicators. In particular localization in Section 42 can be imposed simultaneously on all indices within a given relative tolerance of the maxima. First take fixed tolerances tending to zero, then any choices with errors vanishing in empirical probability. The sample mesh ending at $t_{\lfloor e^{2T}\rfloor}$ omits a vanishing interval at the upper end which cannot affect the interior winning profile.
+
+All statements just proved transfer through the auxiliary lattice and fixed blocks of Section 24. Use Fubini once more to remove $C$, since the actual statistics and their limiting law depend on $A$ alone. The law of the independent Poisson measure is the same at each such $A$.
+
+For sample record statistics held constant when $N=\lfloor e^{2T}\rfloor$, the horizon mass for index $N$ is
+\[
+ \log\!\left(\frac{\log(N+1)}{\log N}\right)
+   =\frac{1}{N\log N}+O\left(\frac{1}{N^2\log N}\right)\quad (N\ge2).
+\]
+The accumulated error is finite and the total mass diverges. This proves the last assertion of Theorem G. \hfill$\square$
+
+\sect{Two levels of sampling}
+\begin{tabular}{@{}p{.31\linewidth}p{.29\linewidth}p{.34\linewidth}@{}}
+\toprule
+Fixed observation & Sampling weight & Limiting object\\ \midrule
+Start at sample size $n$ and inspect nearby sizes & $1/n$ up to normalization & The full stationary cell cost, Theorem A\\[5pt]
+Inspect record indices through sample size $N$ & $1/(N\log N)$ up to normalization & A common winning profile with ratio (63), Theorem G\\[5pt]
+Inspect the centered critical integral up to $T$ & $dT/T$ up to normalization & The Poisson sum with finite drift, Theorems E and G\\
+\bottomrule
+\end{tabular}
+\newpage
+\pstart{53}{A deterministic way to observe the same peaks}
+One can obtain the profiles and the sharp ratio theorem without sampling a parameter or a horizon. Here the observation depends on a small parameter $\varepsilon>0$ and each experiment uses a prescribed window of sample sizes. This also supplies a check on the normalization in (26).
+
+Keep the lift $V$ of Section 1 fixed and take orthogonal frames $O_\varepsilon$ tending to $O_0$, with observed block $G_\varepsilon^\top$. Assume there is exactly one primitive direction of periods at zero. In notation,
+\[
+ \{\ell\in\Z^m:(O_0 Q^{1/2}\ell)_y=0\}=\Z\ell_0,\qquad
+ b=2\pi|(O_0 Q^{1/2}\ell_0)_x|>0 .
+\]
+Subscripts denote blocks of the rotated vector. Suppose
+\[
+ \gamma_\varepsilon=2\pi|(O_\varepsilon Q^{1/2}\ell_0)_y|>0 .
+\]
+Then $\gamma_\varepsilon\to0$. Use the ordinary Gaussian provided the third cumulant tensor of the limiting observation vanishes. More generally use Section 1 references with $\sqrt n(E_n-P_n)\to0$ coefficientwise in the windows considered below and uniform degree and coefficient bounds. No arithmetic condition on the rate of approach of any other direction is needed.
+
+\para{Theorem H (one degenerating period).} On every compact subinterval of $0<s<\infty$, put $s=\gamma_\varepsilon^2 n$. Uniformly for the indices in the interval and $1\le p\le P$,
+\begin{align}
+ b\sqrt n\,W_p(\mu_{\varepsilon,n},\rho_{\varepsilon,n})
+     &=b_p(\sqrt{s})+o(1),\notag\\
+ b\,\gamma_\varepsilon^{k/d}\,n^{m/(2d)}
+        W_p(\mu_{\varepsilon,n},\rho_{\varepsilon,n})
+     &=\omega_p(\tfrac12\log s)+o(1).
+ \tag{73}
+\end{align}
+For a window with both $s_1,s_2$ of Theorem F in its interior, let $n_i(\varepsilon)$ maximize $n^{m/(2d)}W_i$ there, or reach a ratio tending to one of this maximum. Then
+\[
+ \gamma_\varepsilon^2 n_i(\varepsilon)\longrightarrow s_i,\qquad
+ \frac{n_1(\varepsilon)}{n_2(\varepsilon)}\longrightarrow\frac{s_1}{s_2}.
+\]
+Thus the same open interval $(1,9/8)$ is sharp for this deterministic family.
+\newpage
+\pstart{54}{Proof of Theorem H}
+Along an arbitrary sequence in the window we may suppose $s\to s_*>0$ and first fix $p$. Use the finite vector formula of [1] now in units $1/\sqrt n$ in place of $s_n$. It is uniform in the frame and the stated reference bounds. The Fourier distance satisfies $D_n\asymp n^{-1/2}$. For the upper bound use [1, Sections 4,16]. The smooth term is $o(n^{-1/2})$, and on $|y_\ell|\le l$ every nonzero $|w_\ell|$ is at least $c\sqrt n$ by the shortest length in the fixed lift. For the lower bound test at $w_{\ell_0}$. Its length divided by $\sqrt n$ tends to $b$, and the modulus of the characteristic function there tends to $\exp(-s_*/2)$ by Taylor expansion after subtracting the lifted period, exactly as in [1, Section 4]. The reference transform tends to zero there.
+
+Write $(x,y)=(w_\ell/\sqrt n,y_\ell)$. In the rescaled (35) the physical filter argument is $\sqrt n D_n x/l^{A_0}$. On this list and on its differences, $|x|\ge c_0>0$ away from the zero index by the fixed lift, since $|y|\le2l^{B_0}=o(\sqrt n)$. The number of retained indices with $|x|\le H$ is bounded independently of $n$ at each fixed $H$, since
+\[
+ 2\pi |Q^{1/2}\ell|=\sqrt{|x|^2+|y|^2/n}.
+\]
+In particular such indices belong to a fixed finite set. Every member outside $\Z\ell_0$ eventually leaves the retained list by its nonzero initial transverse coordinate. This proves an exact finite-list separation after an additional physical smoothing at any fixed width $h>0$, which removes all $|x|>1/h$.
+
+Average the finite-size target over the kernel of the character $\ell_0$. This operation gives a lower bound on the mean-zero cost. The original and averaged targets coincide after the additional physical smoothing for large $n$, hence their costs differ by at most $2h\|Z\|_p$ by Section 9. On this single line $|x|\to b$, $|y|\to\sqrt{s_*}$. The noise and mixture estimates of Section 25 apply with $\sqrt n D_n$ in place of $C_n$, giving limiting cost $b_p(\sqrt{s_*})/b$. Let $h\downarrow0$. This argument uses only the character coordinates and remains valid for the nonunit covolume here.
+\newpage
+The smooth drift costs $o(1)$ in the chosen units by hypothesis and (23). Thus (37) in these units gives the first line of (73). Equivalently apply [1, Theorem 1] and multiply by the bounded $\sqrt nD_n$. The second line follows by multiplying by $s^{k/(2d)}$. The subsequence argument gives uniformity in $s$, and monotonicity and continuity extend it from a grid to all $p\le P$. The rescaled mesh has spacing $\gamma_\varepsilon^2\to0$. Strict uniqueness from Sections 43--46 gives convergence of the maximizing locations.
+
+To realize all dimensions with the ordinary Gaussian, start from the symmetric cross-polytope construction below. Choose a primitive reciprocal vector and a $d$-plane containing it but no independent reciprocal vector. One may choose the remaining $d-1$ directions generically in its orthogonal complement, avoiding countably many proper incidence conditions. Rotate the chosen vector slightly toward a normal direction while leaving the other $d-1$ directions fixed. Then $\gamma_\varepsilon>0$ for small nonzero rotations, and symmetry gives the required cumulant condition. This proves the sharpness assertion with actual finite laws. \hfill$\square$
+
+\pstart{55}{Explicit families for the uncorrected Gaussian}
+\para{Random graph projections.} For a fixed lift, take the column space of $G$ to be the graph of $A$ in whitened coordinates. The lower rows of $O$ vanish on $\binom{I_d}{A}$, so $O u_A^{-1}$ is block upper triangular. Take
+\[
+ \Lambda=\Delta^{-1/m}\,2\pi Q^{1/2}\Z^m,\quad
+ B(A)=\Delta^{1/m}\operatorname{diag}(\Delta^{-1/d}I_d,I_k)\,O u_A^{-1}.
+\]
+This gives (4). A uniformly random plane has absolutely continuous graph coordinates. Take a rectangular matrix of independent Gaussian entries with $m$ rows and $d$ columns. Its upper square block is almost surely invertible. Conditional on it the remaining rows times its inverse have a density, and the column space is rotation invariant.
+
+\para{Symmetric vertices.} Take the uniform law on $\{\pm\sqrt m\,e_i\}_{i=1}^m$. It has identity covariance. The difference lattice is $\sqrt m$ times the integer vectors of even coordinate sum, of covolume $2m^{m/2}$. Indeed the differences give $e_i-e_j$ and $2e_i$ in unscaled coordinates, which generate all such vectors.
+\newpage
+Use coordinates of the atoms relative to one vertex in a basis of this difference lattice to get the integer lift. If $R$ has columns that basis, then $RQR^\top=I$, so $R Q^{1/2}$ is orthogonal and
+\[
+ \Delta=(2\pi)^m/|\det R|=\frac{(2\pi)^m}{2m^{m/2}}.
+\]
+Thus Haar projection in the original coordinates is Haar projection after whitening as well. Symmetry gives (2) when $d<m\le2d$. Taking $d=2,m=3$ in (59)--(60) proves the example on the first page since $\pi^{3/2}/\Delta=3\sqrt3/(4\pi^{3/2})$. At $m=4,d=2$ the fourth cumulant generally contributes to $J$ and hence to the finite drift. The leading coefficient before undoing the scale is $\pi^2$.
+
+\para{The five-point planar family.} For $m+1$ points with positive probabilities $p_0,\ldots,p_m$ use the categorical lift on $0,e_1,\ldots,e_m$. Then $\det Q=\prod_i p_i$ by the determinant lemma. In affine coordinates suppose the differences from point zero are the rows of $D=\binom{I_d}{A}$. After whitening we can use $G=Q^{1/2}D(D^\top Q D)^{-1/2}$. The bottom rows of $O Q^{1/2}$ annihilate $D$, which proves (4) with $\Lambda=\Z^m$ even for probabilities depending on $A$.
+
+For $d=2,m=4$, the construction of [3, Section 12] gives smooth positive probabilities on an open set near the regular pentagon canceling the third central tensor. Its derivative in the four probability coordinates is invertible by the four nonconstant discrete Fourier modes on the pentagon. Hence (2) holds for the Gaussian with no correction, with $J$ from the fourth cumulant. For almost every such shape,
+\[
+ \liminf_{N\to\infty}
+ \frac{\sum_{n\le N}n W_2(\mu_n,g)^2}{\log N\log\log N}
+     =\frac{1}{16\pi^2\sqrt{p_0 p_1 p_2 p_3 p_4}},
+\]
+and the upper limit is infinite. This follows again by (59)--(60). Theorem F gives a record ratio depending only on $k/d=1$ throughout this family. For arbitrary dimensions the corrected references of Section 1 remove the low-order tensor restrictions.
+\newpage
+\pstart{56}{Certified values for the record ratio}
+The following entries give $s_1,s_2$ to eight decimal places, with outward enclosures for their ratio. The aspect parameter is the dimension ratio $k/d$. In particular the random octahedron projection has $k/d=1/2$ and the pentagon family has $k/d=1$.
+\medskip
+
+\begin{tabular}{@{}rrrr@{}}
+ \toprule
+ $k/d$ & $s_1$ & $s_2$ & Enclosure for $s_1/s_2$\\ \midrule
+ $1/10$& $0.03203128$ & $0.02874436$ & $[1.114350161889,1.114350161891]$\\
+ $1/3$ & $0.24223654$ & $0.22241549$ & $[1.089117201116,1.089117201117]$\\
+ $1/2$ & $0.43065509$ & $0.40226221$ & $[1.070583015236,1.070583015237]$\\
+ $1$ & $0.98289488$ & $0.95973407$ & $[1.024132529035,1.024132529036]$\\
+ $2$ & $1.99940240$ & $1.99624899$ & $[1.001579664169,1.001579664170]$\\
+ $3$ & $2.99998361$ & $2.99972213$ & $[1.000087169362,1.000087169363]$\\
+ $4$ & $3.99999960$ & $3.99998157$ & $[1.000004508375,1.000004508376]$\\
+ \bottomrule
+\end{tabular}
+
+\sect{Certification method}
+For each root take two decimal rationals $s_-<s_+$ separated by $10^{-14}$, listed in \texttt{checks.txt}. At these endpoints check opposite strict signs of
+\[
+ sT_o(s/2)-(k/d)S_o(s/2)\quad\text{or}\quad
+ sT_a(s)-(k/d)S_a(s).
+\]
+The positive denominator and strict monotonicity prove the enclosures. The accompanying \texttt{verify.py} uses integer and rational operations only. The degree 144 and 145 Taylor polynomials at zero enclose $\exp(-x)$ for $x=s/2$ or $s$ by the signed remainder. Round outwards in units $10^{-80}$ and use interval powering to obtain all terms through $j=144$.
+
+For $J=145$ and $q=\exp(-x)$, the remaining positive sum is at most $q^{J^2}/(1-q^{2J+1})$ in each series, including the odd one. This follows by the successive exponent gaps. All 28 endpoint signs are strict with these bounds. Division of the positive root intervals gives the last column. This calculation certifies examples. The sharp interval in Theorem F uses the series inequalities for all positive parameters.
+\newpage
+\pstart{57}{A direct transport experiment}
+Take $A_1,A_2$ independent signs with equal probabilities and set
+\[
+ X=\frac{A_1+\eps A_2}{\sqrt{1+\eps^2}},\qquad
+ \eps=(\pi^2 M-1)^{-1/2}.
+\]
+An integer lift is the pair of independent Bernoulli coordinates $(1+A_i)/2$, with $Q=I/4$. Thus $b=\pi$, $\gamma_\eps=\pi\eps/\sqrt{1+\eps^2}=1/\sqrt M$ and $s=n/M$. Theorem H predicts
+\[
+ \pi n W_p/\sqrt M\longrightarrow\sqrt s\,b_p(\sqrt s)
+\]
+in compact windows. The two predicted maximizing locations in $s$ are approximately $0.982895$ and $0.959734$.
+
+\para{Method.} In \texttt{experiment.py} compute the law of the sum directly from two binomial probability lists. For an atom $x$ occupying the quantile interval $[l,r]$, put $h=\min(r,\max(l,\Phi(x)))$, where $\Phi,\phi$ are the standard Gaussian cumulative function and density. Write $a(v)=\phi(\Phi^{-1}(v))$, with values zero at the extremes. Integrating the absolute or squared displacement on the quantile interval gives the respective contributions
+\begin{align*}
+ W_1:\quad & x(2h-l-r)+2a(h)-a(l)-a(r),\\
+ W_2^2:\quad & x^2(r-l)-2x(a(l)-a(r))
+                  +\int_l^r\Phi^{-1}(v)^2\,dv .
+\end{align*}
+The last integral sums to one. The script uses double precision and truncates beyond ten binomial standard deviations, then renormalizes. This is a numerical diagnostic.
+
+\begin{tabular}{@{}rrrrr@{}}
+ \toprule
+ $M$ & grid peak $n_1/M$ & grid peak $n_2/M$ &
+ $\max|{\rm error}_1|$ & $\max|{\rm error}_2|$\\ \midrule
+ $500$& $0.990$ & $0.960$ & $0.0010604$ & $0.0024096$\\
+ $2000$& $0.985$ & $0.960$ & $0.0002597$ & $0.0005887$\\
+ $8000$& $0.985$ & $0.960$ & $0.0000709$ & $0.0001598$\\
+ \bottomrule
+\end{tabular}
+
+The errors are absolute differences on the normalized scale at 23 values of $n/M$ between $0.3$ and $3$, rounded to the sample mesh. At $M=n=8000$ the two values are $0.773872,0.863175$, compared with $0.773831,0.863101$ from the series. No interpolation between grid values is used.
+\newpage
+\pstart{58}{Reading a record in the octahedron example}
+For the projected octahedron on the first page, (8) gives $k/d=1/2$. Let $s=e^{2u}$ measure sample size relative to the center of the primitive crossing. The curves show the fractional shortfall below each maximum, in parts per thousand,
+\[
+ 1000\left(1-\frac{s^{1/4}b_i(\sqrt{s})}{M_i}\right)
+   \qquad(i=1,2).
+\]
+The minima of the plotted curves mark the records. The vertical scale resolves the separation of two rather flat peaks.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\definecolor{gold}{HTML}{B0541D}
+\foreach \y in {0,1,2,3,4}{
+ \draw[ink!17,line width=.4pt] (0,{1.35*\y}) -- (13,{1.35*\y});
+ \node[anchor=east,text=ink,font=\small] at (-.08,{1.35*\y}) {\y};
+}
+\foreach \x/\lab in {0/.35,2/.37,4/.39,6/.41,8/.43,10/.45,12/.47,14/.49}{
+ \draw[ink!50] ({13*\x/14},0) -- +(0,-.10);
+ \node[anchor=north,text=ink,font=\small] at ({13*\x/14},-.12) {$\lab$};
+}
+\draw[ink] (0,5.4) -- (0,0) -- (13,0);
+\draw[gold,densely dashed] (4.85292,0) -- (4.85292,3.8);
+\draw[accent,densely dashed] (7.48940,0) -- (7.48940,3.8);
+\draw[accent,line width=1.5pt,line join=round] plot coordinates {(0.0000,5.08100) (0.0929,4.94678) (0.1857,4.81461) (0.2786,4.68447) (0.3714,4.55635) (0.4643,4.43025) (0.5571,4.30615) (0.6500,4.18404) (0.7429,4.06391) (0.8357,3.94575) (0.9286,3.82955) (1.0214,3.71529) (1.1143,3.60297) (1.2071,3.49258) (1.3000,3.38411) (1.3929,3.27754) (1.4857,3.17286) (1.5786,3.07007) (1.6714,2.96916) (1.7643,2.87011) (1.8571,2.77291) (1.9500,2.67756) (2.0429,2.58405) (2.1357,2.49236) (2.2286,2.40248) (2.3214,2.31442) (2.4143,2.22815) (2.5071,2.14367) (2.6000,2.06096) (2.6929,1.98002) (2.7857,1.90085) (2.8786,1.82342) (2.9714,1.74774) (3.0643,1.67379) (3.1571,1.60156) (3.2500,1.53104) (3.3429,1.46223) (3.4357,1.39512) (3.5286,1.32970) (3.6214,1.26595) (3.7143,1.20388) (3.8071,1.14347) (3.9000,1.08471) (3.9929,1.02760) (4.0857,0.97213) (4.1786,0.91828) (4.2714,0.86606) (4.3643,0.81545) (4.4571,0.76644) (4.5500,0.71904) (4.6429,0.67322) (4.7357,0.62898) (4.8286,0.58631) (4.9214,0.54521) (5.0143,0.50567) (5.1071,0.46768) (5.2000,0.43123) (5.2929,0.39631) (5.3857,0.36293) (5.4786,0.33106) (5.5714,0.30070) (5.6643,0.27185) (5.7571,0.24450) (5.8500,0.21864) (5.9429,0.19426) (6.0357,0.17136) (6.1286,0.14993) (6.2214,0.12996) (6.3143,0.11144) (6.4071,0.09438) (6.5000,0.07875) (6.5929,0.06456) (6.6857,0.05180) (6.7786,0.04046) (6.8714,0.03053) (6.9643,0.02201) (7.0571,0.01489) (7.1500,0.00917) (7.2429,0.00483) (7.3357,0.00187) (7.4286,0.00029) (7.5214,0.00008) (7.6143,0.00123) (7.7071,0.00374) (7.8000,0.00759) (7.8929,0.01279) (7.9857,0.01933) (8.0786,0.02720) (8.1714,0.03639) (8.2643,0.04690) (8.3571,0.05872) (8.4500,0.07185) (8.5429,0.08629) (8.6357,0.10201) (8.7286,0.11903) (8.8214,0.13733) (8.9143,0.15691) (9.0071,0.17775) (9.1000,0.19987) (9.1929,0.22324) (9.2857,0.24787) (9.3786,0.27375) (9.4714,0.30088) (9.5643,0.32924) (9.6571,0.35883) (9.7500,0.38965) (9.8429,0.42169) (9.9357,0.45495) (10.0286,0.48942) (10.1214,0.52509) (10.2143,0.56197) (10.3071,0.60004) (10.4000,0.63930) (10.4929,0.67974) (10.5857,0.72136) (10.6786,0.76416) (10.7714,0.80813) (10.8643,0.85326) (10.9571,0.89955) (11.0500,0.94699) (11.1429,0.99558) (11.2357,1.04532) (11.3286,1.09619) (11.4214,1.14821) (11.5143,1.20134) (11.6071,1.25561) (11.7000,1.31099) (11.7929,1.36749) (11.8857,1.42510) (11.9786,1.48382) (12.0714,1.54363) (12.1643,1.60454) (12.2571,1.66655) (12.3500,1.72964) (12.4429,1.79381) (12.5357,1.85906) (12.6286,1.92539) (12.7214,1.99278) (12.8143,2.06124) (12.9071,2.13076) (13.0000,2.20133)};
+\draw[gold,line width=1.5pt,line join=round] plot coordinates {(0.0000,2.25922) (0.0929,2.16944) (0.1857,2.08165) (0.2786,1.99584) (0.3714,1.91199) (0.4643,1.83011) (0.5571,1.75017) (0.6500,1.67216) (0.7429,1.59608) (0.8357,1.52191) (0.9286,1.44965) (1.0214,1.37927) (1.1143,1.31078) (1.2071,1.24415) (1.3000,1.17939) (1.3929,1.11647) (1.4857,1.05539) (1.5786,0.99614) (1.6714,0.93871) (1.7643,0.88309) (1.8571,0.82926) (1.9500,0.77723) (2.0429,0.72697) (2.1357,0.67848) (2.2286,0.63174) (2.3214,0.58676) (2.4143,0.54352) (2.5071,0.50200) (2.6000,0.46221) (2.6929,0.42413) (2.7857,0.38775) (2.8786,0.35306) (2.9714,0.32006) (3.0643,0.28873) (3.1571,0.25906) (3.2500,0.23106) (3.3429,0.20470) (3.4357,0.17998) (3.5286,0.15689) (3.6214,0.13542) (3.7143,0.11556) (3.8071,0.09731) (3.9000,0.08065) (3.9929,0.06559) (4.0857,0.05210) (4.1786,0.04018) (4.2714,0.02982) (4.3643,0.02102) (4.4571,0.01377) (4.5500,0.00805) (4.6429,0.00387) (4.7357,0.00120) (4.8286,0.00005) (4.9214,0.00041) (5.0143,0.00227) (5.1071,0.00561) (5.2000,0.01044) (5.2929,0.01675) (5.3857,0.02453) (5.4786,0.03376) (5.5714,0.04445) (5.6643,0.05659) (5.7571,0.07016) (5.8500,0.08517) (5.9429,0.10160) (6.0357,0.11944) (6.1286,0.13870) (6.2214,0.15936) (6.3143,0.18142) (6.4071,0.20486) (6.5000,0.22969) (6.5929,0.25589) (6.6857,0.28346) (6.7786,0.31239) (6.8714,0.34267) (6.9643,0.37431) (7.0571,0.40728) (7.1500,0.44159) (7.2429,0.47723) (7.3357,0.51419) (7.4286,0.55246) (7.5214,0.59204) (7.6143,0.63293) (7.7071,0.67511) (7.8000,0.71858) (7.8929,0.76333) (7.9857,0.80937) (8.0786,0.85667) (8.1714,0.90524) (8.2643,0.95506) (8.3571,1.00614) (8.4500,1.05846) (8.5429,1.11203) (8.6357,1.16683) (8.7286,1.22286) (8.8214,1.28011) (8.9143,1.33858) (9.0071,1.39826) (9.1000,1.45915) (9.1929,1.52124) (9.2857,1.58452) (9.3786,1.64899) (9.4714,1.71464) (9.5643,1.78147) (9.6571,1.84947) (9.7500,1.91864) (9.8429,1.98897) (9.9357,2.06046) (10.0286,2.13309) (10.1214,2.20687) (10.2143,2.28179) (10.3071,2.35785) (10.4000,2.43503) (10.4929,2.51334) (10.5857,2.59276) (10.6786,2.67330) (10.7714,2.75495) (10.8643,2.83770) (10.9571,2.92154) (11.0500,3.00649) (11.1429,3.09252) (11.2357,3.17963) (11.3286,3.26782) (11.4214,3.35708) (11.5143,3.44742) (11.6071,3.53881) (11.7000,3.63127) (11.7929,3.72478) (11.8857,3.81934) (11.9786,3.91494) (12.0714,4.01158) (12.1643,4.10926) (12.2571,4.20797) (12.3500,4.30770) (12.4429,4.40846) (12.5357,4.51023) (12.6286,4.61302) (12.7214,4.71681) (12.8143,4.82161) (12.9071,4.92740) (13.0000,5.03419)};
+\fill[gold] (4.85292,0) circle (2.1pt);
+\fill[accent] (7.48940,0) circle (2.1pt);
+\node[text=gold,font=\small] at (4.85292,4.12) {$W_2$};
+\node[text=accent,font=\small] at (7.48940,4.12) {$W_1$};
+\node[text=gold,font=\small] at (4.59,4.61) {$0.402262\ldots$};
+\node[text=accent,font=\small] at (7.75,4.61) {$0.430655\ldots$};
+\node[text=ink,font=\small] at (6.5,-.97) {Relative sample size $s$};
+\end{tikzpicture}
+\end{center}
+
+\para{Figure 1.} Equation (61) evaluated at spacing $0.001$ with $j\le121$. The dashed lines use the roots in Section 56. This graph shows the two limiting profiles. A finite experiment has additional error from the other frequencies and the smooth part of the central limit approximation.
+
+\sect{Interpreting the gap}
+Since $s_1/s_2=1.070583\ldots$, the prediction is a gap of about $7.06\%$ of the earlier sample size. It concerns a pair of record indices chosen on the \emph{same} long horizon. In the random observation experiment the two scaled record heights diverge in probability, while the unscaled distances there tend to zero in probability. The same calculation gives about $2.41\%$ for the five-point family in Section 55. Those percentages refer to sample sizes. The corresponding gaps in logarithmic time are half the logarithms of the ratios.
+\newpage
+\pstart{59}{Dependencies and the scope of verification}
+Dolgopyat and Fernando [10, Theorem 2] obtained a distributional result for the oscillatory error at a fixed point of a scalar distribution function under a random choice of the atom data. The scalar transport paper [2] treats an entire logarithmic window, with a tail coefficient and excursion law. Here the nonlinear cells of [1] yield the stationary cost, profile estimates, records and stable limits.
+
+\sect{Proof dependencies}
+\begin{tabular}{@{}p{.20\linewidth}p{.76\linewidth}@{}}
+\toprule
+Result & Where the external inputs enter\\ \midrule
+A--C & Sections 8--21 treat the stationary cell. Sections 22--28 use [1] for the transfer, [4,6,8] for lattice estimates and genericity, and the monotone theorem of [7] for divergence.\\[4pt]
+D--E & The crossing proof in Sections 29--32 uses [4,6]. The variance estimate, including [5] in dimension two, is used in Sections 37--39. The diagonal block in (4) can depend measurably on the parameter.\\[4pt]
+F & The stochastic localization uses D. The deterministic order and sharpness follow from Sections 41--46. These analytic inequalities may be read independently.\\[4pt]
+G & The double average needs the additional estimates (68)--(72). They control correlations across unequal horizons, including the compensated terms.\\[4pt]
+H & The direct argument in Sections 53--54 needs only the one-direction calculation and the uniform formula of [1].\\
+\bottomrule
+\end{tabular}
+
+\sect{What Lean checks}
+The companion proves (60) from the Gaussian series. Starting at the two series in (61), it proves strict increase of $L_i$, existence and uniqueness of the positive roots, the unique maxima, and the sharp ratio bounds along integer dimensions. It includes the summation transformation and error estimates down to zero. See \texttt{ThetaPeak.lean}, \texttt{ThetaSharp.lean} and \texttt{Transverse.lean}.
+
+The identification of the circle costs with those series, the transport and probability arguments, the experiments and the supporting papers are outside this formalization. The seven numerical intervals use a separate exact-arithmetic check.
+\newpage
+\pstart{60}{References and reproducibility}
+{\small
+[1] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Vector-Cells.pdf}{An exact two-scale formula for finite-support transport costs}. Research draft, 21 December 2026. Sections 1--5, 8, 12--16 and 19.\par
+[2] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Scalar-Spectrum.pdf}{Exact scalar transport and the distribution of central limit errors}. Research draft, 21 December 2026. Sections 8--18.\par
+[3] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Typical-Projections.pdf}{Typical projection loss and Gaussian transport displacements}. Research draft, 21 December 2026. Section 12.\par
+[4] S. Fairchild and J. Han. \href{https://arxiv.org/abs/2310.03459}{Mean value theorems for the S-arithmetic primitive Siegel transforms}. Proposition 1.1 and Theorem 1.2 with $S=\{\infty\}$, and Theorem 2.9 for the planar orbits.\par
+[5] D. Kelmer and S. Yu. \href{https://arxiv.org/abs/1802.09645}{The second moment of the Siegel transform in the space of symplectic lattices}. Theorem 1 and Remark 0.8, for $\mathrm{Sp}_2=\mathrm{SL}_2$.\par
+[6] M. Björklund, M. Einsiedler and A. Gorodnik. \href{https://arxiv.org/abs/1701.00945}{Quantitative multiple mixing}. Theorem 1.1, the discussion of spectral gap after it, and Section 2.2.\par
+[7] V. Beresnevich and S. Velani. \href{https://arxiv.org/abs/0811.0809}{Classical metric Diophantine approximation revisited, the Khintchine--Groshev theorem}. Classical monotone statement in the introduction.\par
+[8] C. McMullen. \href{https://people.math.harvard.edu/\string~ctm/home/text/class/harvard/275/24/html/home/course/course.pdf}{Riemann surfaces, dynamics and hyperbolic geometry}. Harvard Math 275 notes (2024), Theorem 2.19.\par
+[9] M. Björklund and A. Gorodnik. \href{https://arxiv.org/abs/2201.05116}{Poisson approximation and Weibull asymptotics in the geometry of numbers}. Related approach using quantitative equidistribution for sparse times.\par
+[10] D. Dolgopyat and K. Fernando. \href{https://arxiv.org/abs/2303.10235}{An error term in the central limit theorem for sums of discrete random variables}. Theorem 2 and the lattice expressions that follow it.\par}
+
+\sect{Reproduction}
+The source bundle includes this manuscript in XeLaTeX, the exact root checks and a separate quantile experiment using NumPy and SciPy. Run \texttt{python verify.py} in the manuscript directory to reproduce the interval checks. The Lean directory contains its own instructions, dependency manifest and verification program. The files are versioned together so the statements can be matched against the checked definitions.
+
+\bigskip
+{\small\color{accent}Prepared with OpenAI assistance. Research draft for independent mathematical review.}
+\end{document}
