@@ -1,0 +1,1084 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\usepackage{tikz}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{086861}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Exact transport costs for amplified central limit errors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gaussian approximation \quad / \quad Amplified errors}
+\fancyhead[R]{\small\color{accent}Companion paper \quad / \quad 21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research draft \quad / \quad For independent review}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks
+\linespread{1.24}\emergencystretch=3em
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\pstart}[2]{\pdfbookmark[1]{#2}{#1}\sect{#1 \quad #2}}
+\begin{document}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Del}{\Delta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sphe}{\mathbb S^{d-1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bL}{\mathsf L}
+\newcommand{\gma}{\gamma_d}
+\newcommand{\VW}{V_{\nu}}
+\newcommand{\dd}{\,d}
+\newcommand{\conv}{\Rightarrow}
+\newcommand{\mone}{\sqrt{2/\pi}}
+\newcommand{\subt}[1]{\par\medskip{\bfseries\color{ink}#1}\par}
+\pdfbookmark[1]{Overview}{front}
+{\color{ink}\LARGE\bfseries Exact transport costs for amplified\\[3pt]central limit errors\par}
+\medskip
+{\large Which couplings survive when many frequencies contribute?\par}
+\bigskip
+
+\textbf{Abstract.} Consider a standardized sum of independent copies of a finite-valued vector. Suppose its first Wasserstein distance to the Gaussian grows unboundedly relative to the Fourier distance along a sequence of sample sizes. We identify the leading constants of \emph{all} finite Wasserstein distances along that sequence. The answer uses the directions of the Fourier peaks, ordered by length, with time measured in units of their quadratic transport energy. Nearby frequencies and arbitrarily fast alternation of directions are allowed.
+
+A limit of these ordered lists gives a Gaussian random measure. At each direction the parallel part of a stochastic integral is prescribed. We prove that the remaining freedom, together with a divergence-free drift and conditionally centered randomness, describes exactly the possible limits of transport displacements with converging moments. A delayed stopping rule also handles the first Wasserstein distance when moments could be lost.
+
+\sect{A consequence for a single five-point law}
+There are centered isotropic laws on five points in the plane with the following simultaneous property. Put $B_n=\sqrt{\log^* n}/n$. Prescribe any positive definite matrix $H$ and any finite $p\ge1$ other than two. Restrict to the regime above and to subsequences on which the quadratic optimal displacement divided by $B_n$ tends to $N(0,H)$ with convergence of second moments.
+
+The possible limits of $W_p/B_n$ on these subsequences form a \emph{nondegenerate closed interval}. Every point can be reached with all one-dimensional projected distances of order at most $1/n$. For $H=I_2$ and $p=1$ the interval contains $[2399/2000,6/5]$. At rank one the interval reduces to a single constant.
+
+Every optimal limiting displacement at a power $p>1$ other than two is non-Gaussian when $H$ is positive definite. The strict variation of the cost comes from splitting one Gaussian increment while keeping its variance fixed. We compute the derivative of the cost under this operation. It is the harmonic mean of a positive curvature minus its arithmetic mean.
+
+\para{Status.} Research draft. The finite-law results use the estimates and visits in [1,2]. The limit theorem for waves and the Gaussian optimization are proved separately below. Selected estimates are formalized in Lean. The full argument and questions of priority await independent review.
+
+\newpage
+\pstart{1}{The empirical measure of directions}
+A large ratio of joint error to Fourier error forces many small oscillations to contribute. Their squared amplitudes give the quadratic cost [1,2]. The same collection, read in increasing order of frequency, will determine the other costs through a constrained Gaussian optimization. The starting point is a list that can be read from the summand law and the sample size.
+
+For probabilities on $\R^d$ with the required moments, write $W_p$ for the infimum of $\|Y-X\|_p$ over their couplings, using Euclidean length. Define
+\[
+ d_F(\mu,\rho)=\sup_{\xi\ne0}
+ \frac{|\widehat\mu(\xi)-\widehat\rho(\xi)|}{|\xi|},
+ \qquad \widehat\mu(\xi)=\int e^{\ii\xi\cdot x}\dd\mu(x).
+\]
+Write $\gma$ for standard Gaussian measure with density $g$. Take a fixed finite-valued $L$ in $\Z^m$ whose support differences generate $\Z^m$, with mean $a$ and covariance $Q>0$. For an isometry $G:\R^d\to\R^m$, possibly depending on $n$, put
+\[
+ X=G^\top Q^{-1/2}(L-a),\qquad S_n=n^{-1/2}\sum_{i=1}^n X_i,\qquad
+ \mu_n=\Law(S_n).
+\]
+The summands within each row are independent copies. Every fixed centered isotropic finite law fits the model by the categorical lift of [1, Section 2]. The reference density $\rho_n$ can be $g$, or proportional to
+\[
+ g(x)\{1+\chi_0(x/\log n)P_n(x)\},
+\]
+where $\chi_0$ is smooth, compactly supported and one on the unit ball. The polynomials have bounded degree, zero Gaussian mean and coefficients $O(n^{-1/2})$. Put $D_n=d_F(\mu_n,\rho_n)$.
+
+For $\ell\in\Z^m$ use the coordinates
+\[
+ z_\ell=2\pi\sqrt n\,Q^{1/2}\ell,\quad
+ w_\ell=G^\top z_\ell,\quad y_\ell=(I-GG^\top)z_\ell,\quad
+ b_\ell=\exp(-2\pi\ii n a\cdot\ell-|y_\ell|^2/2).
+\]
+Fix a sufficiently small $\tau>0$ as in [1]. Retain one from each opposite pair in
+\[
+ \{\ell\ne0:\ |y_\ell|\le\log n,\quad
+          D_n|w_\ell|\le\min(\tau,e^{-|y_\ell|^2/4})\}.
+\]
+Order the result by nondecreasing length $\lambda_j=|w_j|$, breaking ties arbitrarily. With $A_n>0$ define
+\begin{equation}
+ A_n^2=2\sum_j |b_j|^2/\lambda_j^2,\qquad
+ c_j=\frac{\sqrt2\,|b_j|}{A_n\lambda_j},\qquad
+ t_j=\sum_{i\le j}c_i^2,\qquad v_j=w_j/\lambda_j .
+ \tag{1}
+\end{equation}
+Set $t_0=0$. Each direction lasts for $c_j^2$ units of time. The resulting measure is
+\begin{equation}
+ \nu_n(dt,dv)=\sum_j\ind_{(t_{j-1},t_j]}(t)\,dt\,\delta_{v_j}(dv).
+ \tag{2}
+\end{equation}
+
+\newpage
+\pstart{2}{A limit problem with a Gaussian input}
+Let $\mathfrak S$ consist of all probability measures $\nu$ on $[0,1]\times\sphe$ with time marginal Lebesgue measure. This is a compact convex set in the weak topology. Write $W$ for real Gaussian white noise of control $\nu$. Thus $W(h)$, $h\in L^2(\nu)$, are centered jointly Gaussian variables with covariance $\int h k\dd\nu$ for the pair $h,k$. Use the completed filtration $\FF_t$ generated by the noise through time $t$. In particular
+\[
+ \VW=\int v\dd W,\qquad H_\nu=\int vv^\top\dd\nu,\qquad
+ \VW\sim N(0,H_\nu),\quad \tr H_\nu=1.
+\]
+At a time with multiple directions the noise is indexed by the direction as well. Averaging the directions into one vector would change the constraints.
+
+\para{Allowed changes.} Let $\TT_p(\nu)$ be the closure in $L^p$ of finite sums of
+\begin{equation}
+ F\,\int_{(s,t]\times\sphe} h(v)\dd W,\qquad h(v)\cdot v=0 ,
+ \tag{3}
+\end{equation}
+where $h$ is continuous and $F$ is smooth bounded with all derivatives bounded in finitely many observations $\int_{(a,b]} f(v)\dd W$, with continuous $f$ and $b\le s$. The sphere coordinate is suppressed in interval integrals. Take
+\begin{equation}
+ C_p(\nu)=\inf_{T\in\TT_p(\nu)} \|\VW+T\|_p .
+ \tag{4}
+\end{equation}
+For $1<p<\infty$ the minimizer $U_{\nu,p}$ in $\VW+\TT_p(\nu)$ exists and is unique by reflexivity and strict convexity. At two, $U_{\nu,2}=\VW$ by orthogonality.
+
+\para{Theorem A (exact costs).} Suppose
+\begin{equation}
+ W_1(\mu_n,\rho_n)/D_n\longrightarrow\infty .
+ \tag{5}
+\end{equation}
+Equivalently $A_n/D_n\to\infty$ by [1]. Then $A_n\sim W_2(\mu_n,\rho_n)$ and
+\begin{equation}
+ \frac{W_p(\mu_n,\rho_n)}{A_n}-C_p(\nu_n)\longrightarrow0
+ \qquad (1\le p<\infty).
+ \tag{6}
+\end{equation}
+If $\nu_n\conv\nu$ the ratios converge to $C_p(\nu)$ on this same sequence for all finite $p$. For $p>1$, take any couplings $(Z_n,S_n)$ with $Z_n\sim\rho_n$ and excess $p$th power cost $o(A_n^p)$. Then
+\begin{equation}
+ (Z_n,(S_n-Z_n)/A_n)\conv (Z,U_{\nu,p})
+ \tag{7}
+\end{equation}
+with convergence of $p$th moments, where $Z\sim\gma$ is independent of the noise.
+
+\newpage
+\pstart{3}{Which displacement laws can occur?}
+Keep the assumptions of Theorem A with $\nu_n\conv\nu$. Include the observations of the oscillations at the starting point. For an interval $I=(a,b]$ and a continuous scalar $h$ on the sphere set
+\begin{align}
+ \xi_j(x)&=-\sqrt2\sin(w_j\cdot x-\arg b_j),\notag\\
+ W_n(I,h;x)&=\sum_{t_j\in I}c_j h(v_j) \xi_j(x),&
+ W(I,h)&=\int_I h(v)\dd W.\tag{8}
+\end{align}
+Take all rational endpoints and a countable dense family of continuous $h$, for example polynomials with rational coefficients. This determines the whole noise in the limit by continuity in $L^2(\nu)$. Joint convergence means convergence of every finite collection together with the starting point and displacement.
+
+Use $\TT_p^Z(\nu)$ for the space in (3) on the product of $Z$ and $W$ with the multiplier $F$ now also allowed to depend smoothly on $Z$. In this definition $Z$ is independent of $W$. Write $-\divg(g b)=0$ when $\int b\cdot\nabla f\,g=0$ for every smooth compactly supported scalar $f$.
+
+\para{Theorem B (all couplings).} Fix $1\le p<\infty$. A joint law $(Z,W,U)$ with $U\in L^p$ occurs as the limit of
+\[
+ (Z_n,W_n(\cdot,\cdot;Z_n),(S_n-Z_n)/A_n)
+\]
+in couplings with convergence of displacement $p$th moments if and only if $Z,W$ have the independent laws above and
+\begin{equation}
+ \boxed{\quad \E[U\mid Z,W]=b(Z)+\VW+T,\qquad
+ -\divg(g b)=0,\quad b\in L^p(\gma),\quad T\in\TT_p^Z(\nu).\quad}
+ \tag{9}
+\end{equation}
+For $p>1$ a uniform bound on the $p$th moments suffices for necessity. For $p=1$ uniform integrability suffices. Theorem A imposes no such integrability hypothesis on first-power minimization.
+
+\para{Interpretation.} The macroscopic mean can circulate without changing the Gaussian density to first order. After the starting point is given, additional predictable changes are perpendicular to the current direction. Finally any conditional law with the indicated mean and finite moment is possible. The last freedom matters for questions about nonoptimal couplings.
+
+\para{Joint optimality.} For a finite list of powers $p>1$ the convergences in (7) hold jointly using the same limiting $W$, whenever the couplings start at the same $Z_n$. Indeed each limiting displacement will be a prescribed function of that noise.
+
+\newpage
+\pstart{4}{The whole range at fixed covariance}
+For $H\ge0$ of trace one let $\mathfrak S(H)=\{\nu\in\mathfrak S:H_\nu=H\}$. This set is compact and convex, and is nonempty by diagonalization. Put
+\[
+ I_p(H)=\{C_p(\nu):\nu\in\mathfrak S(H)\},\qquad
+ m_p=\E|G_1|^p,\quad G_1\sim N(0,1).
+\]
+
+\para{Theorem C (range).} The map $(p,\nu)\mapsto C_p(\nu)$ is continuous for $1\le p<\infty$ in the usual and weak topologies. The set $I_p(H)$ is a closed interval. At $p=2$ it is $\{1\}$. At rank one it is $\{m_p^{1/p}\}$. In all other cases it has positive length and obeys the following strict bounds.
+\begin{equation}
+ \begin{array}{ll}
+ m_p^{1/p}< C_p(\nu)<\|N(0,H)\|_p,& 1\le p<2,\\[2pt]
+ 1<C_p(\nu)<\|N(0,H)\|_p,& 2<p<\infty.
+ \end{array}\tag{10}
+\end{equation}
+The gaps are uniform at fixed $H,p$. More strongly, at rank at least two and $p\ne2$ there is a uniform positive gap above the optimum for \emph{every Gaussian displacement law} satisfying (9), even allowing its covariance to change.
+
+\para{Theorem D (one law).} Fix $d\ge2$ and take either family below.
+\begin{itemize}
+\item Project the uniform law on $\{\pm\sqrt{d+1}\,e_i:1\le i\le d+1\}$ onto a Haar orthonormal $d$-frame in $\R^{d+1}$. Use $s_n=n^{-(d+1)/(2d)}$.
+\item In the plane take a configuration near the regular pentagon, with the smooth local probabilities of [2, Section 12] canceling the third central tensor. Center and whiten. Use Lebesgue measure on configurations and $s_n=1/n$.
+\end{itemize}
+For almost every parameter the \emph{same} law realizes every $\nu\in\mathfrak S$ and scale $\sigma>0$. Along an appropriate sequence, with $B_n=s_n\sqrt{\log^* n}$,
+\begin{align}
+ W_p(S_n,Z)/B_n&\longrightarrow\sigma C_p(\nu),\notag\\
+ \sup_{E\subsetneq\R^d} W_p(P_E S_n,P_E Z)&\asymp_p s_n .\tag{11}
+\end{align}
+Here $\log^*$ counts natural logarithms to reach at most one, and $P_E$ is orthogonal projection. The same choice works for all finite powers and (7) holds with scale $B_n$ and displacement $\sigma U_{\nu,p}$.
+
+\para{Normalization.} Fixing the limiting quadratic covariance $H_0\ne0$ at scale $B_n$ amounts to $\sigma=\sqrt{\tr H_0}$ and $H=H_0/\sigma^2$ \emph{in the amplified regime}. Section 17 explains the scope of the converse.
+
+\newpage
+\pstart{5}{What the ordering records}
+For a step function taking values $v_i$ on successive intervals of lengths $a_i$, (4) has a finite description. Let $Y_i=\sqrt{a_i}G_i$ with independent scalar standard normals, and $\Delta_i$ denote conditional differences on seeing $G_i$ after all preceding observations. Then
+\begin{equation}
+ C_p=\inf\{\|U\|_p:\ \E U=0,\ v_i\cdot\Delta_i U=Y_i\}.
+ \tag{12}
+\end{equation}
+The formula also defines schedules of total length different from one. Rescaling every length by $T$ multiplies the cost by $\sqrt T$. Section 7 proves (12).
+
+\para{Theorem E (splitting an interval).} Use distinct orthonormal directions with positive lengths $a,b,a_3,\ldots,a_r$. Move a piece of length $\eta$ from the second interval to the very beginning, preserving its direction. Thus the new list begins
+\[
+ (e_2,\eta),\quad(e_1,a),\quad(e_2,b-\eta).
+\]
+Write $J_p(\eta)$ for the $p$th power cost of (12). There is a positive integrable function $R$ of $X=\sqrt a\,G_1$, with integrable reciprocal, such that
+\begin{equation}
+ J_p'(0+)=\frac{1}{\E[1/R(X)]}-\E R(X).
+ \tag{13}
+\end{equation}
+It is strictly negative for every $p\ne2$. In two directions at $p=1$ the curvature is
+\[
+ R(x)=\frac{m_1^2}{2\sqrt{x^2+b m_1^2}} .
+\]
+This variation works even when reversing the two directions cannot distinguish the costs by symmetry. It will prove the positive-length assertion in Theorem C.
+
+\sect{Why a measure on time and direction?}
+One can split a constant direction into arbitrarily many consecutive pieces without changing (12). In contrast, alternating directions $e_1,e_2$ in equal short intervals leads to the measure $dt\,(\delta_{e_1}+\delta_{e_2})/2$. In this case two independent Brownian motions contribute throughout the same unit of time. Weak convergence of (2) records this possibility. Convergence of the directions in measure would miss it.
+
+The Fourier argument in [3] assumes very large successive frequency ratios and gives a Gaussian formula first for a fixed number of blocks. Here a uniform count per octave suffices in combination with a central limit property. The latter requires a separate check of short additive relations. For the wave argument start in Section 9. For the variation of the Gaussian optimization in (12) one can go directly to Section 20.
+
+\newpage
+\pstart{6}{Gaussian integrals and the dual problem}
+Here are details of the Gaussian space used throughout. Work on the probability space generated by the noise, with an independent initial $Z$ when specified. For deterministic $h\in L^2(\nu)$ the integral process through $t$ is a Brownian motion at the continuous time $\int_{[0,t]} h^2\dd\nu$ in law. Vector-valued integrals are taken componentwise. Products by bounded past-measurable factors on later intervals give simple adapted integrals. Their isometry follows by conditioning, so they extend to the completion in the norm $(\E\int |h|^2\dd\nu)^{1/2}$ of integrands. All processes so obtained have continuous versions by the $L^2$ maximal inequality.
+
+The simple factors in (3), dropping the direction restriction, suffice to form this completion. Indeed, continuous functions of the mark and time intervals span a dense subspace for the deterministic controls by regularity. Smooth bounded cylinders of the past are dense in every finite $L^s$ of that past by conditioning on successively more of the countable observations in Section 3 and then approximating in Euclidean space. Multiplication by $vv^\top$ or $I-vv^\top$ preserves the simple class.
+
+\para{Representation in $L^2$.} These stochastic integrals give every square integrable vector with zero conditional expectation at time zero. For a direct proof take a bounded deterministic step-in-time, continuous-in-mark $h$, set $B_t=\int_{[0,t]}h\dd W$, $s_t=\int_{[0,t]}h^2\dd\nu$, and use
+\[
+ e^{\ii B_t+s_t/2}-1=\int_{[0,t]}\ii e^{\ii B_u+s_u/2}h(u,v)\dd W .
+\]
+This follows by the scalar Itô formula, or by Taylor expansion on a refining grid and independence of the Gaussian increments. Left endpoint sums converge in the isometry by continuity and boundedness. Multiply also by bounded functions of the initial variable. The exponentials are total in each finite set of observations by uniqueness of the Fourier transform. Subtract the initial conditional expectation and take closures.
+
+Consequently, a square integrable vector orthogonal to the simple transverse integrals has the form
+\begin{equation}
+ D=D_0+\int v\,h(t,v)\dd W .
+ \tag{14}
+\end{equation}
+Here $D_0$ is measurable at time zero and $h$ is a scalar adapted integrand in the completed class. Indeed test the transverse projection of the representing integrand, using the isometry. Finite sums with smooth bounded multipliers and continuous deterministic marks as above approximate the integral in $L^2$ and in $L^2$ of the path supremum.
+
+\newpage
+\pstart{7}{Bounded tests suffice}
+Write $q=p/(p-1)$, with $q=\infty$ at $p=1$. The annihilator of $\TT_p$ in $L^q$ consists of vectors pairing to zero with every simple transverse integral. Its bounded members are exactly the bounded tests in (14). The same statement holds with initial $Z$.
+
+For $1<q<\infty$ the bounded members are dense in the annihilator for the $L^q$ norm. First remove the initial conditional mean, which is approximable separately. If $D$ is the remaining part, $D_t=\E[D\mid\FF_t]$ has a continuous version by approximation by bounded cylinders, Section 6 and the $L^q$ maximal inequality. Stop on first reaching radius $R$, or at one if earlier exit does not occur. The terminal variable $D_\tau$ is bounded and tends to $D$ in $L^q$ by the same maximal inequality. It still annihilates each simple transverse integral $I$ since
+\[
+ \E D_\tau\cdot I=\E D\cdot I_\tau .
+\]
+Indeed $I_\tau$ belongs to the transverse closure. Round the stop up to a finite grid including the simple partition. On each interval the extra multiplier is a bounded function of the past, approximable by the cylinders of Section 6. The stopped values converge in every finite power by continuity and the maximal inequality applied to $I$, which has all moments. This argument also allows stopping when the initial sigma field contains $Z$.
+
+By Hahn--Banach, without the initial $Z$ we have
+\begin{equation}
+ C_p(\nu)=\sup\{\E D\cdot \VW:\ D\text{ bounded of form (14)},\
+                      \|D\|_q\le1\}.
+ \tag{15}
+\end{equation}
+One may take $D_0=0$ by replacing $D(W)$ with $(D(W)-D(-W))/2$. Reflection preserves the annihilator and this replacement preserves the pairing.
+
+\para{Finite schedules.} On an interval of constant direction, transverse corrections in (3) have conditional mean zero at its start and are perpendicular to that direction. Conversely every such difference in $L^p$ can be approximated by bounded differences by truncation, projection and conditional recentering. For bounded differences the representation in Section 6 gives a perpendicular integrand. To obtain $L^p$ approximation when $p>2$ we supply a density argument on the next page. One can also use the annihilator directly. A bounded test in (14) has parallel conditional differences on these intervals, and hence annihilates every such perpendicular difference, also for $p=1$. The bounded-test argument proves the converse directly.
+
+\newpage
+\pstart{8}{Continuity under weak convergence of the measures}
+For clarity, bounded perpendicular differences in Section 7 also admit direct approximation in every finite power. Approximate a terminal variable by a finite linear combination of exponentials of observations in $L^p$ and take the difference of its two conditional expectations. Fourier uniqueness and duality give this density for $1<p<\infty$, and $L^2$ approximation suffices for $p=1$. The integral in Section 6 for each difference is approximated by the same left endpoint sums in $L^p$. Their real and imaginary parts have uniform exponential moment bounds at each fixed parameter, by applying the Gaussian moment generating formula successively with bounded multipliers. Project the vector coefficients perpendicular to the constant direction.
+
+Thus the constraints on the full paths for a step schedule are those in (12), with the entire path increments as observations. Conditioning a feasible variable on the scalar endpoint increments preserves the constraints by independence of disjoint intervals and contracts its norm. Conversely a feasible endpoint function works on the larger space. This proves (12).
+
+\para{Changing the measure.} Suppose $\nu_i\conv\nu$. The finite collection of integral processes with continuous deterministic marks appearing in a simple test converges in law in the uniform topology. Covariances converge by the common time marginal. The fourth moments of increments are bounded by $C|t-s|^2$, which gives tightness. This proves convergence also for any fixed simple integral process with its past multipliers, by continuous mapping. All fixed terminal moments converge by boundedness of the multipliers and Gaussian moments.
+
+If $p_i\to p<\infty$, testing (4) by any fixed simple transverse sum gives
+\[
+ \limsup_i C_{p_i}(\nu_i)\le C_p(\nu).
+\]
+For the converse use (15). Take a bounded centered test $D$, and let $D^l$ be simple parallel martingales approximating its process in $L^2$ of the supremum. If $|D|\le R$ a.s., the entire conditional martingale stays in that ball. On the $i$th space form $D_i^l$ by the same simple rule and stop at radius $R+\epsilon$. This stopped test is parallel and bounded. Its pairing with $V_{\nu_i}$ is close, in the successive limits $i\to\infty$, $l\to\infty$, to that of $D$ with $\VW$. Indeed the limsup probability of stopping before the end is at most
+\[
+ \Prb\{\sup_t |D^l_t|\ge R+\epsilon\}\longrightarrow0.
+\]
+Compare the stopped terminal with the continuous radial clipping of the raw terminal at that radius. Both are bounded and agree if no exit occurs. Joint convergence with the Gaussian vector and a second moment bound justify the pairing.
+
+\newpage
+For $p>1$ the same comparison gives convergence of the conjugate norms, even at the varying exponents $q_i\to q$, since the clipped tests are bounded. For $p=1$ start with $R=1$ and bound every conjugate norm by $1+\epsilon$. Normalize the tests, let $\epsilon$ decrease to zero, and take the supremum in (15). This proves joint continuity. It includes right continuity in $p$ at one.
+
+\pstart{9}{A theorem for waves}
+We isolate the analytic transfer. Each row has frequencies $w_j=\lambda_j v_j$ in order of nondecreasing positive length, arbitrary phases $\alpha_j$, positive coefficients $c_j$ with $\sum c_j^2=1$, and $A>0$. Use (2), (8) with $\arg b_j$ replaced by $\alpha_j$. Assume $\nu_n\conv\nu$ and
+\begin{align}
+ \delta=\max_j c_j&\to0,\quad\lambda_1\to\infty,\quad
+ A\sum_j c_j\lambda_j\to0,\notag\\
+ \lambda_i/\lambda_j&\le C u^{j-i}\quad(i\le j),\qquad 0<u<1 .
+ \tag{16}
+\end{align}
+The constants are independent of the row. Put
+\begin{align}
+ H_j(x)&=\sqrt2\,\cos(w_j\cdot x-\alpha_j)/\lambda_j,\qquad
+ \nabla H_j=v_j \xi_j,\notag\\
+ V_n(x)&=\sum_j c_j v_j \xi_j(x),\qquad P=-A\divg V_n,\notag\\
+ f_n&=\rho_n+g\left(P-\int Pg\right),\qquad
+ \|\rho_n/g-1\|_\infty=o(1).
+ \tag{17}
+\end{align}
+Both densities are uniformly $(1+o(1))g$. Under $x\sim\gma$ assume the joint convergence in (8) together with $x$ to $(W,Z)$ with independent components, for all finite families of continuous marks and intervals. Assume also for every $s\ge2$ that
+\begin{equation}
+ \Big\|\sum_j d_j \xi_j\Big\|_{L^s(g)}
+       \le C_s\Big(\sum_j d_j^2\Big)^{1/2}
+ \quad\text{for all real coefficients } d_j .
+ \tag{18}
+\end{equation}
+These two requirements are verified in Section 16 for the arithmetic problem.
+
+\para{Theorem F.} Under these assumptions the cost, displacement and joint law conclusions of Theorems A and B hold for $(\rho_n,f_n)$ with scale $A$. Replacing $f_n$ by any law at distance $o(A)$ in the chosen power preserves the conclusions, by gluing couplings. No spacing between individual neighbors beyond (16) is assumed.
+
+\newpage
+\pstart{10}{The flux and the observed paths}
+For each fixed mark the prefix sums in (8), interpolated linearly at the times $t_j$, converge as continuous processes to the corresponding Gaussian integrals, jointly with the starting point. Indeed for a time interval of length $h$ the sum of squares of the interpolated coefficient increments is at most $\|f\|_\infty^2 h$ for mark $f$, since a fraction of a step contributes its squared fraction to the variance. Use (18) at power four for tightness. Interpolation changes the step functions by $O(\delta)$ uniformly. The relative density assumption transfers these statements and moment bounds to $x\sim\rho_n$. A fixed simple expression from (3) or (14) therefore has an observed version obtained by substituting (8) and $x$ for the initial $Z$. Its whole path converges, including the terminal value with all finite moments.
+
+These joint statements also apply when we retain a random displacement converging jointly with only the countable observations in Section 3. Approximate a continuous mark uniformly by the countable family and the interval by rational intervals. The squared coefficient error from a moved endpoint is bounded by the mark norm squared times the endpoint error plus $O(\delta^2)$. Thus (18) gives approximation in probability uniformly in the limit, without any condition on the dependence of the displacement.
+
+\para{The exact flux.} For each fixed finite $s\ge1$ there is $R_n$ with
+\begin{equation}
+ f_n-\rho_n=-A\divg(g(V_n+R_n)),\qquad \|R_n\|_{L^s(g)}=o(1).
+ \tag{19}
+\end{equation}
+To see this, $-g^{-1}\divg(gV_n)=P/A+x\cdot V_n$. The unwanted term for index $j$ is a polynomial of degree one times a sinusoid. Since $\partial_{v_j}H_j=\xi_j$, one integration by parts using $c_j(x\cdot v_j)H_j v_j$ represents that term by a weighted divergence and a remainder. Both the flux and the remainder have Gaussian $L^s$ norms $O_s(c_j/\lambda_j)$, by the product rule. Sum using (16), which gives $\sum c_j/\lambda_j\le C\delta/\lambda_1$. Centering the remainder costs at most its norm, and its mean accounts for the subtraction in (17) by integrating.
+
+For a centered remainder $e$ use the Gaussian Poincaré inequality in exponent $r'$ dual to $r=\max(s,2)$. The functional $\nabla h\mapsto\int heg$ is bounded by $C_r\|e\|_r$ times the gradient norm. Extend by Hahn--Banach and use duality to represent it by a flux of that size in $L^r(g)$. For the Poincaré inequality, compare two independent standard normals by rotation from angle zero to $\pi/2$. Integrate the derivative and use independence of position and velocity at each angle. This proves (19).
+
+\para{Dynamic estimate.} We use the following standard fact [4]. If probabilities $r_t$ satisfy the continuity equation with flux $r_t u_t$ on $[0,1]$, the endpoint distance is at most $(\int_0^1\int |u_t|^s\dd r_t\,dt)^{1/s}$. We use narrowly continuous paths with finite moments. At $s=1$ test directly by Lipschitz functions.
+
+\newpage
+\pstart{11}{Transverse variations and recovery}
+First prescribe a simple $T$ in (9) with observed value $T_n$. Treat one summand on $(s,t]$, with multiplier $F_n(x)$ a smooth bounded function of $x$ and past observations and with mark $h(v)\perp v$. Put
+\[
+ K_j=h(v_j)v_j^\top-v_jh(v_j)^\top,\qquad K_j v_j=h(v_j).
+\]
+Using row divergence, the field
+\[
+ g^{-1}\divg\left(g\sum_{s<t_j\le t} c_j F_n H_j K_j\right)
+\]
+has zero weighted divergence by skew symmetry. The main term is exactly the observed summand. The other terms, from differentiating $gF_n$, have $L^s(g)$ norm $o(1)$ for every fixed finite power, by the following estimate. If the preceding indices end at $r$, put $\lambda_0=0$ and omit empty blocks. By (16),
+\begin{equation}
+ \|\nabla F_n\|_\infty\le C(1+\delta\lambda_r),\qquad
+ \sum_{j>r} c_j/\lambda_j\le C\delta/\lambda_{r+1}.
+ \tag{20}
+\end{equation}
+Their product tends to zero. The Gaussian derivative adds only a factor $|x|$ in the second estimate. Summing the fixed number of terms gives an exact correction $\widetilde T_n$ with $\|\widetilde T_n-T_n\|_p=o(1)$.
+
+Take a feasible $b$ as in (9) and a bounded smooth $b_*$ with bounded derivatives and $\|b-b_*\|_p<\epsilon$. The latter need not have zero weighted divergence. Set
+\[
+ u_n=b_*+V_n+T_n,\qquad J_n=b+V_n+R_n+\widetilde T_n .
+\]
+Then $-\divg(gJ_n)=(f_n-\rho_n)/A$ and $\|J_n-u_n\|_p\le\epsilon+o(1)$. Also
+\begin{equation}
+ A\big(\|u_n\|_\infty+\|\nabla u_n\|_\infty\big)\longrightarrow0.
+ \tag{21}
+\end{equation}
+For derivatives of a product $F_n \xi_j$, every differentiated past frequency is of length at most $\lambda_j$ and their weighted sum is bounded by $C\delta\lambda_j$ by (16). Thus the total derivative bound is $C(1+\sum c_j\lambda_j)$. Use (16) also for the undifferentiated terms.
+
+\para{Following a specified map.} The path $r_t=(1-t)\rho_n+tf_n$ has velocity $AgJ_n/r_t$. Push it forward at time $t$ by $L_t(x)=x+(1-t)A u_n(x)$. By (21) these are diffeomorphisms for large rows, by contraction for the inverse.
+
+\newpage
+The pushed velocity at $L_t(x)$ is
+\[
+ A\left\{(I+(1-t)A\nabla u_n(x))\frac{g(x)J_n(x)}{r_t(x)}-u_n(x)\right\}.
+\]
+This follows by testing the equation against a time-dependent test composed with $L_t$. Since $r_t/g=1+o(1)$ uniformly, the dynamic estimate gives
+\begin{equation}
+ W_p((I+A u_n)_\#\rho_n,f_n)\le A(\epsilon+o(1)).
+ \tag{22}
+\end{equation}
+Here and below $I$ in a map denotes the identity. All $L^p$ bounds on $J_n$ for fixed approximations follow from (18)--(20). Taking $b=b_*=0$ and varying the simple transverse term already proves the upper bound in Theorem A.
+
+\pstart{12}{Adding a conditional distribution}
+We prove the sufficiency of (9), including arbitrary extra randomness. First take finitely many bounded smooth cylinder functions $\zeta_h(Z,W)$, with bounded derivatives, and probabilities $\pi_h$ with $\sum_h\pi_h\zeta_h=0$ identically. Use an independent choice of $h$. Write $\zeta_{n,h}$ for the observed versions. We claim the laws of
+\[
+ Z_n+A u_n(Z_n),\qquad
+ Z_n+A\{u_n(Z_n)+\zeta_{n,h}(Z_n)\}
+\]
+are at distance $o(A)$ in $W_p$. In particular the individual changes need not be transverse.
+
+Interpolate using $L_{t,h}=I+A(u_n+t\zeta_{n,h})$ for $0\le t\le1$. These maps again satisfy (21) for the displacement divided by $A$, uniformly in $t,h$. Write $y_h(x)=L_{t,h}^{-1}(x)$, $r_h=(L_{t,h})_\#\rho_n$ and $r=\sum_h\pi_h r_h$. The mixture path has velocity divided by $A$ equal to
+\begin{equation}
+ \sum_h\pi_h\frac{r_h(x)}{r(x)}\,\zeta_{n,h}(y_h(x)).
+ \tag{23}
+\end{equation}
+On compact sets all the ratios tend to one uniformly, by the density assumption, the uniform convergence of the inverses to identity and the Jacobian bounds. The mixture laws are uniformly tight and (23) is bounded. Replacing $\zeta_{n,h}(y_h(x))$ by $\zeta_{n,h}(x)$ costs $o(1)$ in $L^p(r)$, since the $L^p(r_h)$ norm of their difference is at most
+\[
+ A\|\nabla\zeta_{n,h}\|_\infty
+ (\|u_n\|_{L^p(\rho_n)}+\|\zeta_{n,h}\|_\infty)=o(1).
+\]
+Apply Jensen with weights $\pi_h r_h/r$. Centering now gives convergence to zero in $L^p(r)$, uniformly in time. The dynamic estimate proves the claim.
+
+\newpage
+Realize a general conditional law by a function of $Z,W$ and a further independent uniform variable on $[0,1]$. This uses the usual probability kernel representation on Euclidean space, for instance by a Borel coding into the line and conditional quantiles. Approximate the centered residual in $L^p$ by simple functions on a finite partition of the uniform variable with bounded smooth cylinder coefficients. Such functions are dense by conditioning on increasing finite partitions and the first finitely many observations. Subtract the weighted average of the coefficients, which increases the error by at most a factor two.
+
+Approximate $T$ in (9) by (3) and $b$ as in Section 11. For fixed approximations the joint variables converge with all required moments by Section 10. Glue a coupling from (22) and the mixture estimate to the desired terminal law. The scaled displacement changes by at most $\epsilon+o(1)$ in $L^p$. Let the approximation errors decrease to zero on a diagonal, testing the first $j$ observations and the displacement moment to tolerance tending to zero. This proves sufficiency, with the original first marginal unchanged.
+
+\pstart{13}{Parallel tests and a delayed stop}
+Take a fixed simple parallel test from Section 6 with zero initial mean. It may depend on $Z$. Its observed process has partial sums
+\[
+ D_j(x)=\sum_{i\le j} c_i F_i(x) \xi_i(x)v_i,
+\]
+where $F_i$ combines finitely many past multipliers and bounded scalar marks at $v_i$ on their indicated intervals. Let
+\[
+ B_i=c_i F_i H_i,\qquad S_j=\sum_{i\le j}\nabla B_i,\qquad S_0=0.
+\]
+We have uniformly in $x$ and all prefixes
+\begin{align}
+ \max_j|S_j-D_j|&=o(1),&
+ \|\nabla^a B_i\|_\infty&\le C c_i\lambda_i^{a-1}\quad(0\le a\le3).
+ \tag{24}
+\end{align}
+The first estimate is the product of the bounds in (20), summed over the fixed number of multipliers. For the other estimates, derivatives of each observation of order $l=1,2,3$ cost at most $C\delta\lambda_i^l$ by the geometric domination. Use the chain and product rules. In particular $S_j$ has increments of norm at most $C\delta$.
+
+Fix an inner radius $R>0$ and an outer radius $R+\epsilon$. Take a smooth $\chi$ valued in $[0,1]$, one on the inner ball and zero outside the outer ball. Choose integers $k\to\infty$ with $k\delta\to0$. Our test potential is
+\begin{equation}
+ \psi_n=\sum_{j=1}^N a_j B_j,\qquad
+ a_j=\prod_{0\le l\le j-k}\chi(S_l),
+ \tag{25}
+\end{equation}
+where empty products are one and $N$ is the row length.
+
+\newpage
+\para{The overshoot.} The vector $T_n=\sum a_j(S_j-S_{j-1})$ has norm at most $R+\epsilon+Ck\delta$ everywhere. The weights decrease, so summation by parts makes this a convex combination of prefixes, allowing zero. Whenever $a_j>0$, either $j<k$ or $S_{j-k}$ has norm at most $R+\epsilon$. Advancing at most $k$ steps proves the bound.
+
+\para{The derivative of the weights.} Write $u$ for the geometric constant of (16). By (24),
+\[
+ \|\nabla a_j\|_\infty
+ \le C_\epsilon\sum_{l\le j-k}\sum_{i\le l}c_i\lambda_i .
+\]
+Hence
+\begin{align}
+ \|\nabla\psi_n-T_n\|_\infty
+ &\le C_\epsilon\sum_{j-i\ge k}
+      (j-i+1)c_i c_j\lambda_i/\lambda_j\notag\\
+ &\le C'_\epsilon\sum_{r\ge k} (r+1)u^r=o(1).
+ \tag{26}
+\end{align}
+The last step uses $\sum_i c_i c_{i+r}\le1$ with zero extension. There is no factor $N$. The delay makes the error small even if immediate neighbors have comparable lengths.
+
+The same prefix sums give $\sum_{l\le j}\|\nabla^a S_l\|_\infty\le C\delta\lambda_j^a$ for $a=1,2$. Indeed each index $i\le j$ occurs $j-i+1$ times and the geometric bound sums the resulting series. By differentiating (25) twice, $\|\nabla^a a_j\|_\infty\le C_\epsilon\delta\lambda_j^a$ at these orders, including the products of first derivatives. Now (24) yields
+\begin{equation}
+ \Lip(\psi_n)\le R+\epsilon+o(1),\qquad
+ A\|\nabla^2\psi_n\|_\infty
+ \le C_\epsilon A\sum c_i\lambda_i=o(1).
+ \tag{27}
+\end{equation}
+On the event $\max_j |S_j|\le R$ the gradient equals the raw terminal $S_N$, since all derivatives of the cutoff vanish on its plateau.
+
+\para{Why the lag is needed.} The coefficient $a_j$ must be a differentiable function of the starting point. A hard threshold could introduce jumps in $\psi_n$. Smoothing a threshold taken at every immediately preceding step would leave a sum beginning at $r=1$ in (26), of order one. Taking the threshold $k$ terms earlier makes the derivative cheap, while $k\delta\to0$ keeps the overshoot small.
+
+\para{What is formalized.} The proof of the first estimate in (27) from bounds on primitive sizes, raw increments, and prefix derivatives is checked in Lean. In particular \texttt{Budget.uniform\_witness} counts the triples $(i,l,j)$ in (26), proves a uniform tail estimate and combines it with the derivative and overshoot estimates. The second derivative argument is analytic.
+
+\newpage
+\pstart{14}{Necessity and the first power}
+Suppose $U_n=(Y_n-Z_n)/A$ has uniformly integrable first moments and converges jointly with the observations along a subsequence, $Y_n\sim f_n$. Taking smooth compact tests in (19) and expanding in the coupling gives $-\divg(g b)=0$ for $b(Z)=\E[U\mid Z]$. In fact $V_n$ has limiting mean zero independently of $Z$. If $p>1$ and the $p$th moments are bounded, $U\in L^p$ by lower semicontinuity.
+
+For the stopped potentials the same argument gives
+\begin{equation}
+ \E[\nabla\psi_n(Z_n)\cdot U_n]
+  = A^{-1}\int\psi_n(f_n-\rho_n)+o(1)
+  =\int \nabla\psi_n\cdot V_n\,g+o(1).
+ \tag{28}
+\end{equation}
+For $|U_n|\le M$ use the second bound of (27). On the complement bound the error by $2\Lip(\psi_n)|U_n|$. Then take $M\to\infty$. The last step follows from (19) with the first bound of (27). Integration by parts is allowed by truncation, since for each row the potential is smooth bounded with bounded derivatives.
+
+Take any bounded centered-at-time-zero parallel terminal $D$ in (14) with initial $Z$ allowed, $|D|\le R_0$. Approximate its process as in Section 6 by simple parallel processes $D^l$ with zero initial value. Apply Sections 13--14 to each fixed $l$ with inner radius $R=R_0+\epsilon$ and outer radius $R_0+2\epsilon$. By (24) and process convergence the limsup probability of leaving the inner ball, under $g$ or $\rho_n$, is at most
+\[
+ \Prb\{\sup_t |D^l_t|\ge R_0+\epsilon\}\longrightarrow0
+ \quad(l\to\infty).
+\]
+In (28) replace the gradient by the observed terminal $D^l$ clipped to the outer ball. Off the exit event the difference is uniformly $o(1)$ by (24). On it both terms are bounded and uniform integrability of $U_n$ and $V_n$ makes the errors vanish in the successive limits. The clipped terminal is a bounded continuous function of finitely many observations and the initial variable. Joint convergence and then $L^2$ approximation with clipping give
+\begin{equation}
+ \E[D\cdot U]=\E[D\cdot\VW].
+ \tag{29}
+\end{equation}
+For pairing with $U$ at $p=1$ first truncate $U$, using the common bound on the clipped terminals. This avoids any integrability assumption on a product of an unbounded simple test with $U$.
+
+\newpage
+The difference $\E[U\mid Z,W]-b(Z)-\VW$ pairs to zero also with every bounded function of $Z$. Section 7 and separation of a closed subspace now give (9). For any $U$ satisfying (9), $\E[U\mid W]$ belongs to $\VW+\TT_p(\nu)$. Indeed $\E b(Z)=0$ by testing with linear functions multiplied by expanding smooth cutoffs, and averaging over $Z$ sends $\TT_p^Z$ into $\TT_p$ by (3).
+
+\para{No loss of first-power cost.} Minimizing sequences at $p=1$ may initially lack uniform integrability. Use (15) with $D_0=0$, $|D|\le1$ and without an initial $Z$. The same stopped potentials satisfy
+\[
+ (1+2\epsilon+o(1))\,W_1(f_n,\rho_n)/A
+ \ \ge\ A^{-1}\int\psi_n(f_n-\rho_n)
+ \ =\ \int\nabla\psi_n\cdot V_n\,g+o(1).
+\]
+This only uses the Lipschitz bound and (19). The clipping argument on the right is unchanged. Let the row tend to infinity, then the approximation index and finally $\epsilon\downarrow0$. Taking the supremum gives the required lower bound.
+
+\pstart{15}{Optimality and other loss functions}
+For $p>1$, take any asymptotically minimizing couplings. Section 11 bounds the scaled moments. Extract a joint limit by tightness in the countable product with the observations. Then (9) and the preceding conditional projection give
+\begin{equation}
+ \liminf \E|U_n|^p\ge\E|U|^p\ge
+ \E|\E[U\mid W]|^p\ge C_p(\nu)^p .
+ \tag{30}
+\end{equation}
+Apply this on a subsequence attaining the lower limit. Equality throughout follows from the upper bound. Strict convexity and uniqueness imply $U=U_{\nu,p}(W)$ a.s. Every joint limit is the same, and convergence of the moments follows. A finite list of near optimizers on the same initial variable is handled by joint tightness and this identification of each component. This proves Theorem F.
+
+\para{An extension.} Let $\ell(z,w,u)$ be continuous in the location $z$, finitely many observations $w$ and the displacement $u$, convex in $u$, with
+\[
+ c|u|^p-C\le\ell(z,w,u)\le C(1+|u|^p),\qquad 1<p<\infty.
+\]
+Then the infimum of $\E\ell(Z_n,W_n,U_n)$ converges to the infimum of $\E\ell(Z,W,b(Z)+\VW+T)$ over (9). For the lower bound use coercivity, (9), lower semicontinuity after adding a constant, and conditional Jensen. Recovery with moment convergence gives the upper bound by truncation.
+
+\newpage
+\pstart{16}{From finite laws to waves}
+We give the transfer in detail, including where the finite-support estimates enter. Use the statements in [1, Sections 3--8] with both signs before choosing representatives. They give
+\begin{align}
+ c n^{-m/(2d)}\le D_n&\le Cn^{-1/2},&
+ D_n|w_\ell|&\ge c e^{-|y_\ell|^2/2}
+ \quad(\ell\ne0,\ |y_\ell|\le3\log n),\tag{31}\\
+ N&\le C(1+\log^* n),&
+ W_p(\mu_n,f_n)&\le C_p D_n ,
+ \tag{32}
+\end{align}
+where $f_n$ is as in (17) for the full list and $A=A_n$. In fact $-A\divg V_n=\sum_j2|b_j|\cos(w_j\cdot x-\arg b_j)$. Nonzero frequencies at these heights have length at least $c\sqrt n$ by separation of the lifted lattice. For any fixed $r$, (31) holds up to $r\log n$ for large $n$, since above $3\log n$ the polynomial lower bound already suffices. The lattice $(D_n w,y)$ has uniform separation by (31) at small heights.
+
+Each retained coefficient $c_j$ is at most $CD_n/A_n=o(1)$. Two counting facts of [1, Section 4] will be useful. In the retained list there are uniformly boundedly many points at heights in $[T,\exp(\zeta T^2)]$ for every sufficiently large $T$, for some fixed $\zeta>0$. Also the physical lengths have uniformly bounded count in every interval $[t,2t]$. For the latter, heights $h$ and $h'\ge4h$ with $h$ large would force length ratio at most $C\exp(-7h^2/2)$ by (31) and the upper cutoff. Thus all heights in an octave lie in a bounded-ratio range, or in a fixed bounded set, and the count follows. Chaining octaves proves the geometric bound of (16).
+
+\para{Trimming.} Remove heights below $B_n'\to\infty$ sufficiently slowly. For a fixed bound the count is bounded by separation and so the omitted sum of the $c_j$ tends to zero. A diagonal gives the same for $B_n'$. The removed terms cost $o(A_n)$ in every fixed power by the single-wave flux bound of [1, Section 5]. Equivalently use (19) term by term with the main flux of size $c_j$, before restoring the scale. Both densities are bounded below by $g/2$ by the choice of $\tau$.
+
+Renormalize (1) on the shortened list. The scale changes by a factor $1+o(1)$ and the times by $o(1)$ uniformly, so the weak limit in (2) is unchanged. Separation in the cylinder $D_n|w|\le\tau$ gives $\sum_{\rm kept}|b_j|\to0$ by summing Gaussian tails. This is the last required smallness in (16), since $A\sum c_j\lambda_j=\sqrt2\sum |b_j|$.
+
+\newpage
+\para{Moment bounds.} At any fixed even power $2r$, partition the list into a bounded number of lists each with successive length ratio greater than $4r$, using the octave count. In one list, expand a moment of $\sum d_j \xi_j$ in exponentials and cancel opposite copies. If anything remains, a largest surviving length dominates all smaller terms and the Gaussian expectation is at most $e^{-cn}$. The absolute coefficient sum costs at most $C_r N^r(\sum d_j^2)^r$. Fully paired terms cost at most $C_r(\sum d_j^2)^r$ by summing over pairings. Sum the norms over the lists. This proves (18), including for the full list and arbitrary subsets.
+
+\para{Short relations.} We verify the joint Gaussian assertion, extending [2, Section 4] to all marks needed here. Fix a moment degree $r\ge2$ and sort the retained pairs by height. Start a new group when consecutive heights grow by a factor greater than $8r$. Each group has bounded size depending on $r$. Indeed if $C_0$ is the count bound on $[T,\exp(\zeta T^2)]$, the first $C_0$ consecutive factors at most $8r$ would still fall inside this interval for all large $T$.
+
+Every signed relation of at most $r$ terms in the physical frequencies splits into relations internal to these groups. First, any nonzero lifted sum of that many terms has physical length at least $c\sqrt n$, by the cap $r\log n$ on the height. For a split with maximum lower height $h$, if the lower sum is nonzero its scaled physical length is at least $c\exp(-r^2 h^2/2)$ by (31). The higher sum has scaled length at most $r\exp(-(8rh)^2/4)$, too small. Apply this at every split.
+
+Replace the phases within each group by the corresponding lattice characters at a common Haar point of $\R^m/(2\pi\Z^m)$, keeping all offsets. Use independent Haar points for different groups, independent also of $Z$. In products of total degree through $r$, the same signed relations survive both this averaging and Gaussian averaging, up to $O_r(e^{-cn})$ per term. This is true also against any fixed input polynomial, by differentiation of the Gaussian transform. The total error tends to zero by the count and Cauchy--Schwarz.
+
+In this comparison the group sums for any fixed linear combination of (8) are centered independent, uniformly $O_r(\delta)$ with constants also depending on the test. Distinct signed representatives have zero cross covariance by character orthogonality. Their variances therefore add to the required limiting variance by (2), since time endpoints are null and the mesh tends to zero. The normal limit with all fixed moments follows by the bounded triangular array theorem and uniform exponential moment bounds, or by expanding the log moment generating function near zero.
+
+\newpage
+Use the comparison separately at each degree, then polarization and Gaussian moment determinacy. This proves the joint assertion of Section 9. Restoring the original observations from (8) does not affect their limits or the joint statements. The deleted absolute coefficient sum is $o(1)$, and rescaling changes the norm by $o(1)$. The indices crossing any fixed time endpoint have total squared weight $o(1)$ by uniform proximity of the times and the small mesh. Apply (18).
+
+We have proved Theorems A and B on each weakly convergent subsequence of schedules, using Theorem F and (32). By compactness and Section 8, (6) follows on the original sequence. In fact (6) is locally uniform in the exponent on $[1,\infty)$. Along a converging subsequence use a finite partition of the compact exponent interval, continuity of the limiting costs and monotonicity of the prelimit norms. The same compactness argument removes the subsequence. Choices of sign and tie order cannot affect the resulting asymptotic costs.
+
+\pstart{17}{Realizing every limit with the same law}
+For each $\nu\in\mathfrak S$ one can choose lists of $N$ directions with equal durations $1/N$ converging weakly to $\nu$. For example, split time into $K$ equal intervals and partition the sphere into $M$ cells of small diameter. Within each interval assign the directions in the cells in proportions given by the corresponding masses, rounding to integer counts. Align time boundaries to multiples of $1/N$. The total rounding error is $O(KM/N)$, so take $K,M$ increasing sufficiently slowly and use uniform continuity of the tests.
+
+Use the simultaneous visits of [2, Sections 7--12] with the ordered nets of [3, Section 9]. We recall precisely the input. On a single full-measure parameter set, for each such list at each sufficiently large $N$ we can use a visit to a prescribed lattice neighborhood, with scalar parameter tending to $\sigma/\sqrt2$. Supply the lists in reverse order in the lattice construction because the physical lengths there decrease with the denominator index. The net includes at most $e^{C_d N^4}$ ordered lists and the corresponding exceptional measure is summable as shown in [3]. The general position perturbations have angular size $O(e^{-N^3})$ and the estimates for the projected distances in (11) are uniform at fixed $\sigma$.
+
+At these visits $\log^* n\sim N$, and the $N$ principal pairs belong to the list (1). Indeed $D_n\asymp s_n$ by [2], their heights are between a constant times $N^5$ and $\log n$, and $s_n|w_j|=(1+o(1))\sqrt2\,|b_j|/\sigma$ uniformly. The upper cutoffs in Section 1 follow. All other retained terms have total $|b_j|/|w_j|$ of order $O(s_n)$ by [2, Sections 8--10].
+
+\newpage
+It follows that $A_n/B_n\to\sigma$, the principal times differ from $j/N$ by $o(1)$ uniformly, and the extra pairs occupy $o(1)$ time. Choose the signs to match the targets. Hence $\nu_n\conv\nu$ and (5) holds. Theorem A proves Theorem D. The proof uses the simultaneous lattice visits of [2,3], independently of the transport limit of [3].
+
+\para{The converse.} Suppose (5) holds and the quadratic joint displacement at some positive scale $B_n$ has limiting covariance $H_0\ne0$, with convergence of second moments and zero limiting mean. Take quadratic optimal couplings. Then $A_n/B_n\to\sigma=\sqrt{\tr H_0}$ by Theorem A. Every convergent subsequence of the schedules has covariance $H_0/\sigma^2$ by (7). Thus every limit of $W_p/B_n$ belongs to $\sigma I_p(H_0/\sigma^2)$. In the two families of Theorem D this exhausts that set for the indicated $B_n$. For an arbitrary law it is a containment.
+
+More generally the set of entire limiting curves allowed by this argument at a fixed covariance is the continuous image of $\mathfrak S(H_0/\sigma^2)$ in the topology of uniform convergence on compact exponent intervals. It is compact and path connected, and all its curves are attained in Theorem D. In particular one may not select different points of the separate intervals independently.
+
+\pstart{18}{Why every Gaussian law loses}
+If $H_\nu$ has rank one, the mark must be one of the two signs of a single direction almost everywhere. Orthogonal projection onto that line proves the stated equality of Theorem C. Conversely suppose the rank is at least two, and let $p\ne2$.
+
+Let $U$ satisfy (9) with Gaussian marginal. Then $\E U=0$ by Section 15. Project its coordinates orthogonally in $L^2$ onto the closed space of linear Gaussian observations of $W$. Write the result as
+\[
+ M_1=\int a(t,v)\dd W,\qquad a\in L^2(\nu;\R^d)
+\]
+with \emph{deterministic} integrand. Then $a(t,v)\cdot v=1$ almost everywhere. In fact (9) fixes the pairings with bounded centered parallel tests. Test with the integral of $v h$ for bounded deterministic scalar $h$, stopped on reaching a large radius, then pass to the limit in $L^2$. The stopped tests are parallel by the isometry and grid approximation of the stop. This also handles $p=1$. Thus $\int h\,a\cdot v\dd\nu=\int h\dd\nu$, as claimed.
+
+Conversely every such $a$ gives a feasible $M_1$ in (4), since deterministic transverse $L^2$ integrands are approximable by simple ones with convergence of the integrals in all finite moments by Gaussianity. Orthogonal projection gives
+\[
+ \operatorname{Cov} M_1 \le \operatorname{Cov} U,\qquad \|M_1\|_p\le\|U\|_p .
+\]
+For the second assertion, add an \emph{independent} centered Gaussian of the difference covariance and apply Jensen. No joint Gaussian assumption on $(U,W)$ is involved.
+
+\newpage
+We show no deterministic $a$ can minimize (4). Put $M_t=\int_{[0,t]}a\dd W$ and $B=\operatorname{range}\operatorname{Cov}M_1$. Then $a\in B$ almost everywhere by integrating its squared component perpendicular to $B$. For $x\ne0$ define
+\[
+ f(x)=|x|^p/p,\quad D(x)=\nabla f(x),\qquad
+ J(x)=|x|^{p-2} I+(p-2)|x|^{p-4}xx^\top.
+\]
+At a minimum, $\E D(M_1)\cdot T=0$ for every simple transverse direction $T$. This holds by dominated convergence at one as well since $M_1$ is almost surely nonzero.
+
+If $B$ has dimension one, write $M_1=e\,W(q)$, $a=e q$, for a unit vector $e$. The projection of $D(M_1)$ onto the linear observations is a strictly positive constant times $M_1$, by Gaussian regression and $\E D(M_1)\cdot M_1>0$. Testing with deterministic transverse integrals forces $a$ parallel to $v$ almost everywhere. Since $|a|\ge1$, this would force $H_\nu$ to have rank one.
+
+Otherwise $\|J(M_1)\|$ is integrable even for $p=1$, since $\dim B\ge2$ and the law on $B$ is a nondegenerate Gaussian. Test with a past multiplier $F$ measurable through a fixed time $s$, and a continuous transverse field $h$ integrated on $(s,t]$. Conditioning on the past, Gaussian integration by parts gives
+\begin{equation}
+ 0=\int_{(s,t]}\E\{F\, h(v)\cdot J(M_1)a(u,v)\}\dd\nu(u,v).
+ \tag{33}
+\end{equation}
+Use the conditional covariance of the future integral with the future increment of $M$. Regularize $f$ by $(|x|^2+\epsilon^2)^{p/2}/p$ and pass to the limit using the bound $C_p(1+|x|^{p-2})$ on the Hessian for $0<\epsilon\le1$. This works even if the future increment is singular. Smooth bounded cylinders of the past suffice, with extension to bounded measurable multipliers by bounded approximation.
+
+For each rational $s$, use intervals after $s$ and take $F$ a sine or cosine of a rational linear functional of $M_s$. Take $h(v)=(I-vv^\top)e_i$ times arbitrary members of a countable dense family of continuous scalar functions. The interval identities then give, simultaneously for these tests and almost every $(t,v)$ with $t>s$,
+\[
+ (I-vv^\top)\E[F J(M_1)]\,a(t,v)=0.
+\]
+Choose points in the full-measure set with $t\uparrow1$, $v\to v_*$ and $a/|a|\to a_*\in B$ by compactness, and rational $s<t$ tending to one. Continuity of $M_s$ and dominated convergence, after dividing by $|a|$, give by Fourier uniqueness
+\[
+ (I-v_*v_*^\top)J(M_1)a_*=0\quad\text{a.s.}
+\]
+
+\newpage
+By continuity the identity holds for every $x\in B\setminus\{0\}$ in place of $M_1$. Choose $x$ perpendicular to $a_*$. Then $a_*$ is parallel to $v_*$. Choosing $x$ neither perpendicular nor parallel contradicts the Hessian formula for $p\ne2$.
+
+\para{The gap is uniform.} Suppose there are measures $\nu_j$ of a fixed covariance $H$ and deterministic integrands $a_j$ as above with Gaussian costs tending to their respective optima in absolute difference. The integrals $\int|a_j|^2\dd\nu_j$ are bounded by equivalence of Gaussian moments. Extract limits of $\nu_j$, of the matrices $\int a_j a_j^\top\dd\nu_j$, and of the vector measures $a_j\nu_j$ in the weak topology. Write these limits $\nu,Q,\beta$. Cauchy--Schwarz on continuous tests gives $\beta=a\nu$ with $a\in L^2(\nu)$ by Hilbert duality. In fact for each fixed $u$,
+\[
+ \left|\int f\,u\cdot a\dd\nu\right|^2\le u^\top Q u\int f^2\dd\nu ,
+\]
+so $\int a a^\top\dd\nu\le Q$. The constraint $a\cdot v=1$ passes to the limit by continuous tests. Gaussian covariance monotonicity and continuity of (4) would now make $a$ optimal, impossible. The projection argument proves the same uniform gap for every feasible Gaussian marginal in (9). In particular $a=v$ gives the upper bounds in (10).
+
+\pstart{19}{The strict lower bounds}
+For $p>2$ the minimizer has second moment at least one, by orthogonality to $V_\nu$ of every transverse variation, first for simple terms and then by closure. Equality in the bound $\|U_{\nu,p}\|_p\ge1$ forces that variation to vanish and $|\VW|$ to be constant almost surely, which is impossible. The argument for $p<2$ needs control even of nearly minimizing $L^1$ variables.
+
+Put $\phi(s,r)=\E|r+\sqrt{s}\,G_1|^p$ and $\Phi(s,x)=\phi(s,|x|)$. For $s>0$ the radial Hessian eigenvalue $\phi_{rr}=2\phi_s$ is strictly positive and strictly decreases for $r>0$ when $1\le p<2$. At one it is twice the centered Gaussian density. For $1<p<2$ express $p(p-1)|x|^{p-2}$ by layers of centered intervals and convolve with that density. Every bounded nontrivial interval gives strict decrease.
+
+\newpage
+The tangential eigenvalue $\phi_r/r$ is the average of $\phi_{rr}$ from zero to $r$, hence strictly larger for $r>0$. At zero use the continuous extension. Write
+\[
+ J_0(s,x)=\nabla^2\Phi(s,x)-2\Phi_s(s,x) I\ \ge0 .
+\]
+For a simple transverse variation put $M_t=\int_{[0,t]}(v+h)\dd W$ with $v\cdot h=0$. Here $h$ includes the random multipliers. Itô's formula with remaining time $s=1+\epsilon-t$ gives
+\begin{align}
+ &\E\Phi(\epsilon,M_1)-\Phi(1+\epsilon,0)\notag\\
+ &\quad=\frac12\E\int\left\{2\Phi_s(s,M_t)|h|^2+
+       (v+h)^\top J_0(s,M_t)(v+h)\right\}\dd\nu .
+ \tag{34}
+\end{align}
+For simple integrands this is the finite-dimensional formula on successive deterministic intervals. The bracket there is the integral of $(v+h)(v+h)^\top$ against $\nu$, by independent Gaussian increments conditional on the past at the start of the interval. Integrability follows from bounded multipliers, positive remaining time and Gaussian moment bounds. The time derivative uses the time marginal $dt$ and $|v+h|^2=1+|h|^2$.
+
+Letting $\epsilon\downarrow0$ gives the lower bound $m_p$ on the $p$th power, and taking the closure is legitimate. Suppose equality holds in the infimum. Take simple near minimizers $M^j$ with integrands $v+h_j$. Choose $\epsilon_j\downarrow0$ so that the left side in (34) tends to zero. Fix $T<1$ and stop on reaching radius $K$. Up to time $T$ and that stop, $2\Phi_s$ has a common positive lower bound. Thus the expected integral of $|h_j|^2$ there tends to zero. The isometry and the maximal inequality give uniform convergence in probability of the stopped difference $M^j-V$ to zero.
+
+The probability of stopping is at most $C/K$ by the weak first-moment maximal inequality applied to $|M^j|$. Let $K\to\infty$. We obtain uniform convergence in probability on $[0,T]$ and $h_j\to0$ in measure on the product of probability and $\nu$ up to $T$. For the latter use the stopped integral bound and the same exit estimate. Passing to an almost everywhere convergent subsequence and using Fatou in the second term of (34) forces
+\[
+ v^\top J_0(1-t,V_t)v=0
+ \quad\text{almost everywhere for }t\le T .
+\]
+If $H_1$ has rank at least two, then $H_t$ already has rank at least two on a nonempty interval ending at one. Take $T$ inside that interval. For each such $t$ and each fixed $v$, $V_t$ is almost surely nonzero and off the line through $v$. The strict tangential inequality gives a contradiction.
+
+\newpage
+\pstart{20}{A scalar formula for orthogonal blocks}
+We prove Theorem E. Costs in Sections 20--23 are $p$th powers. Start with $F(r)=r^p$, $r\ge0$. For each of the lengths $a_r,\ldots,a_3$ in reverse order replace $F$ by
+\begin{equation}
+ (\mathcal R_c F)(x)=
+   \inf_{\E u(Y)=x}\E F\big(\sqrt{u(Y)^2+cY^2}\big),
+ \qquad x\ge0,\quad Y\sim N(0,1).
+ \tag{35}
+\end{equation}
+Denote the final function again by $F$. For either schedule this is the cost of the remaining blocks when the incoming vector has length $x$ and is perpendicular to all their directions.
+
+Indeed one may average any feasible terminal vector over the simultaneous sign changes of a Gaussian input and its corresponding coordinate. For a repeated direction change all its inputs together. The constraints in (12) are preserved and the expected convex cost cannot increase. Thus the conditional vector is zero along every direction not yet used, and one may project away unused ambient coordinates. When a new orthogonal direction is used for the last time, its component is prescribed and the preceding perpendicular vector may change subject to its conditional mean. Projecting it onto the incoming vector reduces its length, proving (35) by induction. At incoming length zero use zero. The measurable choices below also give the reverse construction.
+
+With $X=\sqrt a\,G_1$ and independent standard normals $H,Y$, define
+\[
+ f(u,y)=F(\sqrt{u^2+y^2}),\qquad
+ K(x,z,c)=\inf_{\E u(Y)=x}\E f(u(Y),z+\sqrt cY).
+\]
+Here $x$ can have either sign. Symmetrize in the first axis to make its mean after the initial piece zero, even conditionally on $H$. Then
+\begin{align}
+ J_p(0)&=\E K(X,0,b),\notag\\
+ J_p(\eta)&=\inf_z\E K(X,z(X,H),b-\eta),\qquad
+        \E[z(X,H)\mid H]=\sqrt\eta\,H .
+ \tag{36}
+\end{align}
+At the first-axis step its component must equal $X$, and the second component can be changed to $z$ with exactly the indicated mean. At the final second-axis step its increment is prescribed and the first component is allocated as in $K$. Conversely every integrable choice in (36) of finite cost works by these steps and the subsequent allocations. The infimum need not be attained for this description.
+
+\para{The first power.} If $F(r)=\sqrt{r^2+D}$ for $D\ge0$, use the triangle inequality for $(u,\sqrt{y^2+D})$. The optimizer at $y=z+\sqrt cY$ is $u=x\sqrt{y^2+D}/h(z,c)$ with $h(z,c)=\E\sqrt{(z+\sqrt cY)^2+D}$. Consequently
+\begin{equation}
+ K(x,z,c)=\sqrt{x^2+h(z,c)^2}.
+ \tag{37}
+\end{equation}
+
+\newpage
+This proves by induction that for $p=1$ the final $F$ has the stated form. Each application of (35) replaces $D$ by $h(0,c)^2$, starting at zero.
+
+\para{Higher powers.} For $p>1$ all functions $F$ in (35) are increasing, convex and continuously differentiable on the positive half-line, have derivative zero at zero, and satisfy
+\begin{equation}
+ r^p\le F(r)\le\E(r^2+Q_*)^{p/2},\qquad F'(r)\sim p r^{p-1}
+       \quad(r\to\infty),
+ \tag{38}
+\end{equation}
+where $Q_*$ is a finite sum of squares of the already processed Gaussian inputs. They are strictly increasing for $r>0$. We justify the differentiability assertion together with the optimization.
+
+Assume these properties at the current stage. For $y\ne0$, $u\mapsto f(u,y)$ is strictly convex, since the argument of the increasing convex $F$ is strictly convex. For $\lambda\in\R$ write
+\[
+ L_\lambda(y)=\inf_{u\in\R}\{ f(u,y)-\lambda u\}.
+\]
+The optimizer $u_\lambda(y)$ is the unique solution of $f_u(u,y)=\lambda$ when $y\ne0$. At zero choose any measurable minimizer, immaterial here. By (38),
+\begin{equation}
+ |u_\lambda(y)|\le C(1+|y|+|\lambda|^{1/(p-1)}),\qquad
+ |L_\lambda(y)|\le C(1+|y|^p+|\lambda|^{p/(p-1)}).
+ \tag{39}
+\end{equation}
+For the first bound treat $|u|\le1+|y|$ separately and otherwise use the derivative at large radius. For the second, compare with $u=0$ and use the minimum of $|u|^p-\lambda u$.
+
+The mean of $u_\lambda(z+\sqrt cY)$ is continuous and strictly increasing from $-\infty$ to $\infty$ as $\lambda$ increases. This follows by the pointwise inversion, (39) and monotone convergence on each side of zero. It is jointly continuous for $c>0$ by integration against the Gaussian density. Thus the unique solution $\lambda=\lambda(x,z,c)$ making the mean $x$ is continuous, and
+\begin{equation}
+ K(x,z,c)=\max_{\lambda\in\R}\{\lambda x+m_\lambda(z,c)\},
+ \qquad m_\lambda(z,c)=\E L_\lambda(z+\sqrt cY).
+ \tag{40}
+\end{equation}
+The equality follows by using the optimizing allocation. The supporting slopes imply $K_x=\lambda$, by continuity. In particular (35) gives an even differentiable convex function of the signed $x$ with positive derivative for $x>0$. Jensen and the trial $u=x$ give the bounds in (38) at the next stage. Its derivative equivalent follows from $F(r)\sim r^p$ by bounding the derivative between the two difference quotients at $(1\pm h)r$, then taking $h\downarrow0$.
+
+\newpage
+\pstart{21}{The curvature for moving a piece}
+Throughout let $b/2\le c\le b$. By convexity in $x$ and the constant trial, the slope in (40) satisfies
+\[
+ |\lambda(x,z,c)|\le C(1+|x|+|z|)^{p-1}.
+\]
+Indeed use a difference step $1+|x|+|z|$ on either side. Since $L_\lambda$ is even, $m_\lambda$ is even in $z$ and solves $2\partial_c m_\lambda=\partial_{zz}m_\lambda$. Formula (39) and Gaussian differentiation give continuity of these derivatives jointly with $\lambda$ and bounds by $C(1+|z|^p+|\lambda|^{p/(p-1)})$ in this range. For continuity in $\lambda$, pointwise continuity of the infimum follows from coercivity locally uniformly in $\lambda$.
+
+For $p>1$ set $\lambda_x=\lambda(x,0,b)$ and
+\[
+ R(x)=\partial_c m_{\lambda_x}(0,b)
+ =\tfrac12\partial_{zz}m_{\lambda_x}(0,b).
+\]
+Evaluate the change in (40) first at the old maximizer for a lower bound, then at the new one for an upper bound. Evenness, the heat equation and continuity give
+\begin{align}
+ K(x,z,b-\eta)-K(x,0,b)
+ &= R(x)(z^2-\eta)+o_x(z^2+\eta),\tag{41}\\
+ |K(x,z,b-\eta)-K(x,0,b)|
+ &\le C(z^2+\eta)(1+|x|^p+|z|^p) .\tag{42}
+\end{align}
+Here $(z,\eta)\to(0,0)$ in (41) with $\eta\ge0$. These formulas hold also at $p=1$ by (37), with
+\begin{equation}
+ R(x)=\frac{h(0,b)\,\partial_c h(0,b)}
+                  {\sqrt{x^2+h(0,b)^2}},\qquad
+ \partial_c h(0,b)=\frac12\E\frac{Y^2}{\sqrt{bY^2+D}} .
+ \tag{43}
+\end{equation}
+Indeed $h$ satisfies the same heat equation, $h_z(0,b)=0$, and the map $h\mapsto\sqrt{x^2+h^2}$ is one-Lipschitz. For $D=0$ this gives Section 5.
+
+\para{Positivity and nonconstancy.} For $p>1$ put $r_x(y)=\sqrt{u_{\lambda_x}(y)^2+y^2}$. For $y\ne0$ the unique minimum gives
+\[
+ L'_{\lambda_x}(y)=y\,F'(r_x(y))/r_x(y),\qquad
+ R(x)=\tfrac12\E\!\left[Y^2\,\frac{F'(r_x(\sqrt bY))}
+                                     {r_x(\sqrt bY)}\right].
+\]
+The first identity follows by evaluating differences at the old and new minimizers. For the second differentiate in the variance at zero shift.
+
+\newpage
+Justification follows from local absolute continuity of the finite convex $L_\lambda$ and polynomial bounds on its first derivative by (38)--(39). Convexity holds by partial minimization of the jointly convex function. The expression for $R$ is positive. As $|x|\to\infty$, $|\lambda_x|\to\infty$, so $r_x(y)\to\infty$ at every fixed $y\ne0$. For $p>2$, Fatou gives $R(x)\to\infty$. For $1<p<2$, dominated convergence gives $R(x)\to0$. Indeed $F'(r)/r\le C/r$ near zero and is bounded at infinity, and $r_x(\sqrt bY)\ge\sqrt b\,|Y|$. At two, $R=1$. At one, (43) gives strict decrease in $|x|$.
+
+\pstart{22}{A lower bound uniform in the allocation}
+The infimum in (36) allows large values of $z$ on small sets. A pointwise expansion alone cannot give its derivative. We prove that, with $\alpha=\max(2-p,0)$, there is a constant $c_0>0$ such that
+\begin{equation}
+ K(x,z,c)-K(x,0,c)
+ \ \ge\ c_0 z^2(1+|x|+|z|)^{-\alpha}.
+ \tag{44}
+\end{equation}
+For $p>1$, take $\lambda=\lambda(x,0,c)$ in (40). It suffices to bound the increment of $m_\lambda$. For $y\ge1$ the bounds above give
+\[
+ L'_\lambda(y)\ge c_1 y(1+|x|+y)^{-\alpha}.
+\]
+Indeed the optimizing radius lies between $y$ and $C(1+|x|+y)$, and $F'(r)/r$ has a positive minimum on each compact interval in $r\ge1$ with the growth in (38). For $z>0$ integrate the odd derivative over $y>0$ against
+\[
+ g_c(y-z)-g_c(y+z)=g_c(y-z)(1-e^{-2yz/c}),
+\]
+where $g_c$ is the scalar normal density of variance $c$. On $[z+1,z+2]$ this difference is at least $c_2\min(z,1)$. The rest is nonnegative. It follows that
+\[
+ \partial_z m_\lambda(z,c)\ge c_3 z(1+|x|+z)^{-\alpha}.
+\]
+Integrate from zero to $z$ and use evenness. At $p=1$ the same argument with the derivative of $\sqrt{y^2+D}$ gives $h_z(z,c)\ge c_4\min(z,1)$. Also $h(z,c)\asymp1+z$ for $z\ge0$. Differentiate (37) and integrate to obtain (44) also at one. Thus $R(x)\ge c_0(1+|x|)^{-\alpha}$ by (41), giving the promised integrability of its reciprocal.
+
+\newpage
+\pstart{23}{The exact derivative}
+Put $R_*=1/\E[1/R(X)]$. In (36) take
+\[
+ z=\sqrt\eta\,H R_*/R(X).
+\]
+Its conditional mean is the required one. Equations (41)--(44) and the Gaussian moments allow dominated convergence after division by $\eta$. This gives
+\[
+ \limsup_{\eta\downarrow0}\frac{J_p(\eta)-J_p(0)}{\eta}
+ \le \E\{ R(X)(H^2 R_*^2/R(X)^2-1)\}
+ = R_*-\E R(X).
+\]
+
+For the lower bound denote $K(x,z,b-\eta)-K(x,0,b-\eta)$ by $D_\eta(x,z)$ and put
+\[
+ Q_\eta(x,l)=\eta^{-1}\sup_{z\in\R}
+             \{2\sqrt\eta\,l z-D_\eta(x,z)\}.
+\]
+For bounded $l$ and all sufficiently small $\eta$,
+\begin{equation}
+ 0\le Q_\eta(x,l)\le C l^2(1+|x|)^\alpha,\qquad
+ Q_\eta(x,l)\longrightarrow l^2/R(x).
+ \tag{45}
+\end{equation}
+Indeed when $|z|\ge1+|x|$, (44) gives a lower bound proportional to $|z|^{2-\alpha}\ge|z|$, so this region can be discarded. Inside, complete the square with (44). For fixed $x,l$, every $z$ with nonnegative objective satisfies $|z|\le C\sqrt\eta\,|l|(1+|x|)^\alpha$. Substitute $z=\sqrt\eta\,w$ and use (41) at $z$ and zero to get the limiting quadratic supremum. Equivalently test $w=l/R(x)$ for the lower bound. Measurability follows by taking rational $z$.
+
+In (36) use any bounded $l=l(H)$. The conditional constraint implies
+\[
+ \eta^{-1}\E D_\eta(X,z(X,H))
+ \ge 2\E[l(H)H]-\E Q_\eta(X,l(H)).
+\]
+By (45) the right side tends to $2\E[lH]-\E[l^2]/R_*$. Take bounded truncations of $R_*H$ and then remove the truncation. This gives $R_*$ for the lower bound, while the change of $K(X,0,b-\eta)$ costs $-\E R(X)$ in the derivative by (41)--(42). This proves (13).
+
+By strict Cauchy--Schwarz the difference is negative when $R(X)$ is nonconstant, as proved in Section 21 for $p\ne2$. Applying the split to any two positive eigenvalues in a spectral decomposition gives distinct costs with the same covariance. The image of $\mathfrak S(H)$ is a compact interval by Section 8, and Sections 18--19 place it strictly inside the bounds (10). This proves Theorems C and E. \hfill$\square$
+
+\newpage
+\pstart{24}{The projected costs on the same scale}
+One may compute the leading costs of all orthogonal projections using just the list (1). Keep (5) and let $E$ be any subspace of dimension $1\le k<d$, allowed to depend on $n$. Define
+\begin{equation}
+ \beta_j(E)=c_j^2 e^{-|P_{E^\perp}w_j|^2},\qquad h(E)=\sum_j\beta_j(E).
+ \tag{46}
+\end{equation}
+For $h(E)>0$ form a measure $\nu_{n,E}$ by the same step rule as (2), keeping the original order, using durations $\beta_j(E)/h(E)$ and marks $P_E w_j/|P_E w_j|$ in $E$. Use any mark in $E$ if the projection is zero. Identify $E$ isometrically with $\R^k$. Its choice of orthonormal coordinates does not affect the cost. Interpret the product below as zero at zero mass.
+
+\para{Theorem G.} At each fixed finite power, uniformly over $E$,
+\begin{equation}
+ \frac{W_p(P_E\mu_n,P_E\rho_n)}{A_n}
+      =\sqrt{h(E)}\, C_p(\nu_{n,E})+o(1).
+ \tag{47}
+\end{equation}
+In particular the supremum of projected costs divided by $A_n$ tends to zero if and only if $\sup_E h(E)\to0$. On lines the leading term is simply $m_p^{1/p}\sqrt{h(E)}$.
+
+\para{Proof.} Take any sequence of subspaces. Project the density model of Section 16 after trimming. The discarded part costs $o(A_n)$ by contraction. The projected reference is still uniformly relatively close to the standard Gaussian there. Gaussian integration in $E^\perp$ replaces each frequency by its projection and each $b_j$ by $b_j\exp(-|P_{E^\perp}w_j|^2/2)$, with the corresponding centering. Terms with $|P_{E^\perp}w_j|>\log n$ have total amplitude smaller than every power of $n$. Their contribution costs $o(A_n)$ by the centered remainder bound of Section 10, since $A_n\gtrsim n^{-m/(2d)}$.
+
+For the surviving terms $|P_Ew_j|/\lambda_j=1+o(1)$ uniformly, so the new energy divided by $A_n^2$ is $h(E)+o(1)$. Their projected lengths in the original order satisfy the geometric estimate of (16), with adjusted constant. Section 9 uses nondecreasing lengths only through that estimate and a lower bound tending to infinity on the shortest length. One could also sort anew, since inversions can affect only a bounded number of neighbors by the octave bound and would change times by $o(1)$ when the surviving mass stays positive.
+
+\newpage
+The proof of (18) still works for the projected lists. For any fixed signed sum of boundedly many terms, a nonzero lifted sum still has projected length at least $c\sqrt n$, because the transverse and removed components both have length $O_r(\log n)$. The splitting of exact relations is therefore unchanged, and the moment comparison of Section 16 applies.
+
+On any subsequence with $h(E)\to h_*>0$ the renormalized coefficients still have vanishing maximum. Their times agree uniformly up to $o(1)$ with the new times in (46) after deleting terms of vanishing total mass. Extract a further weakly convergent subsequence of the measures in the chosen coordinates. Theorem F and continuity prove (47) there. If $h(E)\to0$, use (19) with the unnormalized coefficients on the original scale and (18). The main flux has norm $O(\sqrt{h(E)+o(1)})$ and the residual is $o(1)$. The dynamic estimate gives (47) again. The sequential argument proves uniformity. The comparison with $\sqrt{h(E)}$ follows from the rank-one bounds and (10). \hfill$\square$
+
+\sect{Two distinct notions of directional concentration}
+If the direction marginal of a limiting $\nu$ gives zero mass to every $k$-plane, then $\sup_{\dim E=k} h(E)\to0$ along that subsequence. Indeed choose maximizing planes and pass to a limiting plane $E_*$. For directions at distance at least $\epsilon$ from $E_*$ the attenuation tends to zero uniformly since $\min\lambda_j\to\infty$. Bound the remaining contribution by the mass of a closed $\epsilon$-neighborhood in the limit, then decrease $\epsilon$ to zero.
+
+The converse fails even when the limiting directions all lie on one line. Theorem D gives exactly such a sequence with $h(E)$ vanishing uniformly for every proper dimension. Angular deviations can tend to zero while the absolute orthogonal frequencies diverge. The distinction accounts for the simultaneous large joint error and small projected errors in (11).
+
+\sect{A second consequence of the joint limit}
+Fix $1<p<\infty$ other than two. At every limiting covariance of rank at least two, a sequence of asymptotically quadratic optimal couplings cannot also be asymptotically $p$-optimal. In fact (7) at two and lower semicontinuity bound its limiting inferior scaled $p$th power cost by $\E|N(0,H)|^p$. Section 18 gives a strictly smaller optimum, uniformly in the schedule at that covariance. This conclusion needs no higher moment assumption on the quadratic couplings.
+
+\newpage
+\pstart{25}{The response at the quadratic power}
+A local expansion distinguishes orders even when their quadratic costs and all first derivatives in the exponent coincide. Let $\Pi$ denote the orthogonal projection in $L^2$ onto $\TT_2(\nu)$. Put $V=V_\nu$ and $L(x)=x\log|x|$, with $L(0)=0$.
+
+\para{Theorem H.} Uniformly over $\nu\in\mathfrak S$ in a fixed dimension,
+\begin{equation}
+ \|N(0,H_\nu)\|_p^p-C_p(\nu)^p
+   =(p-2)^2\,\|\Pi L(V)\|_2^2+O_d(|p-2|^3)
+ \quad(p\to2).
+ \tag{48}
+\end{equation}
+For two orthogonal directions of lengths $0<a<b$, the order $a,b$ is strictly cheaper than $b,a$ for all sufficiently small $0<|p-2|$, with the neighborhood depending on the pair.
+
+\para{An operator bound.} On centered $L^2$ functions, $\Pi$ projects the integrand in Section 6 by $I-vv^\top$. It is bounded on $L^r$, $1<r<\infty$, with bound depending only on $r,d$. To verify what is needed here, first take a simple adapted vector integrand and approximate the deterministic marks and the projection matrix uniformly by constants on a finite partition of the sphere. The errors vanish in each $L^r$ by conditioning within each time interval and Gaussian moments. Refine the time partition as necessary, then reveal the independent Gaussian increments on the mark cells in sequence within each interval. Past multipliers are known before the interval. One may reveal the rest of the past noise of that interval at the end, before the next interval. Each matrix entry has magnitude at most one. Apply the scalar martingale transform inequality [5, Theorem 1.1.2] entry by entry and sum the norms. This gives
+\[
+ \|\Pi M\|_r\le C_{r,d}\|M\|_r
+\]
+for simple integrals $M$. The exponential approximation of Sections 6--8 gives density of their span in centered $L^r$, with simultaneous $L^2$ convergence on the intersection. For the latter use exponent $\max(2,r)$. Thus the bound holds there and the projected variable belongs to $\TT_r$. Constants are killed by $\Pi$.
+
+Put $A_0=\Pi L(V)$ and $B_0=L(V)-A_0$. These variables have uniformly bounded moments of each fixed order since $\tr H_\nu=1$. The first is a permissible variation in (4), the second annihilates it by orthogonality on the simple class and Hölder. The same annihilation holds for $V$.
+
+\newpage
+\pstart{26}{Matching upper and lower expansions}
+Use $h=p-2$, $q=p/(p-1)$ and $F_r(x)=|x|^r/r$. For $|h|$ sufficiently small,
+\begin{align*}
+ F_{2+h}(x)&=|x|^2/2+h\,l(x)+h^2 k(x)+O(|h|^3(1+|x|^3)),\\
+ l(x)&=\tfrac12|x|^2(\log|x|-\tfrac12),\\
+ k(x)&=\tfrac14|x|^2\{(\log|x|)^2-\log|x|+\tfrac12\}.
+\end{align*}
+Use zero at the origin. This follows by three derivatives in the exponent. Here $\nabla l=L$ and $l+2k=|L|^2/2$. For $x\ne0$ we have
+\[
+ |l(x+z)-l(x)-L(x)\cdot z|
+ \le C |z|^2\big(1+|\log|x||+\log(1+|x|+|z|)\big).
+\]
+Indeed the Hessian is bounded by $C(1+|\log|x||)$ off zero. For the negative logarithm on the segment use $|x+tz|\ge|x||1+t(x\cdot z)/|x|^2|$ and the uniform bound on $\int_0^1\log_-|1+t\lambda|\dd t$ for real $\lambda$. For $|\lambda|\le1/2$ this is immediate and otherwise change variables and integrate on $[-1,1]$. A possible zero on the segment is harmless by integrability and continuity of the gradient. Also $|\nabla k(x)|\le C(1+|x|^2)$. The logarithm of $|V|$ has uniformly bounded moments in absolute value, using a coordinate of variance at least $1/d$ after diagonalization for the negative part.
+
+Use $V-hA_0$ in (4) and $V+hB_0$ in the dual Young inequality. This gives
+\[
+ \E[(V+hB_0)\cdot V-F_q(V+hB_0)]
+ \le C_p(\nu)^p/p\le\E F_p(V-hA_0).
+\]
+At the upper end the linear cross term vanishes by orthogonality, and the second order change from $\E F_p(V)$ is
+$h^2(\|A_0\|_2^2/2-\E L(V)\cdot A_0)=-h^2\|A_0\|_2^2/2$.
+At the lower end use $q-2=-h+h^2+O(|h|^3)$. The coefficient of $h^2$ is
+\[
+ \tfrac12\|B_0\|_2^2-\E l(V)-\E k(V)
+   =\E k(V)-\tfrac12\|A_0\|_2^2 .
+\]
+The two expansions agree through this order. The preceding bounds and Hölder make both remainders $O_d(|h|^3)$. Multiplication by $p$ proves (48).
+
+\newpage
+\pstart{27}{Two unequal variances near power two}
+For two orthogonal directions the coefficient in (48) is
+\[
+ D(a,b)=\frac a4\,\E\!\left[G^2
+       \operatorname{Var}_Y\big(\log(aG^2+bY^2)\big)\right]
+\]
+for independent standard normals $G,Y$. Indeed the first transverse conditional difference of $L(V)$ vanishes by symmetry in $Y$. The second is the centered first coordinate given $G$. Section 8 identifies the same projection on the full paths. Scaling $a,b$ by a common factor scales $D$ by that factor. We claim $D(a,b)>D(b,a)$ if $0<a<b$.
+
+For $s,t>0$ put $u=s+t$. The identity
+\[
+ \log r=\int_0^\infty (e^{-s}-e^{-sr})\frac{ds}{s},\quad r>0,
+\]
+and Gaussian integration express $D(a,b)$ as the integral against $ds\,dt/(4st)$ of
+\[
+ \frac{a}{(1+2au)^{3/2}}
+ \left\{\frac{1}{\sqrt{1+2bu}}-
+       \frac1{\sqrt{(1+2bs)(1+2bt)}}\right\}.
+\]
+For justification use half the expected squared difference at independent $Y,Y'$. The products of exponential differences at the two parameters are nonnegative, so Tonelli applies. The log moments are finite.
+
+After extracting $(1+2au)^{-1/2}(1+2bu)^{-1/2}$ and comparing the swapped integrands, the desired sign is precisely $f(bu)>f(au)$, where
+\[
+ \alpha=\frac{4st}{u^2}\in(0,1],\qquad
+ R=\sqrt{1+\alpha z^2/(1+2z)},\qquad
+ f(z)=\frac{1+2z}{z}(1-1/R)=\frac{\alpha z}{R(1+R)} .
+\]
+In fact $f$ is strictly increasing on $z>0$. Write $R_x=R(x)$ for the displayed square root. If $0<x<y$ then
+\[
+ yR_x^2-xR_y^2=(y-x)\left(1-\frac{\alpha xy}{(1+2x)(1+2y)}\right)>0.
+\]
+It follows also that $yR_x>xR_y$ by squaring and using $y>x$. Adding the two inequalities and cross multiplying proves the claim. Thus the integrated inequality is strict. The Gaussian term of (48) is symmetric in the two variances, proving Theorem H. \hfill$\square$
+
+\para{Scope of the sign.} Together with [3], this proves strict order near two for each unequal pair, at powers one and four for every unequal pair, and at small variance ratios for every fixed $p\ne2$. The splitting formula (13) has no restriction of this kind. It compares different schedules from the two orders compared here.
+
+\newpage
+\pstart{28}{Stability of the optimizing displacement}
+We record a useful strengthening of (7). For $1<p<\infty$ the law of $U_{\nu,p}$ is continuous in $\nu$ for $W_p$. One may keep any finite list of the continuous-mark Gaussian observations jointly. Moreover, for $p\ne2$ and every $H$ of rank at least two and trace one,
+\begin{equation}
+ \inf_{\nu\in\mathfrak S(H)}
+ \ \inf_{\text{Gaussian laws }Q}
+ W_p(\Law(U_{\nu,p}),Q)>0 .
+ \tag{49}
+\end{equation}
+Here $Q$ may have arbitrary mean and singular covariance. Thus in (7) at these powers the displacement law stays a positive distance from every Gaussian.
+
+To prove continuity, take $\nu_j\conv\nu$. Approximate $U_{\nu,p}$ in $L^p$ by $V_\nu+T^l$ with simple transverse $T^l$. The same expressions evaluated in the $j$th problem give competitors $M_j^l$ with limiting norms $\|V_\nu+T^l\|_p$ at each fixed $l$ by Section 8. Also $C_p(\nu_j)\to C_p(\nu)$. The midpoint of $M_j^l$ and $U_{\nu_j,p}$ is feasible. Uniform convexity of $L^p$ therefore implies
+\[
+ \lim_{l\to\infty}\limsup_{j\to\infty}
+    \|M_j^l-U_{\nu_j,p}\|_p=0 .
+\]
+The modulus can be taken independent of the probability space. For example, identify the norm of a Euclidean random vector with a fixed multiple of the scalar $L^p$ norm of its dot product with an auxiliary independent standard Gaussian, and use the scalar uniform convexity inequalities. Equivalently, if the differences stayed bounded below, choose increasing indices in the two limits and normalize by the larger norm. The midpoint would have norm bounded strictly below one, contradicting feasibility since both norms tend to the same positive minimum.
+
+For fixed $l$ the joint laws of the competitors converge with moments, so the two approximations prove the assertion. The image of $\mathfrak S(H)$ is compact and disjoint from the Gaussian laws by Section 18 for $p\ne2$. The latter set is closed in $W_p$, as bounded Gaussian $p$th moments bound the mean and covariance and permit extraction of their limits. This proves (49).
+
+\para{Reading the limit on the original variables.} For any fixed sequence in (7), the observed versions of $V_\nu+T^l$ at $Z_n$ approximate the actual scaled near-optimal displacements in the successive $L^p$ limits, first $n\to\infty$, then $l\to\infty$. This follows by joint convergence from (29)--(30) and uniform integrability of the $p$th powers from moment convergence. It gives a description using the actual starting point even when the optimal Gaussian-space function is only defined almost surely.
+
+\para{Sign choices.} The costs and optimizer laws depend only on the image of $\nu$ under $(t,v)\mapsto(t,vv^\top)$. For two measures with that same image, couple their marks given the time and the line. This gives pairs $(v,v')$ with $v'=\pm v$. Approximate this joint measure by equal-duration lists in the closed set of such pairs as in Section 17. On each finite list flip the corresponding independent scalar normals in (12). Both optimizations agree, including the optimizer laws by uniqueness. Sections 8 and 28 pass the assertion to the limit.
+\newpage
+\pstart{29}{An exact target at the identity covariance}
+For two unit lengths in (12) one has the strict bounds
+\begin{equation}
+ \boxed{\quad J_1(1/24)<2399/2000<6/5<J_1(0).\quad}
+ \tag{50}
+\end{equation}
+In particular the entire rational interval $[2399/2000,6/5]$ of \emph{first-power} costs occurs with the \emph{same} quadratic covariance $I_2$. Theorem D gives this on one law with the projected estimates in (11). The target $6/5$ is an attained intermediate value. We do not identify it as an extremum.
+
+\begin{center}
+\begin{tikzpicture}[x=5.1cm,y=0.64cm]
+\fill[ink] (0,1.6) rectangle (1,2.4);
+\fill[accent] (1,1.6) rectangle (2,2.4);
+\fill[accent] (0,0) rectangle (0.04166667,0.8);
+\fill[ink] (0.04166667,0) rectangle (1.04166667,0.8);
+\fill[accent] (1.04166667,0) rectangle (2,0.8);
+\node[white] at (0.5,2) {$e_1\quad 1$};
+\node[white] at (1.5,2) {$e_2\quad 1$};
+\node[white] at (0.54166667,0.4) {$e_1\quad 1$};
+\node[white] at (1.52083333,0.4) {$e_2\quad 23/24$};
+\node[anchor=east,ink] at (-0.04,2) {\small Original};
+\node[anchor=east,ink] at (-0.04,0.4) {\small Split};
+\draw[accent,thin] (0.02083333,0) -- (0.02083333,-0.43) -- (0.12,-0.43);
+\node[anchor=west,accent] at (0.12,-0.43) {\small $e_2$ with variance $1/24$};
+\end{tikzpicture}
+\end{center}
+Put $m=\sqrt{2/\pi}$, $q=m^2$, $B=\sqrt{X^2+q}$ for standard normal $X$, and set $M=\E B$, $N=\E B^{-1}$ and $Q=\E B^3$. By (37), $J_1(0)=M$. In (36) take $z=\sqrt\eta\,H B/M$ and $c=1-\eta$. At $D=0$ in (37),
+\[
+ h(z,c)\le m\left(\sqrt c+\frac{z^2}{2\sqrt c}\right)
+\]
+since $h_z(0,c)=0$ and $h_{zz}$ is twice the centered Gaussian density of variance $c$. Square this bound and use the supporting tangent to the square root at $B^2$. Integrating with $\E H^2=1$ and $\E H^4=3$ gives
+\begin{equation}
+ J_1(\eta)\le M+\frac q2
+ \left\{\eta(1/M-N)+\frac{3\eta^2 Q}{4(1-\eta)M^4}\right\}.
+ \tag{51}
+\end{equation}
+The certificate on the next page gives
+\[
+ 1.20003<M<1.20006,\qquad N>0.92268,\qquad Q<2.577 .
+\]
+Use the smaller allowed $M$ in braces and the larger outside, the lower bound on $N$ and the upper bound on $Q$. The expression in braces is negative at $\eta=1/24$, so using $q>3/5$ gives an upper bound smaller than $1.19945$. This proves (50).
+
+\newpage
+\pstart{30}{Checking the enclosures}
+For $r=1,-1,3$, respectively, integrate on $x\ge0$ the functions
+\[
+ F_r(x)=m e^{-x^2/2} (x^2+q)^{r/2},\qquad 3/5<q<7/10.
+\]
+We give the error analysis so the numerical part of (50) can be checked using only integers and rational numbers.
+
+\para{Truncation.} Above ten all three functions are bounded by $6x^3 e^{-x^2/2}$. The integrals there are at most $612 e^{-50}<612/100^{10}$, using the first seven terms of the exponential series at five.
+
+\para{Midpoint rule.} For $B=\sqrt{x^2+q}$,
+\[
+ F_r''=m e^{-x^2/2}
+ \{(x^2-1)B^r-2rx^2 B^{r-2}+r B^{r-2}+r(r-2)x^2 B^{r-4}\}.
+\]
+The braces are bounded in absolute value by $38(1+x^2)^{5/2}$. Indeed $B^r\le2(1+x^2)^{3/2}$, $B^{r-2}\le4(1+x^2)^{3/2}$ and $x^2/B^2\le1$. Also $e^{-y/2}(1+y)^{5/2}$ is maximal at $y=4$ and is less than eight there, by the series for $e^2$. Thus $|F_r''|\le320$. On $n_0=50000$ equal subintervals of $[0,10]$ the error is at most $320\cdot10^3/(24 n_0^2)$ by Taylor expansion and cancellation of the linear term.
+
+\para{Rounding.} The script uses Machin's identity for $\pi$, bounding the arctangents of $1/5$ and $1/239$ by 20 and 21 terms of the alternating series. The identity follows by doubling twice and subtracting the second angle to obtain tangent one in the first quadrant. For the exponential at each midpoint, take $y=x^2/128$. Since $0\le y\le25/32$, the Taylor polynomials of degrees 21 and 22 enclose $e^{-y}$. Square six times. All square roots use integer floors and an upper endpoint one unit higher. The working unit is $10^{-26}$ and all operations round outward or are exact.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Lower endpoint & Upper endpoint\\ \midrule
+$M$ & 1.20003792 & 1.20004860\\
+$N$ & 0.92268900 & 0.92269968\\
+$Q$ & 2.57664698 & 2.57665766\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bounds include discretization, truncation and rounding. Run \texttt{python verify.py} in the manuscript directory. The script certifies the numerical inequalities used in (51), independently of any simulation of a central limit sequence.
+
+\newpage
+\pstart{31}{Scope and proof dependencies}
+\para{The question.} Quantitative Cramér--Wold comparisons [6,7] ask how projections control full transport distance. Here the two laws are related by a central limit problem. The class is narrower, and the lattice formulas in [1,2] retain more information than projection distances alone. The random lattice and character series in the scalar distributional problem of Dolgopyat and Fernando [8] provide a related use of reciprocal lattices. Theorem G keeps the absolute transverse frequencies when both the direction and the observation scale change.
+
+\para{The method.} The separation of short relations in Section 16 is important. A bound on the number of frequencies per octave does not by itself prove a central limit theorem for all weighted sums. See [9] for background on the role of arithmetic relations. Theorem F separates this issue from the transport argument. It can be applied to nonarithmetic wave families whenever the stated joint limit and bounds hold.
+
+Measure-valued controls and martingale measures have long been used to describe limits of rapidly changing stochastic controls [10]. Here the measure is deterministic, read from ordered Fourier energy. The optimization has a scalar constraint at each direction, and the limit applies to physical transport couplings, including nonoptimal ones. The comparison by a radial heat function in Section 19 is related in spirit to problems of controlling martingales by their direction of motion. Cox and Robinson [11] study a radial control problem with prescribed quadratic variation.
+
+\para{What is left open.} Theorems A and B assume amplification. They do not address every subsequence of a finite law, or imply any rate at which (6) becomes accurate. The simultaneous construction in [2,3] can require extremely large sample sizes. Theorem C gives a variational characterization of the endpoints of each interval. Even for the identity covariance we have not computed those endpoints. At $p=1$ the cost limit survives possible loss of uniform integrability. The classification of displacement limits in Theorem B at that power requires it.
+
+\sect{Logical order}
+\begin{tabular}{@{}p{.21\linewidth}p{.72\linewidth}@{}}
+\toprule
+Sections & Inputs and conclusions\\\midrule
+6--8 & Gaussian representation, bounded dual tests and continuity.\\
+9--15 & Wave theorem, recovery of conditional laws and all finite powers.\\
+16--17, 24 & Finite laws via [1], simultaneous examples via [2,3], projections.\\
+18--23 & Strict Gaussian gaps and the derivative under splitting.\\
+25--30 & Response near power two, stability and explicit bounds.\\
+\bottomrule
+\end{tabular}
+
+\newpage
+\pstart{32}{Guide to the formal statements}
+The accompanying Lean package has 14 modules and 85 named lemmas and theorems treating specific steps of the proof. All names below have prefix \texttt{TransportAudit}. The code works with general real probability measures in the splitting argument.
+
+\para{The delayed test.} \texttt{Delayed.delayed\_bound} and \texttt{plateau} control the stopped sum in a normed space. \texttt{Cutoff.product\_error} proves the differential formula for the stopped scalar primitive. \texttt{Lag.uniform\_tail} bounds the sum independent of row length. \texttt{Budget.uniform\_witness} combines them with an injection of the triples in (26) into lag, starting index and multiplicity. The estimates on the individual waves and the probabilistic limit are external to this theorem.
+
+\para{The derivative of the infimum.} For $t=\eta>0$ change variables in (36) by writing $z=\sqrt t\,w$. The formal constraint is $\int w(x,y)\dd\mu(x)=y$ for almost every $y$, with $\mu=\Law(X)$ and $y$ distributed as the early normal. The kernel evaluated at $w$ is $K(x,\sqrt t\,w,b-t)$. Use
+\[
+ P(t,x,w)=\frac{K(x,\sqrt t\,w,b-t)-K(x,0,b-t)}{t},\qquad
+ g_0(t,x)=\frac{K(x,0,b-t)-K(x,0,b)}t .
+\]
+The hypothesis \texttt{Envelope.Shape} asks for regularity, local uniform convergence of $P$ to $R(x)w^2$ on bounded $w$ at fixed $x$, and the lower bound $c w^2/(a(x)+\sqrt t\,|w|)$. Use $a(x)=1+|x|$ in (44). The hypothesis \texttt{Split.Bounds} asks for dominated convergence of the baseline $g_0$ and an integrable bound and measurability on the one trial in Section 23. Equations (41)--(44) supply these hypotheses on paper. In particular the remainder in (41) is uniform for $|w|\le M$ at fixed $x$ after division by $t$.
+
+\texttt{Derivative.split\_derivative} proves the right derivative of the unscaled infimum, including localization of the dual maximization, integration, and passage to the limit. The strict improvement theorem uses essential nonconstancy. The proof uses truncated slopes $R_*y\ind_{\{|y|\le n\}}$ and works for any early law of second moment one. \texttt{Harmonic.minimum} and \texttt{unique} identify the optimal allocation in the associated quadratic problem.
+
+\para{Further checks.} \texttt{Hessian.obstruction} treats the two test directions in Section 18 after rescaling the Hessian. \texttt{Laplace.smaller\_first} proves the comparison of the factored integrands in Section 27. \texttt{EqualAxes.endpoints} proves the final rational implication of Section 29 from the trial bound and integral enclosures. The enclosures themselves are checked by the separate integer-arithmetic script.
+
+\newpage
+\pstart{33}{References}
+\small
+[1] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Projection-Loss.pdf}{Projection loss in the finite-support central limit theorem}. Research draft, 21 December 2026. Sections 2--10 give the lift, counting, density comparison and amplification criterion.\par
+[2] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Typical-Projections.pdf}{Typical projection loss and Gaussian limits of optimal transport displacements}. Research draft, 21 December 2026. Section 4 gives the group comparison. Sections 7--12 construct the simultaneous visits and the two families of laws.\par
+[3] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Ordered-Costs.pdf}{Ordered Gaussian costs in the finite-support central limit theorem}. Research draft, 21 December 2026. Sections 1--4, 9 and 12--17 contain the finite optimization, the ordered nets, the two-order comparison and the measurable-direction extension.\par
+[4] L. Ambrosio, N. Gigli and G. Savar\'e. \href{https://www2.stat.duke.edu/\string~sayan/ambrosio.pdf}{Gradient Flows in Metric Spaces and in the Space of Probability Measures}. Theorem 8.3.1, converse direction.\par
+[5] R. Ba\~nuelos. \href{https://www.math.purdue.edu/\string~banuelos/Papers/burkholder1.pdf}{The foundational inequalities of D.L. Burkholder and some of their ramifications}. Theorem 1.1.2, the scalar martingale transform inequality.\par
+[6] S. G. Bobkov and F. G\"otze. \href{https://arxiv.org/abs/2412.10276}{Quantified Cramér--Wold continuity theorem for the Kantorovich transport distance}.\par
+[7] J. Niles-Weed and J. Shkrob. \href{https://arxiv.org/abs/2608.13374}{Nearly sharp comparison results for sliced and max-sliced Wasserstein distances}.\par
+[8] D. Dolgopyat and K. Fernando. \href{https://arxiv.org/abs/2303.10235}{An error term in the Central Limit Theorem for sums of discrete random variables}.\par
+[9] C. Aistleitner, I. Berkes and R. Tichy. \href{https://arxiv.org/abs/2301.05561}{Lacunary sequences in analysis, probability and number theory}.\par
+[10] S. Bahlali, B. Mezerdi and B. Djehiche. \href{https://doi.org/10.1155/JAMSA/2006/72762}{Approximation and optimality necessary conditions in relaxed stochastic control problems}. See Theorem 2.5 and Proposition 2.6 for the use of martingale measures and approximation.\par
+[11] A. M. G. Cox and B. A. Robinson. \href{https://arxiv.org/abs/2108.04583}{Optimal control of martingales in a radially symmetric environment}. Stochastic Processes and their Applications 159 (2023), 149--198.\par
+\bigskip
+{\color{accent}Prepared with OpenAI assistance. The formal statements are limited to the results identified in Section 32. The proofs of the asymptotic transport results, the analytic inputs and the claims of mathematical scope require independent scrutiny.}
+\end{document}
