@@ -1,0 +1,37 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking 02_TorusTests.lean
+'Torus.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Grid.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Grid.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Grid.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Grid.from_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Torus.Grid.from_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 392_SpinCost.lean
+'SpinCost.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCost.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCost.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCost.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinCost.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 393_SpinTransfer.lean
+'SpinTransfer.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinTransfer.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinTransfer.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinTransfer.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinTransfer.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinTransfer.langevin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 394_ProductBarrier.lean
+'ProductBarrier.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProductBarrier.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 395_SignedZeros.lean
+'SignedZeros.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedZeros.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedZeros.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedZeros.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedZeros.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking 396_TraceWindow.lean
+'TraceWindow396.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWindow396.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWindow396.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWindow396.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TraceWindow396.clip' depends on axioms: [propext, Classical.choice, Quot.sound]

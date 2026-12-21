@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={Matched-plane observations and the Wilson trace defect},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={Wilson lattice gauge theory, transfer operators, posterior covariance, Gaussian observations}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\emergencystretch}{3em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Matched-plane observations and the Wilson trace defect}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We recover a short-period partition function from the joint density of two opposite spatial planes in a periodic cube. Applying the same Gaussian reading to both planes expresses the logarithmic trace defect as an integral of posterior cross covariances. For $\SU$ we show that the contribution up to precision $c n^{-3/4}$ vanishes on isotropic Wilson cubes as side length $n$ and inverse coupling $\beta$ tend to infinity. A spatially symmetric, separately gauge-invariant example with a shared sign retains a positive contribution at this scale. We bound the high-precision remainder as well. The intervening range remains uncontrolled.
+
+\medskip
+\noindent\textit{Keywords.} Wilson lattice gauge theory, transfer operators, posterior covariance, Gaussian observations.
+\end{abstract}
+
+\section{The trace on a diagonal}
+Fix an even side $n=2L\ge8$, write $V=n^3$ and $N=3V$, and take a spatial three-torus with one positively oriented link per coordinate direction at each vertex. Write $dx$ for product Haar probability on the links. Our Wilson weight in four dimensions is $\exp(\beta\sum_P W_P)$, where $W_P$ is half the fundamental trace of the ordered $\SU$ plaquette product. The four directions have identical couplings. We identify $\SU$ with the unit quaternions in $\R^4$.
+
+Let $T$ denote the positive time transfer with spatial half weights and the gauge projection \cite{luscher}. Write $K$ for the kernel of $T^L$ and $Z(s)=\tr T^s$. Keep the spatial side and action fixed when changing the time period. Gluing the two length-$L$ arcs gives the joint plane density and defect
+\begin{equation}
+ p(x,y)=K(x,y)^2/Z(2L),\qquad D_L=2\log Z(L)-\log Z(2L).
+\end{equation}
+The square is pointwise. $K$ is symmetric, pointwise positive and positive semidefinite. Thus $p$ is also positive semidefinite by the Schur product theorem. Spatial gauge rotations on the two planes act independently. The kernel is continuous, so its values on the diagonal are specified even though that diagonal has measure zero.
+
+For a general continuous, strictly positive, symmetric positive semidefinite probability density $p$ on two planes put
+\[
+ A_*=\int\sqrt{p(x,x)}\,dx,\qquad D_*=2\log A_* .
+\]
+In (1), $A_*=Z(L)/\sqrt{Z(2L)}$ and $D_*=D_L$. The full trace loss is $1-e^{-D_L}$. Smallness of this loss at a suitable physical scale motivates the calculation. We prove finite-volume estimates and do not obtain a continuum mass gap.
+
+\section{Matching observations}
+\paragraph{One coordinate at a time.}
+For a common order of links on both planes let $p_k(u,v)$ be the marginal density of the first $k$ links, $A_k=\int\sqrt{p_k(u,u)}\,du$ and $d\lambda_k=\sqrt{p_k(u,u)}\,du/A_k$. Marginalizing the two copies preserves positive semidefiniteness by integration of Gram vectors. For the next link put
+\[
+ Q_u(a,b)=\frac{p_{k+1}((u,a),(u,b))}{p_k(u,u)},\qquad
+ q_u(a)=\int Q_u(a,b)\,db,\qquad d_u(a)=Q_u(a,a).
+\]
+Cauchy--Schwarz against the constant function gives $q_u^2\le d_u$, since the integral of $Q_u$ is one. Direct integration yields
+\[
+ A_{k+1}/A_k=1+e_k,\qquad
+ e_k=\E_{\lambda_k}\int(\sqrt{d_u(a)}-q_u(a))\,da\ge0 .
+\]
+Thus $A_0=1$, $A_N=A_*$ and
+\begin{equation}
+ D_*=2\sum_{k=0}^{N-1}\log(1+e_k)
+ \le\sum_{k=0}^{N-1}\E_{\lambda_k}\int\frac{d_u(a)-q_u(a)^2}{q_u(a)}\,da .
+\end{equation}
+Here $2(\sqrt d-q)\le(d-q^2)/q$ for $q>0$. Both prefixes must be fixed to the same value.
+
+\paragraph{All links at once.}
+Let $\gamma$ be standard Gaussian probability on $\R^{4N}$. A reading at precision $t$ is $\sqrt t\,x+G$, $G\sim\gamma$. Define
+\begin{align*}
+ h_t(z|x)&=\exp(\sqrt t\,z\cdot x-tN/2),\\
+ F_t(z,w)&=\int p(x,y)h_t(z|x)h_t(w|y)\,dx\,dy,\\
+ f_t(z)&=\sqrt{F_t(z,z)},\quad A(t)=\int f_t\,d\gamma,\quad
+ d\lambda_t=f_t\,d\gamma/A(t).
+\end{align*}
+We distinguish $A(t)$ from the discrete sequence $A_k$. Let $C_t(z)$ be the cross covariance matrix of $X,Y$ under the probability density $p(x,y)h_t(z|x)h_t(z|y)/f_t(z)^2$. This uses the same reading $z$ on both planes. The tilted kernel is positive semidefinite. Applying its Cauchy--Schwarz inequality to any real linear observable and the constant function gives $C_t(z)\succeq0$. The trace is at most $N$ by the second moment bound.
+
+\begin{theorem}\label{th:main}
+For $t>0$, writing $D(t)=2\log A(t)$, one has
+\begin{equation}
+ D'(t)=\E_{\lambda_t}\tr C_t(z),\qquad
+ D_*=\int_0^\infty \E_{\lambda_t}\tr C_t(z)\,dt .
+\end{equation}
+For the Wilson kernel in (1), $0\le D_L-D(t)\le48\beta N/t$.
+\end{theorem}
+The trace sums over matching links. All other readings enter the posterior. Gaussian information identities such as \cite{gsv} motivate differentiating in precision. Here the functional is the square root of a diagonal density and the averaging law is $\lambda_t$.
+
+\section{Proof of Theorem \ref{th:main}}
+\paragraph{Differentiation.}
+For $\mathcal L=\Delta-z\cdot\nabla$ we have $2t\partial_t h_t=-\mathcal L h_t$. Put
+$J=(\mathcal L_z+\mathcal L_w)F_t|_{w=z}$ and $M=\sum_i\partial_{z_i}\partial_{w_i}F_t|_{w=z}$.
+Suppressing $t$ in $f_t$, the chain rule gives
+\[
+ 4tf\partial_t f=-J,\quad 2f\mathcal L f+2|\nabla f|^2=J+2M,\quad
+ M-|\nabla f|^2=tf^2\tr C_t .
+\]
+The last equality uses $\nabla f/f=\sqrt t\,\E[X|z,z]$ by symmetry. Thus $2t\partial_t f=-\mathcal L f+tf\tr C_t$. Gaussian integration by parts kills the generator and proves the derivative. The derivatives on compact positive $t$ intervals are bounded by a polynomial times $\exp(c|z|)$ by boundedness of the inputs and the posterior moment formulas. Dominated convergence gives $A(0)=1$.
+
+\paragraph{Recovering the full diagonal.}
+Take continuous Gram vectors $v(x)$ with inner product $p(x,y)$, for instance the kernel sections in the associated Hilbert space. Then $f_t(z)=\|\int h_t(z|x)v(x)\,dx\|$ and $A(t)\le A_*$. For a lower bound take the inner product with the unit vector $v(x')/\|v(x')\|$ averaged over the Haar posterior given $z$. This gives
+\begin{equation}
+ \frac{A(t)}{A_*}\ge
+ \E\frac{p(x,x')}{\sqrt{p(x,x)p(x',x')}} ,
+\end{equation}
+where $x\sim\pi(dx)=\sqrt{p(x,x)}\,dx/A_*$, $z\sim h_t(\cdot|x)\gamma$, and $x'$ has density $h_t(z|x')/\int h_t(z|u)du$ relative to Haar. The transition $x\mapsto x'$ factors over links, preserves Haar and commutes with left multiplication. For one link $U$ its replacement satisfies $\E[U'|U]=aU$ for real $a$ by rotational symmetry. Under Haar input, $a=\E|\E[U|z]|^2$, by conditional independence. Comparing with the estimator $z/\sqrt t$ yields
+\[
+ 0\le 1-a=\E|U-\E[U|z]|^2\le 4/t .
+\]
+Hence $\E[|U-U'|^2|U]=2(1-a)$ for every input. At fixed volume the right side of (4) tends to one by uniform continuity, proving the integral identity.
+
+\paragraph{Wilson remainder.}
+Set $r=K(x',x')/K(x,x)$, $\ell=\log(K(x,x')/K(x,x))$. Haar stationarity gives $\E r=1$ since $\pi(dx)=K(x,x)dx/Z(L)$. Jensen in (4) implies $\log(A(t)/A_*)\ge2\E\ell-\E\log r\ge2\E\ell$. For fixed $x,x'$ compare the path integral for $K(x,x')$ with that for $K(x,x)$ by Jensen under the latter bridge. Only the final plane changes. In any affected plaquette the replaced links are distinct. Their independent conditional averages multiply its half trace by $a^j$ for $j$ replacements, costing at most $j(1-a)$. Each final link occurs in four spatial plaquettes with half weight and one temporal plaquette with full weight. Thus $\E\ell\ge-12\beta N/t$, proving the claimed bound.\hfill$\square$
+
+\section{A low-precision bound from gauge symmetry}
+\begin{theorem}\label{th:small}
+Suppose $p$ is as in Section 1 with separate gauge invariance. Write
+\[
+ \epsilon=e^{3t/2}-1,\quad q=36\epsilon<1,\quad H=\frac{Vq^4}{1-q},\qquad
+ \delta=\max_P \E[1-W_P(X)]
+\]
+where $P$ ranges over elementary spatial squares. Then
+\begin{equation}
+ D(t)\le H,\qquad D(t)\le 2\sqrt{e^H\{2qH+\pi^2\delta(H+H^2)\}}.
+\end{equation}
+In particular $D(c\,n^{-3/4})\to0$ for every fixed $c>0$ when $n\to\infty$ and $\delta\to0$.
+\end{theorem}
+
+\paragraph{One link.}
+Use $h$ and $\gamma_1$ for the single-link likelihood at precision $t$ and standard Gaussian measure on $\R^4$. Define
+\[
+ m(z)=\int h(z|u)\,du,\quad B(x,y)=\int\frac{h(z|x)h(z|y)}{m(z)}\,d\gamma_1(z),
+ \quad b=B-1 .
+\]
+Then $b$ integrates to zero in either Haar argument and is the Gram kernel of $(h(\cdot|x)-m)/\sqrt m$. Since $m\ge e^{-t/2}$ by Jensen and $\int h^2d\gamma_1=e^t$, we have $|b|\le\epsilon$. For a unit tangent $u$ at $x$ the squared norm of the differentiated Gram vector is at most $te^{3t/2}$. Indeed the derivative inserts $\sqrt t\,z\cdot u$ and tilting by $h^2$ leaves this perpendicular Gaussian coordinate unchanged. Since $te^{3t/2}\le\epsilon$ for $q<1$, both first derivatives and mixed derivatives in unit directions are bounded by $\epsilon$.
+
+\paragraph{Closed edge sets.}
+Let $M_0(z)=\prod_e m(z_e)$. Cauchy--Schwarz gives
+\[
+ A(t)^2\le\int\frac{F_t(z,z)}{M_0(z)}\,d\gamma(z)
+ =\E_p\prod_e(1+b(X_e,Y_e)).
+\]
+In the expansion a leaf kills its term by averaging the gauge at that vertex on the first plane. Each surviving connected component has at least four edges. Doubling each edge produces an Euler tour, so at most $V36^s$ connected sets of size $s$ occur, by recording the start and the $2s$ directions. The total connected weight with absolute weights $\epsilon^s$ is at most $H$. Dropping disjointness and dividing by the factorial of the number of ordered components bounds the full sum by $e^H$. This proves the first inequality.
+
+\paragraph{Subtracting the independent experiment.}
+Let $g$ be the single-plane noisy density and $p_0$ the product of the two marginals of $p$. Positivity gives $F_t(z,z)\ge g(z)^2$ by Cauchy--Schwarz against constants. Thus
+\[
+ (A(t)-1)^2\le\int\frac{F_t(z,z)-g(z)^2}{M_0(z)}\,d\gamma(z)
+ =(\E_p-\E_{p_0})\prod_e(1+b(X_e,Y_e)).
+\]
+Families with a component of size at least five cost at most $2qHe^H$ by marking one such component. Every remaining nonempty family consists of $k$ vertex-disjoint elementary squares, since $n\ge8$.
+
+Average the gauge rotations on each plane separately. The resulting product average $\Phi(X,Y)$ depends only on the $k$ holonomies on each plane up to conjugation. In fact gauge fixing three edges per square leaves only its closing edge free. Since the marginals agree, under the difference of expectations we may replace $\Phi$ by
+\[
+ \Phi(X,Y)-\Phi(I,Y)-\Phi(X,I)+\Phi(I,I).
+\]
+Move a closing edge with holonomy $U$ to the identity along an arc of length at most $(\pi/2)|U-I|$. Rotations are isometries. In a mixed derivative on two different edges use one first derivative on each, and on the same edge use the mixed derivative. The remaining factors are bounded by $\epsilon$. Telescoping in both planes bounds the absolute difference by
+\[
+ \frac{\pi^2}{4}\epsilon^{4k}\sum_{i,j=1}^k|U_i(X)-I|\,|U_j(Y)-I|.
+\]
+Under either law each term inside the sum has expectation at most $2\delta$, since $|U-I|^2=2(1-W)$. The two laws together therefore cost at most $\pi^2\delta k^2\epsilon^{4k}$. Summing $k^2H^k/k!$ gives $(H+H^2)e^H$. Now use $\log A\le A-1$. At $t=cV^{-1/4}$, $H$ stays bounded and $q\to0$. This proves Theorem \ref{th:small}.\hfill$\square$
+
+\paragraph{Application to Wilson cubes.}
+For $S=\sum_P(1-W_P)$ on all $6n^4$ spacetime plaquettes, nonnegativity of relative entropy gives $\beta\E S\le-\log\int e^{-\beta S}$. Restrict all $4n^4$ links to chord distance $\beta^{-1/2}$ of the identity for $\beta\ge1$. Each Haar ball has measure at least $c_0\beta^{-3/2}$ for an absolute $c_0>0$ by the volume element on the unit three-sphere. The triangle inequality gives $1-W_P\le8/\beta$. By isotropy,
+\[
+ \delta\le\big[8+\log\beta-(2/3)\log c_0\big]/\beta .
+\]
+The weak-coupling conclusion of the abstract follows without prescribing the relative rates of growth of $\beta$ and $n$.
+
+\section{A shared sign at the threshold}
+\begin{prop}
+There exist continuous, strictly positive, separately gauge-invariant joint densities with the spatial symmetries of the cube, of the form $p=K^2/\int K^2$ with $K$ positive semidefinite, for which $D_*\le\log 2$ and $\liminf_{n\to\infty}D(c\,n^{-3/4})>0$ for every fixed $c>0$.
+\end{prop}
+Place $J=V/4$ disjoint elementary squares in one orientation, at even values of the two in-plane coordinates in every layer. For each sign $\sigma=\pm1$ let $\rho_\sigma$ be the uniform average over translations and cubic symmetries of the density
+\[
+ \prod_{P\ {\rm selected}}(1+\sigma\alpha W_P),\qquad 0<\alpha<1 .
+\]
+For a fixed placement, the selected four-link blocks and the remaining single links are mutually independent. Every proper subset of a block has product Haar law. Hence unselected squares have mean zero, selected ones have mean $\sigma\alpha/4$ by the second moment of one coordinate on the unit three-sphere.
+
+Let $a=\int\sqrt{\rho_+\rho_-}$ and take the rank-two kernel
+\[
+ K(x,y)=\sum_{\sigma=\pm1}\sqrt{\rho_\sigma(x)\rho_\sigma(y)},\qquad
+ p=K^2/(2+2a^2).
+\]
+Its complete defect is $\log(2/(1+a^2))$. For observations under the two inputs let the noisy densities be $g_\pm$, let $\mu$ be their equal mixture and put $j=(g_+-g_-)/(g_++g_-)$. Dropping the nonnegative cross term from the square of $K$ gives
+\[
+ A(t)\ge\frac{\E_\mu\sqrt{1+j^2}}{\sqrt{1+a^2}} .
+\]
+Use as statistic $s$ the sum over all $3V$ squares of the real part of the ordered quaternion product of their four observed vectors, conjugating reversed links. Its conditional mean given sign and placement is $\sigma m_0$, $m_0=J\alpha t^2/4$. Each term has second moment at most $(4+t)^4$ by independent noise given inputs. Each square meets at most four independent blocks, counting singleton links. These blocks involve at most sixteen links, together affecting at most 64 square terms. All other terms are independent of the chosen term conditional on sign and placement. Thus
+\[
+ \E_\mu s^2\le v=m_0^2+192V(4+t)^4 .
+\]
+No further placement variance arises. As $\E_\mu[js]=m_0$, Cauchy--Schwarz and the secant of $u\mapsto\sqrt{1+u}$ on $[0,1]$ give
+\[
+ A(t)\ge\frac{1+(\sqrt2-1)m_0^2/v}{\sqrt{1+a^2}}.
+\]
+For noiseless inputs the same statistic has means $\pm J\alpha/4$ and within-sign variances at most $192V$. Chebyshev gives error $O(1/V)$ for classification by its sign. Splitting the affinity over the two decision regions and using Cauchy--Schwarz gives $a=O(V^{-1/2})$. At $t=cV^{-1/4}$, $m_0^2/v$ tends to a strictly positive constant. This proves the proposition.\hfill$\square$
+
+\paragraph{Scope of the example.}
+A global sign selects the bias of a macroscopic number of plaquettes. Each noisy square has a signal of order $t^2$, which becomes detectable when $Vt^4$ is of order one. The example uses no local four-dimensional Wilson transfer. It separates the general symmetry bound from the conclusion using vanishing plaquette deficit.
+
+\paragraph{The interval left open.}
+For $0<u<T_1$ with $q(u)<1$, combine (3) and (5) to obtain the Wilson bound
+\[
+ D_L\le \min\{H(u),\,2\sqrt{e^{H(u)}[2q(u)H(u)+\pi^2\delta(H(u)+H(u)^2)]}\}
+ +\int_u^{T_1}D'(t)\,dt+\frac{48\beta N}{T_1}.
+\]
+The first term vanishes at the stated low precision and the last vanishes for $T_1/(\beta N)\to\infty$. Neither estimate bounds the intervening integral uniformly in the scaling limit. An order-one contribution there remains possible.
+
+\section{Checks and reproducibility}
+\begin{table}[htbp]
+\centering
+\caption{Two finite checks of the matching rules. Left, accumulated defect for the 20-bit switch in natural logarithms. Right, the derivative of the accumulated defect for a single binary square at precision 2 and correlation 0.8. The entries are rounded.}
+\smallskip
+\begin{tabular}[t]{@{}rr@{}}\toprule
+Matched bits & Defect\\
+\midrule
+8 & 0.016\\
+14 & 0.186\\
+18 & 0.787\\
+20 & 1.386\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}[t]{@{}lr@{}}\toprule
+Method & Derivative\\
+\midrule
+Finite difference & 0.16407\\
+Matched weight & 0.16407\\
+Unweighted & 0.17684\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Binary switch.}
+On $d$ fair signs take $K(x,y)=1-(2/3)^d+3^{-h(x,y)}$ for Hamming distance $h$. This kernel has nonnegative Walsh coefficients by product expansion. For $p=K^2/\int K^2$, put $b=1-(2/3)^d$. Averaging over the unrevealed mismatch bits gives
+\[
+ A_k^2=\frac{b^2+2b(2/3)^{d-k}+(5/9)^{d-k}}{1+(5/9)^d-(4/9)^d}.
+\]
+The two marginals are uniform. At $d=20$ direct Walsh inversion gives mutual information $\int p\log p\simeq1.67\cdot10^{-5}$ while $2\log A_d\simeq1.386$.
+
+\paragraph{Binary square.}
+For four links take density $1+\rho\prod_e x_e y_e$ relative to independent fair signs. Put $a_e=\tanh^2(\sqrt t\,z_e)$ and $u=\rho\prod_e a_e$. Summing signs gives diagonal weight $\sqrt{1+u}$ relative to the single-plane noisy output, before normalization. The posterior covariance on link $e$ is $\rho(1-a_e)^2\prod_{j\ne e}a_j/(1+u)^2$. At $\rho=0.8,t=2$ Gaussian quadrature gives $D'(t)\simeq0.16407$. Omitting the weight gives $0.17684$. The script also checks (3) for nonzero spatial momenta of a free scalar field using its exact mode covariances. These numerical tests do not sample the interacting Wilson law.
+
+\clearpage
+\paragraph{Formal scope and disclosure.}
+The Lean companion checks scalar and integral steps of (2), the generator algebra and integrated cancellation for (3), a Jensen bound for (4), a geometric sum and the detection inequality in Section 5. The kernel, gauge, differentiation and counting arguments remain on paper. This preprint and its supplements were prepared with OpenAI Codex and have not undergone independent peer review.
+
+\paragraph{Edition.} The author names follow the original manuscript. Affiliations and correspondence follow the authors' \href{https://github.com/Kohze/prescribed-graph-transport/releases/download/v0.1.0/Prescribed-Graph-Transport.pdf}{preprint of 20 December 2026}. The \href{https://github.com/Kohze/matched-plane-trace/releases/tag/v1.0.0}{original preprint and supplements} include the benchmark plots. This \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/lattice-gauge-papers-2026-12-21}{edition} gives their manuscript data as a table. The computational files retain the version and verification records of the original project.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{luscher} M. L\"uscher. Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories. \emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292. \href{https://doi.org/10.1007/BF01614090}{doi:10.1007/BF01614090}.
+\bibitem{gsv} D. Guo, S. Shamai and S. Verd\'u. Mutual information and minimum mean-square error in Gaussian channels. \emph{IEEE Trans. Inf. Theory} \textbf{51} (2005), 1261--1282. \href{https://doi.org/10.1109/TIT.2005.844072}{doi:10.1109/TIT.2005.844072}.
+\end{thebibliography}
+\endgroup
+\end{document}

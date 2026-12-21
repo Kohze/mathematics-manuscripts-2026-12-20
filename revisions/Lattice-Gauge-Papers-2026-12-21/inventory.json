@@ -1,0 +1,182 @@
+{
+  "collection": "Lattice gauge theory papers",
+  "date": "2026-12-21",
+  "edition": "Standard LaTeX edition",
+  "release": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/lattice-gauge-papers-2026-12-21",
+  "source_tree": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/lattice-gauge-papers-2026-12-21/revisions/Lattice-Gauge-Papers-2026-12-21",
+  "archive": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/lattice-gauge-papers-2026-12-21/Lattice-Gauge-Papers-2026-12-21.zip",
+  "authors": [
+    {
+      "given_name": "Robin",
+      "family_name": "Gounder",
+      "affiliations": [
+        "Vaionex Corporation"
+      ],
+      "correspondence": "robin@vaionex.com"
+    },
+    {
+      "given_name": "Samuel",
+      "family_name": "Schmidt",
+      "affiliations": [
+        "Vaionex Corporation",
+        "Cornell University"
+      ]
+    }
+  ],
+  "assistance": "OpenAI tools assisted with mathematical development, computation and manuscript preparation. The original disclosures and qualifications are retained in the papers.",
+  "status": "These are research preprints. Independent mathematical review and assessment of priority remain outstanding.",
+  "proof_projects": [
+    {
+      "path": "MatchedPlane",
+      "files": [
+        "MatchedPlane.lean"
+      ],
+      "named_reports": 11,
+      "manuscript_reports": 11
+    },
+    {
+      "path": "WilsonSpin",
+      "files": [
+        "research/lean/02_TorusTests.lean",
+        "research/lean/392_SpinCost.lean",
+        "research/lean/393_SpinTransfer.lean",
+        "research/lean/394_ProductBarrier.lean",
+        "research/lean/395_SignedZeros.lean",
+        "research/lean/396_TraceWindow.lean"
+      ],
+      "named_reports": 30,
+      "manuscript_reports": 18
+    }
+  ],
+  "lean_version": "4.34.1",
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "papers": [
+    {
+      "id": "MatchedPlane",
+      "title": "Matched-plane observations and the Wilson trace defect",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We express a Wilson trace defect through matched Gaussian observations on opposite spatial planes. The formula integrates posterior cross covariances. We bound the low-precision contribution for isotropic SU(2) Wilson cubes, give a separate shared-sign example and estimate the high-precision remainder.",
+      "scope": "The intermediate precision range remains open. The finite examples and selected algebraic identities leave the full analytic problem unresolved.",
+      "keywords": [
+        "Wilson lattice gauge theory",
+        "transfer operators",
+        "posterior covariance",
+        "Gaussian observations"
+      ],
+      "pages": 7,
+      "pdf": {
+        "path": "MatchedPlane/MatchedPlane.pdf",
+        "sha256": "d9efc0894825c77c104dc966b6b4f7a3a8b4366b07b5f1efafa5327355b2f903",
+        "bytes": 356764
+      },
+      "tex": {
+        "path": "MatchedPlane/MatchedPlane.tex",
+        "sha256": "6b7f771cbfd683e9923bf298f5a6c98c14ca9573889b3d30660731c8e8b4d29d",
+        "bytes": 20179
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/lattice-gauge-papers-2026-12-21/MatchedPlane.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/lattice-gauge-papers-2026-12-21/MatchedPlane.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/lattice-gauge-papers-2026-12-21/revisions/Lattice-Gauge-Papers-2026-12-21/MatchedPlane",
+      "computations": [
+        {
+          "program": "MatchedPlane/benchmarks.py",
+          "record": "MatchedPlane/benchmarks.json",
+          "type": "numerical example"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/matched-plane-trace/releases/tag/v1.0.0",
+        "pdf_sha256": "7003e80d980a62d1ffddd202b2e74d4d41e5e6e555ce64533cbe12d97a2dd962",
+        "tex_sha256": "55e8a4f5eb5d26caa2dc49a5bfe12c20a52b993e228c64b0612cb3de4c58cea7",
+        "commit": "bc9621c029d83df58e072b8f1e0ac84d3b3dc40f"
+      },
+      "proof_project": "MatchedPlane",
+      "citation": "MatchedPlane/MatchedPlane.bib"
+    },
+    {
+      "id": "WilsonSpin",
+      "title": "Fourier bounds for SU(2) Wilson lattice gauge theory",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We develop weighted Fourier estimates for SU(2) Wilson lattice gauge theory at strong coupling. The proposed zero-free radii are 25/78 for unpinned faces and 5/17 with fixed links. We study excited transfer ratios, limits of product weights and a conditional continuation criterion that permits signed contributions of zeros.",
+      "scope": "The continuation criterion requires additional information about zeros. These notes do not establish the four-dimensional continuum Yang–Mills mass gap.",
+      "keywords": [
+        "lattice gauge theory",
+        "Fourier analysis",
+        "Wilson action",
+        "zero-free regions",
+        "strong coupling"
+      ],
+      "pages": 11,
+      "pdf": {
+        "path": "WilsonSpin/WilsonSpin.pdf",
+        "sha256": "6a5b634a9a87f91b17951dcf357cbb8d7024153824c31f8d1eddcc0fa13a16de",
+        "bytes": 331415
+      },
+      "tex": {
+        "path": "WilsonSpin/WilsonSpin.tex",
+        "sha256": "c376dce244e8604bbf530687957afb8c4190c190917a87a6df8dc4b458f1c119",
+        "bytes": 35305
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/lattice-gauge-papers-2026-12-21/WilsonSpin.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/lattice-gauge-papers-2026-12-21/WilsonSpin.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/lattice-gauge-papers-2026-12-21/revisions/Lattice-Gauge-Papers-2026-12-21/WilsonSpin",
+      "computations": [
+        {
+          "program": "WilsonSpin/research/visual/audit393.py",
+          "record": "WilsonSpin/research/visual/audit393.json",
+          "type": "numerical example"
+        },
+        {
+          "program": "WilsonSpin/verify.py",
+          "type": "integer certificates"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/wilson-spin-bounds/releases/tag/v1.0.0",
+        "pdf_sha256": "5e5a64e75d00b7988475e0f78115d7fa0be83247f0ddd1e937b04d58485bba6c",
+        "tex_sha256": "e80c9120bd1950051b52ee7fa23288fe8d96d4d0649bdd0ab84eea5097019fa1",
+        "commit": "12b2bfadb0ea0dcbf046b7a18594883c2102e0f7"
+      },
+      "proof_project": "WilsonSpin",
+      "citation": "WilsonSpin/WilsonSpin.bib"
+    }
+  ],
+  "pages": 18,
+  "manuscript_count": 2
+}

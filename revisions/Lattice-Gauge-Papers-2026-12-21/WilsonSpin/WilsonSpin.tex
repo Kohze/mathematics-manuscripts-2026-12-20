@@ -1,0 +1,392 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={Fourier bounds for SU(2) Wilson lattice gauge theory},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={lattice gauge theory, Fourier analysis, Wilson action, zero-free regions, strong coupling}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\setlength{\emergencystretch}{3em}
+
+\title{Fourier bounds for SU(2) Wilson lattice gauge theory}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the four-dimensional $\mathrm{SU}(2)$ Wilson law at strong coupling. We propose a weighted Fourier estimate for a single plaquette and use it to obtain a zero-free region for independent complex couplings. The proposed radius is $25/78$ for unpinned faces and $5/17$ with arbitrary fixed links. We derive a fourth-power bound on excited transfer ratios and show how far the choice of independent link weights can improve the estimate. A separate continuation criterion allows zeros with signed contributions. The continuum Yang--Mills mass gap remains open.
+
+\medskip
+\noindent\textit{Keywords.} lattice gauge theory, Fourier analysis, Wilson action, zero-free regions, strong coupling.
+\end{abstract}
+
+\paragraph{Reading the notes.}
+The original note numbers 392--395 are retained. The equation numbers and subsection numbers are local to each note. All estimates on finite lattices and the conditional continuation argument are presented for independent review.
+
+\section*{392\quad A weighted Fourier bound for a single SU(2) plaquette}
+\addcontentsline{toc}{section}{392 A weighted Fourier bound for a single SU(2) plaquette}
+
+\textbf{Proposed estimate for review, with a reproducible integer certificate.} Use unit quaternions with their unit-sphere metric and normalized Haar measure. Write $t=\operatorname{Re}(x_1\cdots x_m)$, where $1\le m\le4$. This covers any Wilson plaquette with $4-m$ fixed links. Translations, inversions and cyclic rearrangements bring it to this form, preserving the Laplacians and Haar measure. All free links in a face must be distinct. The half fundamental trace is used, with no factor of two in the coupling. \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/notes/393_SpinTransfer.md}{Note 393} uses the estimate for an arbitrary number of plaquettes.
+
+Let f belong in each variable i to the degree $n_i$ spherical harmonics of $S^3$. Other spectator variables are allowed. Use joint Haar $L^2$ norm. For each sign vector s with $s_i=\pm1$ and $n_i+s_i\ge0$, let $P_s$ project to degrees $n_i+s_i$ on the m variables. Set
+\[
+ d_i=n_i+1,\quad N=\sum_i n_i(n_i+2),\quad
+ W(n)=\prod_i w(n_i),\quad D_t f=\nabla t\cdot\nabla f .
+\]
+The following two choices give
+\[
+ \boxed{\quad\sum_s W(n+s)\|P_sD_t f\|_2
+ \le c\,N W(n)\|f\|_2 .\quad}                                          \tag{1}
+\]
+
+\begin{center}\small\begin{tabular}{lcc}\toprule
+
+Free variables m & $1000w(0),1000w(1),\ldots,1000w(5)$ & c\\
+
+\midrule
+
+4 & 1000, 1138, 1030, 830, 654, 650 & $13/25$\\
+
+1 through 4 & 1000, 1190, 1038, 802, 574, 412 & $17/30$\\
+
+\bottomrule\end{tabular}\end{center}
+
+Continue each weight constantly past degree five. There is no constraint of gauge invariance on f. If $N=0$, the gradient on these variables is zero. In what follows take $N>0$ and $\|f\|_2=1$.
+
+\subsection*{1. The derivative and the four corners}
+
+Multiplication by a single coordinate shifts degree by one in either direction. On applying the Laplacian product rule and $\Delta t=-3m t$,
+\[
+ P_sD_t f=\left(\sum_i(1-d_i s_i)\right)P_s(tf).
+\]
+The point is to control the norms of the different projections simultaneously, including when all links are active.
+
+Here is a derivation using the usual SU(2) Clebsch--Gordan decomposition. Label the spin $n/2$ representation by n. Its dimension is $d=n+1$ and its matrix entries multiplied by $\sqrt d$ are an orthonormal basis of degree n. Regard the coefficient vector as a tensor, with one endpoint space at either end of each variable. Dual endpoints are identified using SU(2) self-duality. For the corner joining links $i-1,i$ take the total degree $k_i$ of the two endpoint representations there. The possible values go from $|n_{i-1}-n_i|$ to $n_{i-1}+n_i$ in steps of two. This corner decomposition is orthogonal on disjoint pairs of endpoint spaces, also for the closed one-link word, where the endpoints are distinct tensor factors.
+
+Put
+\[
+ A_i=\frac{k_i(k_i+2)-n_{i-1}(n_{i-1}+2)-n_i(n_i+2)}2,
+ \qquad v_i=d_i+s_i .
+\]
+Indices are cyclic. For some probability law p on these corner lists, the \textbf{same law for all s}, we have
+\[
+ \|P_s(tf)\|_2^2=\sum_k p_k B_s(A(k)),\qquad
+ B_s(A)=\frac{\prod_i(v_{i-1}v_i-s_{i-1}s_i A_i)}
+                   {2^{m+2}\prod_i d_i v_i}.                           \tag{2}
+\]
+
+To see this, multiply by the fundamental trace. At each corner this inserts the two-dimensional invariant contraction, of norm $\sqrt2$, and the overall normalization is $1/2$. Resolve the two representations on each link into the same outgoing degree at both ends by the matrix product decomposition. Changing from the input to output normalized matrix coefficients contributes $\sqrt{d_i/v_i}$ per link. The remaining map tensors a normalized singlet onto each corner and projects each endpoint coupled to its new fundamental onto the indicated degree.
+
+More explicitly write J as twice the angular momentum on an endpoint, with $J^2=n(n+2)$, and use Pauli matrices $\sigma$ on a new fundamental. The two eigenvalues of $J\cdot\sigma$ are n and $-(n+2)$ when both representations occur. The projector is
+\[
+                 (d+s+sJ\cdot\sigma)/(2d).
+\]
+For n zero only the plus sign occurs. In a fundamental singlet each Pauli mean vanishes and the pair expectation of components a,b is $-\delta_{ab}$. The adjoint of the corner map times itself is therefore the operator
+\[
+ \frac{v_{i-1}v_i-s_{i-1}s_i J_{i-1}\cdot J_i}{4d_{i-1}d_i}.
+\]
+The dot product has eigenvalue $A_i$. These calculations concern independent tensor factors even if some gauge vertices of the original lattice are identified. Taking the product, including $2^{m-2}\prod_i d_i/v_i$ from the squared normalizations above, gives (2). The weights p are the squared norms of the input tensor in the simultaneous corner spaces. No independence of their labels is assumed.
+
+\subsection*{2. A finite check with rational witnesses}
+
+Define
+\[
+ a_s=\frac{|\sum_i(1-d_i s_i)| W(n+s)}{N W(n)} .
+\]
+Omit zero coefficients. For positive rational $z_s$, Cauchy--Schwarz bounds the square of the normalized left side of (1) by
+\[
+ \left(\sum_s a_s z_s\right)
+ \max_A\left(\sum_s a_s B_s(A)/z_s\right).                              \tag{3}
+\]
+This uses the common mixture in (2). The function maximized is affine in each $A_i$ separately. For adjacent labels i,j the two endpoint values are $-\min(i,j)(\max(i,j)+2)$ and $ij$. Thus even for very high spins at most sixteen corner combinations are needed. Bounding each projected norm by its own independent maximum can be much more expensive.
+
+There is also a quick test $\sum_s a_s^2\le c^2$ since the unweighted sum of squared projected norms is $\|tf\|_2^2\le1$. All adjacent weight ratios, in both directions, are at most $7/5$. If any $n_i\ge21$, its weight ratio is one and $N\ge483$. Enlarging the sum to all signs after bounding the weights gives
+\[
+ \sum_s a_s^2\le (7/5)^6\, 2^m\frac{m^2+N+m}{N^2}
+ \le (7/5)^6\,16\frac{N+20}{N^2}\le(13/25)^2 .
+\]
+The first equality underlying this bound uses cancellation of terms odd in a sign. The last scalar expression decreases in N.
+
+Run \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/spin392.py}{spin392.py} with Python 3.10 or later and the supplied \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/spin392.json}{spin392.json}. It enumerates the remaining nonzero lists with labels 0 through 20 up to rotation and reversal. It first tries the quick test. Next it chooses integer witnesses by rounded-down scaled square roots of the uniform corner averages, floored at one. Where these fail it reads a saved witness. All comparisons clear denominators and use unbounded integers. The \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/make392.py}{witness search} uses floating point, but is unnecessary to replay the proof.
+
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+
+c & Quick test & Uniform corner choice & Saved witness & Total\\
+
+\midrule
+
+$13/25$ & 26,569 & 190 & 36 & 26,795\\
+
+$17/30$ & 28,441 & 312 & 62 & 28,815\\
+
+\bottomrule\end{tabular}\end{center}
+
+This is a computer-assisted paper argument. The finite enumeration is outside Lean. \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/lean/392_SpinCost.lean}{Lean 392} checks the scalar slope and corner endpoints, the common mixture bound, the weighted Cauchy inequality and the large-label arithmetic.
+
+\subsection*{3. Independent diagnostic for the projection formula}
+
+\begin{table}[htbp]
+\centering
+\caption{Recorded polynomial audit of the single-plaquette projection. The last column gives the largest absolute discrepancy in units of $10^{-15}$, rounded to five decimal places. The \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/audit393.png}{individual test plot} and all 30 records are archived.}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Active links & Binary label lists & Eigenvalues & Maximum error\\
+\midrule
+1 & 2 & 5 & 0.00000\\
+2 & 4 & 25 & 0.61062\\
+3 & 8 & 125 & 0.61062\\
+4 & 16 & 625 & 0.72164\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For every list of zeros and ones of lengths one through four, the \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/audit393.py}{GPU check} constructs multiplication by $t$ in real orthonormal polynomial bases. In degree zero use constants, in degree one $2x_a$, and in degree two $\sqrt{12}\,x^TQx$ with $Q$ orthonormal symmetric traceless matrices in four coordinates. The check compares a random linear combination of output Gram matrices to the eigenvalues predicted by (2), with multiplicities $\prod_i(k_i+1)$. It compares 780 eigenvalues across 30 tests. The largest absolute discrepancy in the \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/audit393.json}{recorded run} was below $7.3\times10^{-16}$. This tests signs and normalizations at small labels. The analytic calculation is needed for arbitrary degrees.
+
+\section*{393\quad Spin contraction, fixed boundaries and a fourth-power transfer bound}
+\addcontentsline{toc}{section}{393 Spin contraction, fixed boundaries and a fourth-power transfer bound}
+
+\textbf{Strong-coupling results for review.} On finite four-dimensional SU(2) lattices use the Wilson weight $\exp(\sum_p z_p t_p)$, with $t_p$ the real quaternion coordinate of a plaquette product. Each face uses four distinct links and each link belongs to at most six faces. With arbitrary pins, integrate all remaining links against normalized product Haar. Two radii from \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/notes/392_SpinCost.md}{note 392} are
+\[
+ b_4=25/78,\qquad b_{\rm pin}=5/17.
+\]
+Use $b=b_4$ when every face is unpinned and $b=b_{\rm pin}$ otherwise.
+
+\textbf{1.}\enspace For arbitrary complex $|z_p|<b$ the partition integral is nonzero.
+
+\textbf{2.}\enspace For real couplings with $q=\max_p |z_p|/b<1$, the overdamped Langevin generator on unit link spheres has gap at least $3(1-q)$. On a gauge-invariant unpinned periodic lattice of girth at least four the gap in the invariant subspace is at least $12(1-q)$.
+
+\textbf{3.}\enspace At common $0<\beta<b_4$ on a spatial torus with all periods at least four, \textbf{every} excited physical transfer ratio obeys
+\[
+                         \boxed{r\le(78\beta/25)^4.}                   \tag{1}
+\]
+This includes sectors with electric center flux. No factor depending on spatial volume enters the rate.
+
+\textbf{4.}\enspace For $\beta<b_{\rm pin}$ the conditional information of the elementary squares in \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/notes/391_SquareTest.md}{note 391} decays exponentially in R, uniformly even over arbitrary deterministic pin values. The proof does not require the pins to be a tree.
+
+These are lattice statements for small inverse coupling. They do not address $\beta\to\infty$ by themselves. There are other strong-coupling methods, including \href{https://www.preprints.org/manuscript/202611.1282}{a recent preprint reporting a transfer result up to 0.3626}. We make no claim to a record coupling range. The conditional estimates and the explicit rate in (1) are distinct targets.
+
+\subsection*{1. Analyticity by integration by parts}
+
+For joint link degree lists n let $f_n$ be the orthogonal Haar components. Put
+\[
+ \|f\|_w=\sum_n W(n)\|f_n\|_2,\qquad W(n)=\prod_e w(n_e),\qquad
+ A_n=\sum_e n_e(n_e+2).
+\]
+Use the row of weights for the selected b. On a fixed finite graph the weights are bounded above and bounded away from zero, with bounds allowed to depend on the graph. Every smooth function has finite norm by Laplace regularity and polynomial counting of degree lists. Define $H=-\Delta$ on the free links, $H^{-1}$ zero on constants, and
+\[
+                 K_z f=\sum_p z_p D_{t_p} H^{-1}f .
+\]
+For each nonzero input list, summing the estimate of note 392 over faces costs at most $c\max_p|z_p|\,6A_n/A_n$. This counts every active link at most six times. Spectator weights cancel in each face estimate. Thus $\|K_z f\|_w\le q\|f\|_w$ with $q=6c\max_p|z_p|$. Here c is $13/25$ or $17/30$. Constant faces cause no derivative.
+
+Let $\nu_z$ denote \textbf{unnormalized} integration, $Z_z=\nu_z(1)$ and H0 normalized Haar averaging. Integration by parts gives on polynomials
+\[
+        \nu_z(f)=Z_z\,{\rm H0}(f)+\nu_z(K_z f).
+\]
+This is bilinear integration by parts for complex parameters. At fixed finite volume $\nu_z$ is a bounded functional in the displayed norm by its $L^2$ density. Iterate the identity. If $Z_z=0$ and $q<1$, the integral annihilates every polynomial, impossible for the nonzero continuous density by polynomial density. Consequently
+\[
+       \langle f\rangle_z=\sum_{j\ge0}{\rm H0}(K_z^j f),\qquad
+       |\langle f\rangle_z|\le\|f\|_w/(1-q).                           \tag{2}
+\]
+Only the final bound is used uniformly. For fixed observables involving a fixed number of links, the norm does not grow on adding spectators.
+
+\subsection*{2. Stochastic generator}
+
+The real diffusion generator is $\mathcal L=-H+K_zH$. It is reversible in the Wilson probability measure. At each finite volume compact ellipticity gives smooth eigenfunctions. If $-\mathcal Lf=\lambda f$ with positive eigenvalue, drop the Haar constant component. Put $m=\sum_{n\ne0} W(n)\|f_n\|_2>0$ and $d=\|Hf\|_w$. Then
+\[
+                   d-\lambda m\le qd,\qquad d\ge3m.
+\]
+Indeed the nonconstant part of $(H-\lambda)f$ is the corresponding part of $K_zH f$. In the unpinned invariant subspace each occupied vertex must have at least two occupied incident links since a lone nontrivial representation has no invariant vector. Each nonempty support contains a cycle, so $d\ge12m$ for girth at least four. These estimates concern the stochastic generator, which differs from the physical transfer.
+
+\subsection*{3. Vanishing through order four per time layer}
+
+Fix the spatial graph and let F be a real gauge-invariant polynomial on a slice. Use a time circle of length $2d$ with $d\ge2$ and let $C_d(z)$ be the covariance of F at zero and at d, using common complex coupling z. By (2), on any circle $|z|=u<b_4$,
+\[
+        |C_d(z)|\le \|F\|_w^2\left((1-u/b_4)^{-1}
+                                    +(1-u/b_4)^{-2}\right).
+\]
+The joint norm of two disjoint copies factors. We show that the zero at the origin has order at least $4d$.
+
+First use independent parameters for each temporal layer of crossing plaquettes and separate spatial weights. In temporal gauge, after integrating the intervening time links, the crossing kernel is the product of kernels $\exp(z x\cdot y)$, projected to the spatial gauge-invariant subspace. The coefficient of temporal degree j is a sum of products of spherical kernels. Each acts diagonally by harmonic degree on each link, by rotation invariance, and the sum of all nonzero harmonic degrees is at most j by polynomial degree. The gauge projection commutes with these kernels. For $j<4$ only the constant harmonic list survives by the cycle argument of section 2. Its coefficient is a scalar times the projection onto constants in spatial Haar measure. This assertion refers to the crossing kernel before the spatial weights.
+
+Fix one cut on each of the two arcs separating the insertions. Work modulo fourth powers of both associated variables, that is, drop all monomials having degree at least four in either. Each of the two crossing kernels is now a scalar times the constant projection. Cutting at both separates the two arc integrals, one containing each insertion. Spatial weights stay on the corresponding vertices. The normalized covariance therefore vanishes in this quotient of formal series, since the partition integral has constant term one and the factors cancel. Equivalently, a surviving monomial must have temporal degree at least four at \textbf{every} cut on one entire arc. Otherwise a pair of deficient cuts could be chosen. On the common diagonal the total degree is at least $4d$.
+
+\subsection*{4. Extracting the physical mass}
+
+For $0<\beta<u<b_4$ the maximum modulus principle applied after division by $z^{4d}$ gives $|C_d(\beta)|\le C(F,u)(\beta/u)^{4d}$. In the real symmetric transfer eigenbasis with ratios $r_0=1,r_j$ the covariance is a nonnegative diagonal variance plus
+\[
+           \frac{\sum_{i\ne j} r_i^d r_j^d |F_{ij}|^2}
+                {\sum_i r_i^{2d}} .
+\]
+The vacuum is simple and strictly positive by the positive continuous kernel on the physical space. For each excited state j there is a real invariant polynomial F with $F_{0j}\ne0$: multiply by the strictly positive vacuum and use density of gauge averages of polynomials. Since the denominator is bounded by the trace at power four, $c_j r_j^d\le C(F,u)(\beta/u)^{4d}$ with $c_j>0$ independent of d at this spatial volume. Taking roots, then $u\uparrow b_4$, proves (1). The order of limits avoids any requirement of volume-uniform overlap with F.
+
+\subsection*{5. Conditional information for arbitrary earlier links}
+
+Fix interior pin values S, a target link e at the center of the box of radius R, and the boundary field B as in note 391. Use a seam outside Q. Conditional on the boundary and pins the interior is an ordinary Wilson integral, also in the twist mixture. Write $Z_{x,B}$ for this integral with e fixed to x and omit any boundary-only factors independent of x. Scale the at most six plaquettes touching e by $s\in[0,1]$. At zero the integral is independent of x. Therefore the x-dependent part of $\log Z_{x,B}$ is
+\[
+        G(x,B)=\beta\sum_{p\ni e}\int_0^1\langle t_p\rangle_{s,x,B}\,ds .
+\]
+The pinned integral in the integrand may have fewer than four active links per face. Every test $t_p$ has weighted norm at most $M=1.19^4$, including constant faces. In (2) with $q=\beta/b_{\rm pin}$ every application of K must use a plaquette touching a currently active free link. The inverse Haar Laplacian preserves support, since it is diagonal. Beginning at $t_p$, after j steps all vertices used are at max distance at most $1+j$ from the target basepoint. Hence terms with $j<R-1$ are independent of B for fixed pins. This also covers boundary pins when comparing compatible B values. Consequently
+\[
+ |G(x,B)-G(x,B')|\le 12\beta M q^{R-1}/(1-q)=D.
+\]
+The two normalized conditional laws of x have log density ratio with oscillation at most $2D$. Their relative entropy is at most $D^2/2$: interpolate the log normalizer of the exponentiated log ratio and use that its second derivative is a variance bounded by the squared range divided by four. By convexity in the reference density this bounds the mutual information given S, also averaged over S. A square step is equivalent to x given the three earlier edges. Thus all terms in the test of note 391, including cycle closures, obey the same exponentially decaying estimate in this coupling interval. One can use the direct estimate on tree steps too.
+
+\href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/lean/393_SpinTransfer.lean}{Lean 393} checks incidence and summation, the scalar iteration, a degree counting implication, the extraction of a spectral ratio from power comparisons and the Langevin arithmetic. The functional analysis, formal-series factorization, representation calculation and probability arguments are separate. No formal or paper solution of the continuum problem follows here.
+
+\section*{394\quad A limit on independent link weights}
+\addcontentsline{toc}{section}{394 A limit on independent link weights}
+
+\textbf{Obstruction for review.} For the four-variable estimate (1) of \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/notes/392_SpinCost.md}{note 392}, allow arbitrary positive weights $w(n)$, with no tail or regularity restriction. Suppose the estimate is required for every input f of the indicated degrees. Then
+\[
+                          \boxed{c>0.516.}
+\]
+The certificate of note 392 gives $c=0.520$. With the incidence count of \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/notes/393_SpinTransfer.md}{note 393} this leaves less than 0.8 percent relative improvement available in the coupling radius from changing these weights. The threshold $1/(6c)$ is strictly below $125/387$ while $25/78$ is attained as a radius of the sufficient test. This is a restriction on the proof using the sum of norms for one face and arbitrary inputs. It does not bound the gap of the physical model or preclude better estimates combining several plaquettes.
+
+\subsection*{1. Six dense tests}
+
+Rescale $w(0)=1$ and put $r_k=w(k)/w(k-1)>0$. For each of $k=1,\ldots,6$, take input degrees $(k,k,k,k)$. At each corner use either the singlet (bit 0) or maximal total degree $2k$ (bit 1). Let the masses before normalization on the four-bit lists be
+
+\quad\textbullet\quad a at 0000,
+
+\quad\textbullet\quad b at each of the four adjacent pairs of ones,
+
+\quad\textbullet\quad d at each of the two opposite pairs,
+
+\quad\textbullet\quad e at 1111, and zero otherwise.
+
+Use the following values in increasing order of k:
+\[
+\begin{array}{c|rrrr}
+ k&a&b&d&e\\ \hline
+ 1&5802&653&693&202\\
+ 2&6693&701&196&113\\
+ 3&7042&676&94&65\\
+ 4&7400&590&60&30\\
+ 5&7700&550&40&22\\
+ 6&7800&520&35&20
+\end{array}
+\]
+Normalize each row by $a+4b+2d+e$. These are realizable mixtures in (2) of note 392: choose a unit vector in each specified tensor subspace and sum them weighted by square roots of their probabilities. Every factor exists, the factors sit on distinct endpoint pairs, and the Gram operators are scalar on the simultaneous subspaces. No mixture of different input degree lists is required.
+
+For j plus signs the product of output to input weights is $r_{k+1}^j/r_k^{4-j}$. Group the contributions at each j, rounding the individual sign coefficients down to multiples of $10^{-5}$. In the following matrix row k has columns j from 0 to 4, scaled by $10^5$:
+\[
+ H=\begin{pmatrix}
+ 38081&19668&11706&0&14546\\
+ 20450&11696&3136&2384&10823\\
+ 13986&8056&1322&2704&8664\\
+ 10801&5808&680&2496&7334\\
+ 8774&4528&398&2268&6342\\
+ 7370&3708&280&2060&5575
+ \end{pmatrix}.
+\]
+\href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/barrier394.py}{Integer calculation} evaluates each coefficient using the integer square root of the quotient after squaring the scale, the derivative multiplier and its denominator. It imports the explicit corner factors from \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/visual/spin392.py}{the upper-bound verifier}.
+
+\subsection*{2. One sparse test}
+
+The list $(1,0,0,0)$ gives two projections of norms $1/4$ and $\sqrt3/4$ in the minus and plus directions on the first variable. This follows from (2) with the unique corner list, or by integrating the other links and projecting the first onto constants. The absolute derivative multipliers after division by local energy are 1 and $1/3$. Thus
+\[
+                  c\ge \frac{r_1^2}4(1+r_1r_2/\sqrt3).                \tag{1}
+\]
+
+\subsection*{3. Contradiction}
+
+If $c\le0.516$, the dense tests require
+\[
+    \sum_{j=0}^4 H_{kj} r_{k+1}^j/r_k^{4-j}\le51600 .
+\]
+Each left side decreases in $r_k$ and increases weakly in $r_{k+1}$. Starting with $r_7\ge0$, substitution forces
+\[
+ r_6\ge0.614,\quad r_5\ge0.680,\quad r_4\ge0.729,\quad
+ r_3\ge0.794,\quad r_2\ge0.902,\quad r_1\ge1.139 .
+\]
+Substituting the last two bounds and $1/\sqrt3>0.577$ into (1) gives a value strictly above 0.516.
+
+\href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/lean/394_ProductBarrier.lean}{Lean 394} checks all six rational bounds by monotonicity and the final contradiction with the weakened sparse inequality. The realizability argument and the generation of H from the corner formula are separate. A possible way around this obstruction is to retain simultaneous constraints at the corners of neighboring plaquettes. The six tensors above were chosen for one plaquette in isolation.
+
+\section*{395\quad A gap estimate allowing zeros in the continuation domain}
+\addcontentsline{toc}{section}{395 A gap estimate allowing zeros in the continuation domain}
+
+\textbf{Proposed analytic criterion.} The proof of \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/notes/393_SpinTransfer.md}{note 393} uses a small disk of analyticity. For much larger domains one can allow zeros and subtract a second set of zeros computed from the same partition functions. A common scalar factor of the transfer then cancels automatically. The zero distribution required in the weak-coupling regime is open.
+
+\subsection*{1. Transfer and two scalar functions}
+
+Fix a finite spatial lattice of girth at least four. Use a complex parameter w in the unit disk. The physical Wilson transfer T is holomorphic in Hilbert--Schmidt norm, for instance by taking spatial and temporal couplings holomorphic in w and the usual spatial half weights. Use either the full gauge-invariant transfer or its neutral restriction. Let the temporal coupling vanish at zero with the spatial coupling there real. Assume at a target $0<t<1$ that the action is real Wilson with positive temporal coupling. Then $T(0)$ is rank one with positive eigenvalue and $T(t)$ is positive with simple top eigenvalue $\lambda_0$ and next eigenvalue $\lambda_1>0$. The argument below concerns the lattice energy $g=\log(\lambda_0/\lambda_1)$.
+
+For integers $N\ge2$ write
+\[
+ Z_N=\operatorname{Tr}(T^N),\qquad
+ E_N=(Z_N^2-Z_{2N})/2=\operatorname{Tr}((\wedge^2 T)^N),
+ \qquad Y_N=E_N/w^{4N}.
+\]
+The exterior square identity follows by summing distinct pairs of eigenvalues with algebraic multiplicity, or by antisymmetrizing two copies. All three functions are holomorphic, including $Y_N$ at zero. Indeed before applying the spatial weights, the crossing kernel on the physical space through order three is a scalar times the projection onto constants by section 3 of note 393. Thus T is a holomorphic rank-one term plus $w^4$ times a holomorphic Hilbert--Schmidt remainder. Taking the exterior square gives a factor $w^4$ in Hilbert--Schmidt norm. Restriction to neutral states preserves this argument.
+
+For $t<r<1$, avoid the countably many radii containing zeros on the circle of any $Z_N$ or $Y_N$. Put
+\[
+ G_r(t,a)=\log\left|\frac{r^2-\bar a t}{r(t-a)}\right|,\qquad
+ P_N=\frac1N\left[2\sum_{Z_N(a)=0}G_r(t,a)
+                    -\sum_{Y_N(a)=0}G_r(t,a)\right].
+\]
+The sums use multiplicity and only $|a|<r$. The kernel is positive inside. No zero at the physical target occurs. Then
+\[
+               \boxed{g\ge4\log(r/t)-\limsup_{N\to\infty}P_N.}          \tag{1}
+\]
+In particular a uniform upper bound $P_N\le(4-\eta)\log(r/t)+o_N(1)$ with fixed $\eta>0$ gives $g\ge\eta\log(r/t)$. The limit in N is taken at each spatial volume separately. The error need not be uniform in volume. Replacing T by $a(w)T$ with nonzero scalar at zero and t adds N copies of each scalar zero to $Z_N$ and $2N$ to $Y_N$, leaving $P_N$ unchanged. One may drop the subtracted term for a simpler sufficient condition, at a possible large loss.
+
+\subsection*{2. Why cancellations of traces on the circle do not spoil (1)}
+
+Write $u_N=N^{-1}\log|Z_N|$, $v_N=N^{-1}\log|E_N|$, and $u=\log\rho(T)$ for the log spectral radius. Use $-\infty$ at spectral radius zero. On the circle the spectral radius is bounded below by a positive constant: $Z_2$ does not vanish there, so some eigenvalue is nonzero and the spectral radius of compact operators is continuous in operator norm. For the latter fact use upper semicontinuity from the power formula and persistence of each isolated nonzero eigenvalue cluster under small perturbations.
+
+For the harmonic extension H of circle data to the disk of radius r let $h_N=H[u_N]$. The trace estimate
+\[
+ |\operatorname{Tr} T^N|\le\|T\|_{\rm HS}^2\,\rho(T)^{N-2}
+\]
+holds also for nonnormal compact T, by the eigenvalue trace formula and the bound on squared eigenvalue moduli by squared Hilbert--Schmidt norm. It gives $u_N\le u+O(1/N)$ uniformly on the circle and $v_N\le 2u+O(1/N)$ there by the definition of $E_N$. The constants may depend on the spatial volume. We need some large N for which $h_N(t)$ is not too small.
+
+Choose a countable dense set in $|w|<r$ with nonzero spectral radius, for example avoiding the isolated zeros of $Z_2$. At each point there are finitely many eigenvalues of maximal modulus, with multiplicities. Choose a single increasing sequence of integers N so that every one of these eigenvalues divided by its modulus, raised to N, approaches one at every point of the dense list. Simultaneous recurrence of a finite collection of phases follows from compactness of the product of circles by taking arbitrarily widely separated terms near a common accumulation point, then subtracting the exponents. Diagonalize over the points. At each of them all smaller eigenvalues have negligible trace relative to $\rho^N$ by the same squared eigenvalue summability. Hence $u_N\to u$ on the dense set along this sequence.
+
+The harmonic functions $h_N$ are bounded above uniformly and $h_N(0)\ge u_N(0)$ is bounded below since $T(0)$ has just one nonzero eigenvalue. By Harnack compactness, pass to a subsequence converging locally uniformly to h. Subharmonicity gives $h_N\ge u_N$ inside, so $h\ge u$ on the dense set and throughout by spectral continuity where the radius is positive. Consequently $h(t)\ge (H u)(t)$: compare on smaller concentric circles and take their radii up to r using continuity of u in a neighborhood of the circle. In particular along the chosen subsequence
+\[
+                   \liminf_N (2h_N(t)-(H v_N)(t))\ge0.
+\]
+This avoids assuming pointwise noncancellation of all complex power traces.
+
+By Poisson--Jensen,
+\[
+ 2u_N(t)-v_N(t)= 2h_N(t)-(H v_N)(t)+4\log(r/t)-P_N.
+\]
+The left side tends to g along every sequence, since the leading real rates for the two traces are $\lambda_0$ and $\lambda_0\lambda_1$. Taking the selected subsequence proves (1).
+
+\subsection*{3. Physical scale and test example}
+
+A straight disk of temporal couplings with radius $b_4$ and common action uses $t=\beta/b_4$. The zero-free result of note 393 allows one to drop $P_N$ in the full periodic case and let r increase to one, recovering its fourth-power estimate. More ambitiously consider temporal coupling
+\[
+ z(w)=\frac{2H}{\pi}\log\frac{1+w}{1-w},\qquad
+ t=\tanh\frac{\pi\beta}{4H}.
+\]
+Here H denotes the strip half-width. The spatial coupling may be held at the target value $\beta$. With $x=\exp(-\pi\beta/(2H))$ we have $\log(1/t)=\log((1+x)/(1-x))\ge x$. Radii sufficiently close to one give at least half this lower bound for $\log(r/t)$. If $x\ge m a$ in lattice spacing a and the signed bound above holds, then $g/a\ge\eta m/2$. These are sufficient hypotheses. No such bound on zeros of the weak-coupling Wilson integral has been established here.
+
+As a sign and normalization check let $T(w)=A(w)\operatorname{diag}(1,(w/s)^4)$, $0<t<s<r$, with A holomorphic and positive at zero and t. The scalar A cancels even if it has many zeros inside r. The only remaining positive charge is from the $4N$ roots of $1+(w/s)^{4N}$ at radius s. Their angular average of the Green kernel tends to $\log(r/s)$, so $P_N\to8\log(r/s)$. At $t=0.5,s=0.8,r=0.9$, the lower bound is approximately 1.40888 while the actual gap is 1.88001. As r decreases to s the lower bound approaches equality.
+
+The existing \href{https://www.preprints.org/manuscript/202611.1282}{finite-volume preprint} motivates studying zeros as a gap criterion. Here the proposed test uses a signed Green sum and allows zeros. \href{https://github.com/Kohze/wilson-spin-bounds/blob/v1.0.0/research/lean/395_SignedZeros.lean}{Lean 395} checks the scalar Jensen accounting, common-factor cancellation, the limiting implication given the boundary estimate, and physical and strip arithmetic. It does not formalize the complex analysis or spectral arguments. The ordinary continuum reconstruction and existence requirements remain separate.
+
+\section*{Verification and acknowledgements}
+Selected scalar, algebraic and integral steps have Lean companions. The integer certificates and the numerical audit are separate. The analytic estimates and the proposed continuation criterion require independent review. The criterion requires information about zeros that is not established by these notes.
+
+The author names follow the original manuscript. Affiliations and correspondence follow the authors' \href{https://github.com/Kohze/prescribed-graph-transport/releases/download/v0.1.0/Prescribed-Graph-Transport.pdf}{preprint of 20 December 2026}. The manuscript and its supplements were prepared with OpenAI Codex. They have not undergone independent peer review. The \href{https://github.com/Kohze/wilson-spin-bounds/releases/tag/v1.0.0}{original archive} contains the full sequence of supporting notes, proof files and computational records. The \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/lattice-gauge-papers-2026-12-21}{present edition} includes the proof modules and checks used directly in Notes 392--395.
+\end{document}

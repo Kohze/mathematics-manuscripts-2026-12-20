@@ -1,0 +1,16 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+MatchedPlane.lean SHA-256 45e1dd0f42e8123ed01cedacb41d0267c2935765d88cad590de5cae5ef6cb7d6
+lean MatchedPlane.lean
+Exit status 0
+'MatchedWall.diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedWall.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedWall.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedWall.rootStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MatchedWall.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalNoise.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalNoise.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalNoise.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalNoise.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNoise.series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleNoise.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
