@@ -1,0 +1,1940 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\usepackage{tikz}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{086861}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Sharp atom counts for moment matching and Gaussian transport}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gaussian approximation \quad / \quad Design}
+\fancyhead[R]{\small\color{accent}Moment matching \quad / \quad 21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research draft \quad / \quad For independent review}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks
+\linespread{1.31}\emergencystretch=3em
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\makeatletter
+\newcommand{\pstart}[2]{\pdfbookmark[1]{#2}{#1}\phantomsection\hypertarget{papersec#1}{}\def\@currentlabel{#1}\sect{#1 \quad #2}}
+\makeatother
+\begin{document}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Del}{\Delta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sphe}{\mathbb S^{d-1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bL}{\mathsf L}
+\newcommand{\gma}{\gamma_d}
+\newcommand{\VW}{V_{\nu}}
+\newcommand{\dd}{\,d}
+\newcommand{\conv}{\Rightarrow}
+\newcommand{\mone}{\sqrt{2/\pi}}
+\newcommand{\subt}[1]{\par\medskip{\bfseries\color{ink}#1}\par}
+\newcommand{\XX}{\mathcal X_m}
+\newcommand{\cl}{\mathfrak c}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\ddt}{\,dt}
+\newcommand{\prims}{\mathcal P}
+\newcommand{\ess}{\operatorname*{ess\,inf}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sop}{\operatorname{osc}}
+\newcommand{\vspan}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\vct}{\boldsymbol}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Aff}{\operatorname{Aff}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\convh}{\operatorname{conv}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\mom}{\mathfrak M}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\nn}{n_0}
+\newcommand{\Bin}{\binom{d+r}{r}}
+\newcommand{\si}{\sigma}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\Hd}{\mathfrak H}
+\newcommand{\Lw}{\mathcal W}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Hh}{\mathcal H}
+\pdfbookmark[1]{Overview}{front}
+{\color{ink}\LARGE\bfseries Sharp atom counts for moment matching\\[3pt]and Gaussian transport\par}
+\medskip
+{\large Positive cubature on dense sets with prescribed arithmetic data\par}
+\bigskip
+
+\textbf{Abstract.} Fix any dense subset of $\R^d$. How many of its points suffice to match prescribed moments through order $r$, if one can choose the location and scale? For interior moment data and $r\ge3$, write $B=\binom{d+r}{r}$. Allowing translations saves $d$ nodes from $B$. Allowing translation and a positive scalar dilation saves $d+1$. Allowing translation and a lower triangular linear map with positive diagonal saves $d+d(d+1)/2$. The bounds are generically exact on countable dense sets. The nodes can be held fixed under small changes of all the data.
+
+We then require the nodes to generate a given dense additive group and prescribe a covariance on the remaining coordinates of its integer lift. With $k$ extra coordinates the generic additional cost is $k(k+1)/2$ nodes when the original count is at least $d+2$. The proof uses a covering theorem for a parameter cube and a construction with small probabilities on distant lattice points.
+
+\sect{Why prescribe the extra covariance?}
+In the normal approximation to sums of independent copies, moment matching controls the smooth error. The leading arithmetic error also depends on the placement of the atoms. The construction permits separate control of these two effects. For example, every full module in a complex cubic field admits an ordinary Gaussian example on five atoms with the shortest period allowed by that module.
+
+On the line we give sharp generic counts for realizing a specified limiting error, including its phase and amplitude. We also obtain a density statement. Within a class of laws having prescribed moments, one can approximate an arbitrary law while fixing the eventual arithmetic profile. In particular a finite succession of different limiting patterns can appear on successive, arbitrarily long ranges of sample sizes.
+
+{\small\color{accent}Research draft for independent review \quad / \quad 21 December 2026}
+
+\newpage
+\pdfbookmark[1]{A two-dimensional example}{planar}
+\sect{Ten points in the plane}
+Let $S\subset\R^2$ be any dense set. There are ten distinct points in $S$ and strictly positive weights summing to one such that, after centering and making the covariance the identity, the resulting random vector $X$ satisfies
+\[
+          \E (u^\top X)^3=0,\qquad
+          \E (u^\top X)^4=3|u|^4\qquad(u\in\R^2).
+\]
+Thus every projection matches the standard Gaussian in its direction through order four. A countable dense set obtained by independent sampling from a positive density almost surely has no such configuration on nine or fewer points. This last assertion fixes the target to be Gaussian.
+
+\begin{center}
+\begin{tikzpicture}[x=1.62cm,y=.75cm]
+\foreach \j in {0,...,4}{
+  \foreach \i in {0,...,\j}{
+    \pgfmathtruncatemacro{\h}{\j-\i}
+    \def\shade{accent}
+    \ifnum\j<3\def\shade{ink}\fi
+    \draw[fill=\shade!8,draw=\shade!45,rounded corners=3pt]
+       ({\i-\j/2-.435},-\j-.4) rectangle ({\i-\j/2+.435},-\j+.4);
+    \node[text=\shade] at ({\i-\j/2},-\j)
+        {$\scriptstyle x^{\i}y^{\h}$};
+  }
+}
+\node[anchor=west,ink] at (1.45,-.5) {\small Mass and mean};
+\node[anchor=west,ink] at (1.55,-2) {\small Covariance};
+\node[anchor=west,accent] at (2.54,-3.5) {\small Nine conditions};
+\end{tikzpicture}
+\end{center}
+There are fifteen monomials through degree four. One accounts for total mass, two for the mean and three for the covariance. Nine further conditions remain, which is exactly the number of free weights on ten nodes. The count alone gives no positive solution. In particular the points must come from the specified set.
+
+\para{An arithmetic version.} Suppose $S$ is the image of $\Z^3$ under an injective homomorphism. If one also prescribes the one remaining covariance parameter and requires the differences to generate all of $S$, eleven points suffice. If the observed covariance is specified before standardization, fourteen suffice for the same task. These assertions are examples of Theorem B. The ten-point count above imposes neither extra requirement. Section 81 gives integer examples with exact rational probabilities.
+
+\newpage
+\pdfbookmark[1]{Guide to the main results}{guide}
+\sect{Guide to the main results}
+The section numbers below are links. The first six results concern moments, integer labels and probability laws. The transport applications start in Section 33. The third-order proof and the extension to general parameter families begin in Section 50.
+
+\medskip
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Result & Question & Section\\ \midrule
+A & How many sites suffice on any dense set? & \hyperlink{papersec2}{2}\\
+B & How many more fix the residual covariance? & \hyperlink{papersec3}{3}\\
+C & What if only its shape matters? & \hyperlink{papersec20}{20}\\
+D & Can the law itself be approximated in Wasserstein distance? & \hyperlink{papersec22}{22}\\
+E & What change in probability is needed at bounded height? & \hyperlink{papersec24}{24}\\
+F & How many observations separate two possibilities? & \hyperlink{papersec28}{28}\\
+G & What can be estimated along a fixed ray? & \hyperlink{papersec30}{30}\\
+H & How many sites give a prescribed arithmetic profile? & \hyperlink{papersec35}{35}\\
+I & Can the eventual amplitude be learned uniformly? & \hyperlink{papersec42}{42}\\
+J & Can one fixed law exhibit several long patterns? & \hyperlink{papersec44}{44}\\
+K & Which vector frequency lattices can be realized? & \hyperlink{papersec46}{46}\\
+L & What if the changes of location and scale are restricted? & \hyperlink{papersec59}{59}\\
+M & When does a small number of sites impose a volume cap? & \hyperlink{papersec62}{62}\\
+N & What if the whole covariance increment is unknown? & \hyperlink{papersec70}{70}\\
+O & What is the exact limiting risk at fixed trace? & \hyperlink{papersec74}{74}\\
+\bottomrule
+\end{tabular}
+}
+
+\sect{Short examples and verification}
+The \hyperlink{papersec39}{five-site cubic-field example} and the \hyperlink{papersec40}{three-site formula on the line} illustrate the scalar counts. For an explicit planar calculation start with the \hyperlink{papersec81}{integer coordinates and rational probabilities} and check the derivative by \hyperlink{papersec82}{Hermite polynomials}.
+
+The \hyperlink{papersec77}{discrete proof of the covering step} explains the argument in the formal companion. \hyperlink{papersec84}{Section 84} specifies which results are checked by Lean. The \hyperlink{papersec86}{dependency summary} separates results in this paper from those using the transport drafts.
+
+\newpage
+\pstart{1}{The moment problem}
+Let $\cP_r$ be the space of real polynomials on $\R^d$ of total degree at most $r$. Write $B=\Bin$ and let $\Phi(x)\in\R^{B-1}$ list the nonconstant monomials. Coordinates in moment space are taken in this order. A moment functional $M$ has $M(1)=1$. We assume it is interior, meaning
+\[
+                  m_M=M(\Phi)\ \in\
+         \operatorname{int}\convh\{\Phi(x):x\in\R^d\}.          \tag{1}
+\]
+Apply a functional componentwise on vector and matrix polynomials.
+
+Equivalently $M(P)>0$ for every nonzero $P\in\cP_r$ that is nonnegative on $\R^d$. Indeed the convex hull has full dimension by polynomial independence. Separation at a boundary point or outside the closure gives the necessity of the interior condition under this test. The interior of a full-dimensional convex set equals that of its closure, as one sees by approximating the vertices of a small surrounding simplex. Conversely an interior point satisfies every nontrivial supporting inequality strictly. Gaussian data are interior because the density is positive everywhere. In particular (1) gives positive definite covariance for $r\ge2$.
+
+Let $G$ denote one of the following groups of affine maps $g(x)=b+Lx$. The dimension is denoted by $f$.
+\[
+\begin{array}{llc}
+\text{allowed changes}&L&f\\ \hline
+\text{location}&I_d&d\\
+\text{location and common scale}&sI_d,\quad s>0&d+1\\
+\text{location and triangular map}&
+    \text{lower triangular, positive diagonal}&d+d(d+1)/2
+\end{array}
+\]
+Assume $r\ge3$. Theorem L in Section 59 treats arbitrary local families of triangular affine maps and also gives the count for $r=2$.
+
+A formula on nodes $x_i$ with weights $p_i>0$ of total mass one is required to satisfy
+\[
+          \sum_{i=1}^n p_i P(x_i)=M(P\circ g)
+                         \quad(P\in\cP_r).                      \tag{2}
+\]
+Equivalently the points $g^{-1}x_i$ with those probabilities give a positive cubature formula for $M$. The permitted points are specified \emph{before} this change of coordinates.
+
+\newpage
+\pstart{2}{A sharp count on every dense set}
+\para{Theorem A.} For every $M$ satisfying (1) and every dense set $S\subset\R^d$, there is a solution of (2) on
+\[
+                            \nn=B-f                             \tag{3}
+\]
+distinct points of $S$. The solution is regular. Precisely, the derivative of
+\[
+        (p,g)\longmapsto
+           \sum_i p_i\Phi(x_i)-M(\Phi\circ g)
+\]
+is invertible in the $\nn-1$ free weights and the $f$ group coordinates. In particular the same nodes work for all nearby moment data with smoothly varying parameters. The result still holds for all sufficiently small independent perturbations of those nodes.
+
+There are two sharpness assertions.
+\begin{enumerate}
+\item For every fixed countable dense $S$, Lebesgue almost every interior moment vector requires at least $\nn$ nodes.
+\item Fix any one interior moment vector. For almost every sequence of nodes drawn independently from a common probability with an everywhere positive density, the set of nodes is dense and $\nn$ is minimal.
+\end{enumerate}
+In both cases the lower bound is for arbitrary solutions, including ones at which the derivative is singular. Particular choices of both data and sites may admit smaller formulas.
+
+\para{The scalar case.} For $d=1$ the numbers in (3) are $r$ when the variance is imposed and $r-1$ when it is free. For $r\ge4$ there is also a short direct argument for these two upper bounds in Section~\ref{scalarproof}. In higher dimensions our proof for $r\ge4$ moves part of the target orbit through a finite triangulation in moment space. The cubic case uses a separate construction in Sections 50--59.
+
+\para{A local consequence.} For a compact set of interior targets there is a finite list of configurations from $S$ that suffices. Indeed each regular configuration serves a neighborhood and a finite subcover suffices. In particular if $S$ is given by a dense sequence, one may take a sufficiently long common initial segment. No equidistribution of that sequence is needed.
+
+\newpage
+\pstart{3}{Prescribing an integer lift}
+Fix $m=d+k$, $k\ge1$, and a real $d$ by $m$ matrix $T$ for which $T\Z^m$ is dense in $\R^d$. In particular $T$ has full row rank. We do not initially require injectivity on $\Z^m$. Take a finitely supported $V$ on $\Z^m$ with support differences generating the entire group. This implies $Q=\Cov V>0$. Put
+\[
+ \Sigma=TQT^\top,\qquad
+ \Sc_T(Q)=Q-QT^\top\Sigma^{-1}TQ,\qquad q=k(k+1)/2.             \tag{4}
+\]
+The second matrix is the covariance left after linearly regressing $V$ on $TV$, with an intercept. Its kernel is $\im T^\top$ and it is strictly positive on the orthogonal complement. Indeed factor out $Q^{1/2}$ to exhibit the middle matrix as an orthogonal projection. The cone of such matrices $H$ has dimension $q$.
+
+\para{Theorem B.} Take $T,H,M,G$ as above with $\nn\ge d+2$. There is a $V$ on
+\[
+                            \nn+q=B-f+q                         \tag{5}
+\]
+points such that (2) holds for $x_i=T v_i$ and $\Sc_T(Q)=H$. All $x_i$ are distinct. The derivative in the free weights and group coordinates, now including the $q$ residual covariance equations, is invertible. For fixed $T$, almost every pair $(m_M,H)$ requires at least this many points.
+
+The existence assertion continues to hold if $H$ is replaced by any prescribed smooth function $H(g)$ into that cone. The derivative then includes the dependence of the right side on $g$. Exactness holds for a single finite design. The proof uses a limit only to find one.
+
+\para{A volume convention.} In the transport application write
+\[
+                        \Delta=(2\pi)^m\sqrt{\det Q}.
+\]
+The option of prescribing $H(g)$ will let us prescribe $\Delta$ in addition to the shape of the residual covariance, even when the observed variance is allowed to vary. Section~\ref{determinant} gives the determinant identity.
+
+\newpage
+\pstart{4}{A count for Gaussian approximation on the line}
+For a centered variance-one random variable $X$ put $S_n=n^{-1/2}\sum_{i=1}^n X_i$ with independent copies $X_i$. Use the Wasserstein distance $W_p$ with cost the $L^p$ length of a coupling. Write $Z$ for a standard normal. Suppose the support differences have integer rank $m\ge2$.
+
+As an example of the consequences, prescribe a real number field $K\subset\R$ of degree $m$, a full module $D\subset K$ and an arithmetic profile with this module. The precise parametrization is given below. Here we ask for matching Gaussian moments through order $m+2$, so the leading smooth error vanishes. We study the limiting pattern in
+\[
+               n^m W_2(S_n,Z)^2
+                  =\Delta^{-2}E(\log n)+o(1).
+\]
+The factor $\Delta$ is computed using a basis of the group of differences in the lift. The normalized squared error is the left side multiplied by $\Delta^2$.
+
+\para{The counts.} With $q=m(m-1)/2$, the following are sufficient and generically necessary for this pure arithmetic term. The row with the most information specifies the entire unnormalized function.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Data prescribed & Count & $m=2$ & $m=3$ & $m=4$\\ \midrule
+Normalized profile up to translation & $m+q$ & 3 & 6 & 10\\
+Normalized profile with phase & $m+q+1$ & 4 & 7 & 11\\
+Raw profile up to translation & $m+q+1$ & 4 & 7 & 11\\
+Raw profile with phase & $m+q+2$ & 5 & 8 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+Translation here means a shift of the argument $\log n$. The statement about necessity uses the inverse theorem of [1]. The stronger moment and lattice existence assertions underlying this table are independent of that inverse theorem.
+
+Allowing a nonzero leading smooth term gives another question. For example, matching just the Gaussian moments through order four at rank three, one can obtain the minimum allowed period for each complex cubic module with five atoms. We give both the scope and the limitations of that conclusion below.
+
+\newpage
+\pstart{5}{Context and strategy}
+Positive formulas for a finite set of integrable functions are the subject of the Richter and Tchakaloff theorems. See [2,3]. For a space of dimension $B$ these give a representation with at most $B$ atoms under the corresponding hypotheses. The smallest number for given data is the Carathéodory number of the moment vector. Di Dio and Schmüdgen [3,4] study this problem and the geometry of the moment map, including the use of its derivatives. Positive cubature from sufficiently many equidistributed sites is treated, for example, by Glaubitz [5].
+
+Here the sites come from an arbitrary dense set, and the moment vector is allowed to move under an affine group. The chosen sites will see the group only through the weights and the choice of coordinates. The count $B-f$ is suggested by dimension. To obtain it with positive weights we need a point where at least $f$ of the usual $B$ barycentric coordinates can be omitted. We find that point by a covering argument on a large cube in the group. A separate transversality argument then lets us replace the chosen nodes by nearby allowed sites.
+
+For Theorem B we need integer matrices whose columns generate the whole ambient group. There are density results in expanding boxes for such matrices [6]. Our grids can be arbitrarily ill-conditioned. We give an elementary approximation lemma using triangular matrices. The remaining step is to enforce the covariance in (4) exactly. Some atoms can have large integer coordinates and small probabilities while their observed values stay bounded. Their contributions to the two systems of equations have different orders.
+
+\para{Relation to the limit problem.} Dolgopyat and Fernando [7] study the distribution of an Edgeworth error for finite support. In the transport setting, [1] analyzes periods and the inverse problem on the line. The works [8,9] address a vector-valued cell formula and extremes over sample sizes. We use these inputs only in the applications. All cubature, lattice generation and covariance constructions below have direct proofs.
+
+\para{Organization.} Sections 6--13 prove Theorem A through orders $r\ge4$ and for translation at order three. Sections 14--21 prove Theorems B and C. Sections 22--49 give applications. Sections 50--61 complete the third-order proof and give local and quadratic versions. Sections 62--69 treat small supports in the lattice problem.
+
+\newpage
+\pstart{6}{A covering principle}
+We use the following form of Lebesgue's covering theorem, compare [10]. An open cover of a closed rectangular box in $\R^f$ for which no member meets two opposite faces has multiplicity at least $f+1$ somewhere. The open sets are relative to the box.
+
+Here is a proof from the Brouwer fixed point theorem. Rescale to the unit cube and take a finite subcover. For each member $U$ choose a point $z_U$ on every coordinate face met by $U$. This is possible by the hypothesis. Form
+\[
+                        F(x)=\sum_U \psi_U(x) z_U
+\]
+using a nonnegative continuous partition of unity subordinate to the cover, for instance by normalizing the distances to the complements. Each face maps into itself. For any interior point $y$, apply Brouwer to the map sending $x$ to $x+y-F(x)$ clamped coordinatewise to the cube. At a fixed point no coordinate can be on the boundary since $F$ preserves the faces. Thus $F(x)=y$. Multiplicity at most $f$ would make the image lie in a finite union of convex hulls of at most $f$ points, a set of zero $f$-dimensional volume. This proves the principle.
+
+\para{How to use it.} Suppose each $g$ in such a box is assigned, continuously, weights on a fixed finite set of nodes satisfying (2) with at most $B$ weights positive. Write $w_i(g)$ for each weight, including zeros. If more than $B-f$ weights were positive at every $g$, the following sets would cover the box. Fix a sufficiently small $\eps>0$ and use all index sets $F$ of cardinality between $B-f+1$ and $B$. Put
+\[
+ O_F=\left\{g:\ w_i(g)>w_j(g)\ (i\in F,\ j\notin F),\
+                              \sum_{j\notin F} w_j(g)<\eps\right\}.       \tag{6}
+\]
+Indeed use the actual support at the given point. The sets are open. Those meeting at any point are ordered by inclusion of their index sets, since incomparable choices force two opposite strict inequalities. Hence the multiplicity is at most $f$.
+
+The small total outside mass in (6) is crucial. There is no lower bound on the smallest positive weight of the original continuous family.
+
+\newpage
+\pstart{7}{Controlling the size of one member}
+Consider $g\in O_F$. Write $z_i=g^{-1}x_i$ for the nodes in target coordinates and $a(z)=(1,z^\top)^\top$. Assume first that $r\ge4$. For any solution the matrix
+\[
+               \sum_i w_i a(z_i)a(z_i)^\top=M(aa^\top)
+\]
+has a fixed smallest eigenvalue $\lambda>0$. Also $\sum_i w_i |a(z_i)|^4=C$ is fixed. Remove nodes outside $F$ and those with $|a(z_i)|>R$. The operator norm of the matrix removed is at most
+\[
+                 \sqrt{\eps C}+ C/R^2 .
+\]
+This follows from Cauchy--Schwarz for the outside mass and the fourth moment for the second deletion. Choose $\eps,R$ so the remaining matrix dominates $(\lambda/2)I_{d+1}$.
+
+By the Cauchy--Binet formula its determinant is the sum over sets of $d+1$ remaining columns of the products of their weights times their squared determinants. The sum of the weight products is at most one by expansion of the power of their sum. Thus there are $d+1$ distinct indices $i_0,\dots,i_d$ in $F$ for which
+\[
+ \max_j |a(z_{i_j})|\le R,\qquad
+    |\det(a(z_{i_0}),\ldots,a(z_{i_d}))|
+                   \ge (\lambda/2)^{(d+1)/2}.                  \tag{7}
+\]
+All constants are independent of the number and positions of sites and of the box.
+
+\para{Comparing two parameters.} If $g$ and $g'$ admit the same indices in (7), the affine map $g^{-1}g'$ takes the normalized points for $g'$ to those for $g$. Its homogeneous matrix is the first column matrix in (7) times the inverse of the second, in the indicated order of parameters. Both matrices and their inverses vary in a fixed compact set. Thus the relative group element belongs to a compact subset of $G$.
+
+For translations alone the second moment suffices. With $\eps<1/2$ at least one node in $F$ must satisfy $|x_i-b|\le R$ for $R$ sufficiently large. A common index bounds the difference of the two translations by $2R$.
+
+\newpage
+\pstart{8}{A box with separated faces}
+For fixed $F$ the finitely many choices of indices in Section 7 give a relatively closed cover of $O_F$, by the weak inequalities there. The number of choices is at most $B^{d+1}$. On any connected component, the graph of intersection of the nonempty pieces of this cover, restricted to that component, is connected. Otherwise disjoint relatively closed finite unions would separate it. Join the pieces by a simple chain and apply Section 7 at successive intersections. There is therefore a compact set $K_0\subset G$, independent of the box and the sites, such that
+\[
+                 g^{-1}g'\in K_0
+       \quad\text{for two points of any one component of }O_F.    \tag{8}
+\]
+One may take the union of the first $B^{d+1}$ powers of a fixed compact set containing the identity.
+
+We construct a parameter box $\mathcal B$ so that no two points on a pair of opposite faces satisfy (8). For a relative element $(u,H)\in K_0$ the equations are
+\[
+                 L'=LH,\qquad b'=b+Lu .
+\]
+All entries of $u,H$ are bounded, and the diagonal entries of $H$ have a common positive lower bound. If a positive diagonal coordinate is free, take a closed positive interval whose endpoint ratio exceeds both the upper bound for these entries and the reciprocal lower bound. The same choice works for common scale.
+
+For free strictly lower triangular entries proceed in order of increasing $i-j$. In
+\[
+            L'_{ij}=L_{ij}H_{jj}+\sum_{j<l\le i}L_{il}H_{lj},
+\]
+the sum is bounded by the previous choices. Choose a symmetric interval for $L_{ij}$ so large that at its two endpoints the sign of $L_{ij}$ is preserved. Finally choose the intervals for the translation coordinates large enough that opposite endpoints cannot be related by $b'=b+Lu$.
+
+Now the connected components of the sets (6) form a relatively open cover because a box is locally connected. By (8) none meets opposite faces. Its multiplicity is at most $f$, contradicting Section 6. Consequently \emph{every} continuous family of weights with the stated properties on $\mathcal B$ has a solution on at most $B-f$ points somewhere in this box.
+
+\newpage
+\pstart{9}{A continuous family of positive formulas}
+Take the box of Section 8. Its image under $g\mapsto M(\Phi\circ g)$ is compact and contained in the interior in (1). Indeed the affine change of coordinates induces an invertible affine map of moment space taking the moment body onto itself.
+
+For each point of this image a small enclosing simplex lies in the body. Express its vertices as finite convex combinations of evaluations $\Phi(x_i)$. A finite subcover gives a single finite list of sites whose evaluation hull contains the entire compact image in its interior. This remains true under sufficiently small perturbations of all the sites. For example, the support function of the hull on the unit sphere changes uniformly by at most the largest change of an evaluation, and there is a uniform positive interior margin.
+
+\para{Piecewise affine weights.} Triangulate this finite convex hull into simplices with vertices from its list. To obtain such a triangulation lift the listed vectors by individual generic real heights and project the lower faces. Indeed choose the heights so no affinely dependent subset of the original points lifts to the graph of an affine function on that subset. For each dependent subset one nontrivial affine relation gives a proper linear condition to avoid. Every lower supporting graph then has affinely independent contact points. The minimum attained height above a given point of the hull is the lower convex envelope. Its graph is piecewise affine and the projected faces meet in common faces. If the hull is already a simplex one may of course use it directly.
+
+Use barycentric coordinates, extended by zeros for unused sites. These agree on the intersections, giving a continuous map of the image into the probability simplex. Every support has cardinality at most $B$. Pull back along the parameter map. By Section 8 some support has size at most $B-f$.
+
+\para{What remains.} The construction permits a perturbation of the site list \emph{before} we choose the small support. We will choose it so every such small solution has exactly the desired size and is regular. An arbitrary dense set can avoid a full-measure set completely. Regularity will allow the final choice inside the specified dense set using an open neighborhood.
+
+\newpage
+\pstart{10}{The derivative of the moment map}
+Fix $n\le B-f$. We need only consider $n\ge d+1$ by positive covariance. In dimension one, $r\ge4$ implies $n\ge3$ since the square of a quadratic vanishing on two sites would violate (1). Put
+\[
+     A(x,p)=\sum_{i=1}^n p_i\Phi(x_i),
+       \qquad x=(x_i)_{i=1}^n,\qquad \sum p_i=1,\quad p_i>0 .
+\]
+For almost every $x$ and all such weights we have
+\[
+            \rank D_{x,p} A\ \ge\ \min(B,n+f+1)-1.              \tag{9}
+\]
+The rank plus one is the dimension of the span of evaluations and first partial derivative evaluations on $\cP_r$ at the $n$ points. Indeed allow independent weights and include the constant coordinate. The columns are these functionals, with each gradient column scaled by a positive weight. Restricting the weights to fixed sum removes exactly one dimension, detected by the constant.
+
+For $d\ge2$ start with the $d+1$ vertices of a simplex with affine barycentric forms $\lambda_i$. The $(d+1)^2$ polynomials $\lambda_i^2\lambda_j$ for ordered pairs $(i,j)$ give independent first-order data there. At vertices other than $i$ the value and gradient are zero. At $i$ the $d$ terms with $j\ne i$ give a basis of gradients with zero value, and $\lambda_i^3$ has value one. Now add one point at a time, taking its evaluation outside the current span until that span is the entire dual. This is possible since all evaluations span the dual. Thus the dimension attained is at least
+\[
+      \min(B,(d+1)^2+n-d-1)=\min(B,n+d(d+1)).
+\]
+We have $d(d+1)\ge f+1$ for $d\ge2$. A nonzero polynomial minor gives the same lower bound almost everywhere, since its zero set has measure zero by induction and Fubini.
+
+For $d=1$ the dimension is $\min(2n,B)$ at distinct sites. A polynomial in the annihilator must have a double zero at each one. The lower bounds on $n$ above give $2n\ge n+f+1$ for the allowed cases. This proves (9).
+
+\newpage
+\pstart{11}{Avoiding singular solutions}
+Study
+\[
+                A(x,p)-M(\Phi\circ g)=0 .                     \tag{10}
+\]
+Work in the open set where (9) holds. The complementary $x$ form a null set. All group parameters range over open Euclidean coordinate domains.
+
+If $n<B-f$, at least $n+f$ component equations have independent differentials locally. Their common zeros lie in a smooth manifold of dimension
+\[
+                  dn+(n-1)+f-(n+f)=dn-1.
+\]
+Its projection to the sites has Lebesgue measure zero by countably many local Lipschitz charts. Thus for almost every list of $n$ sites there is no solution at all.
+
+If $n=B-f$, the full derivative in (10) is onto. Its zero set is a smooth manifold of dimension $dn$. Project again to the sites. A critical point of this projection is exactly a solution with singular derivative in $(p,g)$, since the kernel of the projection on the tangent space is the nullspace of this square derivative.
+
+\para{The equal-dimensional case of Sard's theorem.} For clarity, in a compact subcube of a chart consider a continuously differentiable map from an open subset of $\R^s$ to $\R^s$. At a critical point the derivative has image in a hyperplane. Subdivide into cubes of side $h$. In each cube meeting the critical set, linearize at such a point. By uniform continuity of the derivative the image of the cube lies in a box of $s-1$ sides $O(h)$ and one side $o(h)$ in suitable orthogonal coordinates. The bounds are uniform on the compact subcube. There are $O(h^{-s})$ cubes. The critical values therefore have zero volume. Apply this to a countable cover by chart subcubes.
+
+Consequently almost every site list has only regular solutions of the desired cardinality. The arguments apply to every sublist of a finite list simultaneously by Fubini. They impose no restriction on the chosen group parameters, and in particular apply to solutions on the boundary of the box of Section 8.
+
+\newpage
+\pstart{12}{Proof of Theorem A}
+Choose the sites in Section 9 inside the open set preserving the finite hull condition, avoiding the null sets of Section 11 for every sublist and avoiding repeated sites. The covering argument supplies a solution on at most $B-f$ points. Section 11 forces exactly $B-f$ and gives the nonsingular derivative. The implicit function theorem keeps the weights positive and the group parameters admissible on a neighborhood of the sites and the target. Each of the finitely many sites may therefore be moved into $S$, keeping them distinct and preserving exactness. Shrink the neighborhood to preserve the derivative as well.
+
+For the first sharpness assertion, fix a tuple from a countable set. A formula with these nodes represents the target as the moments of $g^{-1}x_i$ with the given weights. Varying the parameters gives a smooth map with domain of dimension $n-1+f$. If $n<B-f$ the image is null in the $(B-1)$-dimensional moment space. Take a countable union.
+
+For the second assertion, every finite sublist of independent samples has a joint density. By Section 11 and countability, almost surely none of the sublists of size less than $B-f$ works. Each ball with rational center and positive rational radius is hit almost surely since it has positive probability. The sample set is therefore dense, so the upper bound holds. This proves Theorem A for $r\ge4$ and for translation when $r=3$. \hfill$\square$
+
+\para{Meaning of genericity.} In the first assertion the countable admissible set is held fixed and the moment data vary. In the second the data are fixed. The resulting exceptional sets of sequences can depend on the target. For a countable family of fixed targets one may intersect the probability-one sets. There is no simultaneous lower bound of this size for every target determined by a given sequence of sites.
+
+\para{A related special case.} If the sites may be chosen anywhere, one can often use fewer points. For example, Gaussian quadrature on the line attains degree $2h-1$ using $h$ nodes. An arbitrary dense countable set need not contain an affine copy of the nodes of such a formula. This restriction is part of the question in Theorem A.
+
+\newpage
+\pstart{13}{A direct argument in dimension one}\label{scalarproof}
+Assume $r\ge4$ for this argument. Normalize the target to mean zero and variance one for the calculation. A change back to the original target rescales the template and its sites, and the final dense-set approximation can be made after that change. For location only take $h=r$. With free common scale take $h=r-1$.
+
+The target extends to a functional through degree $2r$ strictly positive on squares of nonzero polynomials of degree at most $r$. Indeed its given Hankel matrix $(M(x^{i+j}))_{0\le i,j\le\lfloor r/2\rfloor}$ is positive definite. Extend one row and column at a time, retaining any given odd moment, choosing missing odd moments arbitrarily and taking each new diagonal moment sufficiently large. Positivity on nonnegative nonzero polynomials follows from factorization on the line into sums of two squares.
+
+Take the monic orthogonal polynomial of degree $h$. Its roots are real and simple, since otherwise multiplication by the product of its real sign-changing factors, each taken once, would contradict positivity and orthogonality. Interpolate on these roots through degree $h-1$. Division by the orthogonal polynomial proves exactness through degree $2h-1$ and testing squared Lagrange polynomials gives positive weights.
+
+Vary the root polynomial $P$ slightly, keeping $M(P)=0$ and also $M(xP)=0$ when $h=r-1$. The interpolatory weights stay positive and the rule is exact through $r$ by division. The derivative in (2) is nonsingular exactly when no nonzero polynomial of degree at most $r$ vanishes at all nodes and annihilates the group derivatives. This uses all the weights and includes the constant equation, which is equivalent to eliminating the total mass.
+
+For $h=r$, it suffices to have $M(P')\ne0$. Perturb $P$ by $\eps x$. For $h=r-1$ the vanishing polynomials are spanned by $P,xP$. Test against $M(F')$ and $M(xF')$. Perturb $P$ by $\eps\psi$ with $\psi=x^2-cx-1$ and $c=M(x^3)$. This preserves the two required equations. The derivative matrix for $\psi,x\psi$ is
+\[
+                        \begin{pmatrix}-c&2\\2&c\end{pmatrix}.
+\]
+Its determinant is $-c^2-4$. Thus the determinant for the perturbed basis is a nonzero polynomial in $\eps$. Arbitrarily small perturbations give regularity in both cases. Transfer the nodes to the prescribed dense set as in Section 12.
+
+\newpage
+\pstart{14}{Integer generation on small grids}
+Call an integer $a$ by $s$ matrix primitive if its columns generate $\Z^a$.
+
+\para{Approximation lemma.} Let $R_j$ be nonsingular $a$ by $a$ real matrices tending to zero. If $s\ge a+1$, then for any real $a$ by $s$ matrix $W$ there are primitive $U_j$ with
+\[
+                            R_j U_j\longrightarrow W.            \tag{11}
+\]
+No restriction on the ratios of the singular values is needed.
+
+Write $R_j=O_j L_j$ with $O_j$ orthogonal and $L_j$ lower triangular, by Gram--Schmidt in reverse column order. It suffices to prove the approximation on subsequences with $O_j\to O$, since any sequence of failures at fixed tolerance has such a subsequence. Approximate $O^\top W$ by a fixed rational matrix $W_0$. An integral unimodular column operation $C$ makes $W_0 C$ lower triangular with zeros in the extra columns. Clear denominators and reduce one row at a time by the Euclidean algorithm in the columns from the diagonal onward. The previous rows stay unchanged there.
+
+Round the entries on and below the diagonal of $L_j^{-1}W_0C$ to integers. Put one in the superdiagonal positions and zero in the remaining entries, obtaining $J_j$. For example, with $a=3,s=5$ this gives
+\[
+                         J_j=\begin{pmatrix}
+                         *&1&0&0&0\\ *&*&1&0&0\\ *&*&*&1&0
+                         \end{pmatrix}.
+\]
+Columns $2,\ldots,a+1$ form a unimodular matrix. Since the rounding and the insertions have uniformly bounded size,
+\[
+                     R_j J_j C^{-1}\ \longrightarrow\ O W_0.
+\]
+Use $U_j=J_jC^{-1}$ and take successively finer rational approximations. The large size of $C^{-1}$ causes no difficulty because the rational matrix is fixed before $j$ is increased. This proves (11).
+
+\para{A useful feature.} Before undoing the column operations, $J_j$ can be completed in rows using just the standard unit rows in columns $1,a+2,\ldots,s$. This observation also gives an approximation by a full integer basis.
+
+\newpage
+\pstart{15}{Small projected bases}
+There are bases $[D_j\ E_j]$ of $\Z^m$ such that
+\[
+         T[D_j\ E_j]\longrightarrow0,\qquad
+                  T D_j\in\GL_d(\R).                            \tag{12}
+\]
+Here $D_j$ has $d$ columns and $E_j$ has $k$. To prove this, fix $\eta>0$. The integer vectors with $|T v|<\eta$ generate the whole group. For each standard basis vector $e$ subdivide the segment from zero to $T e$ into steps shorter than $\eta/3$. Approximate intermediate points within $\eta/3$ by elements of $T\Z^m$. Take successive differences of the chosen lifts, using $0,e$ at the endpoints.
+
+Pick $m$ independent such vectors $v_i$. In the flag
+$\Lambda_i=\Z^m\cap\vspan_\R(v_1,\ldots,v_i)$ the quotient $\Lambda_i/\Lambda_{i-1}$ is free of rank one. Indeed it is finitely generated, torsion free and of rank one by the rational span. Lift a generator choosing its sign so the coefficient of $v_i$ is positive. It is at most one, since $v_i$ represents a nonzero integral multiple of the generator. By subtracting earlier $v_l$ arrange that the other coefficients have absolute values at most $1/2$. These lifts form a basis, with projected lengths at most $(1+m/2)\eta$. Permute to make the first $d$ projected columns independent. This proves (12).
+
+\para{A frame consequence.} The matrices $T U$, $U\in\GL_m(\Z)$, are dense in the space of $d$ by $m$ matrices. This is a version of the frame density theorem of Dani and Raghavan [11]. Apply the proof of (11) to $R_j=T D_j$ with $s=m$. Complete $J_j$ by the $k$ unit rows of Section 14. Multiplication on the left by $[D_j\ E_j]$ and on the right by $C^{-1}$ gives the required unimodular matrices. The $T E_j$ contribution tends to zero for each fixed $C$.
+
+It follows that any $s\ge m$ prescribed real difference columns can be approximated simultaneously by $T$ applied to columns generating $\Z^m$. For the first $m$ use this frame consequence and approximate the rest by density. Thus Theorem A alone permits exact group generation whenever $\nn\ge m+1$. Translate one template node to zero and approximate the other differences, using regularity to adjust the solution.
+
+\newpage
+\pstart{16}{Coordinates for the covariance}\label{determinant}
+Take any $k$ by $m$ matrix $A$ completing $T$ to an invertible matrix $Z_A=\binom{T}{A}$. For $t=TV$ and $y=AV$ the covariance of $(t,y)$ has Schur complement
+\[
+        S=\Cov y-\Cov(y,t)\Sigma^{-1}\Cov(t,y)
+                       =A\Sc_T(Q)A^\top .                        \tag{13}
+\]
+Within the space of symmetric matrices killing $\im T^\top$, the map $H\mapsto A H A^\top$ is an isomorphism onto the symmetric $k$ by $k$ matrices. In fact $Z_A H Z_A^\top$ has only this lower right block. The map is unchanged on replacing $A$ by $A+CT$ for any $C$. Also
+\[
+          \det Q=\det\Sigma\,\det S/(\det Z_A)^2.               \tag{14}
+\]
+This follows either by block elimination or by taking the determinant after subtracting the linear regression from $y$.
+
+Start with a regular cubature template from Theorem A and its parameter $g_0$. Translate the sites in the observation space to put the first site at zero. This just changes the translation parameter in (2). In the case $H$ is prescribed as a function of $g$, evaluate that function at the new parameter. We still denote the resulting parameter by $g_0$. Write the distinct template positions as $t_i^*$, $1\le i\le\nn$.
+
+Choose $A_0$ so $A_0 H(g_0) A_0^\top=I_k$ by a change of basis in the complement. Use the same notation $H(g)$ for a constant prescription. For the bases of (12) put
+\[
+          A_j=A_0-A_0D_j(TD_j)^{-1}T,\qquad Z_j=\binom{T}{A_j}.
+\]
+Then $A_jD_j=0$, $\det Z_j=\det Z_{A_0}$, and for all $g$,
+\[
+                 A_j H(g) A_j^\top=A_0 H(g) A_0^\top=:S_*(g).
+\]
+Thus we are free to make the entire main part of the cubature lie at $y=0$. The remaining covariance prescription is independent of $j$. This is precisely where it matters that (4) uses the residual covariance.
+
+\newpage
+\pstart{17}{Placing the main and additional points}
+Since $\nn\ge d+2$, apply (11) to $T D_j$ and the $\nn-1$ nonzero columns of the template. With the origin included, this gives integer points $v_{ij}$ in $D_j\Z^d$ generating that subgroup by differences. We have
+\[
+                 T v_{ij}\to t_i^*,\qquad A_j v_{ij}=0.
+\]
+Here $\nn\ge d+2$ holds in all cases of Theorem A except $d=1$, $r=3$ with free scale. For $d\ge2$ even at $r=3$ the smallest count is $1+\binom{d+2}{3}\ge d+2$.
+
+Choose $q$ nonzero vectors $b_l\in\R^k$ such that the outer products $b_l b_l^\top$ form a basis of $\Sym_k$ and sum to $I_k$. Start with $e_i$ and $e_i+e_h$ for $i<h$. The off-diagonal entries first identify all the pair coefficients and the diagonal entries determine the rest. The sum is positive definite, so apply its inverse positive square root to all vectors. This congruence preserves linear independence.
+
+We will choose additional integer points $w_{lj}$ with
+\[
+ \left.
+ \begin{aligned}
+    T w_{lj}&\longrightarrow u_l,\\
+    A_j w_{lj}/N_j&\longrightarrow b_l
+ \end{aligned}
+ \right\}\qquad N_j\longrightarrow\infty .                    \tag{15}
+\]
+The $u_l$ are arbitrary distinct fixed observed positions away from the template sites. The whole set must generate by differences. Put $B_j=A_j E_j$, which is invertible by (12) and the block triangular product $Z_j[D_j\ E_j]$.
+
+If $k\ge2$, then $q\ge k+1$. Take $N_j\to\infty$ so fast that $B_j/N_j\to0$. Use (11) to approximate the $b_l$ by $B_j c_{lj}/N_j$ with the integer columns $c_{lj}$ generating $\Z^k$. For $k=1$ we have only one column, and
+\[
+                |B_j|=|\det Z_{A_0}|/|\det(TD_j)|\to\infty .
+\]
+Use $b_1=1$, $N_j=|B_j|$ and $c_{1j}=\mathrm{sgn}(B_j)$. This separate choice avoids an extra atom in codimension one.
+
+\newpage
+\pstart{18}{Exact equations at finite scale}
+Set $w_{lj}=E_j c_{lj}+D_j z_{lj}$, choosing $z_{lj}$ by rounding $(T D_j)^{-1}(u_l-T E_j c_{lj})$. The residual in observation space tends to zero since $T D_j\to0$. The added term does not affect $A_j w_{lj}$. This proves (15). The columns in the quotient by $D_j\Z^d$ generate $\Z^k$ and the main points generate the kernel of this quotient. Hence the differences generate $\Z^m$. The observed points are distinct for large $j$ by the choices of the limits.
+
+\para{The probabilities.} Write $\tau=N_j^{-1}$ and use probabilities
+\[
+       (1-\tau^2\textstyle\sum_l \lambda_l)p_i
+       \quad\text{and}\quad \tau^2\lambda_l                   \tag{16}
+\]
+on the main and additional points. Here $p$ lies in the open simplex with $\nn$ entries. Each $\lambda_l$ is close to one. Write the two sets of observed positions as $t_i,u_l'$ and the rescaled additional coordinates as $b_l'=\tau A_j w_{lj}$. Treat these finite lists and $\tau$ as real parameters.
+
+The moment equations in (2) for the observed values are smooth in these variables including at $\tau=0$. The residual equations $S=S_*(g)$ are smooth there as well. Indeed the raw moments involving $y$ are exactly
+\[
+ \E y=\tau\sum_l\lambda_l b_l',\quad
+ \E(ty^\top)=\tau\sum_l\lambda_l u_l'(b_l')^\top,\quad
+ \E(yy^\top)=\sum_l\lambda_l b_l'(b_l')^\top .                  \tag{17}
+\]
+The observed covariance is invertible near the limiting template.
+
+At the limit the first equations have the regular solution $(p^*,g_0)$ from Theorem A independently of $\lambda$. The last equations become
+\[
+                  \sum_l\lambda_l b_l b_l^\top=S_*(g),
+\]
+solved by $\lambda_l=1$. The Jacobian in $(p,g,\lambda)$ is block lower triangular with invertible diagonal blocks by Theorem A and Section 17. Apply the implicit function theorem with the indicated real parameters. For large finite $j$ the weights in (16) are positive and solve all equations exactly.
+
+\newpage
+\pstart{19}{Sharpness and local changes in the lattice data}
+At finite positive $\tau$, (16) is a smooth change of variables onto a neighborhood of the resulting probability vector in the open simplex. Its inverse divides the additional probabilities by $\tau^2$ and normalizes the main ones by their sum. Thus the regularity just proved is also regularity in the actual free weights and group parameters. This proves the existence part of Theorem B.
+
+For fixed $T$, fix an ordered list of $n$ integer nodes. On its admissible parameter domain the map
+\[
+      (p,g)\longmapsto
+       \left(\sum_i p_i\Phi(g^{-1}T v_i),\,
+                              \Sc_T(\Cov_p V)\right)
+\]
+is smooth, with domain dimension $n-1+f$ and target dimension $B-1+q$. If $n<B-f+q$ the image is null. The lists are countable, proving the sharpness assertion. \hfill$\square$
+
+\para{Local dependence.} A configuration found by Theorem B remains valid, with smoothly adjusted parameters, on an open neighborhood of $T,M,H$ in the indicated parameter spaces. Indeed keep the chosen integer points and a fixed complement $A$ in (13). The latter stays a complement for nearby $T$. Use the coordinates $AHA^\top$ on the varying covariance cones. Apply regularity to (2) and (13). The integer generation requirement cannot change and the observed nodes stay distinct. The assertion holds even if some nearby matrices $T$ do not have dense image of $\Z^m$.
+
+\para{Fixing a volume.} Fix a shape representative $H_0$ and choose $A$ with $A H_0 A^\top=I_k$. Let $\Sigma(g)$ be the covariance of the target after applying $g$. For any $\Delta_0>0$ the smooth choice
+\[
+ H(g)=h(g)H_0,\qquad
+ h(g)=\left(\frac{\Delta_0|\det Z_A|}
+                   {(2\pi)^m\sqrt{\det\Sigma(g)}}\right)^{2/k}    \tag{18}
+\]
+gives $\Delta=\Delta_0$ by (14). The shape alone is the equivalence class under multiplication by positive scalars. Thus the number in (5) suffices for shape and volume jointly. One can save a further point when only shape is requested.
+
+\newpage
+\pstart{20}{A split node for the shape problem}
+\para{Theorem C.} Under the hypotheses of Theorem B, if only the shape of the residual covariance is prescribed, then $B-f+q-1$ nodes suffice. The solution is regular for the shape equations. For each fixed $T$ this is minimal for almost every pair consisting of the moment data and a shape.
+
+When $k=1$ there is no shape equation. The last paragraph of Section 15 applies since $\nn\ge d+2=m+1$. Suppose $k\ge2$. Choose $A$ as in (18), and write $t,y$ for the coordinates given by $Z_A$. In these coordinates the required shape is a positive scalar multiple of $I_k$ in (13).
+
+\para{A continuous model.} At the regular template of Theorem A split the first site into $q$ sites of the same $t$. Put the other $y$ coordinates equal to zero. We want the conditional distribution of $y$ at the split site to have mean zero, covariance $I_k$ and linearly independent outer products. Start with
+\[
+   e_i\quad(1\le i\le k),\qquad -(e_i+e_j)\quad(i<j),
+\]
+giving each first kind weight $k-1$ and each second kind weight one, before normalization. The sum of the weighted vectors is zero and their outer products are independent as in Section 17. Normalize the probabilities and apply the inverse positive square root of the covariance to the vectors. Write $b_l$ and $\alpha_l$ for the resulting vectors and weights.
+
+In the full design the mean of $y$ and the cross covariance with $t$ vanish. The residual covariance is $p_1 I_k$ where $p_1$ is the total probability of the split site. Use the equations
+\[
+          S-\frac{\tr S}{k} I_k=0                              \tag{19}
+\]
+in the $(q-1)$-dimensional space of traceless symmetric matrices. Under variations of the conditional weights, the derivative of (19) is the traceless projection of
+\[
+                p_1\sum_l \delta_l b_l b_l^\top,\qquad
+                         \sum_l\delta_l=0 .
+\]
+The subtracted mean square and the regression term have zero derivative here. This map is an isomorphism. Indeed the only coefficients giving a scalar matrix are multiples of $\alpha$, which has sum one.
+
+\newpage
+\pstart{21}{Keeping the shape while generating the whole group}
+Use the total weights of the original sites, the group parameters and the conditional weights as variables. The moment equations ignore the conditional weights at the model. The shape derivative calculation makes the full derivative block triangular with invertible diagonal blocks. All full model sites are distinct in $\R^m$ even though some observed positions coincide.
+
+Translate one site to zero, adjusting the group translation in (2). If necessary first perturb the whole template in its regular neighborhood so all projected points are distinct, then choose the translation. A finite union of proper linear subspaces is avoided by arbitrarily small perturbations.
+
+For the total of $n=\nn+q-1$ sites the number of difference columns satisfies
+\[
+                        n-1=\nn+q-2\ge d+q\ge m+1 .
+\]
+Choose bases $P_j=[D_j\ E_j]$ as in Section 15. Choose $N_j\to\infty$ so large that $A P_j/N_j\to0$. Then the nonsingular matrices
+\[
+                    R_j=\binom{T}{A/N_j}P_j
+\]
+tend to zero. This uses the smallness of $T P_j$ for \emph{all} columns. Apply (11) in dimension $m$ to the translated real template in $(t,y)$ coordinates. We obtain primitive integer columns $v_{ij}$ by multiplying the columns supplied by (11) by $P_j$. Their coordinates
+\[
+                    (T v_{ij}, A v_{ij}/N_j)
+\]
+approach the required differences. Include zero. Distinctness in observation space persists.
+
+The implicit function theorem now supplies exact moment and shape identities in these coordinates. Restoring $A$ in place of $A/N_j$ multiplies the residual covariance by $N_j^2$, which preserves (19) and its regularity. Neither the observed values nor their prescribed scale change. This proves existence for all three choices of $G$.
+
+Finally normalize the residual shape, for example by requiring unit trace in a fixed complement. The image argument of Section 19 applies with $q-1$ independent coordinates in place of $q$. This gives the lower bound for almost every pair and proves Theorem C. \hfill$\square$
+
+\newpage
+\pstart{22}{Approximating a law with exact constraints}
+There is a useful version of Theorem B when no affine change is permitted and the number of sites is free. We write $M$ for the target in its given coordinates. Throughout Sections 22--29 take $r\ge3$. The law of $TV$ will satisfy $\E P(TV)=M(P)$ for $P\in\cP_r$, including the prescribed mean.
+
+\para{Theorem D.} Let $\lambda$ be any law on $\R^d$ with interior moments $M$ through order $r$ and finite $P$th absolute moment, $P\ge r$. For any fixed $T,H$ as in Theorem B there are finite laws on the prescribed group with those exact raw moments, generating differences, distinct observed nodes and $\Sc_T(Q)=H$, converging to $\lambda$ in $W_P$.
+
+\para{A reservoir of positive weights.} First choose $B$ distinct points in $\R^d$ with independent evaluations on $\cP_r$, supporting a strictly positive formula for $M$. Use a finite hull containing $m_M$ in its interior, as in Section 9. Choose generic sites so no affine span of fewer than $B$ evaluations contains $m_M$. Indeed, including the constant coordinate, $M$ can be extended to a basis of the dual by evaluations. Hence the relevant rank minors are nonzero polynomials for generic sites. A triangulation then gives the required simplex and strictly positive weights.
+
+In particular, when $B\ge m+1$ these $B$ nodes can be taken in $T\Z^m$ with differences generating the integer lift. Use Section 15 for the differences and density for the first node, then solve the invertible linear equations for the weights. This observation will furnish the base law in the statistical problem.
+
+For Theorem D itself, reserve a small fixed fraction $\eta$ of the probability on the real simplex just found, and distribute the remaining fraction on a sufficiently good finite $W_P$ approximation to $\lambda$. Such approximations follow by truncating and rounding, with arbitrarily small perturbations to avoid coincidences. The moment discrepancy can be made arbitrarily small compared with $\eta$. Solve it exactly in the $B$ reserved weights, including the mass equation. The corrections can be made as small as desired with $\eta$ fixed. The resulting laws tend to $\lambda$ in $W_P$ as $\eta$ tends to zero and the approximations are sufficiently fine.
+
+\newpage
+\pstart{23}{Preserving a finite approximation}
+For the last convergence statement in Section 22, the uncorrected mixtures converge in $W_P$ by coupling the two parts separately. The changes in weights move mass only among the fixed $B$ sites, a bounded cost per unit mass in the $P$th power.
+
+Fix one such exact finite formula. Add enough sites if needed in the approximation so there are at least $d+2$ points. Apply Sections 16--18 to it with two modifications.
+\begin{enumerate}
+\item Approximate the first observed position by $TD_j z$ with $z\in\Z^d$, by rounding in that basis. Add this same integer shift $D_j z$ to the main points constructed from differences. In (15) the additional points are still chosen with bounded observed limits. After subtracting the first main point their classes in the quotient by $D_j\Z^d$ are unchanged.
+\item Use the $B$ reserved weights for the mass and the moment equations. Keep the other main weights fixed before the common scaling in (16). Equivalently use $B-1$ reserved weights after eliminating the mass. Their derivative is invertible by the evaluation matrix. There is no group parameter.
+\end{enumerate}
+The argument on residual covariance is identical. The additional points have vanishing total mass and bounded observed values. All other probabilities and observed positions converge to those of the fixed formula. Thus the final laws converge in $W_P$ to this formula. A diagonal choice proves Theorem D. \hfill$\square$
+
+\para{Why a second approximation result is needed.} The construction can move every observed value slightly. Two discrete laws with disjoint supports have total variation distance one no matter how small these moves are. We next keep a finite set of observed values exactly in place. This produces a one-sided restriction on how the residual covariance can change, a sharp probability cost for increasing it, and an exact testing limit.
+
+For this stronger problem assume $T$ is injective on the integer lattice. Each observable value in $T\Z^m$ then identifies its label uniquely. For finite laws on this set we write $\mathrm{TV}(\mu,\nu)=\sup_E|\mu(E)-\nu(E)|$. This is half the sum of the absolute mass differences.
+
+\newpage
+\pstart{24}{The probability cost of changing an error profile}\label{height}
+Fix a finite base law $\mu$ on $T\Z^m$ with $B$ nodes $F=\{t_1,\ldots,t_B\}$, positive weights $p_i$, independent evaluations on $\cP_r$ and differences generating $\Z^m$ in the lift. Such a law exists for any interior data when $B\ge m+1$. Choose a complement $A$ as in Section 16. For a label $v$ write $t=T v$ and $y=A v$. Let $S_\mu$ denote (13), computed in these coordinates.
+
+Choose a bounded open set $U\subset\R^d$ containing $F$ and a positive definite $k$ by $k$ matrix $J$. For $R$ large, denote by $\mathcal A_R$ the class of all finite laws $\nu$ supported on
+\[
+                   t=T v\in U,\quad v\in\Z^m,\quad |A v|\le R
+\]
+with exactly the raw moments of $\mu$ through order $r$, generating differences and
+\[
+                             S_\nu=S_\mu+J .
+\]
+The bound $R$ concerns the integer lift. All observed values lie in one fixed bounded region. There are finitely many allowed labels for each $R$, since $\binom{T}{A}$ is invertible.
+
+\para{Theorem E.} In these conventions
+\[
+ \lim_{R\to\infty} R^2\inf_{\nu\in\mathcal A_R}\mathrm{TV}(\mu,\nu)
+ =\lim_{R\to\infty} R^2\inf_{\nu\in\mathcal A_R}\nu(F^c)
+ =\tr J .                                                       \tag{20}
+\]
+Both upper bounds hold with a common sequence of laws having exactly $B+q$ points. For almost every $J$ that cardinality is necessary for sufficiently close laws, even without the height constraint. For almost every moment vector the proximity restriction can also be dropped.
+
+Thus the probability cost is governed by a trace. If we use the height $|C A v|$ for a fixed invertible matrix $C$, the coefficient becomes $\tr(C J C^\top)$.
+
+\para{The mechanism.} A mass of order $R^{-2}$ can contribute a nonzero second moment in $y$. Its contribution to every fixed observed moment is of order $R^{-2}$ because $t$ stays bounded. The proof must also correct these small changes exactly, keep positivity and attain the sharp trace coefficient.
+
+\newpage
+\pstart{25}{A regression bound and the lower estimate}
+The affine predictor $\ell_\mu(t)=\E_\mu y+\Cov_\mu(y,t)\Sigma^{-1}(t-\E_\mu t)$ has residual covariance $S_\mu$. For any other law and any affine predictor $\ell$ one has the matrix inequality
+\[
+                  S_\nu\ \le\
+         \E_\nu[(y-\ell(t))(y-\ell(t))^\top].                   \tag{21}
+\]
+Indeed subtract the optimal predictor for $\nu$ and use the exact orthogonality of its residual to constants and to every observed coordinate. The extra term is a positive semidefinite outer product average.
+
+Put $a=\nu(F^c)$, and let $L_i$ be the Lagrange polynomials of degree at most $r$ on $F$, so $L_i(t_j)=\delta_{ij}$. They exist by independence. Moment equality gives
+\[
+                 \nu\{t_i\}=p_i-\int_{F^c} L_i(t)\,d\nu(t).     \tag{22}
+\]
+All these mass changes are $O(a)$ uniformly since $U$ is bounded. The predictor $\ell_\mu$ is bounded on $U$ as well. Use (21) with this predictor, subtract the exact expression for $S_\mu$ and take traces. On $F$ the labels are fixed by injectivity. There are constants depending only on the fixed data with
+\[
+              \tr J\le a\big((R+C_1)^2+C_2\big).              \tag{23}
+\]
+As $a\le\mathrm{TV}(\mu,\nu)$ this proves both lower bounds.
+
+\para{The direction of change.} More generally, suppose finite laws on the same injectively labeled group converge in total variation to a finite law with positive definite observed covariance. If their residual covariances have a finite limit then it dominates the original residual covariance. Indeed, the optimal affine predictors stay bounded in coefficient norm. Test the residual trace on $d+1$ affinely independent observed nodes of the original law, where the probabilities stay bounded below. Extract convergent predictors. The contribution on the original support alone converges to the residual second moment there for the limiting predictor. Use (21) and discard the positive semidefinite contributions outside the support. No bound on heights is required for this direction.
+
+\newpage
+\pstart{26}{Placing the extra atoms near a single observed value}
+We first record an approximation fact. For any unit vector $b\in\R^k$ and any $t_*\in U$ there are integer labels depending on $R$ such that
+\[
+    t_R\to t_*,\qquad |y_R|\le R,\qquad y_R/R\to b.             \tag{24}
+\]
+To see this, fix $0<\delta<1$. Apply $Z_A^{-1}$ to $(t_*,(1-\delta)R b)$ and round to an integer vector. Both coordinate errors are bounded uniformly in $R$. By density of $T\Z^m$, a finite list of integer corrections suffices to bring every possible observed error below $\delta$, by covering a compact ball. Their $y$ components are bounded in terms of $\delta$. For all sufficiently large $R$ the total transverse error is at most $\delta R$. This proves (24) by taking successively smaller $\delta$. It works for all large real $R$.
+
+Choose $q$ unit vectors $b_l$ with independent outer products and positive coefficients $\lambda_l^*$ satisfying
+\[
+                  J=\sum_l\lambda_l^* b_l b_l^\top,\qquad
+                  \sum_l\lambda_l^*=\tr J .
+\]
+Use the vectors in Section 17 with outer products summing to the identity, apply $J^{1/2}$ and normalize each one. The coefficients are the squared norms before normalization. Use (24) for every vector with the \emph{same} observed limit $t_1$. For large $R$ the labels are distinct and outside the old list by their transverse limits, and hence so are their observed values $t_{l,R}$ by injectivity.
+
+Give the new nodes weights $\lambda_l/R^2$. The old weights are set by (22) with this new mass. These equations suffice to match all the moments, since the $L_i$ form a basis, including the constant polynomial in their span. For bounded $\lambda$ all the old weights stay positive. As $R\to\infty$ the observed distribution approaches the old one in total variation.
+
+It remains to solve the residual covariance equation with $\lambda$ positive and tending to $\lambda^*$. Here (17) needs an extra term because the original law generally has nonzero transverse coordinates.
+
+\newpage
+\pstart{27}{Exactness and the leading constant}
+Write $\tau=1/R$, $b_l'=y_{l,R}/R$. The contributions of the additional points to $\E y,\E(ty^\top),\E(yy^\top)$ are exactly the three expressions in (17), with $u_l'=t_{l,R}$. The contributions from the old nodes are their values under $\mu$ plus terms divisible by $\tau^2$ by (22). All expressions are smooth in $\lambda,\tau,b_l',t_{l,R}$ through $\tau=0$. The observed mean and covariance are fixed exactly by the moment equations. Consequently the equation $S_\nu-S_\mu=J$ reduces at the limiting parameters to
+\[
+                       \sum_l \lambda_l b_l b_l^\top=J .
+\]
+The derivative in $\lambda$ is invertible by construction. The implicit function theorem supplies $\lambda_R\to\lambda^*$ giving exact equality for every sufficiently large $R$. All $B$ original weights remain positive and the differences still generate.
+
+In particular $R^2\nu(F^c)\to\tr J$. Moreover $L_i(t_{l,R})\to\delta_{i1}$. Thus after multiplication by $R^2$ the old mass changes converge to $-\tr J$ at $t_1$ and zero at all other original nodes. The new masses are positive with scaled sum tending to $\tr J$. The total variation formula proves (20) for this same family.
+
+\para{The count in Theorem E.} For a fixed finite list of candidate nodes, let $b$ be the rank of the evaluation map on $\cP_r$. When $b=B$, fixing the raw moments leaves $n-B$ free weights, giving a null image in $\Sym_k$ when $n<B+q$. If $b<B$, more care is needed. The fixed target might lie in a lower-dimensional span of evaluations on the prescribed countable set.
+
+For the local assertion there is no issue. Any law within total variation $\min_i p_i$ of the original law must contain every node of $F$. Thus $b=B$. Countability shows that for almost every $J$, every such nearby solution has at least $B+q$ sites. The same holds without a proximity hypothesis whenever the specified moment vector lies in no proper affine span of a finite list of nonconstant evaluation vectors on the group. This extra property holds for almost every moment vector, by countability. This proves the sharpness assertions in their respective domains. \hfill$\square$
+
+\newpage
+\pstart{28}{An exact testing limit}
+Observe $n_R$ independent samples of $t$. Test the single law $\mu$ against the composite class $\mathcal A_R$ in Section 24. For a test with values in $[0,1]$ giving the probability of rejection, denote its type I error by $\alpha$ and its worst type II error by $\beta$. The sites and probabilities of the null law are known, as are the constraints defining the alternative.
+
+\para{Theorem F.} If $n_R/R^2\to\theta\in[0,\infty]$, put $\pi_*=\exp(-\theta\tr J)$ with value zero at infinity. Then
+\[
+ \lim_{R\to\infty}\inf_{\rm tests}(\alpha+\beta)=\pi_*,
+ \qquad
+ \lim_{R\to\infty}\inf_{\rm tests}\max(\alpha,\beta)
+                       =\frac{\pi_*}{1+\pi_*}.                   \tag{25}
+\]
+The same limits hold with the alternatives restricted to exactly $B+q$ sites.
+
+\para{Upper estimates.} Reject as soon as one observation falls outside $F$. The type I error is zero. By (23), under every alternative the probability of seeing only old nodes is bounded by
+\[
+ \left(1-\frac{\tr J}{(R+C_1)^2+C_2}\right)^{n_R}
+                           \longrightarrow\pi_* .
+\]
+This gives the first upper bound. For the second, also reject with probability $\pi_* /(1+\pi_*)$ when every observation belongs to $F$.
+
+\para{A lower estimate for the sum.} Use the alternatives $\nu_R$ of Section 27. For every test, the sum of errors for this single pair is at least one minus the total variation of the product laws. Couple one observation by matching the common mass at each point, and repeat independently. The probability of equality of all observations is at least
+\[
+                 (1-\mathrm{TV}(\mu,\nu_R))^{n_R}.
+\]
+It tends to $\pi_*$ by (20) for this sequence. The probability of equality in any coupling is bounded above by one minus total variation. This proves the first limit. For the second limit we use the conditional distribution given no occurrence of a new point.
+
+\newpage
+\pstart{29}{Why the observations on the old sites do not help}
+Assume $\theta<\infty$, since the upper bounds already settle the case of infinity. Write $a_R=\nu_R(F^c)$ and $\widetilde p_i=\nu_R\{t_i\}/(1-a_R)$. Conditional on every observation lying in $F$, their law under $\nu_R$ is the product of the $\widetilde p$ law. Equation (22) gives $\widetilde p_i-p_i=O(R^{-2})$. The constant in this estimate can depend on the null law.
+
+For any two positive probability vectors on the same finite set define
+\[
+             \chi^2(\widetilde p,p)
+                     =\sum_i\frac{(\widetilde p_i-p_i)^2}{p_i}.
+\]
+Here this quantity is $O(R^{-4})$. By independence the product divergence plus one is $(1+\chi^2(\widetilde p,p))^{n_R}$, since this is the second moment of the product likelihood ratio. It tends to one. Cauchy--Schwarz bounds total variation by half the square root of the divergence. Thus the product laws on $F$ differ by $o(1)$ in total variation.
+
+For any test, even one depending on $R$, the conditional probability of acceptance is at least $1-\alpha-o(1)$. Multiplying by the probability of the conditioning event,
+\[
+           \beta\ge (1-a_R)^{n_R}(1-\alpha-o(1))
+                     =\pi_*(1-\alpha)-o(1).
+\]
+Minimizing the maximum of $\alpha$ and the right hand side gives the second lower bound in (25). This proves Theorem F. \hfill$\square$
+
+\para{What is observed.} The large height enters through the constraint on the hidden integer label. The actual scalar or vector observation can lie arbitrarily close to an original observed point. The proof of the upper bound uses exact real observations and knowledge of the null support. It does not assert the same performance with rounded measurements.
+
+\para{The role of the height bound.} Without a height bound, for each fixed sample size one can send $R$ to infinity. The sum of worst errors is then at least one and the larger error at least $1/2$. Both are optimal by trivial randomized tests. The conclusion persists when the number of sites of each alternative is known to be exactly $B+q$.
+
+\newpage
+\pstart{30}{A one-parameter estimation problem}
+There is a stronger statistical conclusion along a ray. Normalize the fixed positive definite matrix $J$ to have trace one and let $L>0$. Replace the single alternative in Section 24 by the classes
+\[
+  \mathcal A_R(u):\quad
+      S_\nu=S_\mu+uJ,\qquad \mathrm{TV}(\nu,\mu)\le\rho_R,
+                         \qquad 0\le u\le L .                   \tag{26}
+\]
+All the other constraints remain. Assume $\rho_R\to0$ and $R^2\rho_R\to\infty$. The class for $u=0$ includes $\mu$. Thus the allowed neighborhood shrinks, but may be much wider than the most economical perturbations of Section 27.
+
+For a bounded measurable loss $\ell(u,a)$ and an action space with a specified measurable structure, allow arbitrary randomized decision rules. Write
+\[
+ \mathfrak R_R=\inf_\delta \sup_{0\le u\le L}
+       \sup_{\nu\in\mathcal A_R(u)}\E_{\nu^{\otimes n_R}}\ell(u,\delta).
+\]
+Here and below expectation includes the randomization. Define $\mathfrak R_{\rm P}$ by the same problem with parameter $u$ and just one observation of a Poisson variable of mean $\theta u$.
+
+\para{Theorem G.} If $n_R/R^2\to\theta<\infty$, then
+\[
+                         \mathfrak R_R\to\mathfrak R_{\rm P}.    \tag{27}
+\]
+The result holds for every fixed bounded loss. It remains valid if the classes in (26) are restricted to at most $B+q$ atoms. The proof gives a statistic for the entire class and a family of particular laws for the converse comparison.
+
+\para{Why the shrinking neighborhood appears.} A residual covariance is computed after fitting an affine map. The original points can change their weights and the fitted map can change as a result. In (26) the old nodes have probabilities bounded away from zero, and the change in the fitted map will be uniformly small. This gives a statistic with the same limiting law over all the unspecified parts of the distribution.
+
+\newpage
+\pstart{31}{Extracting one count from the data}
+Uniformly over (26), the affine regression coefficients for $\nu$ are bounded. Indeed the residual traces are bounded, so testing on the same $d+1$ original points as in Section 25 proves the assertion. This and boundedness of $U$ imply a uniform bound on $\E_\nu |y|^2$. The new points have total mass at most $\rho_R$. Their contributions to $\E y$ and to $\E(ty^\top)$ are $O(\sqrt{\rho_R})$ by Cauchy--Schwarz. On the old points every one of these moments changes by $O(\rho_R)$. The observed mean and covariance are fixed.
+
+Expand the formula for $S_\nu$ in raw moments and take traces. All terms except the new contribution to the raw second moment of $y$ differ from their null values by $O(\sqrt{\rho_R})$. Since $\tr J=1$,
+\[
+              \int_{F^c}|y|^2\,d\nu=u+O(\sqrt{\rho_R}) .       \tag{28}
+\]
+Each time an observation lies outside $F$, count it with probability $|y|^2/R^2$ using fresh independent randomness. Count nothing on $F$. This is feasible because $t$ determines its unique label and the height is bounded. The count has a binomial law with $n_R$ trials and probability
+\[
+                     \frac{u+O(\sqrt{\rho_R})}{R^2}.
+\]
+It tends uniformly in total variation to the Poisson law of mean $\theta u$ in the sense that the supremum of the distances tends to zero.
+
+For completeness a Bernoulli variable of small parameter $p$ differs in total variation from a Poisson variable of mean $p$ by $O(p^2)$, from the probabilities of zero, one and two or more. Couple independent trials and use the union bound. The resulting Poisson sum has the sum of the means. Two Poisson laws differ in total variation by at most the difference of the means in absolute value, by adding an independent variable to the smaller one. These bounds prove the uniform claim, including at zero.
+
+Any decision rule for the Poisson observation can now be applied to this randomized count. Its risk changes by $o(1)$ uniformly, proving the upper bound in (27).
+
+\newpage
+\pstart{32}{Simulating a family from a Poisson observation}
+Use the same $q$ added sites of Section 26 at every $u$, using the decomposition of $J$ with $\sum_l\lambda_l^*=1$. At the limiting site parameters the residual equation has solution $\lambda=u\lambda^*$, with the same invertible linear derivative for all $u$. Its solutions at finite $R$ can be chosen with
+\[
+         \lambda_R(0)=0,\qquad
+         \sup_{0<u\le L}|\lambda_R(u)/u-\lambda^*|\to0.         \tag{29}
+\]
+Indeed the implicit function theorem applies uniformly on the compact solution segment. More explicitly, on a bounded convex neighborhood of that segment the derivative of the left hand side in $\lambda$ tends uniformly to the fixed invertible map. After applying its inverse, the equation is a perturbation of the identity with derivative error less than $1/2$. This gives injectivity there. The local solutions from a finite cover agree, and their derivatives in $u$ converge uniformly. At zero the zero vector solves the equation exactly. Integration gives (29).
+
+For positive $u$ all new weights are positive for large $R$. At zero use the null law. The old weights are given by (22) and the total variation distances are $O(R^{-2})$ uniformly, so these laws belong to (26).
+
+Given the Poisson count, truncate it to $n_R$, choose that many distinct sample positions uniformly and independently assign them the new labels with probabilities $\lambda_l^*$. Fill all other positions independently according to $\mu$. This rule does not use $u$. Its law differs from the designated product law by $o(1)$ in total variation uniformly in $u$. To see this compare the three conditional steps.
+\begin{itemize}
+\item The true number of new points is binomial with success probability $R^{-2}\sum_l\lambda_{l,R}(u)$. Section 31 and (29) give uniform convergence to the Poisson experiment. Truncation does not increase total variation.
+\item Positions given the count are uniform. The conditional label probabilities at new sites converge uniformly by (29). The expected number of these sites is bounded.
+\item Conditional on the remaining positions, the product comparison on the old sites in Section 29 holds uniformly for at most $n_R$ trials.
+\end{itemize}
+Thus any sample rule can be simulated on this subfamily from the Poisson observation to within $o(1)$ in risk. Taking infima proves the lower bound in (27). \hfill$\square$
+
+\newpage
+\pstart{33}{From integer labels to the scalar profile}
+We now use the transport result of [1]. Set $d=1$, $k=m-1$ and $q=m(m-1)/2$. Fix a degree $m\ge2$ field $K\subset\R$ and a full module $D$, meaning the integer span of a rational basis of $K$. Write that basis as a column $a$ and put $T=a^\top$. Then $T$ is injective on $\Z^m$ and $T\Z^m=D$ is dense. Indeed integer combinations of two entries with irrational ratio give arbitrarily small nonzero values by the pigeonhole principle, and their multiples give density.
+
+Fix a matrix $H$ as in (4), now with kernel $\R a$. Let $\alpha$ be the column of the trace-dual basis in $K$, defined by $\Tr_{K/\QQ}(\alpha_i a_j)=\delta_{ij}$. Take a full row rank $Y$ with $Y^\top Y=(2\pi)^2 H$. Put
+\[
+  \Lambda_H=\binom{c\alpha^\top}{Y}\Z^m,\qquad
+  E_H(t)=e^{kt}\!\!
+      \sum_{(x,y)\in\Lambda_H\setminus\{0\}}
+                     \frac{\exp(-e^t |y|^2)}{x^2}.              \tag{30}
+\]
+Choose $c>0$ for covolume one. This is possible since $\alpha^\top a=1$ by duality of the embedding matrices. The choices of $Y$ differ by orthogonal transformations. The series gives a bounded nonconstant quasiperiodic function by [1, Sections 13, 17 and 20--21]. Directly,
+\[
+                     E_{hH}(t)=E_H(t+\log h)\quad(h>0),          \tag{31}
+\]
+since $Y$ scales by $\sqrt h$ and $c$ by $h^{-k/2}$.
+
+For $V$ as in Theorem B put
+\[
+             \sigma^2=a^\top Qa,\qquad
+             X=a^\top(V-\E V)/\sigma .
+\]
+Then the hypotheses on differences give $D$ before standardization. The standardization changes the group only by a real scalar and does not change $Q$. In particular $\Delta=(2\pi)^m\sqrt{\det Q}$ is defined using the full group. A change of integer basis has determinant of modulus one, so it leaves $\Delta$ unchanged.
+
+\newpage
+\pstart{34}{The transport input and the meaning of phase}
+Use $S_n$ and $Z$ as in Section 4. Suppose the standardized moments through $m+1$ agree with the Gaussian. With $H=\Sc_T(Q)$, the scalar result [1, Sections 6--11 and 20--21] gives
+\[
+ n^m W_2(S_n,Z)^2
+    =\frac{\kappa_{m+2}(X)^2}{(m+2)^2(m+1)!}
+           +\Delta^{-2} E_H(\log n)+o(1).                       \tag{32}
+\]
+Here $\kappa_{m+2}(X)$ is the cumulant of order $m+2$. Under the preceding moment assumptions it is the difference of the moments of that order. The first term is the squared Gaussian norm of $\kappa_{m+2}(X)H_{m+1}/(m+2)!$, with the probabilists' Hermite polynomial.
+
+To check the coordinates of the cited result, complete $Q^{1/2}a/\sigma$ by orthonormal columns $G_\perp$. The initial transverse matrix is $Y_0=2\pi G_\perp^\top Q^{1/2}$. Its Gram matrix is exactly $(2\pi)^2\Sc_T(Q)$. The physical row of the covolume-one lattice is a positive multiple of $a^\top Q$ taking a positive value on $a$. By covolume one it agrees with $c\alpha^\top$ on $a$. Their difference is a combination of the rows of $Y_0$. This is precisely the shear which contracts under the forward flow in [1]. Thus (30) includes the phase of the cost with no additional unknown shift.
+
+\para{The inverse input.} We use [1, Theorems A and B] in the following form. Under the moment hypothesis, a continuous almost periodic squared profile at this scale requires the rational span of the differences to be a real multiple of a field. In (32) the function of $\log n$ determines the additive constant, the positive factor $\Delta$ and the lattice in (30) up to a transverse orthogonal transformation. In the normalized version the function determines the normalized additive constant and the lattice. In particular it determines $D$ up to scale. A profile known only up to time translation allows the additional scaling in (31). The inputs just listed are analytic results of the cited research draft.
+
+\newpage
+\pstart{35}{Realizing the function, phase and amplitude}
+\para{Theorem H.} Require the moments through $r=m+2$ to be Gaussian after standardization. The four counts of Section 4 are attainable for every $H$ and for every requested value of $\Delta>0$ in the two raw problems. For fixed $D$ the respective counts are minimal almost everywhere in the prescribed continuous data, even allowing any group of differences of rank $m$. Here the data are $H$ or its shape, together with $\Delta$ in the raw problems. Almost everywhere refers to Lebesgue measure in the positive cone coordinates of (13), using unit trace for shape. In rank two the normalized problem up to translation has no continuous parameter and its minimum is always three.
+
+\para{Construction.} The standard normal moment functional is interior. With free location and scale, $B-f=r-1=m+1$. Theorem C realizes any shape on $m+q$ sites. Theorem B gives the full $H$ on $m+q+1$ sites. The variant (18) gives prescribed shape and $\Delta$ on the same number.
+
+With $H$ fixed choose $A$ such that $A H A^\top=I_k$. For the full raw function (14) prescribes
+\[
+                         \sigma=\frac{\Delta|\det Z_A|}{(2\pi)^m}.
+\]
+Match the moments of a centered Gaussian of this variance up to translation. Theorem B now uses $r+q=m+q+2$ sites. In all four constructions the exact generating group before standardization is $D$ and (31)--(32) give the asserted profiles.
+
+\para{All finite transport powers.} The construction fixes the labeled lattice, up to transverse rotations and the contracting shear. In [1, formula (16)] the pure normalized leading distance for each finite $p\ge1$ is the $L^p$ norm of the same random Fourier series on the corresponding moving lattice. Orthogonal transverse changes preserve it and (31) uses the same shift for every $p$. Thus the upper bounds work simultaneously for this whole family of profiles. The lower bounds need only the quadratic member.
+
+\newpage
+\pstart{36}{How many parameters remain on fixed sites?}
+We give a scalar dimension argument for a fixed moment target. It is stronger in this respect than the generic part of Theorem B. Let $M$ have mean zero, variance one and fixed moments through $r\ge4$. For distinct prescribed real sites $t_1,\ldots,t_n$, suppose the observed law has the moments of $b+\sigma Z_0$ through $r$, where $Z_0$ denotes a variable with data $M$ and $\sigma>0$.
+
+\para{At least $r+1$ sites.} Given $b,\sigma$ and the last $n-r-1$ weights, the remaining weights are fixed by the moments through $r$ including mass, using a Vandermonde system. They are polynomial functions of the free parameters. Thus the solution set is covered by smooth images of dimension at most $n-r+1$.
+
+\para{Exactly $r$ sites.} The weights are fixed by $b,\sigma$ via degrees through $r-1$. Write $P(t)=\prod_i(t-t_i)$. A necessary equation is
+\[
+                            M(P(b+\sigma x))=0.                 \tag{33}
+\]
+The polynomial is monic in $b$, so its zero set has dimension at most one. For clarity, at any root find the first nonzero derivative in $b$. The previous derivative vanishes there with nonzero first derivative, giving a local smooth graph for its own zero set. The union over derivative orders and countably many charts covers all roots.
+
+\para{Fewer sites.} When $n\le r-1$ equation (33) holds with this smaller polynomial $P$, and one also has
+\[
+                       \sigma^{-1} M(xP(b+\sigma x))=0.
+\]
+The latter is polynomial since $M(x)=0$. At $\sigma=0$ the two polynomials in $b$ become $P$ and $P'$ by $M(x^2)=1$. They have no common root since the sites are distinct. Their resultant in $b$ is a nonzero polynomial in $\sigma$, hence only finitely many positive scales are possible. For each, the first equation gives finitely many translations and the weights are fixed by interpolation. One can equivalently use the determinant of the Sylvester matrix, nonsingular at zero by coprimality.
+
+\newpage
+\pstart{37}{Sharpness after removing the labels}
+The target dimensions in the order of the four rows of Section 4 are $q-1,q,q,q+1$. In each positive dimension $s$, Section 36 gives a null image from any fixed list with fewer than $r-1+s$ sites. Indeed the images of smooth charts of dimension less than $s$ are null by local Lipschitz bounds, and the formulas below are smooth on positive definite covariances. For $s=0$ the case here is $m=2$, and the rank already requires $m+1=3$ sites.
+
+\para{Why a countable union suffices.} Suppose a competing law realizes the specified function. By the inverse input of Section 34 its group of differences is a real multiple of $D$. Translate and rescale the law before standardization so its sites lie in $D$ and its differences generate $D$. A reflection, if used, does not change the Gaussian distance. There are only countably many lists of such sites, since $D$ is countable. Each has unique integer labels relative to the chosen basis after fixing the origin.
+
+For fixed labels the covariance $Q$ is polynomial in the probabilities and $H'=\Sc_T(Q)$ and $\Delta$ depend smoothly on them. If two lattices (30) agree up to a transverse orthogonal transformation, their basis matrices agree up to that transformation and an integral unimodular change of columns. Thus the target Gram matrix must be of the form
+\[
+                         U^\top H' U ,\qquad U\in\GL_m(\Z),
+\]
+up to a positive factor in the problems allowing translation of time. Only matrices preserving the kernel line need be considered. Divide by trace in a fixed complement when taking shape. There are countably many changes of columns. In the raw problems $\Delta$ must agree as well. This proves the claimed null assertions, completing Theorem H. \hfill$\square$
+
+\para{Even allowing an offset.} If only the leading function is specified with zero smooth term, a competitor of the same rank with an earlier nonzero cumulant cannot have a bounded scaled distance, by the characteristic function argument in [1]. Once the lower cumulants vanish, the inverse statement identifies the constant in (32), so the moment of order $m+2$ must agree as well. The count is therefore intrinsic to this particular problem.
+
+\newpage
+\pstart{38}{A prescribed smooth contribution}
+In (32) any nonnegative additive constant can be prescribed for the raw squared distance while retaining the two raw upper bounds in Theorem H. In fact one can prescribe the signed cumulant subject to the following interior restrictions. For $r=m+2$, let the moments through $r-1$ be Gaussian.
+\[
+ \begin{array}{ll}
+ r\text{ odd}  & \kappa_r\in\R,\\
+ r=2l\text{ even} & \kappa_r>-l! .
+ \end{array}                                                    \tag{34}
+\]
+For odd $r$, every nonnegative polynomial of degree at most $r$ has degree at most $r-1$. For even $r$, expand a polynomial of degree at most $l$ in monic Hermite polynomials. Their Gaussian norms squared are $j!$ by integration by parts. The changed moment affects only the squared coefficient at degree $l$, replacing the multiplier $l!$ by $l!+\kappa_r$. Nonnegative polynomials on the line are sums of squares, giving (34). At equality any representing law would be supported on the zeros of $H_l$. There are at most $l<m+1$ such points, so the required rank is impossible.
+
+Choose the positive square root for a nonzero desired offset. Apply the raw constructions of Section 35 to these new moment data, rescaling to the requested variance in the fixed-phase case. Nonzero signed cumulants also give the full family of leading $p$-costs with the corresponding Hermite term by [1]. For fixed prescribed raw offset, sharpness follows as in Section 37. There are at most two signs to consider.
+
+\para{Ignoring the additive term.} If the only requirements are that the scale in (32) be reached and that the arithmetic part have a given shape up to time translation and constant multiple, it suffices to match the first $m+1$ moments. In ranks $m\ge3$ Theorem C uses
+\[
+                            m+q-1
+\]
+sites. Without any condition on shape, Section 15 and Theorem A give a pure Gaussian comparison on exactly $m+1$ sites for every dense group generated freely by $m$ reals, including groups whose rational spans are unrelated to fields. The latter assertion is about moments and generation. An almost periodic profile additionally requires the arithmetic hypothesis of Section 33.
+
+\newpage
+\pstart{39}{Five atoms for every complex cubic module}
+Let $m=3$ and suppose $K\subset\R$ has a pair of complex embeddings. For each full module $D$ write
+\[
+            \lambda_D=\min\{\lambda>1:\lambda D=D\}.
+\]
+This exists by the rank-one unit theorem for the multiplier order, as in [1, Sections 17 and 25]. The period criterion in [1, Theorem C] states that the positive periods in the $\log n$ variable, whenever a period exists, are exactly the positive multiples by integers of $\log\lambda_D$. For existence one needs the transverse metric in complex embedding coordinates to be conformal.
+
+\para{Corollary.} The least period $\log\lambda_D$ is attained for ordinary Gaussian approximation on five sites generating $D$ before standardization. Six sites suffice with zero smooth term. If the multiplier order contains a cubic algebraic integer whose minimal polynomial is irreducible modulo two, five is the exact minimum for the first assertion.
+
+Indeed write $S$ for the two real rows obtained by taking real and imaginary parts of the complex image of $\alpha^\top$ in Section 33. The embedding identities give $\Ker S=\R a$. Use shape $H=(2\pi)^{-2}S^\top S$ in Theorem C, so (30) uses a scalar multiple of $S$ up to orthogonal transformations. With degree four, $\nn=3$ and $q-1=2$. This gives the five-point assertion. Degree five gives the six-point assertion. In the case indicated the four-point obstruction is [1, Section 52]. Fewer points cannot have rank three.
+
+In particular the first assertion is sharp for every module stable under the positive root of $T^3-T-1$, and for infinitely many other fields using the orders generated by the real roots of $T^3+pT-p$ for odd primes $p$, as in [1]. The special five-point law of [1] has small explicit integer labels. The present existence proof places no such bound on them. We do not infer that every four-point example in the remaining fields is impossible, or that six is always minimal for zero smooth term.
+
+\newpage
+\pstart{40}{Three points with a closed formula}
+For the rank-two case there is a stronger statement at the minimum support size. Any three distinct real sites admit unique positive probabilities whose standardized law agrees with the Gaussian through degree four.
+
+Translate the sites so their unweighted sum is zero. Write their monic root polynomial as $P(t)=t^3-a_0t-b_0$. For a Gaussian with mean $\mu$ and variance $v>0$ the two needed equations are
+\[
+          \E P(\mu+\sqrt v Z)=0,\qquad
+          \E ZP(\mu+\sqrt v Z)=0 .
+\]
+Indeed they are necessary by support, and together with interpolation through degree two they are sufficient by division by $P$. They reduce to
+\[
+      \mu^3+3\mu v-a_0\mu-b_0=0,\qquad
+      3\mu^2+3v-a_0=0 .
+\]
+Thus, with the real cube root,
+\[
+               \mu=\sqrt[3]{-b_0/2},\qquad v=a_0/3-\mu^2 .     \tag{35}
+\]
+The three-root discriminant $4a_0^3-27b_0^2>0$ gives $v>0$. Use the expectations of the three quadratic Lagrange polynomials for the weights. Exactness through four shows each such weight is also the expectation of the square of the corresponding polynomial, hence strictly positive.
+
+\para{The standardized polynomial.} Write $u=3\mu/\sqrt v$. In the standardized variable the root polynomial is
+\[
+                      h(t)=t^3+ut^2-3t-u .
+\]
+If its roots are $z_i$ and its probabilities $p_i$, the moment Gram matrix on $1,t,t^2$ has determinant two, computed using the Gaussian moments. On the other hand it is a Vandermonde matrix times the probability diagonal times its transpose. Thus
+\[
+               p_1p_2p_3=\frac{2}{\prod_{i<j}(z_i-z_j)^2}
+                         =\frac{2}{4u^4+36u^2+108}.              \tag{36}
+\]
+The final equality follows by expanding the discriminant of $h$. In particular the product is at most $1/54$, with equality exactly for an arithmetic progression. Such a progression has rank one.
+
+\newpage
+\pstart{41}{Approximation versus equality of profiles in rank two}
+For three sites of rank two the difference columns from the first site form an integer basis of their generated group. The lift can therefore be taken to be $0,e_1,e_2$. Its covariance determinant is $p_1p_2p_3$. Equations (35)--(36) give the strict inequality
+\[
+                 0<\Delta<\Delta_*=(2\pi)^2/\sqrt{54}.          \tag{37}
+\]
+Fix a full module $D$ in any real quadratic field. For three-site laws with the moment property of Section 40, the pairs of residual matrices and volumes $(H,\Delta)$ are dense in the full product of the positive residual ray with $(0,\Delta_*)$.
+
+Indeed every real $u$ gives three distinct real roots in Section 40, since the discriminant $4u^4+36u^2+108$ is positive. These standardized sites have a Gaussian rule through degree four by the two orthogonality equations. Every requested $\Delta$ in the open interval can therefore be obtained in a continuous template. Scale the sites to have the standard deviation required by (14) for the desired $H$. This is an ordinary real template with the indicated probability product, before imposing the arithmetic group.
+
+By the frame consequence in Section 15 the two differences can be approximated simultaneously by bases of the fixed $D$. Apply (35) and interpolation to each approximating triple. The means, variances, weights and volumes converge to their template values by the formulas. Because the residual matrix has one-dimensional range, the variance and volume determine it for the fixed $T$, by (14). This proves the density assertion. It gives uniform approximation of the corresponding functions in (32), by (31) and uniform continuity.
+
+\para{A sharp unattained infimum.} For this fixed module the common normalized maximal distance is $M_D=\sqrt{\max E_H}$, independent of the positive residual scale. The infimum of $\limsup n W_2(S_n,Z)$ over the three-site laws of this section is exactly
+\[
+                              \frac{\sqrt{54}}{(2\pi)^2} M_D .
+\]
+It is approached but never attained, by (37). In contrast, the exact raw problem for a generic prescribed phase and volume requires five points by Section 35, even inside the open range in (37).
+
+\newpage
+\pstart{42}{No uniform estimator of the eventual amplitude}
+Fix any field and module as in Section 33. Use $r=m+2$ and let $B=r+1=m+3$ in the scalar problem. Take a base law $\mu$ on $B$ distinct points of $D$ with generating differences and raw Gaussian moments through $r$, as in Section 22. Its evaluation matrix is invertible by polynomial interpolation. Put
+\[
+           \mathcal R(\nu)=\limsup_{n\to\infty}
+                              n^{m/2} W_2(S_n,Z),\qquad R_0=\mathcal R(\mu).
+\]
+Here the summands in $S_n$ have law $\nu$. For every law used below they already have mean zero and variance one. The number $R_0$ is positive and finite by (30)--(32).
+
+Fix a bounded open interval $U$ containing the base sites. Let $\mathcal C$ consist of laws on exactly $B+q$ distinct sites of $D\cap U$, with differences generating $D$, the same raw moments through $r$, and $0<\mathcal R(\nu)<R_0$.
+
+\para{Theorem I.} For every finite sample size $N\ge1$, the minimax absolute and squared errors of estimating $\mathcal R$ over $\mathcal C$ from independent observations of the summand are exactly
+\[
+ \begin{split}
+ \inf_{\widehat R}\sup_{\nu\in\mathcal C}
+    \E_{\nu^{\otimes N}}|\widehat R-\mathcal R(\nu)|&=R_0/2,\\
+ \inf_{\widehat R}\sup_{\nu\in\mathcal C}
+    \E_{\nu^{\otimes N}}|\widehat R-\mathcal R(\nu)|^2&=R_0^2/4 .
+ \end{split}                                                    \tag{38}
+\]
+The same equalities hold after intersecting $\mathcal C$ with any positive-radius total variation neighborhood of the known base law. The base law itself is outside $\mathcal C$.
+
+\para{What is fixed.} This holds at one fixed rank, with a known module, a fixed bounded observation interval, a known number of atoms, and prescribed low moments. The probabilities have no common positive lower bound. Labels may have unbounded height. The problem concerns learning an infinite-sample coefficient from samples of the original summand.
+
+\newpage
+\pstart{43}{Total variation and an exact change of phase}
+Use (20) for the base law of Section 42. For any $h>1$ prescribe the increment $(h-1)S_\mu$. The resulting sequence of laws converges in total variation to $\mu$. It has exactly $B+q$ sites and
+\[
+       H_\nu=h H_\mu,\qquad
+       \Delta_\nu=h^{k/2}\Delta_\mu,\qquad
+       E_{H_\nu}(t)=E_{H_\mu}(t+\log h).                        \tag{39}
+\]
+The first identity is the isomorphism in (13), the second uses (14) with unchanged variance, and the last is (31). The supremum over $t\in\R$ of a continuous almost periodic function is its upper limit along $\log n$ by recurrence and vanishing mesh. Consequently
+\[
+                          \mathcal R(\nu)=h^{-k/2}R_0 .
+\]
+This covers the whole open interval $(0,R_0)$. For every target value in this interval there are laws with exactly that value arbitrarily close to $\mu$ in total variation.
+
+Clip any estimator to $[0,R_0]$, which cannot increase either loss. For fixed $N$ the corresponding product law distances are bounded by $N$ times the individual distances. At every target value, the supremum of the risks is thus at least the risk computed under $\mu^{\otimes N}$ with that value used in the loss. Let the value tend separately to zero and to $R_0$. The average absolute loss at the two endpoints is $R_0/2$ at every clipped estimate, and the average squared loss is at least $R_0^2/4$. The constant estimator $R_0/2$ gives the respective matching upper bounds. This proves Theorem I. \hfill$\square$
+
+\para{A statistical scale with bounded labels.} For (26) set $J=S_\mu/\tr S_\mu$. Then the estimand is exactly
+\[
+                R_0(1+u/\tr S_\mu)^{-k/2}.
+\]
+Thus for either of the clipped losses its minimax risk under (26) converges to the risk of estimating the displayed function of $u$ from one Poisson count of mean $\theta u$. This is (27) applied to a bounded loss. For a fixed change $h>1$, the testing exponent of (25) is $\theta(h-1)\tr S_\mu$.
+
+\newpage
+\pstart{44}{Prescribing what happens on finite windows}
+Theorem D gives a different type of flexibility. Let $p_0\ge1$ be finite. For a scalar law $\nu$ of mean zero and variance one write
+\[
+                     D_p(\nu,n)=n^{m/2}W_p(S_n,Z).
+\]
+Fix a finite ordered list of pairs $(D_j,H_j)$ as in Section 33, all of rank $m$ but possibly belonging to different fields. Take variance one in (14) to define $\Delta_j$. Let $P_{j,p}(t)$ be the raw leading distance profile from [1] with this volume, no smooth term and lattice $\Lambda_{H_j}$. In particular $P_{j,2}(t)=\sqrt{E_{H_j}(t)}/\Delta_j$. Fix a finite nonempty list of powers $1\le p\le p_0$.
+
+\para{Theorem J.} Given $\eps>0$ and positive lengths $L_j$ there is a single finite law $\nu$ with the first $m+2$ moments Gaussian and successive disjoint intervals $[b_j,b_j+L_j]$ such that
+\[
+        |D_p(\nu,n)-P_{j,p}(\log n)|<\eps
+            \quad\text{if }\log n\in[b_j,b_j+L_j]               \tag{40}
+\]
+for every listed power. The last interval may be replaced by $[b_j,\infty)$. The law can be arbitrarily close in $W_{p_0}$ to the standard Gaussian. Each starting time can exceed an arbitrary lower bound specified after the previous intervals have been chosen.
+
+\para{Proof.} Start with the Gaussian. Use Theorem D at order $m+2$ and with $P=\max(m+2,p_0)$ to find a finite law as close as desired with exact moments, group $D_1$ and residual matrix $H_1$. Its errors converge to the desired profiles with an $o(1)$ remainder for the finite list, by [1]. Choose the first interval late enough to make this remainder below $\eps/2$.
+
+Now use Theorem D with the current law as the target of approximation, the next group and the next residual matrix. The raw moments and variance remain unchanged. Preserve all earlier inequalities with a total later perturbation below $\eps/2$ using the bound on the next page. Then choose the next interval sufficiently late for the new law. Continue through the list.
+
+\newpage
+\pstart{45}{Quantifiers and the observation scale}
+Indeed for two laws $\nu,\nu'$ use independent copies of a coupling and the norm triangle inequality. Then
+\[
+       |D_p(\nu,n)-D_p(\nu',n)|
+                 \le n^{(m+1)/2} W_{p_0}(\nu,\nu')
+                         \quad(1\le p\le p_0).                 \tag{41}
+\]
+At step $j$ the earlier intervals contain only finitely many $n$. Make (41) below $\eps 2^{-j}$ for all of them, and also bound the unscaled $W_P$ changes by a summable list with arbitrarily small total. The resulting final law gives (40) and the desired closeness. Its own profile controls all sufficiently late sizes, which proves the assertion for the last interval. \hfill$\square$
+
+\para{What the claim allows.} The intervals may have arbitrarily large length even in logarithmic time, so the ratio of last to first sample size in one interval can be arbitrarily large. Their starting times are chosen in sequence. We do not prescribe small gaps between them. The construction is finite and gives one eventual profile, the last one in the list. There is no contradiction with uniqueness of an almost periodic profile.
+
+For $p=2$ and centered laws one can improve (41) to $n^{m/2}W_2(\nu,\nu')$ by expanding the second moment of the sum of independent centered coupling differences. The existence argument needs only continuity at each fixed $n$.
+
+\para{A single profile, any prescribed delay.} For any one of the arithmetic targets, a positive integer $N$ and $\delta>0$, there is a finite law giving that profile eventually up to $o(1)$ while
+\[
+                  \sup_{1\le n\le N,\ 1\le p\le p_0}
+                        D_p(\nu,n)<\delta .
+\]
+Use (41) with the Gaussian, for which the finite errors vanish identically, and choose the approximation in Theorem D sufficiently close. This shows why even high-accuracy finite tests alone may say little about the eventual coefficient without quantitative control of the underlying law. Theorem I concerns estimation from observations and is a separate assertion involving total variation.
+
+\newpage
+\pstart{46}{Prescribing a vector frequency lattice}
+Return to $d\ge1$, $m=d+k$, $k\ge1$. Let
+\[
+              C=\binom{X_0}{Y_0}\in\SL_m(\R),\qquad
+              \Lambda=C\Z^m,\qquad
+              a_t=\diag(e^{-kt/d}I_d,e^t I_k).
+\]
+Here $X_0,Y_0$ have $d,k$ rows respectively. A stable shear is multiplication on the left by $U_F=\left(\begin{smallmatrix}I_d&F\\0&I_k\end{smallmatrix}\right)$. Its conjugate by $a_t$ has upper right block $e^{-mt/d}F$.
+
+\para{Theorem K.} Assume $\Lambda$ contains no nonzero vector $(x,0)$. Given any $\Delta_0>0$ and any interior data of degree $r\ge3$ in $\R^d$ with zero mean and covariance $I_d$, there is an integer lift with generating differences on
+\[
+                          \Bin-d+k(k+1)/2
+\]
+sites, such that the centered observation has those moments, $\Delta=\Delta_0$, and its normalized frequency lattice in [9, equation (3)] is $U_F\Lambda$ for some $F$. All the observed sites are distinct. The sites in the lift may be held fixed locally, with smooth weights and observation matrices.
+
+\para{Proof.} Set
+\[
+      T^\top=2\pi\Delta_0^{-1/d} C^{-1}\binom{I_d}{0},
+               \qquad H=Y_0^\top Y_0/(2\pi)^2.                 \tag{42}
+\]
+Then $\im T^\top=\Ker Y_0$. By the density criterion for additive subgroups [11], $T\Z^m$ is dense exactly when the row space of $T$ contains no nonzero integer vector. This is precisely the hypothesis on $\Lambda$. The extra condition for injectivity of $T$ on integer labels would be that $\Lambda^\vee=C^{-\top}\Z^m$ contains no nonzero $(0,y)$.
+
+Use Theorem B for translations to obtain the desired observed moments after centering, with $\Sigma=I_d$ and $\Sc_T(Q)=H$. Since the translation is adjusted by the proof, the centered variable is $T(V-\E V)$. The matrix $G=Q^{1/2}T^\top$ has orthonormal columns.
+
+\newpage
+\pstart{47}{Checking normalization and the stable direction}
+Complete $G$ to an orthogonal matrix $(G,G_\perp)$. The transverse rows $2\pi G_\perp^\top Q^{1/2}$ have Gram matrix $(2\pi)^2H$ by (4). Choose the orthogonal completion so these rows are exactly $Y_0$. The full unnormalized matrix then has rows $2\pi TQ$ above $Y_0$ and determinant of modulus $(2\pi)^m\sqrt{\det Q}$.
+
+By (42) and the covariance identity, the rows $2\pi TQ$ and $\Delta_0^{1/d}X_0$ have the same product $2\pi I_d$ with $T^\top$. Hence their difference is a combination of rows of $Y_0$. For a real matrix $F$ we obtain
+\[
+     \binom{2\pi TQ}{Y_0}
+       =\diag(\Delta_0^{1/d}I_d,I_k)\, U_F C .                 \tag{43}
+\]
+Taking determinants shows $\Delta=\Delta_0$ and the orthogonal completion has positive determinant. Normalizing the top rows gives the asserted lattice. Local dependence follows from Section 19 and (42). This proves Theorem K. \hfill$\square$
+
+\para{When the density criterion is automatic.} If the forward orbit of $\Lambda$ has compact closure, then a nonzero $(x,0)$ would tend to zero in the moving lattices, which contradicts a uniform separation on compact sets. The dual orbit is also precompact by continuity of duality. A nonzero $(0,y)$ in the dual would contract, so $T$ is also injective in this case.
+
+\para{Gaussian matching.} Put $r=\lfloor m/d\rfloor+2$ and take the standard Gaussian data through that degree. In the formal Edgeworth expansion the terms before and at the scale $n^{-m/(2d)}$ all vanish. Indeed the first possible cumulant has degree $r+1$, giving order $n^{-(r-1)/2}=o(n^{-m/(2d)})$. Thus the smooth term $J$ of [9, equation (2)] is zero. This uses the ordinary Gaussian reference. One can impose extra moments by taking a larger $r$ in (42)--(43), with the corresponding increase in the number of sites.
+
+\newpage
+\pstart{48}{Consequences for vector transport}
+We give two uses of (43). In each case the analytic transport results quoted here are inputs from [8,9]. Continue with the Gaussian moments of Section 47 and let $S_n$ be the sum of $n$ independent centered observations divided by $\sqrt n$.
+
+\para{Compact two-sided motion.} Suppose $\{a_t\Lambda:t\in\R\}$ has compact closure. For any lattice $L$ in this closure put $\T_L=\R^m/(2\pi L^\vee)$ and write brackets for reduction. Define $c_p(L)$ as the infimum of $\|U\|_p$ over joint laws with
+\[
+  \Theta\ \text{uniform on }\T_L,\qquad
+  \Theta+[(U,0)]\ \text{distributed as }[(0,Y)],\qquad \E U=0 ,
+\]
+where $Y$ is a standard Gaussian in $\R^k$ and $U$ takes values in $\R^d$. For every fixed finite $p\ge1$, the design of Theorem K gives
+\[
+ \Delta_0^{1/d} n^{m/(2d)}W_p(S_n,\gamma_d)
+                  = c_p(a_{\frac12\log n}\Lambda)+o(1).        \tag{44}
+\]
+Here $\gamma_d$ denotes the standard Gaussian law.
+
+We spell out the compactness conditions in applying the proof of [9, Sections 22--26]. The two-sided assumption gives a uniform lower bound on $|x|^d |y|^k$ for nonzero vectors of every lattice in the closure. Indeed either vanishing block would allow contraction in one direction, and otherwise apply separation at the time when the two lengths agree. Thus $\sup e^{-c|y|^2}/|x|$ is uniformly bounded there for every $c>0$, with uniform tails at large $|y|$.
+
+At time $t_n=\tfrac12\log n$ the realized lattice has relative shear $e^{-mt_n/d}F$. On any retained range $|y|\le\log^A n$ the fractional change in $x$ is $O(n^{-m/(2d)}\log^{Am/d}n)$ by the product bound, also for differences with twice the height. The retained character estimates, Fourier-distance bound (36) and compact consistency argument after (44) in [9] therefore apply deterministically. They use boundedness on the retained lists and convergence along subsequences here. Along every convergent subsequence of the prescribed lattices, the realized ones have the same limit. Continuity from [9, Sections 10--13] gives (44).
+
+\newpage
+\pstart{49}{Ordinary Gaussian families in every dimension pair}
+As a second use of (43), the hypotheses for the typical-parameter results of [9] can be achieved locally with exact Gaussian moments. Fix $\Lambda_*=C_*\Z^m$ and consider
+\[
+             \Lambda(A)=
+                \begin{pmatrix} I_d&0\\-A&I_k\end{pmatrix}
+                         \Lambda_*,\quad A\in\R^{k\times d}.
+\]
+For a nonzero vector $(x,y)$ of $\Lambda_*$, the condition $y=Ax$ is impossible for $x=0$ and otherwise holds on a proper affine subspace. By countability, almost every parameter satisfies the condition of Theorem K. The dual exceptional set for injectivity is likewise null.
+
+Around any parameter satisfying the first condition, apply local regularity to (42). On this open chart the integer points remain fixed. The weights and observed positions are smooth functions of $A$, the prescribed volume is constant and the initial lattices are
+\[
+                      U_{F(A)}\Lambda(A).
+\]
+The block upper triangular requirement of [9, equation (4)] thus holds with a shear. Consequently the empirical process, extreme-value and stable-law results there apply with ordinary Gaussian reference and zero leading smooth term. One can use the separate charts or cover almost every parameter by countably many charts and select the first applicable one to get measurable data. The probability law at a fixed parameter is independent of sample size.
+
+\para{Two examples.} In dimension two with one extra integer coordinate, $r=3$ suffices for this scale. Here $B=10$, $q=1$ and the chart uses nine sites. To match through degree four instead, it uses fourteen sites as on page two. In dimension two with four extra integer coordinates, $r=5$ suffices, $B=21$, $q=10$ and the count is 29. These are upper bounds for Gaussian data. The generic parameter lower bound of Theorem B varies the moment vector as well and cannot be invoked to give a minimum for these particular Gaussian charts.
+
+The ability to construct such families does not require the compactness hypothesis of (44). Typical forward orbits and compact two-sided orbits give separate applications of the same inverse construction.
+
+\newpage
+\pstart{50}{The missing third-order case}
+We prove Theorem A through degree three for the full triangular group. A fourth moment is unavailable, so the control in Section 7 need not hold. For example, on the line a symmetric law putting mass $1/(2R^2)$ at each of $\pm R$ and the remaining mass at zero has variance one and third moment zero. Its entire variance can be lost by deleting a set of arbitrarily small probability.
+
+Put $s=\binom{d+2}{3}$. The proposed number of nodes is
+\[
+        \binom{d+3}{3}-d-d(d+1)/2=1+s .
+\]
+We construct a regular real solution. As before the implicit function theorem then puts all the nodes in any prescribed dense set. The lower bounds are those in Sections 10--12. For $d=1$ the two nodes follow directly from the strictly decreasing bijection
+\[
+                      p\longmapsto (1-2p)/\sqrt{p(1-p)}
+                         \quad(0<p<1)
+\]
+giving the skewness of a Bernoulli variable. Its derivative never vanishes. The mean and variance determine the translation and positive scale smoothly. One node is impossible.
+
+Suppose $d\ge2$. By a triangular change take the target mean and covariance to be $0,I_d$. Denote the desired third moment by the symmetric tensor $T$ in this part of the proof. There is no integer lift in Sections 50--58. Write $v^3$ for $v^{\otimes 3}$ and use tensor entries without multinomial factors. For a matrix $L$ write
+\[
+       (L\cdot T)_{ijk}=\sum_a
+       (L_{ia}T_{ajk}+L_{ja}T_{iak}+L_{ka}T_{ija}).
+\]
+For a symmetric matrix $C$ let $D(C)$ be its strictly lower part plus half its diagonal. Thus $D(C)+D(C)^\top=C$. This is the derivative at $I_d$ of the lower Cholesky factor, by differentiating $LL^\top$.
+
+The proof below works for every symmetric $T$. It therefore also gives positive realizations with arbitrary third moment and fixed positive definite covariance.
+
+\newpage
+\pstart{51}{A simplex and distant points}
+Start with a random vector $Y$ on $d+1$ affinely independent sites, with strictly positive probabilities, mean zero and covariance $I_d$. Write $S=\E Y^3$ and $R=T-S$. In the weights on the simplex the possible first variations are given by multiplying the probabilities by $1+\eps\, u^\top Y$, $u\in\R^d$. Indeed these $d$ directions are independent, preserve mass and change the mean at rate $u$. Put
+\[
+ \begin{split}
+ C(u)&=\E[YY^\top(u^\top Y)],\\
+ W(u)&=\E[Y^3(u^\top Y)]-\operatorname{sym}(u,I_d)-D(C(u))\cdot T ,
+ \end{split}                                                     \tag{45}
+\]
+where $\operatorname{sym}(u,I)_{ijk}=u_i\delta_{jk}+u_j\delta_{ik}+u_k\delta_{ij}$.
+
+\para{Reduction.} It suffices to find the simplex and $s-d$ vectors $v_l$ such that
+\[
+ R=\sum_l c_l v_l^3,\quad c_l\ne0,\qquad
+       W(e_1),\ldots,W(e_d),\ (v_l^3)_l\quad\text{form a basis}.   \tag{46}
+\]
+Change the sign of a vector for each negative coefficient, making all coefficients positive. Keep the simplex sites fixed and place the other nodes at $v_l/\eta$ with probabilities $\eta^3 c_l$, scaling the simplex probabilities by the remaining mass. For small $\eta>0$ these sites are all distinct, by the basis condition.
+
+Regard the simplex probabilities and the $c_l$ as variables. Compute the mean $b$ and lower covariance factor $L$ of the whole rule. They are smooth through $\eta=0$ since the additional contributions to moments of orders one and two are of orders $\eta^2$ and $\eta$. The remaining equations are equality of the central third tensor and $L^{\otimes3}T$. At zero the difference vanishes by (46). Its derivative has columns (45) and $v_l^3$. In particular the factor derivative uses the full $T$, including the distant points.
+
+The implicit function theorem gives exact solutions for small positive $\eta$. All probabilities stay positive. For fixed $\eta$ the new variables are smooth coordinates on the weights, and solving first for $b,L$ was a nonsingular elimination. This proves regularity.
+
+\newpage
+\pstart{52}{The simplex used in the proof}
+Let a categorical variable take the ordered values $1,\ldots,d+1$. Let $P_i$ be its probability of reaching $i$ or later, and let $q_i$ be the conditional probability of stopping at $i$ given that it has reached $i$. Use $P_1=1$, $P_{i+1}=P_i(1-q_i)$ with $0<q_i<1$. Define
+\[
+       a_i=\sqrt{\frac{q_i}{P_i(1-q_i)}},\qquad
+       b_i=\sqrt{\frac{1-q_i}{P_i q_i}} .
+\]
+The $i$th component $Y_i$ is zero before $i$, takes value $b_i$ at $i$ and equals $-a_i$ on all later outcomes. It has mean zero and second moment one. Since an earlier component is constant on the support of a later one, the components are mutually orthogonal. Their covariance is the identity. This also proves affine independence of the $d+1$ sites.
+
+The third tensor in this frame has entries
+\[
+        S_{iii}=b_i-a_i,\qquad S_{ijj}=-a_i,\qquad
+                S_{iij}=0\quad (i<j),\qquad S_{ijk}=0\quad(i<j<k).
+                                                                    \tag{47}
+\]
+We will sometimes rotate this simplex by a fixed orthogonal matrix. All formulas involving triangular standardization still use the original ambient coordinate order.
+
+\para{A fourth moment identity.} On the simplex every function is a linear combination of $1,Y_1,\ldots,Y_d$, an orthonormal basis for its probabilities. Thus
+\[
+ Y_iY_j=\delta_{ij}+\sum_h S_{ijh}Y_h,\qquad
+ \E Y_i Y_j Y_k Y_l=\delta_{ij}\delta_{kl}+\sum_h S_{ijh}S_{klh}.
+                                                                    \tag{48}
+\]
+These are identities for the auxiliary simplex alone. We have no fourth moment constraint on the final law.
+
+We next verify (46) in dimension two. In higher dimensions we can choose some coefficients freely. An argument using the edges of a cycle will then give the nonsingular derivative.
+
+\newpage
+\pstart{53}{A binary cubic calculation}
+Use the coordinate order $111,112,122,222$. Write $T=(A,B,C,D)$ locally and $S=(u,0,-z,h)$ where $z=a_1>0$, $u=1/z-z$, $h=b_2-a_2$. For fixed $z$ the number $h$ can be any real number by varying $q_2$. Put $R=(x,b,c,y)=(A-u,B,C+z,D-h)$ and
+\[
+  p=by-c^2,\quad q=bc-xy,\quad r=xc-b^2,\qquad
+  F(V)=\binom{pV_{111}+qV_{112}+rV_{122}}{pV_{112}+qV_{122}+rV_{222}} .
+\]
+This choice is the cross product of the two consecutive triples in $R$, so $F(R)=0$. There is an open range with $z$ small and $h$ large positive where $q\ne0$ and $q^2>4pr$. Indeed for fixed small $z$ we have $x\ne0$, $q^2$ grows quadratically with $h$ and $pr$ grows at most linearly.
+
+On this range the kernel of $F$ has dimension two. It is generated by the cubes of the two distinct real projective zeros of $p v_1^2+q v_1v_2+r v_2^2$. Both coefficients of $R$ in this basis are nonzero since a single pure cube would give $p=q=r=0$.
+
+It remains to show that $\det(F(W_1),F(W_2))$ is nonzero somewhere in this open set, with $W_i=W(e_i)$. Equations (45), (47) and (48) give
+\[
+ \begin{aligned}
+ W_1={}&(u^2-2-3uA/2,\ -(2u-z)B/2,\\[-2pt]
+        &\hspace{29mm} z^2-1-(u-2z)C/2,\ -zh+3zD/2),\\
+ W_2={}&(0,\ z^2-1+zA-hB/2,\ -zh+2zB-hC,\\[-2pt]
+        &\hspace{46mm}h^2+z^2-2+3zC-3hD/2).
+ \end{aligned}
+\]
+For example, $D(C(e_2))$ has bottom row $(-z,h/2)$ and zero first row. We record a short certificate for the required nonvanishing.
+
+\newpage
+\pstart{54}{The determinant cannot vanish identically}
+Put $P=4z^3\det(F(W_1),F(W_2))$. To see that $P$ is a polynomial, note $p=O(1)$ and $q,r=O(z^{-1})$ as $z$ tends to zero at fixed $h$. Each entry of the first column before multiplication by $4z^3$ has pole order at most two and each entry of the second has pole order at most one.
+
+If $B\ne0$ the two coefficients
+\[
+       [z^6 h^3]P=BC,\qquad
+       [z^5 h^3]P=2B(AC-B^2-1)
+\]
+cannot vanish simultaneously. If $B=0$ expansion gives
+\[
+ [h^2]P=-2(Az+z^2-1)^2(Cz^2-C-2z)(Az-C^2-2Cz-1).
+\]
+This polynomial is nonzero since the middle factor has linear coefficient $-2$ and the last factor has strictly negative constant term.
+
+Here is one way of checking these expansions. Substitute
+\[
+   p=-Bh+BD-c^2,\quad q=xh+Bc-xD,\quad r=xc-B^2
+\]
+in the two rows of $F$. For the cubic coefficient in $h$, take the linear and quadratic parts in the first and second columns respectively. For $B=0$ the first entry of the first column is constant in $h$ and the second entry of the second column has degree at most two. The other diagonal product uses only linear terms for the quadratic coefficient. The supplied verification script checks the displayed identities by exact polynomial operations.
+
+A nonzero real polynomial cannot vanish on an open set. We may therefore choose $z,h$ with the two distinct real directions and nonsingular derivative. This proves (46) for $d=2$. In particular every third tensor in the plane has a regular rule on five sites after centering and triangular whitening.
+
+The rest of the proof treats $d\ge3$. There are then enough mixed entries for a different construction.
+
+\newpage
+\pstart{55}{A family near the coordinate axes}
+Assume $d\ge3$. Choose fixed positive numbers $\rho_i$ and put $t_i=t\rho_i$ with $t>0$ small. Take $a_i=t_i$ in Section 52, which is possible recursively since
+\[
+  1/P_i=1+\sum_{j<i}t_j^2,\qquad
+             b_i=(1+\sum_{j<i}t_j^2)/t_i.
+\]
+Use any fixed orthogonal frame $O$, taking the actual simplex to be $O Y$. In the following computations the tensors, including $T$, are expressed in the $O$ frame. Let $W_i$ be (45) in direction $O e_i$, expressed in that frame. Write
+\[
+       L_i=O^\top D(Oe_i e_i^\top O^\top)O,\qquad
+                          \sum_i L_i=I/2 .
+\]
+Equations (47)--(48) imply
+\[
+ \begin{split}
+ R&=-\sum_i e_i^3/t_i +T+O(t),\\
+ W_i&=e_i^3/t_i^2-(L_i\cdot T)/t_i+O(1).
+ \end{split}                                                     \tag{49}
+\]
+Indeed $S$ has just the indicated diagonal poles, with all remainders $O(t)$. The fourth tensor obtained by (48) has only diagonal double poles and bounded remainders. The sum of the $L_i\cdot T$ is $3T/2$. Consequently
+\[
+                       R+\sum_i t_i W_i=-T/2+O(t).              \tag{50}
+\]
+
+\para{The case of zero target.} For $T=0$, take $O=I$ and distinct $\rho_i$. Then the left side in (50) has entries
+\[
+    (R+\sum_l t_l W_l)_{iij}=-t_j+O(t^3)\quad(i\ne j).
+                                                                    \tag{51}
+\]
+Indeed in (48) with indices $i,i,j,l$ the term $\delta_{jl}$ cancels the mean correction in (45). Thus the weighted fourth-moment contribution after that correction is $\sum_h S_{iih}\sum_l t_l S_{jlh}$. The inner sum is $\delta_{jh}+O(t^2)$. When $h=i\ne j$, it equals $-t_i t_j$ exactly by (47). Subtracting $S_{iij}$ leaves (51).
+
+\newpage
+\pstart{56}{Decomposing the residual cubic}
+Fix a cycle on $1,\dots,d$ containing the edge $\{1,2\}$. For each pair $i<j$ take the direction $e_i+e_j$, adding $e_i-e_j$ if the pair is outside the cycle. This gives $d(d-2)$ pair directions $v$. Assign them arbitrary fixed nonzero coefficients $a_v$. For each triple $i<j<k$ take $v=e_i+e_j+e_k$. Finally use $d$ more directions $e_i+t z_i$ where $(z_i)_i=0$. There are $d+d(d-2)+\binom d3=s-d$ directions altogether.
+
+We solve
+\[
+ R=\sum_i U_i+\sum_{\rm pairs} a_v v^3+\sum_{\rm triples} c_v v^3,\qquad
+       U_i=(-1/t_i+u_i)(e_i+t z_i)^3 .                          \tag{52}
+\]
+After cancelling the diagonal poles this is smooth through $t=0$. At zero the diagonal, twice-repeated and all-distinct entries of the variable part are respectively
+\[
+                   u_i,\qquad -(z_i)_j/\rho_i,\qquad c_{ijk}.
+\]
+In this description one first solves for the triple coefficients and subtracts their full tensors. The fixed pair terms are subtracted as well. This gives an invertible linear derivative in $(u,z,c)$. Thus (52) has a smooth solution for small $t$. All the unknowns remain bounded.
+
+Index $d$ linear functionals by the cycle edges, oriented from smaller to larger index. Set
+\[
+                        \ell_{ij}(V)=V_{iij}-V_{ijj}.
+\]
+Together they give a surjection $\ell$ onto $\R^d$. Its kernel has basis the diagonal cubes and all the pair and triple cubes chosen above. They lie in the kernel. Independence follows by first reading the all-distinct entries, then the mixed entries of each pair, then the diagonal entries. The count proves the assertion.
+
+If $T\ne0$, choose the initial orthogonal frame so $\ell_{12}(T)\ne0$. Some orthogonal unit vectors $a,b$ satisfy $T(a,a,b)\ne0$, since otherwise the cubic is constant on the unit sphere by tangential differentiation and hence zero by oddness. Use $a,b$ as the first two axes, reversing $b$ if needed.
+
+\newpage
+\pstart{57}{Obtaining independent columns}
+For small $t$ replace the diagonal cubes in the kernel basis by $t_i^2 W_i$. By (49) this is a small smooth change. There is a surjection $\ell_t=\ell+O(t)$ killing these new basis vectors and all the pair and triple cubes. For instance compose $\ell$ with the inverse of the change of basis, holding a complement fixed. In particular $\ell_t$ is independent of the coefficients $a_v$.
+
+We need independence of the $d$ columns $\ell_t(U_i)$, which are also $\ell_t(U_i+t_i W_i)$. These have finite limits by (49) and (52). The sum of the columns is $\ell_t(R+\sum_i t_i W_i)$. If $T\ne0$ it tends to $w=-\ell(T)/2\ne0$. If $T=0$ divide the sum by $t$. Its limit $w$ has entries $\rho_i-\rho_j$ by (50)--(51). In both cases the vector $w$ is independent of the chosen pair coefficients.
+
+Replace the last column by this sum, with the indicated division for $T=0$. The limiting matrix consists of $d-1$ columns and $w$. In each retained column $i$, the only dependence on a cycle coefficient $a_{e_j+e_k}$ is in row $\{j,k\}$. It is $-a_{e_j+e_k}$ for $i=j$ and $+a_{e_j+e_k}$ for $i=k$, with $j<k$. Indeed the corresponding mixed entries in (52) each subtract that coefficient once. The diagonal changes in $u_i$ are killed by $\ell$. Triple coefficients at zero ignore all pair terms.
+
+Choose an edge $e$ with $w_e\ne0$. In the determinant the coefficient of the product of the $d-1$ cycle coefficients other than $e$ is $\pm w_e$. To see this expand in the last column. The remaining matrix is an oriented incidence matrix of the tree obtained by deleting $e$, with the last vertex removed. Its determinant is $\pm1$ by successively expanding at a leaf different from the removed vertex.
+
+Choose all pair coefficients nonzero with this polynomial nonzero. Then for sufficiently small positive $t$ the actual columns are independent. This proves the basis assertion of (46).
+
+\newpage
+\pstart{58}{Keeping every coefficient nonzero}
+We finish one detail. Some triple coefficients in (52) could be zero. Their directions must still carry positive probability after signs have been chosen. For this purpose allow all the pair directions to vary slightly. The equation after cancellation of the poles remains smooth and its derivative in the solved variables remains invertible. Therefore the solution depends smoothly on $t$ and on these directions in an open neighborhood.
+
+For a fixed triple $i<j<k$, vary the direction $e_i+e_j$ to $e_i+e_j+\xi e_k$. At $t=0$ the derivative of $c_{ijk}$ in $\xi$ is exactly $-a_{e_i+e_j}\ne0$ by the entry with all three indices distinct. This remains nonzero for small positive $t$ at the original directions. There are finitely many triples, so fix one sufficiently small $t$ for all of them and for the conclusion of Section 57.
+
+Now work at that fixed $t$. Independence is open. The coefficients of the near-axis cubes are already nonzero by the term $-1/t_i$ and boundedness of $u_i$. Shrink the neighborhood to preserve these properties and the nonzero derivatives for the triples. The zero set of each triple coefficient is closed relative to this neighborhood and has empty interior by its derivative. A point outside their finite union supplies all the required nonzero coefficients.
+
+This proves (46) and hence the third-order assertion for the full triangular group. \hfill$\square$
+
+\para{Where the two small parameters occur.} The small parameter $t$ was used to find one finite simplex and a basis of cubes in (46). It is held fixed in Section 51 while the distant points are placed using $\eta$. Only after solving for a finite set of real sites with strictly positive probabilities do we put the sites in a prescribed dense set. No statement about sites belonging to that set is inferred merely by taking a limit.
+
+One consequence for three coordinates is a rule on eleven points for each specified third tensor after triangular standardization. The dimension is $s=10$. The construction uses four simplex points, three near-axis directions, three pair directions and one triple direction.
+
+\newpage
+\pstart{59}{Local freedom in the mean and covariance}
+There is a useful stronger formulation of the result. Let $\mathcal B$ be the full triangular affine group and $f_*=d+d(d+1)/2$. Let $\theta\mapsto g_\theta\in\mathcal B$ be a smooth immersion on a nonempty open subset of $\R^f$, $0\le f\le f_*$. For instance one can impose smooth local relations among the mean and covariance. For a fixed target with positive covariance the triangular group is smoothly parametrized by these data, by Cholesky factorization.
+
+\para{Theorem L.} In (2) with this family, $g_\theta$ can be required to lie in the image of any given nonempty open parameter patch. For $r\ge3$ the count is $B-f$. For $r=2$ it is
+\[
+                            \max(d+1,B-f).                       \tag{53}
+\]
+The Jacobian is onto, and invertible when the count is $B-f$. For any fixed family both generic lower bounds of Theorem A hold with these counts.
+
+\para{Adding directions by adding sites.} First take $r\ge3$. At a chosen parameter $\theta_0$ find a real regular rule with $B-f_*$ nodes for the full group. Its parameter can be set to $g_{\theta_0}$ by an affine change of its nodes. The induced map on the nonconstant moment coordinates is invertible affine, so regularity is preserved.
+
+The derivative columns of these weights and the $f$ chosen parameters are independent. Complete them to a basis with $f_*-f$ differences $\Phi(y)-\Phi(x_1)$ from new sites. Such differences span by polynomial independence, even after excluding finitely many sites. Give the new sites small positive weights, subtracting the total from the first site. Use regularity for the full group to solve again for the original weights and a full group element $g'$ close to $g_{\theta_0}$.
+
+Apply $g_{\theta_0}(g')^{-1}$ to all nodes. This restores the specified parameter and changes the nodes arbitrarily little. By continuity the derivative with the added weights and only the allowed parameters remains invertible. This gives a regular real rule and hence one from the prescribed dense set. In particular this proves the remaining third-order assertions in Theorem A.
+
+\newpage
+\pstart{60}{An orthogonal basis for quadratic data}
+We prove a linear algebra fact. If $E$ is an $(n-1)$-dimensional linear space of traceless real symmetric $n$ by $n$ matrices, there is an orthogonal matrix $U$ for which
+\[
+                   A\longmapsto \diag(U^\top A U)
+\]
+is injective on $E$. In fact almost every $U$ works, in the sense of smooth volume on the orthogonal group.
+
+Take $A$ on the unit sphere of $E$. Write $C=U^\top A U$. At a zero of the diagonal equations make a graph on the $n$ indices with an edge for every nonzero off-diagonal entry of $C$. Partition the incidence set of such pairs $(A,U)$ according to its connected components. Fix one partition with $b$ blocks.
+
+Vary $U$ on the right by infinitesimal skew matrices $K$. The change of $C$ is $CK-KC$. Within each block, rotations on edges give diagonal changes proportional to differences of unit vectors at the two ends of the edge. These span the vectors of block sum zero, with total dimension $n-b$.
+
+On this part of the incidence set the cross-block entries are zero as well. Choose a nonzero block $C_1$, possible since $A\ne0$. For every other block $C_j$ a rotation between the blocks gives changes of cross-block entries of the form
+\[
+                            C_1 X-X C_j .
+\]
+This linear map is nonzero. Otherwise testing matrix units shows both blocks must be equal scalars times their identities, impossible since the first block is nonzero with zero diagonal. These changes have disjoint cross-block positions for distinct $j$ and do not change diagonal entries to first order. This adds at least $b-1$ independent directions.
+
+The rank of the indicated equations is thus at least $n-1$. Locally this part lies in a manifold of dimension at most $\dim O(n)+(n-2)-(n-1)=\dim O(n)-1$. Use countably many charts and finitely many partitions to project onto a null set of $U$, as in Section 11. This proves the fact for $n\ge2$.
+
+\newpage
+\pstart{61}{Proof of the sharp quadratic count}
+Set $n=d+1$ and $q_0=d(d+1)/2$. Start with $f=q_0$ at the desired parameter. By a fixed change of variables we may take the mean and covariance there to be $0,I_d$. The derivatives of the target moments span a $q_0$-dimensional subspace of the $B-1$ nonconstant coordinates. The annihilator has dimension $d$. Identify its elements with quadratic polynomials including their constants chosen to have expectation zero.
+
+Write such polynomials as $(1,x^\top)A(1,x^\top)^\top$. Zero expectation is exactly zero trace, so the resulting space of matrices has dimension $n-1$ and Section 60 applies. Choose $U$ there with all first-row entries nonzero. This is possible since the additional exceptions form a finite union of null sets. Write each column as $u_i=c_i(1,x_i^\top)^\top$.
+
+The $x_i$ with probabilities $c_i^2$ match the mean and covariance by $UU^\top=I_n$. They are affinely independent. A polynomial in the annihilator which annihilates the weight derivatives has equal values on all $x_i$, hence vanishes there by zero expectation. The diagonal of $U^\top A U$ is therefore zero. By the choice of $U$ the polynomial is zero, proving regularity.
+
+For $f>q_0$ take a $q_0$-dimensional parameter slice. For $f<q_0$ extend the parameter patch locally to dimension $q_0$ using a smooth coordinate chart. Use the rule just proved and the added-site argument of Section 59 with this enlarged patch in place of the full group. The final change of nodes still uses two triangular affine maps. This proves (53).
+
+For all the lower bounds, at least $d+1$ sites are necessary by covariance. The fixed-site dimension argument of Section 12 uses only the $f$ parameters, as does Section 11 for fixed targets. Through degree two, the evaluations and first derivatives at any affinely spanning set span the entire polynomial dual, since a quadratic with gradient zero there is constant. Thus the same projection proof works. Through degree three the rank argument is unchanged, with the two-node scalar exception already covered by covariance. This proves Theorem L. \hfill$\square$
+
+\newpage
+\pstart{62}{Local parameter families with an integer lift}
+We return to the notation $T,H,k,q$ of Section 3. Use a family as in Theorem L with $\nn=B-f\ge d+1$, so the derivative for the real rule is square. Fix a nonempty open parameter patch.
+
+\para{Theorem M.} If $\nn\ge d+2$, Theorems B and C hold for this family in the specified patch, including the prescription $H(g)$ in Theorem B. If $\nn=d+1$, the following conclusions hold.
+\begin{itemize}
+\item For $k\ge2$ the full prescription still uses $\nn+q$ points.
+\item For $k\ge3$ the shape prescription uses $\nn+q-1$ points. For $k=2$ the same conclusion holds if $T$ is injective on the integer lattice.
+\item For $k=1$ the shape is automatic. Exactly $d+2$ points suffice for generation and moment matching. Full prescription uses $d+2$ points under the smallness condition of Section 67 and always at most $d+3$ points.
+\end{itemize}
+The same generic lower bounds for fixed families and variable data as in Sections 19 and 21 hold for fixed prescriptions. Generation also requires at least $m+1$ points. All existence conclusions have surjective derivatives.
+
+\para{Absolute positions.} For $\nn\ge d+2$ the previous proofs need a small change since translation need no longer be free. In Theorem B keep the first template site in place, approximating it by a point of $T D_j\Z^d$ as in Section 23. This leaves main differences unchanged. In Theorem C approximate the differences as before. Independently approximate the first full site by a point of $R_j\Z^m$ by rounding, since $R_j\to0$, then add the resulting common shift to every site. For $k=1$ use density for just the first observed position in Section 15.
+
+The same shape proof applies for $\nn=d+1$, $k\ge3$ since now $\nn+q-2=d+q-1\ge m+1$. Generic lower bounds follow by exactly the same parameter counts, with the dimension of the given family.
+
+\newpage
+\pstart{63}{Completing a small simplex when the codimension is at least two}
+Take $\nn=d+1$ and $k\ge2$. The main simplex now has just $d$ difference columns, too few for (11). Use the square version of the construction of Section 14, without the last superdiagonal one. This gives integer matrices $U_j$ for which $TD_j U_j$ tends to the invertible real matrix of the prescribed differences and
+\[
+                        \Z^d/U_j\Z^d\text{ is cyclic}.
+\]
+Indeed the submatrix of the rounded matrix in the first $d-1$ rows and columns $2,\ldots,d$ is unimodular. Thus adding the last coordinate vector generates the whole group. Column operations do not change this fact. The case $d=1$ is immediate. The rational approximating matrices can be chosen invertible, and the final approximations are nonsingular for large $j$.
+
+Take the main differences $D_j U_j$ and approximate the first site as in Section 62. In Section 17 the $k$ by $q$ matrix $C_j$ of quotient labels is primitive and $q\ge k+1$. Use an integral unimodular column operation $P_j$ with $C_jP_j=[I_k\ 0]$. This follows by lifting an integer basis of the image and adjoining a basis of the kernel.
+
+Relative to the first main point choose the extra differences $E_j C_j+D_j Z$ with $Z$ integral. Arrange that column $k+1$ of $ZP_j$ generates $\Z^d/U_j\Z^d$, for instance by prescribing $ZP_j$ first. Thus the whole set of differences generates. Adding arbitrary columns of $U_j\Z^d$ to $Z$ preserves generation and the transverse positions from (15).
+
+The lattices $TD_j U_j\Z^d$ have bounded covering radius, by rounding in these convergent bases. Use the last freedom to put the extra observed sites within a fixed bounded distance of widely separated target points, all away from the original simplex. Pass to a subsequence so these observed values have distinct finite limits outside the simplex. This is everything required in Section 18. It proves the full prescription in this case, including $H(g)$.
+
+\newpage
+\pstart{64}{A density statement for square matrices}
+The remaining two-dimensional shape problem has exactly $m+1$ points, so the determinant of their lifted difference matrix has modulus one. We use a consequence of Ratner's orbit closure theorem [12]. This is the only use of that theorem in the paper.
+
+\para{Lemma.} Suppose $T\Z^m$ is dense and $T$ is injective on $\Z^m$. Take $Z_A$ from Section 16. The matrices
+\[
+       \begin{pmatrix} I_d&0\\ C&I_k\end{pmatrix} Z_A U,
+               \qquad C\in\R^{k\times d},\quad U\in\GL_m(\Z)     \tag{54}
+\]
+are dense among real matrices with determinant of modulus $|\det Z_A|$.
+
+We include the group argument. Conjugate the left shear group by $Z_A^{-1}$ and call the resulting group $N$. Put $Y=\Ker T$. Its Lie algebra consists of \emph{all} maps into $Y$ vanishing on $Y$. Thus a nonzero invariant subspace of $N$ lies in $Y$ or contains $Y$. In the first case it cannot be rational, by injectivity. In the second case, if proper and rational it is annihilated by a nonzero integer row. This row vanishes on $Y$ and hence factors through $T$, contradicting density. So there is no nonzero proper rational invariant subspace.
+
+Let $G=\SL_m(\R)$ and $\Gamma=\SL_m(\Z)$. By [12, Theorem 1.1.14 and Remarks 1.1.15, 1.1.19] the closure of $N\Gamma/\Gamma$ in $G/\Gamma$ is $H\Gamma/\Gamma$ for a closed subgroup $H$ containing $N$ with $H/(H\cap\Gamma)$ of finite invariant volume. Put $\Gamma_0=H\cap\Gamma$ and let $L$ be its real Zariski closure. This algebraic group and its Lie algebra $\mathfrak l$ are defined over $\QQ$. Indeed in each degree vanishing on the integral matrices is a system of linear equations with rational coefficients on polynomials.
+
+We show $N\subset L$ and then that $L$ has full Lie algebra. The point of first passing to this algebraic group is to keep the rational structure visible.
+
+\newpage
+\pstart{65}{Why the shear orbit is dense}
+For any degree bound the subspace $E$ of polynomials vanishing on $\Gamma_0$ is invariant under left translations by $\Gamma_0$. Map $h\Gamma_0$ to $hE$ in the Grassmannian of the polynomial space. For $u\in N$, almost every such point of the quotient is recurrent under $u$ by finite volume. In exterior coordinates the iterates of $hE$ are projective classes of a polynomial in the integer time, since $u$ is unipotent. They have a limit at infinity. Recurrence thus implies that $hE$ is fixed by $u$. This holds everywhere by continuity and full support. In particular $E$ is invariant. Evaluating at the identity gives $u\in L$.
+
+Let $\mathfrak r$ be the radical of the trace pairing $\tr(XY)$ on $\mathfrak l$. It is a rational Lie ideal by invariance of trace. It is solvable by Cartan's criterion [13], so over $\Cx$ it is simultaneously triangularizable by Lie's theorem [14]. We claim it contains no nonzero nilpotent matrix. Indeed take the unital associative algebra generated by it. This algebra is rational and invariant under conjugation by $N$. In triangular coordinates any nilpotent element is strictly upper triangular and belongs to the radical of the trace pairing on this algebra. Conversely each element of that radical has zero traces of all positive powers, hence is nilpotent by Newton's identities. If the radical were nonzero its common kernel would be nonzero by triangularity, proper, rational and invariant under $N$. Section 64 excludes this.
+
+Choose any complement to $Y$ and use it as the first coordinate block. The projection of $\mathfrak l$ on the upper right block is onto. Otherwise a nonzero element of the lower left block in $\operatorname{Lie}(N)$ would annihilate $\mathfrak l$ under trace, contradicting the claim. Bracket lifts of the upper right block with the full lower left block. Modulo the latter this gives every block diagonal of total trace zero, by matrix units. Thus $\mathfrak l=\mathfrak{sl}_m$.
+
+Finally $\operatorname{Lie}(H)$ is normalized by $\Gamma_0$ and hence by $L$, an algebraic condition. It is a nonzero ideal in the simple Lie algebra $\mathfrak{sl}_m$. Thus $H=G$ by connectedness. This proves (54) for the given determinant and an integral column reflection gives the other sign. \hfill$\square$
+
+\newpage
+\pstart{66}{Exactly enough sites for a basis}
+Assume $k=2$, $\nn=d+1$ and injectivity on the integer lattice. Apply the split construction of Section 20 at a regular real rule of Theorem L. There are exactly $d+3=m+1$ full sites. Their covariance is positive definite, by the observed covariance and the positive residual at the model. Thus their difference matrix is square and nonsingular. The derivative of the moment and shape equations is invertible by the calculation in Section 20.
+
+Perturb the sites to make the observed positions distinct, retaining exactness by the implicit function theorem. Scale all $y$ coordinates by one common positive number to make the determinant of their full difference matrix have modulus $|\det Z_A|$. This preserves the shape equations and regularity. Approximate this matrix by (54). Independently approximate the observed value of the first point by $T v_0$. Use the columns of $U$ added to $v_0$ for the remaining labels.
+
+In the coordinates $(T,A+CT)$ the full differences now approximate the template differences. A common shift of the second coordinates does not change $S$ or the observed equations, so the absolute second coordinate of the first label is immaterial. The implicit function theorem therefore gives the desired rule, with generating differences. Restoring $A$ does not change $S$. This proves the shape assertion in the remaining case $k=2$.
+
+\para{The determinant restriction.} Whenever a generating rule has exactly $m+1$ sites with probabilities $p_i$ one has
+\[
+            \det Q=\prod_i p_i\ \le\ (m+1)^{-(m+1)} .            \tag{55}
+\]
+Indeed take the first point to zero and the differences to the standard basis by an integral unimodular change. For the other probabilities $p$ the covariance is $\diag(p)-pp^\top$, giving (55) by the rank-one determinant formula. Equality requires equal probabilities.
+
+Thus at that count one cannot generally specify an arbitrary volume. For $k=2$ we used the freedom to scale the residual. For $k=1$ the following calculation describes the constraint directly.
+
+\newpage
+\pstart{67}{One transverse coordinate}
+Assume $k=1$ and $\nn=d+1$. There is no shape condition. A regular real rule can be enlarged to $d+2$ points by adding a point with small positive probability and using regularity to solve again for the other weights and allowed parameters. With this additional weight fixed, the original derivative block remains invertible. Use Section 15 and the absolute shift of Section 62 to get generation with $d+2$ points. Fewer are impossible by rank.
+
+For full prescription use this same enlarged real template in Sections 16--18. Keeping the additional main weight fixed before the common scaling still gives the invertible block. Thus $d+3$ points suffice for every prescription.
+
+For $d+2$ sites equation (14) and (55) require
+\[
+          \prod_i p_i=P(g):=
+                \det\Sigma(g)\,\frac{A H(g) A^\top}{(\det Z_A)^2}.     \tag{56}
+\]
+Take a regular real solution with $d+1$ sites, weights $p_1,\ldots,p_{d+1}$ and parameter $g_0$. The smallness condition in Theorem M is
+\[
+                       P(g_0)<\frac{p_1^2}4\prod_{i=2}^{d+1}p_i .
+\]
+Split the first site into two with strictly positive unequal weights at the same observed position to get exactly (56). The conditional splitting proportion has zero moment derivative and nonzero derivative of the product. Thus the enlarged system is regular even when the right side depends on the parameter. Perturb the sites, then approximate by generating sites as above. Equation (56) is now equivalent to the full prescription since $S$ is scalar. This finishes Theorem M. \hfill$\square$
+
+\para{A sharp cutoff at order two.} When $r=2$, $\nn=d+1$, every value $0<P(g_0)<(d+2)^{-(d+2)}$ is sufficient at a parameter $g_0$ in the patch. In Section 61 choose the first row squares as close to $(2,1,\ldots,1)/(d+2)$ as desired, since the good orthogonal matrices have full measure. The expression in the smallness condition can then be made arbitrarily close to the stated upper endpoint. The parameter of the final rule can be kept arbitrarily close to $g_0$.
+
+\newpage
+\pstart{68}{Prescribing volume with three scalar sites}
+Take $d=k=1$, location and positive scale free, moments through degree three with standardized third moment $\gamma$. Write
+\[
+       a=\tfrac12(1-|\gamma|/\sqrt{\gamma^2+4}),\qquad
+       P_*=\begin{cases}
+           a(1-a)^2/4,&a\le1/3,\\
+           1/27,&a>1/3 .
+          \end{cases}
+\]
+Then every $0<P<P_*$ is attained as $\det Q$ by a regular three-site rule for the given group. Values above $P_*$ are impossible. Thus the supremum of the volume is $(2\pi)^2\sqrt{P_*}$. This question imposes no fourth moment.
+
+For fixed probabilities, maximize standardized skewness over three real coordinates $x_i$ with weighted mean zero and variance one. The constraint set is compact and smooth, and the Lagrange multiplier equations give a common quadratic for the $x_i$. Thus at an extremum two values coincide. The Bernoulli formula of Section 50 gives maximum absolute skewness $(1-2p_{\min})/\sqrt{p_{\min}(1-p_{\min})}$, where $p_{\min}$ is the smallest probability. Therefore $p_{\min}\le a$, with equality impossible for three distinct values. The product bound follows by maximizing $p(1-p)^2/4$ on $0<p\le\min(a,1/3)$.
+
+Conversely the smaller Bernoulli probability at the desired skewness is $a$. Splitting the larger one as in Section 67 realizes all $P<a(1-a)^2/4$. The issue left is $a>1/3$ and
+\[
+                        a(1-a)^2/4\le P<1/27 .
+\]
+Choose $0<r<1/3$ with $P=r(1-r)^2/4$ and put $s=(1-r)/2$. Then $s<a$. Indeed $(1-2a)a^2<a(1-a)^2/4$ since $(3a-1)^2>0$. The function $r(1-r)^2/4$ increases below $1/3$, giving $r>1-2a$.
+
+We will use probabilities $(s,s,r)$ before moving the sites. The product equation has a nonzero derivative in the weights since $s\ne r$.
+
+\newpage
+\pstart{69}{Regularity inside the three-site range}
+Fix the third site at $z$ and solve for $x,y$ of equal mass $s$ by
+\[
+               x+y=-rz/s,\qquad x^2+y^2=(1-rz^2)/s .
+\]
+The two roots are real and distinct for $|z|<\sqrt{(1-r)/r}$, by their squared difference. The standardized third moment of these three points is
+\[
+                  f(z)=\frac{r}{(1-r)^2}
+                         \big((1+r)z^3-3(1-r)z\big).
+\]
+On $|z|<\sqrt{(1-r)/(1+r)}$ it is strictly decreasing and covers
+\[
+             \left(-\frac{2r}{\sqrt{1-r^2}},
+                              \frac{2r}{\sqrt{1-r^2}}\right).
+\]
+The upper endpoint is $(1-2s)/\sqrt{s(1-s)}$, strictly larger than $|\gamma|$ since $s<a$. Choose the interior $z$ with $f(z)=\gamma$, so $\gamma z\le0$. Also $z$ differs from each of $x,y$, since equality would give the endpoint absolute skewness by collapsing the coinciding values.
+
+The weight change $(1,-1,0)$ lies in the kernel of the product derivative. The derivative of standardized skewness at fixed sites in this direction is
+\[
+ (x-y)\left(x^2+xy+y^2-3-\tfrac32\gamma(x+y)\right).
+\]
+The expression in parentheses equals
+\[
+       \frac1{2s}-3+\frac{r(r-s)}{2s^2}z^2+\frac{3r\gamma z}{2s}<0 ,
+\]
+using $s>1/3>r$. Thus the two weight derivatives for skewness and product are independent. Mean and scale are smooth functions of the law. This proves regularity, and the generating approximation in Section 67 gives exact values on the fixed group.
+
+For $a\le1/3$ the supremum cannot be attained since equality would require a repeated site. When $a>1/3$ equality requires equal weights. It occurs precisely if a generating triple in the prescribed group has that skewness with equal weights, which is at most a countable set of possibilities for fixed group.
+
+\newpage
+\pstart{70}{Estimating a full matrix}
+Return to Sections 24--32 with $n_R/R^2\to\theta<\infty$ and $\rho_R\to0$, $R^2\rho_R\to\infty$. Keep all constraints of (26) except that the increment is now an unknown matrix
+\[
+           J=S_\nu-S_\mu\ \ge0,\qquad \tr J\le L,\qquad L>0.
+\]
+We also consider the alternative convention $\tr J=L$. Take at most $B+h$ sites for a fixed integer $h\ge k$, or impose no cardinality limit, denoted by $h=\infty$.
+
+Let $\mathcal P=\{bb^\top:b\in\R^k,\ |b|=1\}$. In the following comparison problem the parameter is a nonnegative finite measure $\xi$ on $\mathcal P$ of total mass at most $L$, or exactly $L$ in the second convention. Its support contains at most $h$ elements when $h$ is finite. We wish to estimate
+\[
+                           J(\xi)=\int P\,d\xi(P).
+\]
+We observe a Poisson number of marks with mean $\theta\,\xi(\mathcal P)$. Given their number, the marks are independent with law $\xi/\xi(\mathcal P)$. Zero mass means no marks.
+
+\para{Theorem N.} For every bounded measurable loss $\ell(J,a)$ uniformly continuous in the matrix argument uniformly over actions, the minimax risks for the original observations converge to the minimax risk for this marked Poisson experiment. The assertion holds in both trace conventions, with randomized decision rules. For finite $h$ the limit is unchanged on requiring exactly $B+h$ sites in the original problem.
+
+In particular for a prescribed trace the whole law of the count is known. The directions carry the information about the matrix. The statistical comparison is about risks for estimating $J$. We do not assert that every other feature of the original law can be simulated from the marks.
+
+\para{Background.} For the use of probability kernels to compare experiments see [15]. The count approximation in Section 31 is the elementary rare-event case of Poisson approximation [16]. The fixed-sample impossibility in Section 42 is related in method to the use of small probability perturbations in [17].
+
+\newpage
+\pstart{71}{From observations to marks}
+Write $\|\cdot\|$ for the Frobenius norm. The argument for (28), now without taking traces in its last step, gives
+\[
+            \left\|\int_{F^c} yy^\top\,d\nu-J\right\|
+                                  =O(\sqrt{\rho_R})              \tag{57}
+\]
+uniformly. The proof of the regression coefficient bound uses only the upper bound on the residual trace and the original nodes whose probabilities remain bounded below.
+
+For each observation outside $F$ retain a mark with probability $|y|^2/R^2$ and give it value $P=yy^\top/|y|^2$ when retained. Write $\xi_R$ for the pushforward of $|y|^2\ind_{F^c}\,d\nu$ under this mark map, ignoring the points with $y=0$. All original sites are present at sufficiently large $R$, so the support restriction holds for $\xi_R$.
+
+If the measure has mass exceeding $L$, scale it to mass $L$. In the fixed trace problem scale to $L$ in either direction. If zero mass is possible in the upper-bound problem, keep zero. By (57) the change in total mass is $O(\sqrt{\rho_R})$. In the fixed trace problem the mass is bounded away from zero for all sufficiently large $R$. Write $\xi_R'$ for the resulting admissible measure. Then
+\[
+                       \|J(\xi_R')-J\|=O(\sqrt{\rho_R}).
+\]
+There is no need to know this adjustment when producing the statistic.
+
+Indeed its marks given their count have exactly the desired mark law, since scaling does not change it. The binomial count of probability $\xi_R(\mathcal P)/R^2$ has total variation distance $o(1)$ from the Poisson variable of mean $\theta\,\xi_R'(\mathcal P)$ uniformly, by Section 31. Applying any rule for the limiting experiment thus changes risk by $o(1)$ uniformly, by boundedness and uniform continuity. This proves the upper estimate.
+
+The converse has to handle singular increments, different unknown directions and the possibility that the supports of the original laws reveal more information than their rare observations alone suggest.
+
+\newpage
+\pstart{72}{One family of sites for the converse}
+Fix $\delta>0$ small. Round every projector to a member of a fixed finite $\delta$-net, using a Borel map with ties resolved in a fixed order. The mass is unchanged and the matrix error is at most $\delta L$. For $k>1$ take the net so any $k$ of its representative unit vectors are independent. This can be done by small perturbations avoiding finitely many proper spans. Include at least $h$ directions for finite $h$ and at least $k$ in all cases. For $k=1$ the projector space has one point, and we may keep as many labeled copies of that direction as needed, rounding to the first.
+
+Denote the rounded mass vector by $w$. When $h$ is finite extend its positive index set to a set $I$ of size $h$ by a fixed rule. When $h=\infty$ use the whole net. For $0<\alpha<1$ put
+\[
+             b_i=(1-\alpha)w_i+\frac{\alpha L}{|I|}
+                           \ind_{\{i\in I\}} .
+\]
+Then $\sum_i|b_i-w_i|\le2\alpha L$ and the new mass $t=\sum_i b_i$ belongs to $[\alpha L,L]$. It is $L$ in the fixed trace problem. If the representative vectors are $v_i$, then $\sum b_i v_i v_i^\top$ has a uniform positive lower eigenvalue depending on this finite net and $\alpha$. This follows from the spanning property and finitely many choices of $I$.
+
+Use (24) once for each index with direction $v_i$, approaching distinct observed positions in $U$ off the old list. This includes separate positions for any repeated direction. The list depends on the net and $R$ only. Give these sites probabilities $\lambda b_i/R^2$ and use (22) to adjust the original weights.
+
+For $\lambda$ in a fixed neighborhood of one, the increment in $S$ converges uniformly, with its derivative in $\lambda$, to $\lambda\sum_i b_i v_i v_i^\top$. This is precisely the raw moment expansion in Section 27 with bounded total coefficients. Its trace derivative tends uniformly to $t\ge\alpha L$. Thus there exist choices $\lambda=1+o(1)$ uniformly with trace exactly $t$, by the intermediate value theorem.
+
+\newpage
+\pstart{73}{The lower comparison and its uniformity}
+For each net and $\alpha$ held fixed, the resulting increments are positive definite for all sufficiently large $R$. The laws have the required raw moments, height bound and generating differences. They are $O(R^{-2})$ from the base law in total variation, and have exactly $B+h$ sites for finite $h$. Their increment matrices differ from $J(\xi)$ by at most
+\[
+                            \delta L+2\alpha L+o(1).             \tag{58}
+\]
+
+Here is a simulation rule that has no access to the parameter. Round each Poisson mark to the net. Truncate the number to $n_R$ if needed. Put these rounded marks, converted to their corresponding sites, at uniformly sampled distinct observation positions in a uniformly random order. Fill the other positions independently according to the base law. In particular this rule does not know which zero weights were padded in Section 72.
+
+For the comparison, the rounded Poisson counts are independent Poisson variables of means $\theta w_i$. This follows by conditioning on the total count and expanding the multinomial probabilities. Replacing these means by $\theta\lambda b_i$ changes the joint law by at most $2\theta\alpha L+o(1)$ in total variation, using independent additions one coordinate at a time. Truncation does not increase the distance.
+
+The latter counts can be coupled to the new observations of the constructed law with error $o(1)$. Indeed the total rare count has binomial probability $\lambda t/R^2$ per trial and the labels given that count have probabilities $b_i/t$. Apply Section 31 to the total and use identical labels on agreement. Conditional on the rare observations the old-site product comparison from Section 29 applies uniformly. This proves the stated comparison including the simulation of the remaining observations.
+
+Use any original decision rule after this simulation. Boundedness controls the error in probability law. Uniform continuity and (58) control the change in target. Take the supremum over $\xi$ and the infimum over original rules. Send $R$ to infinity first, then $\alpha,\delta$ to zero. This proves the reverse risk inequality and Theorem N. \hfill$\square$
+
+\newpage
+\pstart{74}{A closed risk formula for fixed trace}
+For a known distribution on the nonnegative integers let $N$ have this distribution. For $\alpha>0$ put
+\[
+  A(\alpha)=\E\frac{N}{(N+\alpha)^2},\qquad
+  B(\alpha)=\E\frac{\alpha^2}{(N+\alpha)^2}.
+\]
+Use continuous extensions $A(0)=\E[\ind_{\{N>0\}}/N]$ with zero summand at zero, and $B(0)=\Prb(N=0)$. Define $\alpha_*$ to be zero if $B(0)\ge A(0)$ and otherwise the unique positive solution to $A(\alpha)=B(\alpha)$. Write $b_N=B(\alpha_*)$. The definition is unambiguous by dominated convergence and strict monotonicity in opposite directions if $\Prb(N>0)>0$.
+
+\para{Theorem O.} In Theorem N with $\tr J=L$ take $N$ Poisson of mean $\theta L$. For squared Frobenius loss the limiting minimax risk of estimating $J$ is
+\[
+                           L^2(1-1/k)\, b_N .                    \tag{59}
+\]
+This holds with $B+k$ sites, even if the number of sites is known exactly. With at most $B+q$ sites, exactly $B+q$, or unrestricted finite support, the following more general formula holds. For any fixed linear map $\mathcal D$ of symmetric matrices into a Euclidean space, the limiting minimax squared error for $\mathcal D(J)$ is
+\[
+                         L^2 \operatorname{rad}(\mathcal D(\mathcal P))^2\, b_N .
+                                                                    \tag{60}
+\]
+Here $\operatorname{rad}$ is the radius of a smallest enclosing ball. For a scalar functional $\tr(CJ)$ with symmetric $C$, it is half the spectral range of $C$.
+
+We prove the statistical ingredient for arbitrary known sample count independent of the observations. It extends the fixed-count calculation for compact sets in Dykstra [18]. Amrhein [19] treats a random count for multivariate hypergeometric observations. We include the proof to specify exactly how count zero and the support limit enter the answer.
+
+\newpage
+\pstart{75}{The mean on a compact set with a random count}
+Let the observations given $N$ be independent draws from an arbitrary probability on a nonempty compact subset $K$ of a Euclidean space. Denote its mean by $m$. Let $c$ be the center of a smallest enclosing ball and $r$ its radius. With squared norm loss use
+\[
+                  \widehat m=\frac{\sum_{i=1}^{N} X_i+\alpha_* c}
+                                       {N+\alpha_*}
+\]
+with value $c$ at $N=0$. Expanding the conditional squared error and averaging gives
+\[
+   A(\alpha_*)\E |X-m|^2+B(\alpha_*)|m-c|^2
+       \le A(\alpha_*)r^2+(B(\alpha_*)-A(\alpha_*))|m-c|^2
+       \le b_N r^2 .
+\]
+This is an equality on every law supported on the contact points $|X-c|=r$ when $\alpha_*>0$.
+
+There are contact points $z_j$ with positive probabilities $\pi_j$ and mean $c$, at most $1+\dim\Aff(K)$ in number. Indeed otherwise strict separation of $c$ from the compact convex hull of contact points permits moving the center a little toward that hull to decrease the radius. The decrease is uniform near the contact set and there is a uniform margin on the remaining compact set. Then use the finite-dimensional convex hull theorem.
+
+If $\alpha_*=0$ take the unknown law to be a point mass at a random $z_j$ with probabilities $\pi_j$. The risk under this prior is at least $\Prb(N=0)r^2$ since no data are received in that event. If $\alpha_*>0$ use a Dirichlet prior of parameters $\alpha_*\pi_j$ on the probabilities at these points. The posterior mean is the displayed estimator. Indeed the likelihood adds the observed counts to the exponents in the Dirichlet density, and its mean is the normalized parameter vector by the beta integral. The count law itself contains no parameter. Squared error is minimized conditionally by this posterior mean. Its constant risk on the contact set proves the lower bound. The case $r=0$ is immediate.
+
+Thus the exact minimax risk is $b_N r^2$, even with a support limit equal to the number of contact points just used.
+
+\newpage
+\pstart{76}{Applying the formula to directions}
+Apply Section 75 to $K=\mathcal D(\mathcal P)$ and the transformed marks. Multiply the estimate by $L$. For the converse fix one preimage in $\mathcal P$ of each chosen contact point. Laws on these fixed representatives give exactly the same observations as on the contact points since the representatives are known and distinct. The required number is at most $q$ because the trace-one matrices form a $(q-1)$-dimensional affine space. Projecting any estimate onto $L\convh K$ can only improve squared error. The loss is bounded and uniformly continuous on this decision set, as needed in Theorem N. This proves (60).
+
+For the identity map, $I_k/k$ is the center. Indeed all projectors have squared distance $1-1/k$ from it, and the $k$ coordinate projectors with equal probabilities have this mean. Moving the center increases their average squared distance. Thus $k$ points suffice for the converse, which proves (59). \hfill$\square$
+
+\para{The change of estimator.} Write $\lambda=\theta L$. In the Poisson case the rule changes at the unique positive solution $\lambda_*$ of
+\[
+                        \sum_{j=1}^\infty \frac{\lambda_*^j}{j!\,j}=1 .
+                                                                    \tag{61}
+\]
+Below this threshold, use the average of all retained marks when the count is positive and the center when it is zero, with the factor $L$ understood. The risk factor is then $e^{-\lambda}$. Above the threshold, shrink the empirical mean toward the center using one common positive $\alpha_*$ for all counts. The switch follows directly on cancelling $e^{-\lambda}$ from $A(0)=B(0)$.
+
+For fixed deterministic $N=n>0$ the same formula gives $\alpha_*=\sqrt n$ and $b_N=(\sqrt n+1)^{-2}$. The random count problem must balance risks after averaging over counts because the unknown law is the same at every count. The comparison in Sections 70--73 explains why this problem arises from observations on a fixed bounded set with a prescribed list of ordinary moments.
+
+\newpage
+\pstart{77}{A discrete proof of the covering step}
+This appendix gives a second proof of the reduction used in Sections 6--9. It describes the argument checked in Lean. The idea is to sum signed differences over a rectangular grid, in the spirit of cubical proofs of covering results [10].
+
+Give each member of an open cover of the unit cube in dimension $f$ one of the $f$ coordinate labels. Suppose intersecting sets with the same label coincide. Then some set meets both opposite faces in the direction of its label. To prove this assume the contrary. Choose a grid of mesh $1/n$ finer than a Lebesgue number in the maximum norm, so each closed grid cell is covered by a single set. At a grid vertex put $u_i=1$ if the vertex is on the high face in direction $i$ or belongs to a set with label $i$ meeting that face. Otherwise put $u_i=0$. On the low face $u_i=0$. Inside a member of label $i$, all its vertices agree on $u_i$ by the intersection rule.
+
+It suffices to show that some cell has variation of every $u_i$ on its vertices. Use integer grid coordinates from zero to $n$. An integer cochain $c(K,x)$ is evaluated on an ordered list of axes $K$ with base point $x$. We use lists without repetition in the geometric arguments. The difference $\delta_s$ is zero on the empty list and given recursively by
+\[
+  (\delta_s c)(iK,x)=c(K,x+s e_i)-c(K,x)
+                              -(\delta_s c_i)(K,x),
+ \qquad c_i(J,y)=c(iJ,y).
+\]
+Here $iK$ denotes prepending $i$. Thus the difference is the alternating sum over the omitted axes. Commuting the coordinate shifts gives $\delta_s^2=0$ by cancellation in pairs.
+
+Let $B_n c(K,x)$ be the sum of $c(K,y)$ over unit cells in the indicated directions from $x$ up to $x+n$, holding the other coordinates fixed. On the empty list use $c(\varnothing,x)$. Summing first in the omitted coordinate telescopes to give
+\[
+                           B_n\delta_1=\delta_n B_n .            \tag{62}
+\]
+All grids and sums in this argument are finite.
+
+\newpage
+\pstart{78}{A signed count equal to one}
+For an ordered list $L$ define cochains $C_L$ by
+\[
+      C_\varnothing=1,\qquad C_{iL}=\delta_1(u_i C_L)
+\]
+where the factor $u_i$ uses the base vertex. All these cochains are closed, meaning $\delta_1 C_L=0$. Indeed this holds for the constant and follows in all remaining cases from the square-zero identity.
+
+If $C_L(K,x)\ne0$ on a cell, every $u_j$ for $j\in L$ varies on its vertices. Induct on $L$. For $iL$ expand the difference and subtract $u_i(x)(\delta_1 C_L)(K,x)=0$. Only terms on the shifted faces remain. Each is a signed product of a change $u_i(x+e_j)-u_i(x)$ and the value of $C_L$ on that shifted face. Some such product is nonzero. Its edge gives the first variation and its face gives the others by induction.
+
+We claim
+\[
+                         B_n C_L(L,x)=1
+        \quad\text{if }x_i=0\text{ for every }i\in L.            \tag{63}
+\]
+For the empty list this is immediate. Compute for $iL$ by (62). A face in any direction $j\in L$ has constant $u_j$, so each value of $C_L$ on that face is zero by the variation property. On the low face in direction $i$ the factor $u_i$ vanishes. On the high face it is one, leaving exactly the lower-dimensional sum with positive sign. This proves (63). Use all axes and base zero. Some cell contributes, proving the required simultaneous variation and the covering assertion.
+
+\para{Passing to supports.} Give a component of $O_F$ from (6) the label $|F|-(B-f)$. Intersecting sets with that label coincide since equal cardinality and intersection force the same index set. For the formal proof extend the sets from the closed cube to open sets by taking inverse images under coordinatewise clipping. Any connected set crossing opposite faces still gives a connected crossing after clipping. We now give direct bounds excluding these crossings.
+
+\newpage
+\pstart{79}{Comparing two sets of normalized nodes}
+For $r\ge4$ use coordinates in which the target has mean zero and covariance $I_d$. This is allowed by simultaneously changing target and ambient coordinates by a triangular affine map. Conjugation preserves each group in Section 1. Put $a=d+1$ and let $G(x)$ be the homogeneous lower triangular matrix of the affine map at parameter $x$. The augmented normalized vectors are $Z_i(x)=G(x)^{-1}(1,x_i^\top)^\top$. Uniformly for every vector $v$,
+\[
+   \sum_i w_i(v^\top Z_i)^2=|v|^2,\qquad
+   \sum_i w_i(v^\top Z_i)^4\le M |v|^4 .
+\]
+One may take $M$ to be the maximum on the unit sphere for the fixed fourth moments. Also $\sum_i w_i|Z_i|^2=a$ by summing the coordinate equations.
+
+Choose $\eps,D>0$ with $8M\eps\le1$, $\eps D\ge a$. At each $x\in O_F$ record the subset $I(x)$ of indices in $F$ with $|Z_i(x)|^2\le D$. Its complement has mass at most $2\eps$ by (6) and the trace bound.
+
+Suppose $I(x)=I(y)$ and put $H=G(x)^{-1}G(y)$. For any row $v^\top$ of $H$, $v^\top Z_i(y)$ is the corresponding component of $Z_i(x)$. On $I(y)$ its square is at most $D$. On the complement use Cauchy--Schwarz at $y$. This gives
+\[
+           |v|^2\le D+\sqrt{2\eps M}\,|v|^2\le D+|v|^2/2 .
+\]
+In particular every entry of $H$ has modulus at most $2D+1$.
+
+Unlike the determinant argument in Section 7 this comparison uses a subset of sites which can be chosen by a single cutoff. It needs no continuity of that subset and no positive bound on any single weight. The homogeneous matrix identity and the moment bounds are explicit hypotheses of the formal statement.
+
+\newpage
+\pstart{80}{A quantitative choice of box}
+Let $N=2^B$ and choose $\rho>a(2D+1)$. For every parameter choose a positive entry $G_{ij}$ as its coordinate and give it a closed interval $[l,l\rho^N]$ with $l>0$. Choose variable diagonal intervals first, starting at one. Use one diagonal entry for common scale if required. Choose intervals in each row from right to left, with lower endpoint at least every earlier upper endpoint in that row. Translation is in the first column. An entry above the diagonal is zero. Thus in that row $|G_{ih}|\le G_{ij}$ for $h\ge j$.
+
+For $I(x)=I(y)$ as in Section 79, write $G(y)=G(x)H$. Lower triangularity gives
+\[
+             G_{ij}(y)\le a(2D+1)G_{ij}(x)<\rho G_{ij}(x).
+\]
+A connected set in $O_F$ meeting both ends of this interval must contain points with coordinate $l\rho^s$ for all $s=0,\ldots,N$. Two of these $N+1$ points have the same recorded subset since there are at most $2^{|F|}\le N$ possibilities. Taking the one with smaller coordinate first contradicts the strict inequality. This proves the required separation, and Sections 77--78 give support at most $B-f$ somewhere.
+
+\para{Only translations.} There is an additive proof needing only second moments. Center coordinates at the target mean, put $\eps=1/4$ and bound each centered second moment by $R^2/4$ with $R>0$. Use translation intervals $[0,3RB]$. At every parameter of $O_F$, for the chosen coordinate some site of $F$ is within $R$ of its translated mean, by the second moment bound. A crossing set must hit all $B+1$ multiples of $3R$ starting at zero. Two of them would have the same nearby site, which is impossible.
+
+These boxes are existence devices. In particular the geometric progression in the first argument is too large to recommend as a numerical search procedure. The local parameter result of Section 59 follows by changing the real template before approximating its nodes.
+
+\newpage
+\pstart{81}{Two regular planar rules with integer coordinates}
+The following are exact configurations. Either choice of sign in a pair has the indicated probability. The plotted nodes use the original coordinates.
+
+\begin{center}
+\begin{tikzpicture}[x=0.36cm,y=0.31cm]
+\begin{scope}[xshift=-3.65cm]
+\draw[ink!24,->] (-6,0)--(6,0) node[below,ink] {\scriptsize $x$};
+\draw[ink!24,->] (0,-8)--(0,11) node[right,ink] {\scriptsize $y$};
+\foreach \x/\y in {3/3,-3/3,2/-7,-2/-7,0/9}
+   \filldraw[fill=accent!16,draw=accent,thick] (\x,\y) circle[radius=3.9pt];
+\node[ink] at (0,-10){\small Degree three};
+\end{scope}
+\begin{scope}[xshift=3.65cm,x=0.45cm,y=0.73cm]
+\draw[ink!24,->] (-6.5,0)--(6.5,0) node[below,ink] {\scriptsize $x$};
+\draw[ink!24,->] (0,-3.6)--(0,4) node[right,ink] {\scriptsize $y$};
+\foreach \x/\y in {5/-3,-5/-3,0/-3,1/-1,-1/-1,1/0,-1/0,2/2,-2/2,0/2}
+   \filldraw[fill=accent!16,draw=accent,thick] (\x,\y) circle[radius=3.9pt];
+\node[ink] at (0,-4.25){\small Degree four};
+\end{scope}
+\end{tikzpicture}
+
+\small
+\begin{tabular}[t]{@{}cc@{}}
+\toprule
+Site & $400p$ \\ \midrule
+$(\pm3,3)$ & 84\\
+$(\pm2,-7)$ & 81\\
+$(0,9)$ & 70\\ \bottomrule
+\end{tabular}\hspace{35mm}
+\begin{tabular}[t]{@{}cc@{}}
+\toprule
+Site & $900p$ \\ \midrule
+$(\pm5,-3)$ & 1\\
+$(0,-3)$ & 48\\
+$(\pm1,-1)$ & 125\\
+$(\pm1,0)$ & 200\\
+$(\pm2,2)$ & 25\\
+$(0,2)$ & 150\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Both means are zero and the covariances are diagonal. The variances $(S,T)$ of the two coordinates are $(27/5,189/5)$ for the five-site rule and $(1,5/3)$ for the ten-site rule. Every mixed moment to the stated order is the corresponding Gaussian moment with these variances. Thus a diagonal standardization suffices for the displayed sites. A small independent displacement of the sites can require a triangular standardization.
+
+\newpage
+\pstart{82}{Checking the two rules}
+For the five-site rule the symmetry removes all monomials odd in $x$. Substitution gives $\E y=0$, $\E y^3=0$ and $\E x^2 y=0$. For the ten-site rule the masses at levels $y=-3,-1,0,2$ are
+\[
+                         1/18,\quad 5/18,\quad 4/9,\quad 2/9 .
+\]
+They give the moments through degree four of a centered Gaussian of variance $5/3$. The conditional second moment of $x$ is one at each level, its odd conditional moments vanish and its unconditional fourth moment is three. This proves all mixed identities.
+
+\para{The derivative test.} At a rule matching the centered Gaussian with variances $S,T$ use the following columns of polynomials, evaluated on the sites.
+\[
+ \begin{gathered}
+  1,\quad x^3-3Sx,\quad(x^2-S)y,\quad x(y^2-T),\quad y^3-3Ty,\\
+  x^4-6Sx^2+3S^2,\quad(x^3-3Sx)y,\quad(x^2-S)(y^2-T),\\
+             x(y^3-3Ty),\quad y^4-6Ty^2+3T^2 .
+ \end{gathered}
+\]
+Use just the first row for the five sites. Each listed polynomial annihilates the infinitesimal changes of the Gaussian moments in its mean and covariance. For example, differentiating the Gaussian density multiplies it by a polynomial of degree at most two and mean zero. The nonconstant polynomials in the list are products of Hermite polynomials of total degree at least three, orthogonal to these multipliers. Together with the constant they are independent by their leading monomials. They span the annihilator by dimension, since the mean and covariance changes are independent.
+
+Therefore regularity is equivalent to nonsingularity of the displayed evaluation matrix. Take the sites in table order, positive sign first, and the polynomials from left to right. The determinants are
+\[
+                      -470292480,\qquad -613416960000 .
+\]
+The check uses the mass equation and all the weights. This is equivalent to eliminating mass as in Section 13. The open neighborhoods given by regularity make these examples direct proofs of the two upper bounds for the indicated planar Gaussian problems on any dense set.
+
+\newpage
+\pstart{83}{Numerical checks of the statistical formulas}
+The threshold in (61) lies in the interval
+\[
+                [0.80435226284563758465,\ 0.80435226284563758466].
+\]
+For the estimator in Theorem O the following values are rounded to the digits shown. The factor $b_N$ is multiplied by the squared scale and squared radius in (60).
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\theta L$ & $\alpha_*$ & $b_N$ \\ \midrule
+1 & 0.158154877782 & 0.375906662438 \\
+5 & 1.836724345499 & 0.107004194973 \\
+20 & 4.275226840353 & 0.034593303990 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance if $k=2$, $L=1$ and $\theta=5$, the limiting minimax squared Frobenius risk is between $0.053502097486580$ and $0.053502097486581$. This statement refers to the exact-observation model with constraints from Section 70.
+
+\para{Bounding the series.} Work with unnormalized weights $w_j=\lambda^j/j!$ for Poisson mean $\lambda$. With cutoff $m$ and $\lambda<m+2$, the omitted sum is at most
+\[
+                         w_{m+1}(1-\lambda/(m+2))^{-1}.
+\]
+The same bound applies to the absolute error of the unnormalized difference $B-A$ since $|(\alpha^2-j)/(\alpha+j)^2|\le1$ for $j\ge1$. Use it on each side to bisect for $\alpha_*$. Bound $B$ between the endpoint values, also bounding the normalizing sum between its partial sum and that sum plus its tail estimate. For (61) use the same tail bound before normalization. The computations use rational endpoints throughout.
+
+\para{Reproduction.} Run \texttt{python verify.py} in the main folder with SymPy installed. The output is recorded in \texttt{checks.txt}. The script also checks Sections 40 and 53--54 symbolically and the two planar tables and determinants exactly. The formal proof project has a separate replay command.
+
+\newpage
+\pstart{84}{Scope of the formal verification}
+The accompanying Lean 4.34.1 project has 27 proof modules and 106 named results. All declarations below have prefix \texttt{TransportAudit.} The project is independent of the formal projects accompanying [1], [8] and [9].
+
+\para{The covering argument.} Theorems \texttt{Grid.full\_cell}, \texttt{Grid.colored\_cover} and \texttt{Grid.support\_reduction} prove the discrete and topological steps in Sections 77--78 for arbitrary finite dimension. Theorems \texttt{Grid.cubature} and \texttt{Grid.translations} give the support conclusion of Sections 79--80 with the moment bounds. The former takes the stated identities for the lower triangular change of coordinates and the separated parameter ranges as hypotheses. It uses $d$ for the number of parameters in the formal code.
+
+\para{Three scalar sites.} Theorem \texttt{Three.three\_sites} gives existence and uniqueness on every ordered triple, strict positivity, all four moment equations, the product bound and the characterization of equality. The formulas for the mean, variance and weights occur in \texttt{Three.root\_data} and \texttt{Three.identify}.
+
+\para{Planar calculations.} Theorem \texttt{Binary.planar} proves (46) for the residual and the two explicit derivative columns of Section 53, including decomposability with nonzero real coefficients. The formal proof certifies nonvanishing by two successive changes of scale, first choosing small $z$ and then large $h$. The module \texttt{IntegerRules} checks the moments and the polynomial independence tests for both tables of Section 81.
+
+\para{Finite samples.} Theorem \texttt{Risk.finite\_sample} proves the two deterministic minimax values in (38) for a general finite-law model with the endpoint approximation property. The companion proves a sufficient condition in terms of convergence of the old masses at each fixed parameter, supplied in Section 43.
+
+The formal results do not cover the full constructions of Theorems A--O. In particular the triangulation, general regularity, implicit function arguments, integer lifts, transport inputs and Poisson comparisons are mathematical arguments in the paper. To replay the listed proofs run \texttt{python verify.py --cache --replay} in the \texttt{lean} folder. The project includes the pinned dependency manifest and the list of axioms used.
+
+\newpage
+\pstart{85}{References on moments, lattices and transport}
+{\small
+[1] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-periods-2026-12-21/Transport-Periods.pdf}{Almost periodic transport costs and number fields}. Companion research draft, public edition of 21 December 2026.
+
+[2] C. Bayer and J. Teichmann. \href{https://arxiv.org/abs/math/0502473}{The proof of Tchakaloff's theorem}. arXiv:math/0502473.
+
+[3] P. J. di Dio and K. Schmüdgen. \href{https://arxiv.org/abs/1809.00584}{The multidimensional truncated moment problem. The moment cone}. arXiv:1809.00584.
+
+[4] P. J. di Dio and K. Schmüdgen. \href{https://arxiv.org/abs/1703.01494}{The multidimensional truncated moment problem. Carathéodory numbers}. arXiv:1703.01494.
+
+[5] J. Glaubitz. \href{https://arxiv.org/abs/2108.02848}{Construction and application of provable positive and exact cubature formulas}. arXiv:2108.02848.
+
+[6] G. Maze, J. Rosenthal and U. Wagner. \href{https://arxiv.org/abs/1005.3967}{Natural density of rectangular unimodular integer matrices}. arXiv:1005.3967.
+
+[7] D. Dolgopyat and K. Fernando. \href{https://arxiv.org/abs/2303.10235}{An error term in the Central Limit Theorem for sums of discrete random variables}. arXiv:2303.10235.
+
+[8] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Vector-Cells.pdf}{An exact two-scale formula for finite-support transport costs}. Companion research draft, public edition of 21 December 2026.
+
+[9] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-extremes-2026-12-21/Transport-Extremes.pdf}{Extreme values and stable laws for finite-support transport costs}. Companion research draft, public edition of 21 December 2026.
+
+[10] N. V. Ivanov. \href{https://arxiv.org/abs/2012.13104}{Cubes and cubical chains and cochains in combinatorial topology}. arXiv:2012.13104.
+
+[11] M. Laurent. \href{https://arxiv.org/abs/1512.00679}{On Kronecker's density theorem, primitive points and orbits of matrices}. arXiv:1512.00679.
+}
+
+\newpage
+\pstart{86}{References on dynamics and statistics}
+{\small
+[12] D. Witte Morris. \href{https://arxiv.org/abs/math/0310402}{Ratner's theorems on unipotent flows}. arXiv:math/0310402. See Section 1.1.
+
+[13] \href{https://math.mit.edu/\string~dav/cartan.pdf}{Proof of Cartan's criterion for solvability}. MIT lecture notes, 27 February 2015, Theorem 0.1.
+
+[14] P. Etingof. \href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf}{Lie groups and Lie algebras I and II}. MIT 18.755 course notes, 2024, Section 15.4, Corollary 15.21.
+
+[15] E. Mariucci. \href{https://arxiv.org/abs/1605.03301}{Le Cam theory on the comparison of statistical models}. arXiv:1605.03301.
+
+[16] L. Le Cam. \href{https://msp.org/pjm/1960/10-4/pjm-v10-n4-p11-p.pdf}{An approximation theorem for the Poisson binomial distribution}. Pacific Journal of Mathematics, 1960.
+
+[17] R. R. Bahadur and L. J. Savage. \href{https://doi.org/10.1214/aoms/1177728077}{The nonexistence of certain statistical procedures in nonparametric problems}. Annals of Mathematical Statistics, 1956.
+
+[18] R. Dykstra. \href{https://doi.org/10.2143/AST.20.2.2005440}{Minimax estimation of a mean vector for distributions on a compact set}. ASTIN Bulletin, 1990.
+
+[19] P. Amrhein. \href{https://doi.org/10.1080/01621459.1995.10476614}{Minimax estimation of proportions under random sample size}. Journal of the American Statistical Association, 1995.
+}
+
+\sect{Which results depend on the companion drafts?}
+The moment and lift results A--E, the testing and estimation results F, G, N and O, and the extensions L and M have proofs independent of the transport drafts. For the frequency realization in K, the linear algebra through (43) is direct. The asymptotic claims in Sections 33--49 use the companion drafts as specified there. In particular a generic lower bound for prescribing a labeled covariance is logically distinct from the lower bound for prescribing a scalar function of time. The latter uses the analytic inverse theorem in [1].
+\end{document}
