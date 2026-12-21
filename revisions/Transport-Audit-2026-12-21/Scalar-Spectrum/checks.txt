@@ -1,0 +1,35 @@
+Python 3.11.5 numpy 1.26.4 scipy 1.11.1 sympy 1.14.0
+Asymmetric lattice, predicted sqrt(n) W1 0.672641358
+  n=  100   0.674007668
+  n=  400   0.672979341
+  n= 1600   0.672725741
+  n= 6400   0.672662425
+Three-point variance and fourth cumulant sqrt(5)/27 + 7/27 -123/44 + 27*sqrt(5)/44
+Delta 5.998069481  squared norm of J 0.759203198
+  n      n W2     scaled series / Delta     periodic / Delta
+  128   0.59928059      0.59720858              0.59725855
+  256   0.59820731      0.59718882              0.59715629
+  512   0.59756264      0.59705228              0.59706016
+ 1024   0.59744965      0.59719521              0.59719822
+ 2048   0.59737512      0.59724686              0.59724294
+ 4096   0.59715307      0.59708652              0.59708826
+Exact profile symmetry for sqrt(2) at multiplier 1 + sqrt(2), determinant -1
+Exact profile symmetry for sqrt(5) at multiplier 2 + sqrt(5), determinant -1
+Exact profile symmetry for sqrt(3) at multiplier sqrt(3) + 2, determinant 1
+Exact tests of the atom-isolating polynomial passed
+  m    minimum weight    first unmatched cumulant     smallest singular value
+  2      0.16722408          -0.0100000000              0.03458265
+  3      0.04585580          -0.0100000000              0.02047504
+  4      0.01124990          -0.0100000000              0.02342670
+  5      0.00255393          -0.0100000000              0.02335947
+  6      0.00054798          -0.0100000000              0.02467110
+  7      0.00011258          -0.0100000000              0.02532229
+  8      0.00002234          -0.0100000000              0.02613292
+    q     level     t_n         x_t * level         |y_t|
+     21   2.23708    3.84969   0.9999998973    1.0000001027
+    144   2.23609    5.77454   1.0000000000    1.0000000000
+    987   2.23607    7.69939   1.0000000002    0.9999999998
+   6765   2.23607    9.62424   1.0000000007    0.9999999993
+  46368   2.23607   11.54908   1.0000000000    1.0000000000
+ 317811   2.23607   13.47393   1.0000000000    1.0000000000
+Direct quantile and truncated spectral values are numerical diagnostics.
