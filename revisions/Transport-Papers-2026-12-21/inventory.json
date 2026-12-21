@@ -1,0 +1,886 @@
+{
+  "collection": "Transport papers and notes",
+  "date": "2026-12-21",
+  "edition": "Standard LaTeX edition",
+  "release": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-papers-2026-12-21",
+  "source_tree": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21",
+  "archive": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Papers-2026-12-21.zip",
+  "authors": [
+    {
+      "given_name": "Robin",
+      "family_name": "Gounder",
+      "affiliations": [
+        "Vaionex Corporation"
+      ],
+      "correspondence": "robin@vaionex.com"
+    },
+    {
+      "given_name": "Samuel",
+      "family_name": "Schmidt",
+      "affiliations": [
+        "Vaionex Corporation",
+        "Cornell University"
+      ]
+    }
+  ],
+  "assistance": "OpenAI tools assisted with mathematical development, computation and manuscript preparation. Each manuscript describes the role of this assistance.",
+  "status": "These are research preprints. Independent mathematical review and assessment of priority remain outstanding.",
+  "proof_projects": [
+    {
+      "path": "lean",
+      "modules": 33,
+      "named_reports": 154,
+      "scope": [
+        "Transport-Arrays",
+        "Projection-Loss",
+        "Typical-Projections",
+        "Ordered-Costs",
+        "Scalar-Spectrum",
+        "Vector-Cells"
+      ]
+    },
+    {
+      "path": "Amplified-Costs/lean",
+      "modules": 14,
+      "named_reports": 85,
+      "scope": [
+        "Amplified-Costs"
+      ]
+    },
+    {
+      "path": "Transport-Extremes/lean",
+      "modules": 16,
+      "named_reports": 135,
+      "scope": [
+        "Transport-Extremes"
+      ]
+    },
+    {
+      "path": "Transport-Periods/lean",
+      "modules": 33,
+      "named_reports": 190,
+      "scope": [
+        "Transport-Periods"
+      ]
+    },
+    {
+      "path": "Transport-Design/lean",
+      "modules": 27,
+      "named_reports": 106,
+      "scope": [
+        "Transport-Design"
+      ]
+    }
+  ],
+  "lean_version": "4.34.1",
+  "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "papers": [
+    {
+      "id": "Golden-Threshold",
+      "title": "The golden-ratio threshold and its rational approximations",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We enclose the maximum of the golden-ratio profile in equation (65) of the parent manuscript. Interval arithmetic locates the maximizer. Exact integer calculations rule out any rational value with positive denominator at most 10^51.",
+      "scope": "The finite exclusion does not establish irrationality. The transport interpretation also needs the probability argument in the companion audit.",
+      "keywords": [
+        "Gaussian approximation",
+        "golden ratio",
+        "interval arithmetic",
+        "rational approximation"
+      ],
+      "pages": 4,
+      "pdf": {
+        "path": "Golden-Threshold/Golden-Threshold.pdf",
+        "sha256": "23a8549a1b43db3a8faaadde65a9c62a33fe63590f525bbc069ba65379c531e6",
+        "bytes": 327861
+      },
+      "tex": {
+        "path": "Golden-Threshold/Golden-Threshold.tex",
+        "sha256": "91f2873dfb010b0e8de5cb117e27e2af30a3fcd0568f0e2bec4a136d13bce13a",
+        "bytes": 12351
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Golden-Threshold.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Golden-Threshold.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Golden-Threshold",
+      "computations": [
+        {
+          "program": "Golden-Threshold/relations.py",
+          "record": "Golden-Threshold/results.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/golden-threshold-2026-12-21",
+        "pdf_sha256": "8cbc0406e21f1bef14453767c8c8fbb94cb01d87e376fa6ef7c64364814091eb",
+        "tex_sha256": "c019964ea4cb6077c949b7a209762a7390bc009702ade3dbc851083cc4d31bf3"
+      },
+      "citation": "Golden-Threshold/Golden-Threshold.bib"
+    },
+    {
+      "id": "Threshold-Audit",
+      "title": "The golden-ratio cancellation threshold and the logarithmic mean",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "For the heavy-tailed family in Section 19 of the parent paper, we derive the scalar transport expansion and optimize the cancellation cost. The simple quotient measures the logarithmic mean of the profile. The threshold is its larger maximum.",
+      "scope": "The result concerns this family. The numerical comparison is independent of the analytic derivation.",
+      "keywords": [
+        "central limit theorem",
+        "quadratic Wasserstein distance",
+        "heavy tails",
+        "golden ratio"
+      ],
+      "pages": 7,
+      "pdf": {
+        "path": "Threshold-Audit/Threshold-Audit.pdf",
+        "sha256": "741615f4cec8edddab60586ff03399ee7a5a4ce4443b0882a3d2d739fdb18fcd",
+        "bytes": 362673
+      },
+      "tex": {
+        "path": "Threshold-Audit/Threshold-Audit.tex",
+        "sha256": "40f0dbcfd0d26deb11e2a0b1cfe4e215fae04ad714e4568b819cb3fd43333f50",
+        "bytes": 20923
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Threshold-Audit.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Threshold-Audit.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Threshold-Audit",
+      "computations": [
+        {
+          "program": "Threshold-Audit/direct.py",
+          "record": "Threshold-Audit/direct-results.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/golden-threshold-2026-12-21",
+        "pdf_sha256": "d180a03eb628bb8d25a6d6b97aad75701d08cc5f845ca00c7de2d43e2fe3faee",
+        "tex_sha256": "ba7dad0a62db5adca8bad82371e4d6ebc2a00a5ab19931b7b257797128eba29d",
+        "pdf_title": "Audit of the golden-ratio cancellation threshold"
+      },
+      "citation": "Threshold-Audit/Threshold-Audit.bib"
+    },
+    {
+      "id": "Transport-Arrays",
+      "title": "Rates and exact transport costs for independent arrays",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We give tests for rates of Gaussian approximation for independent arrays in fixed dimension. The criteria allow different summand laws, all finite Wasserstein orders and scales with logarithmic factors. A second result separates smooth, arithmetic and large-observation contributions to the limiting cost.",
+      "scope": "The hypotheses control average tails and characteristic functions. The general transport limits and the first-order loss of mass require mathematical review.",
+      "keywords": [
+        "central limit theorem",
+        "transport distance",
+        "triangular arrays",
+        "Edgeworth approximation"
+      ],
+      "pages": 23,
+      "pdf": {
+        "path": "Transport-Arrays/Transport-Arrays.pdf",
+        "sha256": "1fdd3ad8b3e895f181146fd805b6b43091c3637d6a40daabad0c0c6f31024c87",
+        "bytes": 502951
+      },
+      "tex": {
+        "path": "Transport-Arrays/Transport-Arrays.tex",
+        "sha256": "22d606f3be86c59c0cb56e335e64c0b13fc91464fdd7d518a9dbb7c237b8ec59",
+        "bytes": 82677
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Arrays.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Arrays.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Transport-Arrays",
+      "computations": [
+        {
+          "program": "Transport-Arrays/verify.py",
+          "record": "Transport-Arrays/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21",
+        "pdf_sha256": "f2c52efa662ef699420ca9bd7171cd6ec31ecc6f94490c07967ff6eed9797ae8",
+        "tex_sha256": "dc8b5dcc3b1282a7cc3a271c8c7c310ea597bc524d065191a82cafece2f0565f"
+      },
+      "proof_project": "lean",
+      "citation": "Transport-Arrays/Transport-Arrays.bib"
+    },
+    {
+      "id": "Projection-Loss",
+      "title": "Projection loss in the finite-support central limit theorem",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We compare the full transport error of a finite-support central limit theorem with its largest one-dimensional projection. The proposed sharp factor is the square root of one plus the iterated logarithm of the sample size. A fixed finite example attains this order along a subsequence.",
+      "scope": "Sharpness is asymptotic. The finite computations test identities and constructions. They do not measure the effect at arbitrary sample sizes.",
+      "keywords": [
+        "Wasserstein distance",
+        "projections",
+        "finite support",
+        "Diophantine approximation"
+      ],
+      "pages": 16,
+      "pdf": {
+        "path": "Projection-Loss/Projection-Loss.pdf",
+        "sha256": "c0054da9e40da0beae121797678a99bbd8aa11638c621ea11cca970d21b3c8ac",
+        "bytes": 457141
+      },
+      "tex": {
+        "path": "Projection-Loss/Projection-Loss.tex",
+        "sha256": "a6738fa2618743da0be2a77b9c8cb3ce7f0a78c8fd1c175888c8b04729778f51",
+        "bytes": 53328
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Projection-Loss.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Projection-Loss.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Projection-Loss",
+      "computations": [
+        {
+          "program": "Projection-Loss/verify.py",
+          "record": "Projection-Loss/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21",
+        "pdf_sha256": "dcbbf5d5f05d3c4a30ed3a2ad249ee1e62abeb5e26cabb405a241c9e97944681",
+        "tex_sha256": "a6f6fe5c9bf95250b657bc04d9ff9ff132d3ba1894f8da7e5d6bd39288abb546"
+      },
+      "proof_project": "lean",
+      "citation": "Projection-Loss/Projection-Loss.bib"
+    },
+    {
+      "id": "Typical-Projections",
+      "title": "Typical projection loss and Gaussian limits of optimal transport displacements",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "In families of finite-support laws, we obtain the sharp order of projection loss for almost every parameter. The least support size for unbounded loss is five in the plane and 2d + 2 in higher dimensions. Under amplification, the normalized quadratic displacement has Gaussian subsequential limits.",
+      "scope": "The typicality statement concerns parameters and exceptional subsequences of sample sizes. The proof uses the companion projection estimate and exponential mixing.",
+      "keywords": [
+        "projections",
+        "optimal couplings",
+        "lattice dynamics",
+        "central limit theorem"
+      ],
+      "pages": 14,
+      "pdf": {
+        "path": "Typical-Projections/Typical-Projections.pdf",
+        "sha256": "e3109ba5c8626139fa41ffe6219182a80bf525c4c99a296b1e162e2960bab4a0",
+        "bytes": 447107
+      },
+      "tex": {
+        "path": "Typical-Projections/Typical-Projections.tex",
+        "sha256": "a7187b0692811555f77c60be13c99165a52d33ca6bb2da50b0d5c7e07e2a9dcb",
+        "bytes": 50571
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Typical-Projections.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Typical-Projections.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Typical-Projections",
+      "computations": [
+        {
+          "program": "Typical-Projections/verify.py",
+          "record": "Typical-Projections/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21",
+        "pdf_sha256": "3eb53fc02abfa28f0c8fa30dfc7cf8604956e967b79c2d34dc121f5b03a9b70d",
+        "tex_sha256": "79217a300c9c8e2dd9e45a993ab09b39b9291e17411a922e1b392159da4f6e57",
+        "pdf_title": "Typical projection loss and Gaussian transport displacements"
+      },
+      "proof_project": "lean",
+      "citation": "Typical-Projections/Typical-Projections.bib"
+    },
+    {
+      "id": "Ordered-Costs",
+      "title": "Ordered Gaussian costs in the finite-support central limit theorem",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We reduce a class of multiscale Gaussian transport problems to conditional choices taken in order of increasing frequency. A fixed five-point planar law shows how a single limiting quadratic displacement law can be consistent with a range of costs at other powers.",
+      "scope": "The reduction applies to specified sequences of separated frequencies. The general analytic limit awaits independent review.",
+      "keywords": [
+        "Gaussian couplings",
+        "conditional distributions",
+        "Wasserstein distance",
+        "finite support"
+      ],
+      "pages": 17,
+      "pdf": {
+        "path": "Ordered-Costs/Ordered-Costs.pdf",
+        "sha256": "ae5d463cf6afaf4a866f29c87e98a9724a043230e666870109582c823e0f9d66",
+        "bytes": 452734
+      },
+      "tex": {
+        "path": "Ordered-Costs/Ordered-Costs.tex",
+        "sha256": "03fb1537320a59e7766764818c3e4574aa4b452c63f609f9898e6e87098093de",
+        "bytes": 52922
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Ordered-Costs.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Ordered-Costs.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Ordered-Costs",
+      "computations": [
+        {
+          "program": "Ordered-Costs/verify.py",
+          "record": "Ordered-Costs/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21",
+        "pdf_sha256": "f6025bb5b930db19371bb6f9267de545090095840448a160769b779a6932b7dc",
+        "tex_sha256": "78cf7efdd76b7e18dfb046bad863eb9a4a145a64367cfb486eb7da7b029c5b2f"
+      },
+      "proof_project": "lean",
+      "citation": "Ordered-Costs/Ordered-Costs.bib"
+    },
+    {
+      "id": "Scalar-Spectrum",
+      "title": "Exact scalar transport and the distribution of central limit errors",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "For real finite-valued variables we express the transport error through an Edgeworth polynomial and a random Fourier series on a torus. The calculation is uniform in the observation direction of a fixed lattice law. Logarithmic sampling gives a stationary process and an attained lower endpoint.",
+      "scope": "The distributional conclusions use the stated parameter families, corrections and logarithmic sampling. The asymptotic comparison requires independent review.",
+      "keywords": [
+        "arithmetic distributions",
+        "quantiles",
+        "logarithm laws",
+        "Wasserstein distance"
+      ],
+      "pages": 20,
+      "pdf": {
+        "path": "Scalar-Spectrum/Scalar-Spectrum.pdf",
+        "sha256": "9cb122de7b5c0bf63fa84a8f216ef40faaa22ecf7d31d01eaa1d5fda99f6b90d",
+        "bytes": 501365
+      },
+      "tex": {
+        "path": "Scalar-Spectrum/Scalar-Spectrum.tex",
+        "sha256": "dde26604e4a42ea8bd8bf4c29b07bc7529be1c5564229d3dec33bfca8097a485",
+        "bytes": 70232
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Scalar-Spectrum.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Scalar-Spectrum.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Scalar-Spectrum",
+      "computations": [
+        {
+          "program": "Scalar-Spectrum/verify.py",
+          "record": "Scalar-Spectrum/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21",
+        "pdf_sha256": "fe91e173b06f1eb7672055b0515f66747e7c210dc689222fbe0a95acc2218d66",
+        "tex_sha256": "ba1d83d2bfc26e19934abfa0f5d3377973b0823c634bf792c33f2786bcfe87c7"
+      },
+      "proof_project": "lean",
+      "citation": "Scalar-Spectrum/Scalar-Spectrum.bib"
+    },
+    {
+      "id": "Vector-Cells",
+      "title": "An exact two-scale formula for finite-support transport costs",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We propose a relative asymptotic formula for transport from normalized sums of finite-valued vectors to a Gaussian law with optional smooth corrections. A constrained torus problem and a Gaussian mean-displacement problem determine the leading cost. At the second power their contributions add in squares.",
+      "scope": "The coefficient may depend on the sample size. The separate first-variation bounds and the full two-scale asymptotic have different verification requirements.",
+      "keywords": [
+        "optimal transport",
+        "multiscale limits",
+        "central limit theorem",
+        "compact groups"
+      ],
+      "pages": 19,
+      "pdf": {
+        "path": "Vector-Cells/Vector-Cells.pdf",
+        "sha256": "f4771dbb8e1572d48f18075194e52e7a644b2ef615114ea84f06816311936fac",
+        "bytes": 467941
+      },
+      "tex": {
+        "path": "Vector-Cells/Vector-Cells.tex",
+        "sha256": "800c494fbf5fb0ce38ea55f41ebab8e8e89aa996f232f5b0d7622a23b6feb2a8",
+        "bytes": 66486
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Vector-Cells.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Vector-Cells.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Vector-Cells",
+      "computations": [
+        {
+          "program": "Vector-Cells/verify.py",
+          "record": "Vector-Cells/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21",
+        "pdf_sha256": "c965b336d7f160e8105c3b91be9c37f8fe4653e193c7c7eeb19bc0385fd8fc41",
+        "tex_sha256": "c20297cb2885809920f26e8da6c503b68fab5fff56bc5b7997f836d73ffdc1d3"
+      },
+      "proof_project": "lean",
+      "citation": "Vector-Cells/Vector-Cells.bib"
+    },
+    {
+      "id": "Amplified-Costs",
+      "title": "Exact transport costs for amplified central limit errors",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "When the first Wasserstein error grows without bound relative to the Fourier distance, a Gaussian random measure captures the ordered energy of the resonant directions. We characterize attainable displacement limits and the leading transport costs at every finite power in this regime.",
+      "scope": "The amplification hypothesis is essential. The stochastic representation, recovery constructions and transfer back to finite laws require independent review.",
+      "keywords": [
+        "central limit theorem",
+        "Gaussian random measures",
+        "martingale couplings",
+        "transport costs"
+      ],
+      "pages": 29,
+      "pdf": {
+        "path": "Amplified-Costs/Amplified-Costs.pdf",
+        "sha256": "e09ded72b04776a1ac437bf508809ffa5ed4647e472a8501af26d5da3a8a9a58",
+        "bytes": 557007
+      },
+      "tex": {
+        "path": "Amplified-Costs/Amplified-Costs.tex",
+        "sha256": "ac7e0321d2d6a15d41a346e53132639a46dde25313a8a94be23b12495df8a9da",
+        "bytes": 99281
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Amplified-Costs.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Amplified-Costs.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Amplified-Costs",
+      "computations": [
+        {
+          "program": "Amplified-Costs/verify.py",
+          "record": "Amplified-Costs/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/amplified-costs-2026-12-21",
+        "pdf_sha256": "d6db346c1a73ef0e3e5d55d64f8c3c451983f4f954f9dd77b868cdf82bbe3bff",
+        "tex_sha256": "12f2ac0b4ac6c890cbc2ea4f4e8480244f35cc6a639f9227fccdd421e0578a05"
+      },
+      "proof_project": "Amplified-Costs/lean",
+      "citation": "Amplified-Costs/Amplified-Costs.bib"
+    },
+    {
+      "id": "Transport-Extremes",
+      "title": "Extreme values and stable laws for finite-support transport costs",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We analyze large finite-support transport errors in logarithmic sample time. A primitive-direction decomposition gives the tail exponent and record profiles. One Poisson process describes extremes across powers, including a centered stable law at the critical exponent.",
+      "scope": "The distributional limits use the stated observation model and the finite-size estimates of the companion paper. Numerical quantiles are diagnostics.",
+      "keywords": [
+        "extreme values",
+        "stable laws",
+        "Poisson processes",
+        "lattice dynamics",
+        "transport costs"
+      ],
+      "pages": 44,
+      "pdf": {
+        "path": "Transport-Extremes/Transport-Extremes.pdf",
+        "sha256": "0a1f108d73f7c15be8f6540f3258894f213280bfcfd4a81201033eefc608cab3",
+        "bytes": 653758
+      },
+      "tex": {
+        "path": "Transport-Extremes/Transport-Extremes.tex",
+        "sha256": "b20593125f26c2886583fe5324277d45141b33696abf62fe198d8900a532a0ea",
+        "bytes": 153999
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Extremes.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Extremes.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Transport-Extremes",
+      "computations": [
+        {
+          "program": "Transport-Extremes/verify.py",
+          "record": "Transport-Extremes/checks.txt"
+        },
+        {
+          "program": "Transport-Extremes/experiment.py",
+          "record": "Transport-Extremes/experiment.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-extremes-2026-12-21",
+        "pdf_sha256": "86219b340e348ff38b4c7c046a2a34affe801e54a8ab3dad04a986f09fc3a1b1",
+        "tex_sha256": "53eda58e514c8e5769b6dc1d143fa4eb6385b9d7db8227a067d6a9a60f3108fa"
+      },
+      "proof_project": "Transport-Extremes/lean",
+      "citation": "Transport-Extremes/Transport-Extremes.bib"
+    },
+    {
+      "id": "Transport-Periods",
+      "title": "Almost periodic transport costs and number fields",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "After removal of lower-order smooth errors, almost periodicity of the scaled quadratic transport profile characterizes difference groups whose rational spans are real multiples of number fields. The profile recovers the lattice up to natural symmetries. We classify periods and give sharp atom counts in rank three.",
+      "scope": "The reconstruction uses the full asymptotic profile. The four-site and five-site statements refer to different smooth corrections. The general inverse theorem is an analytic claim.",
+      "keywords": [
+        "almost periodic functions",
+        "transport costs",
+        "algebraic number fields",
+        "inverse problems"
+      ],
+      "pages": 35,
+      "pdf": {
+        "path": "Transport-Periods/Transport-Periods.pdf",
+        "sha256": "a3665ecc351f2502b123fc8262e5d245583ecfca7cba3162f27621c4feb2724d",
+        "bytes": 610228
+      },
+      "tex": {
+        "path": "Transport-Periods/Transport-Periods.tex",
+        "sha256": "10b6192e02bde066ca89e37cbf6309bdedd8a60f57facc6fee9e6f3ceb839959",
+        "bytes": 123987
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Periods.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Periods.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Transport-Periods",
+      "computations": [
+        {
+          "program": "Transport-Periods/verify.py",
+          "record": "Transport-Periods/checks.txt"
+        },
+        {
+          "program": "Transport-Periods/oscillation.py",
+          "record": "Transport-Periods/oscillation.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-periods-2026-12-21",
+        "pdf_sha256": "8708c7972e8a617f08361b6532f0a2b0b3582f8791ca18f79a2c403c0baedba2",
+        "tex_sha256": "fc7136305e90f66503c964742e11403ad353e1d7584b1a381d10445b5cfc1117"
+      },
+      "proof_project": "Transport-Periods/lean",
+      "citation": "Transport-Periods/Transport-Periods.bib"
+    },
+    {
+      "id": "Transport-Design",
+      "title": "Sharp atom counts for moment matching and Gaussian transport",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We count how many sites from an arbitrary dense set suffice for matching interior moment data under translations, scalar dilations or lower triangular changes of coordinates. Generic lower bounds on countable sets match the construction. A further theorem prescribes covariance in an integer lift.",
+      "scope": "The count is generically sharp under the stated assumptions. The lift construction has its own rank and support conditions. The full existence argument requires independent review.",
+      "keywords": [
+        "positive cubature",
+        "moment matching",
+        "optimal transport",
+        "lattice representations"
+      ],
+      "pages": 53,
+      "pdf": {
+        "path": "Transport-Design/Transport-Design.pdf",
+        "sha256": "249cf53f7fd7c5f9b6b099daba70b8af80b4589b299ab826598b8a46a6965bbb",
+        "bytes": 705991
+      },
+      "tex": {
+        "path": "Transport-Design/Transport-Design.tex",
+        "sha256": "534a7372b1e71de99c9eca421288e0304aea83ff52915324b00dc42e54cad8c0",
+        "bytes": 186675
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Design.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Design.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Transport-Design",
+      "computations": [
+        {
+          "program": "Transport-Design/verify.py",
+          "record": "Transport-Design/checks.txt"
+        }
+      ],
+      "earlier_edition": {
+        "url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-design-2026-12-21",
+        "pdf_sha256": "0e788293705f4435e684838f95913d060fb92ff5c202dc12a4e2e8693180b22e",
+        "tex_sha256": "03b88faf47cfedd632754ae094b429399ddcee351929c21d033dadff03bf1330"
+      },
+      "proof_project": "Transport-Design/lean",
+      "citation": "Transport-Design/Transport-Design.bib"
+    },
+    {
+      "id": "Transport-Spectra",
+      "title": "The first accumulation point of two transport spectra",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "We determine the low ends of two weighted transport spectra through their first accumulation points. The least cancellation threshold, approximately 0.124931866517, occurs for slopes whose continued fraction is eventually all ones. We describe rescaled joint limits and derive dimension estimates near the two accumulation points.",
+      "scope": "The low-spectrum classification uses certified interval inequalities. The symbolic and dimension arguments remain analytic. The intermediate parts of the spectra remain open.",
+      "keywords": [
+        "continued fractions",
+        "Wasserstein distance",
+        "Lagrange spectrum",
+        "Hausdorff dimension"
+      ],
+      "pages": 22,
+      "pdf": {
+        "path": "Transport-Spectra/Transport-Spectra.pdf",
+        "sha256": "3272716f7425e43e33a26cf426bf7e6c66b5343999e51d1d338f24e5455ed7ac",
+        "bytes": 501695
+      },
+      "tex": {
+        "path": "Transport-Spectra/Transport-Spectra.tex",
+        "sha256": "bcb56c91eedc31576d5815a23bd6781f7c1c03a32aa6e535ba5c590c2731a42f",
+        "bytes": 77353
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Spectra.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Spectra.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Transport-Spectra",
+      "computations": [
+        {
+          "program": "Transport-Spectra/verify.py",
+          "record": "Transport-Spectra/checks.txt"
+        }
+      ],
+      "citation": "Transport-Spectra/Transport-Spectra.bib"
+    },
+    {
+      "id": "Simultaneous-Hall",
+      "title": "Simultaneous Hall rays for weighted lattice sums",
+      "authors": [
+        {
+          "given_name": "Robin",
+          "family_name": "Gounder",
+          "affiliations": [
+            "Vaionex Corporation"
+          ],
+          "correspondence": "robin@vaionex.com"
+        },
+        {
+          "given_name": "Samuel",
+          "family_name": "Schmidt",
+          "affiliations": [
+            "Vaionex Corporation",
+            "Cornell University"
+          ]
+        }
+      ],
+      "date": "2026-12-21",
+      "abstract": "At each sufficiently large fixed Lagrange value, a finite family of Gaussian-weighted lattice sums has a joint spectrum governed by coordinatewise maxima of a periodic curve and its translates. Pairwise nonproportional weights give interior, with exact realization of compact subsets and dimension bounds for the corresponding slope sets.",
+      "scope": "The result concerns large Lagrange values and compact subsets of the limiting interior. It leaves the first possible starting point of the ray and the boundary classification open.",
+      "keywords": [
+        "Lagrange spectrum",
+        "continued fractions",
+        "lattice sums",
+        "Hall rays",
+        "Hausdorff dimension"
+      ],
+      "pages": 12,
+      "pdf": {
+        "path": "Simultaneous-Hall/Simultaneous-Hall.pdf",
+        "sha256": "e6bd5207c52a2c0236714dc697b52a4572cb7421c58a6743ed14c00c5f8936b7",
+        "bytes": 401038
+      },
+      "tex": {
+        "path": "Simultaneous-Hall/Simultaneous-Hall.tex",
+        "sha256": "7d2cb96000de245f5355775c9671fb78bee048e1af08857ab2cca6dc514c89ad",
+        "bytes": 40928
+      },
+      "pdf_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Simultaneous-Hall.pdf",
+      "tex_url": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Simultaneous-Hall.tex",
+      "source_directory": "https://github.com/Kohze/mathematics-manuscripts-2026-12-20/tree/transport-papers-2026-12-21/revisions/Transport-Papers-2026-12-21/Simultaneous-Hall",
+      "computations": [],
+      "citation": "Simultaneous-Hall/Simultaneous-Hall.bib"
+    }
+  ],
+  "pages": 315,
+  "manuscript_count": 14
+}

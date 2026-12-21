@@ -1,0 +1,1275 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[gray]{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={Almost periodic transport costs and number fields},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={almost periodic functions, transport costs, algebraic number fields, inverse problems}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Del}{\Delta}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sphe}{\mathbb S^{d-1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\bL}{\mathsf L}
+\newcommand{\gma}{\gamma_d}
+\newcommand{\VW}{V_{\nu}}
+\newcommand{\dd}{\,d}
+\newcommand{\conv}{\Rightarrow}
+\newcommand{\mone}{\sqrt{2/\pi}}
+\newcommand{\subt}[1]{\subsection*{#1}}
+\newcommand{\XX}{\mathcal X_m}
+\newcommand{\cl}{\mathfrak c}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\fr}{\mathfrak r}
+\newcommand{\ddt}{\,dt}
+\newcommand{\prims}{\mathcal P}
+\newcommand{\ess}{\operatorname*{ess\,inf}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sop}{\operatorname{osc}}
+\newcommand{\vspan}{\operatorname{span}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Cx}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bG}{\mathbb G}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\mfr}{\mathfrak m}
+\newcommand{\vct}{\boldsymbol}
+
+\title{Almost periodic transport costs and number fields\\[.5em]{\large Which arithmetic structures can be heard in a central limit error?}}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a finite set on the real line generate, by differences, a group of rank $m\ge2$. Form standardized sums from a probability law on this set and measure the quadratic Wasserstein error at scale $n^{-m/2}$. Assume the larger smooth terms vanish or have been removed. We prove that a continuous Bohr almost periodic approximation in $\log n$ exists exactly when the rational span of the differences is a real multiple of a number field of degree $m$. Whenever such an approximation exists it has finitely many generating frequencies. The complete profile recovers the underlying lattice up to the natural symmetries.
+
+A single period is possible only in ranks two and three. The minimum periods in $\log n$ are $2\log((1+\sqrt5)/2)$ and $\log\rho$, respectively, where $\rho^3=\rho+1$ and $\rho>1$. The cubic minimum needs exactly five atoms for ordinary Gaussian approximation. Four atoms suffice with a complete smooth correction in any complex cubic module. In rank three the resulting almost periodic squared profiles either have a period or have dense spectrum.
+
+\medskip
+\noindent\textit{Keywords.} almost periodic functions, transport costs, algebraic number fields, inverse problems.
+\end{abstract}
+
+\section*{A small oscillation with a large sensitivity}
+For the shortest cubic period the lattice part of the normalized squared error has relative range
+\[
+  \frac{\max E-\min E}{\operatorname{mean} E}
+       =5.6335869054147301549751373\ldots\times10^{-13}.
+\]
+It has one maximum and one minimum per period. At the same five positions before standardization, nearby weights can keep both required moments exact and give a dense set of frequencies. We determine every frequency in this family, prove an optimality statement for the maximum and compute its one-sided derivative under a change in the transverse metric.
+
+\para{Method.} The main step is an inverse theorem for a weighted sum over a moving lattice. A recurrence argument rules out stable shears even when several terms have exactly the same length. This forces the rational span to carry multiplication by a unit of full degree.
+
+\section*{Five points on the line}
+Set $\rho=1.324717957244746\ldots$. The following display gives a law before centering and rescaling. The exact probabilities are defined by the equations in Section~\ref{five}, which have a unique solution in the certified box. Use all the displayed digits as centers for $p_1,\ldots,p_4$ and allow a radius $10^{-15}$. Set $p_0=1-\sum_{i=1}^4p_i$.
+\[
+\begin{array}{c@{\qquad}r@{\qquad}l}
+ i& \text{position}&\text{probability center}\\\hline
+ 0&0&0.546473399578077972\\
+ 1&\rho^2&0.202181881531413958\\
+ 2&\rho&0.080522624771727072\\
+ 3&\rho^2-1&0.140173865576596807\\
+ 4&-\rho^2&0.030648228542184191
+\end{array}
+\]
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=3.45cm]
+\draw[black!60] (-1.94,0)--(1.94,0);
+\foreach \x/\y/\m in {-1.754878/.030648/4,0/.546473/0,.754878/.140174/3,1.324718/.080523/2,1.754878/.202182/1}{
+\draw[black, line width=2.2pt] (\x,0)--(\x,\y);
+\fill[black] (\x,\y) circle (2.9pt);
+\node[below,black] at (\x,-.02) {$\scriptstyle \m$};}
+\node[anchor=west,black] at (-1.88,.43) {\small Mass at each index};
+\end{tikzpicture}
+\end{center}
+
+Take $X$ to be the standardized observation and $S_n$ the sum of $n$ independent copies divided by $\sqrt n$. The third cumulant and the fourth cumulant vanish. For $Z$ standard normal,
+\[
+ n^3 W_2(S_n,Z)^2
+   = \frac{\kappa_5(X)^2}{600}
+       + \Delta^{-2} E_*(\log n+\eta)+o(1).
+\]
+Here $\Delta$ is computed from the probabilities and $\eta$ is a fixed phase. The smooth coefficient follows from $4!/(5!)^2=1/600$. The function $E_*$ has least period $\log\rho$. The number of samples increases by a factor $\rho$ per cycle, asymptotically.
+
+\para{A precision issue.} Rounding the probabilities changes the cumulants. Even an extremely small nonzero third cumulant eventually dominates the scale in this example. The intervals certify existence and distinguish the solution. A law formed by simply copying the decimal centers need not exhibit this asymptotic behavior.
+
+\section{The observable and the normalization}\label{section:1}
+Fix a finite-valued real random variable that takes at least two values. Its support differences generate a free abelian subgroup of $\R$. We call its rank $m$ and write $k=m-1$. Except where stated otherwise, $m\ge2$. Choose a basis $a=(a_1,\ldots,a_m)^\top$ of this group and a base point in the support. After subtracting the base point the observation is $a^\top V$ with $V$ valued in $\Z^m$ and with support differences generating $\Z^m$. Write
+\[
+ b=\E V,\quad Q=\operatorname{Cov}V,\quad
+ X=\frac{a^\top(V-b)}{\sqrt{a^\top Q a}},\quad
+ \Delta=(2\pi)^m\sqrt{\det Q}.
+\]
+The covariance is positive definite. The normalization $\Delta$ is unchanged by a different integral basis or a change of base point. Put
+\[
+ S_n=n^{-1/2}\sum_{j=1}^n X_j,\quad Z\sim N(0,1),\qquad
+ B_{p,n}=\Delta n^{m/2}W_p(S_n,\nu_n),
+ \tag{1}
+\]
+where the $X_j$ are independent copies and $W_p$ is the infimum of the $L^p$ distance over couplings of the indicated laws, $1\le p<\infty$.
+
+\para{Ordinary Gaussian approximation.} For $\nu_n=\Law(Z)$ the hypothesis throughout the transport theorems is
+\[
+ \kappa_3(X)=\cdots=\kappa_{m+1}(X)=0,
+ \qquad J=\frac{\Delta\,\kappa_{m+2}(X)}{(m+2)!}\,H_{m+1}.
+ \tag{2}
+\]
+The $H_j$ are probabilists' Hermite polynomials. A nonzero cumulant in the indicated range produces an earlier term and prevents boundedness in (1). Indeed evaluate the characteristic functions at one fixed nonzero frequency and use $W_p\ge W_1\ge|\widehat\mu(\xi)-\widehat\nu(\xi)|/|\xi|$.
+
+\para{A smooth correction.} For arbitrary probabilities one may instead remove the continuous part of the expansion through order $n^{-m/2}$, in which case $J=0$. Section~\ref{correction} gives the precise alternative hypothesis including partial corrections. All results about the oscillation concern the arithmetic part of the squared profile, obtained by subtracting $\|J\|_{L^2(g)}^2$. Here $g$ denotes the standard normal density.
+
+\section{A characterization in every rank}\label{section:2}
+A continuous function on $\R$ is called \emph{almost periodic} here if its translates have compact closure in the uniform norm on bounded continuous functions. This is Bohr almost periodicity. A quasiperiodic function is the restriction of a continuous function on a finite-dimensional torus to a straight line. We allow a circle and constant functions in these definitions.
+
+\pdfbookmark[2]{Theorem A (arithmetic characterization)}{result1}
+\para{Theorem A (arithmetic characterization).} Under (2) or the smooth alternative, the following are equivalent.
+\begin{enumerate}
+\item $B_{2,n}^2=P(\log n)+o(1)$ for some almost periodic $P$.
+\item The rational span of the support differences is $cK$ for a real number $c\ne0$ and a field $K\subset\R$ of degree $m$ over $\QQ$.
+\item For every $1\le p<\infty$ there is a quasiperiodic $P_p$ with
+\[
+ B_{p,n}=P_p(\log n)+o(1).
+\]
+All these functions can be taken on the same torus of dimension at most $m-1$ with the same linear motion.
+\end{enumerate}
+The profiles are unique. The squared profile $P=P_2^2$ is real analytic and nonconstant. With (2) or a complete smooth correction the errors for each fixed power are $O(n^{-1/2}\log^C n)$ in the distance or its square. The constant $C$ can depend on the law and the power.
+
+\para{An algebra test.} Divide the rational span by any one nonzero support difference. It suffices to check that the products of the resulting basis elements lie in the same span. A finite-dimensional rational algebra in $\R$ containing one is a field, by injectivity of multiplication by a nonzero element. This formulation makes the independence from the probabilities transparent, subject to the condition on the reference.
+
+\pdfbookmark[2]{Theorem B (inverse problem)}{result2}
+\para{Theorem B (inverse problem).} For two data sets in Theorem A satisfying condition 2, the entire squared profile, even up to an additive constant, determines $m$ and a unimodular lattice up to a transverse orthogonal transformation. The lattice is specified by (12) below. In particular it determines the field and the group of differences up to multiplication by a real constant. In the unnormalized profile of $n^m W_2^2$ it also determines $\Delta$. The precise statement and proof are in Section~\ref{inverse}.
+
+\section{Which periods occur?}\label{section:3}
+For a full module $I$ in a field $K$ we write $U(I)=\{\epsilon\in K:\epsilon I=I\}$. Here a full module is a free abelian subgroup of rank $[K:\QQ]$ spanning $K$ over $\QQ$. Divide $a$ by its common real factor so that its entries are a basis of a full module $D$ in $K$. Write $\alpha_i$ for the trace-dual basis and $I=\sum\Z\alpha_i$. Thus $\Tr_{K/\QQ}(\alpha_i a_j)=\delta_{ij}$ for the rescaled $a$. We have $U(I)=U(D)$ by trace duality.
+
+\pdfbookmark[2]{Theorem C (period groups)}{result3}
+\para{Theorem C (period groups).} Suppose $P$ of Theorem A has a positive period $L$. Exactly two ranks are possible.
+\begin{itemize}
+\item In rank two the field is real quadratic. The positive periods are exactly $2\log \lambda$ for $\lambda\in U(D)$ with $\lambda>1$. Their smallest possible value among all data is $2\log((1+\sqrt5)/2)$.
+\item In rank three the field has one real embedding and a nonreal pair $\sigma,\bar\sigma$. With $z=(\sigma(\alpha_i))_{1\le i\le3}$ as a column, the extra condition is
+\[
+                        z^\top Q^{-1} z=0.                    \tag{3}
+\]
+The transpose is bilinear. When (3) holds the positive periods are exactly $\log\lambda$ for $\lambda\in U(D)$ with $\lambda>1$. Their smallest possible value is $\log\rho$, with $\rho^3=\rho+1$ and $\rho>1$.
+\end{itemize}
+Conversely, these conditions give periods for every $P_p$ of Theorem A. The minimality assertions are for the quadratic cost.
+
+\pdfbookmark[2]{Theorem D (how many atoms?)}{result4}
+\para{Theorem D (how many atoms?).} A rank-three law with period $\log\rho$ needs at least four atoms. Four suffice for a complete smooth correction. For the ordinary Gaussian reference the minimum is \emph{five}. The law in the introductory example \emph{Five points on the line} attains it. There are arbitrarily small perturbations of those weights on the same five positions preserving (2) for which $P$ has two rationally independent generating frequencies and no period.
+
+The lower bound covers every basis and all probabilities. Section 52 extends the four-node obstruction to infinitely many other fields.
+
+\section{The spectrum and its sensitivity}\label{section:4}
+Here and below frequencies are angular frequencies in $\log n$. The coefficient of frequency $\lambda$ in $f$ is the limit of $T^{-1}\int_0^T f(t)e^{-\ii\lambda t}\,dt$. Call the frequencies with nonzero coefficients the spectrum.
+
+\pdfbookmark[2]{Theorem E (every allowed frequency occurs)}{result5}
+\para{Theorem E (every allowed frequency occurs).} In the field $\QQ(\rho)$ suppose the module $D$ is preserved by $\rho$. Set $L=\log\rho$, choose $\sigma(\rho)$ in the upper half-plane and set $\beta=\arg\sigma(\rho^{-1})$. For $E=P-\|J\|_2^2$ the spectrum is exactly
+\[
+ \begin{cases}
+  (2\pi/L)\Z, &\text{if (3) holds},\\[2pt]
+  \{(2\pi j-2l\beta)/L:(j,l)\in\Z^2\},&\text{otherwise}.
+ \end{cases}                                                   \tag{4}
+\]
+In the second line the set is dense in $\R$. We give the coefficients, including a general complex cubic formula allowing arithmetic cancellation. Theorem J below gives density for all nonperiodic cubic profiles. In the case (4) nonvanishing comes from an Euler product and an energy identity for an ordinary differential equation.
+
+\pdfbookmark[2]{Theorem F (minimum of the worst error for the plastic module)}{result6}
+\para{Theorem F (minimum of the worst error for the plastic module).} In Theorem E, after translating time, the profile depends on a single shape parameter $r\ge0$ and an angular phase. The parameter is the log of the ratio of the two singular values, larger to smaller, of the transverse map $B$ in (12). Equality $r=0$ is equivalent to (3). Write $M(r),m(r)$ for the supremum and infimum of $E$. They are independent of the phases. Then
+\[
+ \operatorname{mean}E=\mu\cosh r,\quad
+ \mu=\frac{23}{2L}\zeta_{\QQ(\rho)}(2),\qquad
+ M(r)\ge M(0)+22 r^2.
+ \tag{5}
+\]
+As $r\downarrow0$ we have
+\[
+ M(r)=M(0)+d_+r+O(r^2),\qquad
+ m(r)=m(0)-d_-r+O(r^2)
+\]
+where $2.34542335<d_+<2.34542337$ and $2.34542310<d_-<2.34542312$. The constants at $r=0$ and their relative difference in the introduction are certified in Section~\ref{numerics}. The optimization in (5) holds for the lattice part in normalization (1).
+
+\section{Scope and proof strategy}\label{section:5}
+\para{What is observable.} One can use the entire sequence in (1). If two continuous almost periodic functions agree to $o(1)$ on $\log n$, they agree everywhere. Indeed they are uniformly continuous, the mesh tends to zero and their difference has arbitrarily late uniform returns to itself. For the last claim take uniformly converging translates at a sequence of positive times with gaps tending to infinity and subtract pairs of times. Uniform continuity follows as well, by translating a hypothetical pair of close points of large discrepancy back to zero and taking a uniformly convergent subsequence. Simultaneous returns for finitely many functions use the product norm.
+
+\para{Analytic input.} Dolgopyat and Fernando [1] studied the distribution of a pointwise Edgeworth error under variation of a discrete law. The transform used below is related to theirs. Our scalar companion [2] gives transport formulas at a single sample size, a distribution theorem for typical laws and a quadratic period criterion in rank two. Here we rederive the part of the transport argument needed for bounded errors. The focus is the inverse problem for a fixed law in every rank.
+
+\para{Arithmetic context.} Dirichlet's theorem makes suitable number-field lattices lie on compact tori [3]. Simultaneous approximation in cubic fields has a long history, for example [4]. Multidimensional versions of Lagrange's periodicity theorem ask for arithmetic consequences of recurrence of different geometric data [5]. The least Pisot number is classical [6]. The use of conjugates of equal absolute value also occurs in the literature on units [7]. The arguments below address recurrence of a single real-valued transport statistic, which forgets the labels and directions of all lattice points.
+
+\para{Why the converse takes work.} A transform of the squared profile gives an atomic measure of squared transverse lengths. If several vectors have the same length, only their combined weight is observed. In particular compactness and moment inversion alone give no direct way of matching vectors. We first use strict convexity to exclude a specific kind of indistinguishable pair. The dynamics then supply a field, after which we can prove simplicity at enough phases to solve the full inverse problem.
+
+\para{Route through the paper.} Sections 6--11 give the reduction. Sections 12--23 prove the rigidity and inverse statements. The remaining sections give the periods, examples and spectral formulas. Sections 43--47 cover averaging and other kernels. Sections 48--51 prove dense spectrum in every nonperiodic cubic case. Sections 52--53 extend the atom results and specify the scope of the formal proofs.
+
+\section{Reference measures and the moving lattice}\label{section:6}\label{correction}
+Define $E_n$ by keeping terms of orders one through $m$ in powers of $n^{-1/2}$ in the formal exponential
+\[
+ \exp\left(\sum_{j=3}^{m+2}\frac{\kappa_j(X)}{j!}
+                              (\ii z)^j n^{-(j-2)/2}\right)
+\]
+and replacing $(\ii z)^j$ by $H_j$. Use either the Gaussian or the probability density proportional to $g(x)(1+\chi(x/\log n)P_n(x))$, where $\chi$ is smooth, compactly supported and one on $[-1,1]$. The polynomial $P_n$ has bounded degree, zero Gaussian mean and coefficients $O(n^{-1/2})$. Positivity holds for all large $n$. We require, coefficientwise,
+\[
+ J_n(x)=-\frac1{g(x)}\int_{-\infty}^x g(v)(E_n(v)-P_n(v))\,dv,\quad
+ \Delta n^{m/2}J_n\longrightarrow J .                          \tag{6}
+\]
+Take $P_n=0$ for the Gaussian. Then (6) is equivalent to (2), since each $H_j$ becomes $H_{j-1}$ in the integral. The choice $P_n=E_n$ gives $J=0$.
+
+\para{The lattice.} Choose an orthogonal matrix $O$ whose first row is $G^\top$, where $G=Q^{1/2}a/(a^\top Qa)^{1/2}$. Put
+\[
+ C_0=\diag(\Delta^{-1},I_k)\,2\pi O Q^{1/2}
+      =\binom{X_0}{Y_0},\quad L_0=C_0\Z^m,\quad
+ A_t=\diag(e^{-kt},e^t I_k).
+ \tag{7}
+\]
+All lattices have covolume one unless a rescaling is indicated. In particular $\Ker Y_0=\R a$. The same symbol $X$ without a subscript continues to denote the scalar observation. Rows of a lattice basis are linear forms on the integer coordinates of its columns.
+
+Set $t_n=\frac12\log n$ and write $L_n=A_{t_n}L_0$. The coordinates of a point with index $j\in\Z^m$ satisfy
+\[
+ (w_j,y_j)=2\pi\sqrt n\, O Q^{1/2}j,\qquad
+ (x_j,y_j)\in L_n,\qquad x_j=w_j/(\Delta n^{m/2}).
+\]
+We write $|y|$ for the Euclidean norm in $\R^k$.
+
+\section{Why a bounded cost gives a compact orbit}\label{section:7}
+Suppose $B_{2,n}$ is bounded. Consider the property
+\[
+ \inf_{\substack{(x,y)\in L_0\\ |x|\ge1}} |x|\,|y|^k>0.           \tag{8}
+\]
+We show that this holds. The characteristic function of $Q^{-1/2}(V-b)$ is denoted by $\psi$. Its modulus equals one precisely on $2\pi Q^{1/2}\Z^m$ since the differences generate $\Z^m$. At a translate by $2\pi Q^{1/2}j$ it picks up the phase $e^{-2\pi\ii b\cdot j}$. Consequently for $|y_j|\le2$ and $j\ne0$,
+\[
+ |\widehat{\Law(S_n)}(w_j)|=|\psi(Gw_j/\sqrt n)|^n
+                    =\exp(-|y_j|^2/2+O(n^{-1/2})).
+\]
+Here $|w_j|\gg\sqrt n$ by the separation of the unscaled lattice. The reference transform is negligible there by the Gaussian polynomial formula and the cutoff. Thus $B_{2,n}\gg |x_j|^{-1}$.
+
+A horizontal vector in $L_0$ would violate boundedness, as would a sequence with $|x|\ge1$ and $|x||y|^k\to0$. In the second case, if $y\ne0$, take $n$ nearest to $1/|y|^2$. The new transverse norm tends to one while the physical coordinate tends to zero. This proves (8).
+
+\para{Compactness.} For $t$ large every nonzero point of $A_t L_0$ with $|y|\le 2t$ comes from a point with $|x_0|\ge1$, by discreteness and the absence of a horizontal vector. On these retained points $|x||y|^k\ge c>0$ by (8). It follows that the whole forward orbit has a uniform positive separation. By Mahler's compactness criterion [8] its closure is compact in the space of unimodular lattices. This space is metrizable and admits local choices of bases, since the change of basis group $\GL_m(\Z)$ is discrete and acts properly on basis matrices.
+
+Let $\Omega$ be the set of limits along real times tending to $+\infty$. It is nonempty, compact and invariant in both time directions. Each nonzero vector in any $L\in\Omega$ satisfies
+\[
+                         |x||y|^k\ge c.                           \tag{9}
+\]
+Indeed approximate it by vectors in the convergent bases. They are eventually retained, and the product is continuous.
+
+\section{The bounded transport formula}\label{section:8}
+For a lattice satisfying (9), let $\chi$ be a uniform character, independently of $Z$. In basis coordinates $\chi(Cj)=e^{2\pi\ii j\cdot\Theta}$ with $\Theta$ uniform on $\R^m/\Z^m$. Define
+\[
+ R_L=\sum_{(x,y)\in L\setminus\{0\}}\frac{e^{-|y|^2/2}}{\ii x}\chi(x,y),
+ \qquad F_p(L)=\|J(Z)+R_L\|_p.
+\]
+Both signs occur. Opposite points give conjugate summands. The distribution is unchanged by a basis change. Write $F_{p,n}^{\rm tr}$ for the same expression on $L_n$ using only $|y|\le\log n$. No unretained denominator is needed.
+
+\pdfbookmark[2]{Proposition}{result7}
+\para{Proposition.} Under (6) and (8) we have, for every fixed finite power,
+\[
+ B_{p,n}=F_{p,n}^{\rm tr}+
+ O\left(n^{-1/2}\log^C n+
+     \|\Delta n^{m/2}J_n-J\|_{\rm coeff}\right).                   \tag{10}
+\]
+If $A_{t_{n_j}}L_0\to L$ with $n_j\to\infty$, then $B_{p,n_j}\to F_p(L)$. In particular, if $A_{s_j}L_0\to L$ for $s_j\to\infty$ and $t_{n_j}-s_j\to u$, then
+\[
+ B_{2,n_j}^2\ \longrightarrow\ \|J\|_2^2+\mathcal E_L(u),\qquad
+ \mathcal E_L(u)=e^{2ku}\sum_{(x,y)\in L\setminus\{0\}}
+                              \frac{e^{-e^{2u}|y|^2}}{x^2}.       \tag{11}
+\]
+
+\para{Series control.} For any $q>1$ the coefficients are summable in $\ell^q$, uniformly for separated families on the part obeying (9). For $|x|\le1$ use $|x|^{-1}\le c^{-1}|y|^k$ and count by unit cubes. For $|x|>1$ sum the Gaussian over the transverse cubes in each unit slab, then sum the inverse $q$th powers over slabs. This also proves uniform decay of the tails outside expanding boxes. Hausdorff--Young with $q=2$ for $p\le2$ and $q=p/(p-1)$ otherwise gives convergence in $L^p$.
+
+Following finitely many labels in convergent bases and then using the uniform tails proves the limit assertions once (10) holds. Equation (11) follows by Parseval. The same proof gives continuity of $F_p$ on any compact family with (9).
+
+\section{A cumulative expansion on a growing interval}\label{section:9}
+We prove (10) directly, following the scalar argument of [2]. Write $d_n=(\Delta n^{m/2})^{-1}$. On retained nonzero indices with $|w_j|\le n^K$ the sum of $e^{-|y_j|^2/2}/|w_j|$ is $O(d_n\log n)$ by the preceding slab count, using a finite harmonic sum for $|x|>1$. Also $|w_j|\gg\sqrt n$ on these indices. Fix a sufficiently large $K$, to be specified in Section 11.
+
+Smooth $S_n$ by adding $n^{-K}U$ with $U$ independent and of even Schwartz probability density $\kappa$ whose Fourier transform is smooth and supported in $[-1,1]$. Take the normalized square of the inverse transform of a real even bump in $[-1/2,1/2]$. Use $\widehat\mu(z)=\int e^{\ii zx}\,d\mu(x)$. For the smoothed distribution function $F$ and reference distribution function $F_0$ we claim, for any fixed $A>0$ on $|v|\le A\sqrt{\log n}$,
+\[
+ \frac{F_0(v)-F(v)}{g(v)}=J_n(v)+T_n(v)+O(d_n n^{-1/2}\log^C n),
+\]
+\[
+ T_n(v)=\sum_j
+ \frac{e^{-2\pi\ii n b\cdot j-|y_j|^2/2}}{\ii w_j}
+          \widehat\kappa(n^{-K}w_j)e^{-\ii w_jv}.
+\]
+The sum uses the retained, nonzero, frequency-restricted indices just described.
+
+\para{Derivation.} The modulus of $\psi$ is bounded by the exponential of $-c_1$ times squared distance to its period lattice, by the quadratic Taylor expansion and compactness of the cell. The smoothed transform is $\psi(Gz/\sqrt n)^n\widehat\kappa(n^{-K}z)$. On the filter support outside
+\[
+                        (z-w_j)^2+|y_j|^2\le\log^2 n
+\]
+for all $j$ including zero, it and its first two derivatives are negligible to arbitrary polynomial order. Differentiation removes at most two factors of the product and costs at most polynomial factors. These neighborhoods are disjoint for large $n$ by the original lattice spacing.
+
+Inside one such region put $h=z-w_j$. After translation the argument of the local logarithm in rotated coordinates is $(h,-y_j)/\sqrt n$. The leading exponential is the phase in $T_n$ times $e^{-h^2/2}$, including the transverse Gaussian. Expand the remaining exponential and filter as described next.
+
+\section{Remainders and quantile crossings}\label{section:10}
+Analyticity of the local logarithm gives, after its quadratic term, an expansion in $n^{-1/2}$ with polynomial coefficients in $h,y_j$. Up to any prescribed fixed order the remainder and its first two derivatives are bounded by the next power times $\log^C n$, by Taylor's formula on the indicated region. The same holds on exponentiating since the exponent left over is $O(n^{-1/2}\log^3 n)$. Expand the filter at $n^{-K}w_j$ in $n^{-K}h$. Its derivatives are bounded and all coefficients vanish outside the filter support.
+
+Extend the resulting polynomial Gaussians to the whole line. Outside their own regions the factor $e^{-(h^2+|y_j|^2)/2}$ gives negligible tails including derivatives. There are only polynomially many relevant centers. Consequently by increasing the orders we make the global Fourier error and its first two derivatives $O(n^{-B})$ in $L^1$ for any prescribed $B$. Two integrations by parts in inversion make the spatial error $O(n^{-B})$ in $L^1$ as well.
+
+At zero the density expansion is $g(1+E_n)$ plus $g$ times a zero-mean polynomial of coefficient size $O(n^{-(m+1)/2})$ for $K>m+1$. Every other density term is the wave in $T_n$ with its denominator removed, times $g$, plus the same unfiltered wave times $g$ and a polynomial of coefficient size $O(n^{-1/2}\log^C n)$. The degrees may depend on $K,B$. Integrate on the shorter Gaussian tail. Two integrations by parts on each nonzero wave give the stated boundary term in $F_0-F$ and an extra inverse frequency in the remainder. Polynomial Gaussian tail integrals divided by $g(v)$ on that side grow at most polynomially in $|v|$. Use the slab bound, $|w_j|\gg\sqrt n$ and $B>A^2/2+m+4$ to obtain Section 9. Removing the reference cutoff costs less than any polynomial order.
+
+\para{Crossing identity.} The quantile coupling on the line is optimal. Indeed for finite laws uncross any reversed positive mass pairs, using convexity and maximizing the mixed moment among optimal plans. Pass to general laws by monotone finite rounding in $L^p$. Integrating along the quantile segments gives
+\[
+ W_p(F,F_0)^p=\int_\R\int_{\min(F(v),F_0(v))}^{\max(F(v),F_0(v))}
+                  p|v-F_0^{-1}(u)|^{p-1}\,du\,dv .
+\]
+For $p=1$ the integrand is one. The inner interval consists precisely of the quantiles whose segment crosses $v$, up to endpoints of measure zero.
+
+\section{A uniform phase and the proof of (10)}\label{section:11}
+In the central interval the intermediate quantiles in the crossing identity have
+\[
+ |v-F_0^{-1}(u)|=\frac{|F_0(v)-u|}{g(v)}
+                           (1+O(n^{-1/2}\log^C n)).
+\]
+Indeed the density differs from $g(v)$ by this relative order within $O(d_n\log^C n)$ of $v$, and with a sufficiently large constant the interval covers all those quantiles by Section 9. Outside the central interval one endpoint of the segment must lie outside it. Both endpoints have tails there smaller than any prescribed power of $n^{-1}$ by taking $A$ sufficiently large. Use the exponential moment bound for bounded centered summands, the Gaussian tails and arbitrarily high moments of $U$. Cauchy--Schwarz and uniform $2p$ moments bound the discarded cost. The same bound for the $g$-weighted polynomial and wave integral follows by the slab estimate.
+
+Integrating first in $u$, taking roots and using the norm triangle inequality now gives $W_p(S_n,\nu_n)=\|J_n(Z)+T_n(Z)\|_p+O(d_n n^{-1/2}\log^C n)$, including $O(n^{-K})$ for smoothing. Here both leading terms have norm $O(d_n\log^C n)$.
+
+To separate the phases add independent standard normals $Z'$ and $Y'$ of dimensions one and $k$. With $h=C_0'\sqrt{(\log n)/n}$ use $Z_*=(Z+hZ')/\sqrt{1+h^2}$ in the polynomial, and multiply each phase in the wave by $e^{\ii h y_j\cdot Y'}$. The total $L^p$ change is $O(d_n h\log^C n)$. The new phases form a character. Conditionally on $Z_*$ their Fourier coefficients at nonzero $j$, including unretained labels, have modulus
+\[
+ e^{-h^2(w_j^2/(1+h^2)+|y_j|^2)/2}\le n^{-c_2(C_0')^2 |j|^2}.
+\]
+Their sum is as small a power of $n^{-1}$ as desired. Thus the conditional character density is uniformly close to one, so replacement by independent uniform angles costs the required order, by coupling and the slab bound.
+
+Finally the omitted frequencies have $\ell^q$ norm $O(d_n(d_n n^K)^{1/q-1})$. On retained frequencies the filter error has norm $O(n^{-K}(1+d_n n^K)^{1/q})$ by its first moment and the same count. Take $K$ so both are $O(d_n/n)$. Hausdorff--Young and (6) prove (10). \hfill$\square$
+
+\section{The inverse problem for a lattice orbit}\label{section:12}
+A \emph{field lattice} here means one of the following form, with covolume one:
+\[
+  L=\{(c\alpha,B\sigma'(\alpha)):\alpha\in I\}.                 \tag{12}
+\]
+The field $K\subset\R$ has degree $m$, $I$ is a full module, $c>0$, and $\sigma'$ lists all embeddings except the given real one, taking real and imaginary parts for one place of each complex pair. The real matrix $B\in\GL_k(\R)$ allows an arbitrary transverse metric. A sign of $c$ can always be absorbed by negating the module and $B$.
+
+Write $U_v(x,y)=(x+v\cdot y,y)$ for a stable shear. Conjugation by $A_t$ sends $U_v$ to $U_{e^{-mt}v}$. Say that a set of lattices satisfies the product bound if (9) holds with a common constant. Denote by $f(L)$ the sum in (11) at time zero. By the estimates in Section 8 it is continuous on any compact set satisfying the bound, and $\mathcal E_L(u)=f(A_u L)$.
+
+\pdfbookmark[2]{Theorem G (lattice rigidity)}{result8}
+\para{Theorem G (lattice rigidity).} Let $\mathcal X$ be a nonempty compact invariant set satisfying the product bound. Suppose $\mathcal E_L$ is almost periodic for every $L\in\mathcal X$. Then every member of $\mathcal X$ is a field lattice. In sufficiently small basis charts, any two members differ by a block diagonal matrix.
+
+If a forward precompact orbit has this $\mathcal X$ as its limit set, its starting point is a stable shear of a field lattice. Conversely every field lattice has a compact torus of translates on which the motion is linear, and its energy is quasiperiodic.
+
+\para{Application of the hypothesis.} If $B_{2,n}^2=P(\log n)+o(1)$ as in Theorem A, use $\mathcal X=\Omega$. For a limit along $s_j\to\infty$ pass to a subsequence on which $P(2s_j+\cdot)$ converges uniformly to an almost periodic function $P_*$. This last assertion follows by taking the closed translation hull. At every real offset $u$ choose $n_j$ with $t_{n_j}-s_j\to u$. By (11),
+\[
+                     \mathcal E_L(u)=P_*(2u)-\|J\|_2^2.
+\]
+Thus every limit, including limits along nonintegral times, meets the hypothesis.
+
+\section{The measure behind the energy}\label{section:13}
+For a lattice with the product bound write
+\[
+  \mu_L=\sum_{(x,y)\in L\setminus\{0\}}x^{-2}\delta_{|y|^2}.
+\]
+It is locally finite by the slab argument. Its Laplace transform is finite at every positive argument. With $v=e^{2u}$ we have
+\[
+                   \mathcal E_L(u)=v^k \int e^{-v s}\,d\mu_L(s).
+\]
+In particular $\mathcal E_L$ is analytic. It is nonconstant since a constant would require a continuous density in place of its positive atoms.
+
+\para{Uniqueness, including changes in scale.} To see all needed uniqueness statements directly, tilt by $e^{-s}$ and push to $z=e^{-s}\in[0,1]$. The values of the Laplace transform at positive integers give all the moments of a finite measure. Polynomials are dense in the continuous functions. The argument works for signed measures with finite exponentially tilted variation. A constant added to the energy corresponds to adding a multiple of $s^{k-1}ds/(k-1)!$ to the measure. When two energies of equal rank agree up to a constant, this constant must therefore vanish and the atomic measures agree.
+
+Even if two ranks are allowed, equality up to positive scaling and addition of a constant forces the ranks to agree. Indeed divide by the higher power $v^k$ and use that multiplication of a Laplace transform by $v^{-d}$ for an integer $d>0$ convolves the original measure with $s^{d-1}ds/(d-1)!$ on the half-line. The result is absolutely continuous, which is incompatible with a nonzero pure point measure.
+
+\para{No automatic labeling.} The product bound makes each projection, to $x$ or to $y$, injective on the lattice. It does not imply that $\mu_L$ separates the different $y$ with the same Euclidean length. For example, start with the other embeddings of a cubic field and apply an invertible linear map taking two independent projected points to vectors of equal length. The resulting lattice still has a product bound, as will follow from the norm in Section 17. This is the reason to work with entire invariant sets before recovering individual vectors.
+
+\section{A differential obstruction to stable pairs}\label{section:14}
+Suppose $L,M\in\mathcal X$ and $M=U_v L$ in Theorem G. Since the relative shear tends to zero as time tends to $+\infty$, the two energies have difference tending to zero by compactness. This difference is almost periodic. By the return argument of Section 5 it vanishes identically. Hence at every time the masses of all transverse radii agree.
+
+\pdfbookmark[2]{Lemma}{result9}
+\para{Lemma.} For every forward limit $N$ of $L$, and every compactly supported continuous $\phi$ on $[0,\infty)$,
+\[
+ \sum_{(x,y)\in N\setminus\{0\}}
+           \frac{v\cdot y}{x^3}\phi(|y|^2)=0.                  \tag{13}
+\]
+If $L$ itself is a forward limit of $L$, then $v=0$.
+
+\para{Proof.} Test the mass equality for $A_t L$ and $A_t M$ with $\phi$. On $|y|\le R$ containing the support we have $|x|\ge c/R^k$ on $A_t L$. For $\delta=e^{-mt}$ sufficiently small,
+\[
+  \frac{1}{(x+\delta v\cdot y)^2}-\frac1{x^2}
+       =-\frac{2\delta\,v\cdot y}{x^3}
+             +O\left(\frac{\delta^2 |v|^2 R^2}{|x|^4}\right).
+\]
+The fourth-power remainder sums uniformly by the slab estimate. Divide by $\delta$ and take a converging subsequence. The cubic sum passes to the limit by continuity on finite boxes and the uniform tails. This proves (13).
+
+If $L$ is recurrent, then $A_t L$ is also a forward limit of $L$ for every $t$. Choose $R$ so large that every lattice of $\mathcal X$ has a basis with all transverse lengths $<R$. This follows from compactness and local sections. Use $\phi$ nonnegative, one for $|y|\le R$ and zero beyond $2R$. For one sufficiently large $t$ all entries on this support keep the same sign under the shear. The function $x\mapsto x^{-2}$ is strictly convex on each side of zero. Subtract its tangent from the mass equality at this $t$. By (13) the sum of nonnegative remainders is zero. Thus $v\cdot y=0$ on a basis, which forces $v=0$. \hfill$\square$
+
+\section{From stability to a return matrix}\label{section:15}
+A compact invariant set satisfying (9) with no distinct pair $L,U_v L$ for $v\ne0$ has the following local property. Whenever $L,gL$ belong to the set and $g$ is sufficiently close to the identity, the upper right $1\times k$ block of $g$ is zero.
+
+Indeed, otherwise choose $g_j\to I$ with nonzero upper right rows $b_j$ and corresponding lattices $L_j$. Choose $s_j>0$ with $e^{ms_j}|b_j|=\delta$ for a fixed sufficiently small $\delta>0$. Along a subsequence
+\[
+ A_{-s_j}g_j A_{s_j}\longrightarrow U_v,\qquad |v|=\delta,
+ \qquad A_{-s_j} L_j\longrightarrow M.
+\]
+The two limits would give $M,U_v M$ in the set. They are distinct since a nonzero shear preserving a lattice with injective transverse projection is impossible. The local property follows.
+
+\para{First application.} Let $\mathcal M\subset\mathcal X$ be any minimal nonempty compact invariant subset. Such a subset exists by compactness, by intersecting chains. Each member is recurrent, since its set of forward limits is itself a nonempty compact invariant subset. Section 14 excludes all nonzero stable shears in $\mathcal M$.
+
+Fix $L=C\Z^m\in\mathcal M$ with first row $X'$. Take returns $A_{t_j}L=g_j L$, $t_j\to+\infty$, $g_j\to I$, using local bases. By the local property $g_j$ is eventually block lower triangular. Hence there are matrices $T_j\in\GL_m(\Z)$ with
+\[
+ C T_j C^{-1}=g_j^{-1} A_{t_j}
+  =\begin{pmatrix}\lambda_j&0\\ b'_j&D_j\end{pmatrix},
+ \quad
+ \begin{cases}
+  \lambda_j=(1+o(1))e^{-kt_j},\\
+  b'_j=o(e^{-kt_j}),\\
+  D_j=e^{t_j}(I+o(1)).
+ \end{cases}                                                    \tag{14}
+\]
+There is one simple contracting eigenvalue and all other eigenvalues have modulus greater than one. The characteristic polynomial is irreducible over $\QQ$. A proper monic integral factor missing the contracting root would have constant coefficient of modulus greater than one, whereas the constant coefficient of the whole polynomial is a unit. Gauss's lemma gives the claim.
+
+\section{Recovering all the embeddings}\label{section:16}
+For one sufficiently large index $j$, the left eigenvector $X'$ for $\lambda_j$ can be scaled to lie in $K^m$ for $K=\QQ(\lambda_j)\subset\R$, by solving the eigenvector equations. Change a common sign to take the scale positive. The entries are rationally independent, since $X'$ vanishes on no nonzero integer vector by (9). They therefore form, after scaling, a basis $\alpha_1,\ldots,\alpha_m$ of $K$.
+
+For every sufficiently late return, the same first row satisfies $X'T_i=\lambda_i X'$. Reading a single column shows $\lambda_i\in K$. Reading all columns shows that $T_i$ represents multiplication by $\lambda_i$ on $I=\sum\Z\alpha_j$. In particular $\lambda_i\in U(I)$.
+
+Write $S$ for the matrix of the other embeddings of the basis, in real coordinates. The full embedding matrix is invertible by separability. There exist an invertible real matrix $B$ and a column $w$ with
+\[
+                         C=\binom{X'}{BS+wX'}.
+\]
+Multiplication by $\lambda_i$ in the embedding coordinates is block diagonal, with scalar blocks at real places and complex multiplication blocks at complex places. Thus the lower left block in (14) equals $(\lambda_i I_k-D_i)w$. Dividing by $e^{t_i}$ and passing to the limit forces $w=0$. Consequently every member of every minimal set has form (12).
+
+\para{One point about the direction.} The upper right block was forced to vanish by considering negative times, while the shear comparison used positive times. Reversing just one of these choices would leave the exceptional eigenvalue on the wrong side of the return matrix. The two-sided compact invariant set is essential at this stage. We return to the original one-sided problem in Section 20.
+
+\para{An arithmetic observation.} In what follows we can also use any element $\epsilon\in U(I)$ with one embedding of modulus comparable to $e^{-kT}$ and all the others comparable to $e^T$ for $T$ sufficiently large. Such an element has degree $m$ by the same integral factor argument, with the comparison constants fixed. In particular its conjugates at different embeddings are distinct.
+
+\section{The torus of a field lattice}\label{section:17}
+Let $K$ have $r_1$ real embeddings, including the selected one, and $r_2$ complex pairs. For each place introduce a real logarithm of modulus $q_i$, and for each complex pair an argument $\theta_i\in\R$. Let $W$ be the vector space of these parameters subject to
+\[
+ \sum_{\rm real} q_i+2\sum_{\rm complex}q_i=0.
+\]
+It has dimension $m-1$. Use $D_s$ for multiplication by $e^{q_i}$ or $e^{q_i+\ii\theta_i}$ in embedding coordinates at parameter $s\in W$. Apply this before the fixed maps $c,B$ of (12) to form a lattice $L(s)$. The time direction $w$ has logarithms $(-k,1,\ldots,1)$ and zero arguments. Thus $L(uw)=A_u L$.
+
+Let $\Lambda$ consist of parameters of units of $U(I)$ positive at each real place, with all possible argument lifts. This is a full lattice in $W$. Indeed the multiplier ring $\{\alpha:\alpha I\subset I\}$ is an order. It lies in the ring of integers by the integral multiplication matrix and contains an integer multiple of an integral basis by clearing finitely many denominators. Its units are $U(I)$. Dirichlet's unit theorem in logarithmic form [3] applies, and positivity at real places costs finite index. Add the independent $2\pi$-periods of the arguments. These parameters give periods of $L(s)$ by reindexing elements of $I$.
+
+\para{Compactness and bounds.} The continuous image of $W/\Lambda$ is compact. It satisfies (9) since $|x||y|^k$ is bounded below by a positive constant times $|\Nm_{K/\QQ}(\alpha)|$. In this comparison each transverse embedding modulus is bounded above by a constant times $|y|$ and the scaling product equals one. Clear a fixed denominator of $I$ to bound the nonzero norms away from zero.
+
+The closure of the time line in $W/\Lambda$ is a connected subtorus $H$. Equivalently, if $V$ is the intersection of kernels of all linear forms integral on $\Lambda$ and vanishing on $w$, then $H=V/(V\cap\Lambda)$. The equations are rational in lattice coordinates. On that subtorus the line has no further integral annihilator, so its long averages integrate every character correctly and it is dense by trigonometric approximation. This also proves density in positive time.
+
+\section{Simple lengths at generic phases}\label{section:18}
+Call a lattice simple here if the only pairs of nonzero points with the same transverse length are equal or opposite. We show that this holds for Haar almost every parameter on $H$ in Section 17.
+
+Choose $\ell\in V\cap\Lambda$ within bounded distance of $Tw$ for arbitrarily large $T$. This is possible by a bounded fundamental domain in $V$. Let $\epsilon$ be the associated unit. One conjugate has modulus comparable to $e^{-kT}$ and all others have modulus comparable to $e^T$. The unit has degree $m$. In fact all products of two of its conjugates, allowing repetitions and ignoring order, are distinct for sufficiently large $T$.
+
+To prove this claim, take two different unordered pairs and choose an index with different multiplicities. Apply a Galois automorphism of the splitting field sending that conjugate to the distinguished one, using irreducibility. The absolute values of the transformed products are comparable to $e^{(2-ma)T}$ where $a$ counts that index. The exponents differ and the comparison constants are uniform. Equality is impossible.
+
+Now fix $\alpha,\alpha'\in I\setminus\{0\}$. Suppose their transverse squared lengths agree identically as functions of $s\in V$. Evaluate the identity at $s=n\ell$ for $n=0,1,\ldots$. Express the transverse positive quadratic form $|B\,\cdot\,|^2$ in all embedding variables, using both a complex coordinate and its conjugate. The difference is a finite linear combination of
+\[
+  (\epsilon_i\epsilon_j)^n
+     \big(\sigma_i(\alpha)\sigma_j(\alpha)
+                  -\sigma_i(\alpha')\sigma_j(\alpha')\big)
+\]
+with $\epsilon_i=\sigma_i(\epsilon)$ and indices outside the distinguished place. The Vandermonde determinant separates every unordered product.
+
+At a transverse real place the diagonal coefficient is positive, so $\alpha=\pm\alpha'$. If there is no such place, the coefficient of each complex coordinate times its conjugate is positive, by restriction to that plane and taking half the trace. Every complex modulus of $\alpha/\alpha'$ equals one. Its distinguished value is then its rational norm, so the ratio is rational and must be $\pm1$.
+
+For any other pair the difference is a nontrivial real analytic function on $V$. Its zero set is null [9]. Take a countable union and restrict to a fundamental region. The simplicity property descends under relabeling by units.
+
+\section{Removing the minimality assumption}\label{section:19}
+We return to the whole set $\mathcal X$ of Theorem G. Suppose $L,U_v L$ belong to it. Every forward limit $N$ of $L$ satisfies (13). Choose a minimal compact invariant subset of these limits. Its members have the field form by Section 16. The closure of the time line through any one of them lies in the same minimal subset and contains a simple lattice by Section 18.
+
+At that simple lattice, (13) identifies a locally finite signed measure which vanishes on all compactly supported continuous tests. Each atom therefore vanishes separately. The contributions from a vector and its opposite add and there are no other vectors at that radius. It follows that $v\cdot y=0$ on the whole lattice, forcing $v=0$. No nonzero stable pair exists in $\mathcal X$. We obtain local block lower triangularity throughout $\mathcal X$ by Section 15.
+
+\para{All points are recurrent.} For $L\in\mathcal X$, take a minimal set $\mathcal M$ in its forward limits. Choose a sequence $s_j\to\infty$ with $A_{s_j} L\to N\in\mathcal M$. Write $A_{s_j} L=g_j N$ with $g_j\to I$ using local bases. Eventually $g_j$ is block lower triangular, so
+\[
+ L=(A_{-s_j}g_j A_{s_j})A_{-s_j}N,\qquad
+ A_{-s_j}g_j A_{s_j}\longrightarrow I .
+\]
+Compactness of $\mathcal M$ gives $L\in\mathcal M$. Thus every point has form (12).
+
+\para{Local block diagonality.} If $L$ and $gL$ are in $\mathcal X$ with $g$ close enough to the identity, use corresponding bases $C$ and $gC$. Their first rows are proportional. Divide each first row by its first entry. The common resulting row is a rational basis of the same field on both sides, since the ratios span that field. In a field lattice the transverse row space in these coordinates is spanned by the other embeddings of the normalized row, with real and imaginary parts as usual. Normalization only changes the transverse basis by an invertible linear map. Hence the two transverse row spaces coincide. The lower left block of $g$ must vanish as well.
+
+\section{Returning to the initial direction}\label{section:20}
+Let $L_0$ have forward precompact orbit with limit set $\mathcal X$ as in Theorem G. At large integer times write
+\[
+                       A_j L_0=h_j M_j,\qquad
+ M_j\in\mathcal X,\quad h_j\to I .
+\]
+Indeed the distance to the limit set tends to zero. A finite cover by local sections of the compact set gives these representatives. Then
+\[
+ M_{j+1}=g_j A_1 M_j,\qquad
+                g_j=h_{j+1}^{-1}A_1 h_j A_{-1}\longrightarrow I .
+\]
+Section 19 ensures $g_j$ is eventually block diagonal. In the equation $h_{j+1}=A_1 h_j A_{-1}g_j^{-1}$ the lower left column of $h_j$ is multiplied by $e^m/(g_j)_{11}$, bounded below by a number greater than one. Since that column tends to zero it vanishes eventually. Consequently $L_0$ is an upper triangular block transform of a field lattice. Factor it as a stable shear times a block diagonal change. Absorb the latter into (12), proving Theorem G. \hfill$\square$
+
+\para{Reading the support.} Let $(\alpha_i)$ be the basis of $I$ in (12) corresponding to the integer labels of (7). Its trace-dual basis $(a_i')$ satisfies
+\[
+                \sum_i\sigma(\alpha_i)a_i'=
+               \begin{cases}1,&\sigma=\mathrm{id},\\0,&\sigma\ne\mathrm{id}.
+               \end{cases}                                        \tag{15}
+\]
+Indeed the embedding matrices of dual bases are inverse transposes, using both members of each complex pair. The trace pairing is nondegenerate by separability. The transverse block of $C_0$ therefore has kernel spanned by $a'$. Since its kernel is also $\R a$, the rational span of the differences is a real multiple of $K$.
+
+Conversely if the support criterion holds, rescale $a$ to a basis of $K$ and take its trace-dual $\alpha$. The transverse block of $C_0$ is exactly $B$ times the other embeddings of $\alpha$ for some invertible $B$, by (15) and equality of kernels. Take the first row proportional to $\alpha$ so the new basis has the same determinant as $C_0$. The old first row differs by a linear combination of the transverse rows. This gives the claimed stable shear, with a sign change as in (12) if necessary.
+
+\section{Profiles, speed and the distribution in time}\label{section:21}
+For $L_0=U_v L$ with $L$ as in (12), formula (9) holds along the full orbit of $L$. For $t=t_n$ and $|y|\le\log n$ the change in the physical coordinate under the relative shear is
+\[
+  x\longmapsto x+e^{-mt}v\cdot y,\qquad
+  \left|\frac{e^{-mt}v\cdot y}{x}\right|
+                    \le C n^{-m/2}(\log n)^{k+1}.
+\]
+It follows also that (8) holds. Indeed for sufficiently small original transverse length the shear is dominated by the product bound, and for larger lengths use $|x_0|\ge1$. The $\ell^q$ change of the retained coefficients in Section 8 is bounded by the displayed relative error times a uniform constant, using the same labels. The omitted coefficients of the field lattice have norm smaller than every inverse polynomial by the Gaussian. Hence
+\[
+ B_{p,n}=F_p(A_{t_n} L)+
+ O\left(n^{-1/2}\log^C n+\|\Delta n^{m/2}J_n-J\|_{\rm coeff}\right).
+ \tag{16}
+\]
+The right-hand profile is continuous on the torus of Section 17. Such a restriction to a line is almost periodic by compactness, as is its square. Analyticity and nonconstancy for the squared quadratic cost follow from Section 13. This proves Theorem A. \hfill$\square$
+
+\pdfbookmark[2]{Corollary (time distribution for a fixed law)}{result10}
+\para{Corollary (time distribution for a fixed law).} In Theorem A the empirical distributions of $B_{2,n}^2$ with weights $1/n$ normalized by their sum converge to the distribution obtained by using Haar probability on $H$. It is absolutely continuous, supported on a nondegenerate compact interval. The endpoints are the lower and upper limits of the observed sequence.
+
+Indeed the sums are Riemann averages in $\log n$ by uniform continuity, and the line averages were evaluated in Section 17. On a bounded coordinate chart the series is real analytic in the parameters. Complexify in a sufficiently small neighborhood so the real part of the transverse quadratic form dominates a positive definite form. The bounds of Section 8 give local normal convergence. A nonconstant analytic function on a connected torus has nonvanishing gradient almost everywhere by [9]. Off the critical set local coordinates with this function as first coordinate and Fubini prove absolute continuity. Continuity and density of the trajectory give the support and endpoint claims.
+
+\section{The full inverse statement}\label{section:22}\label{inverse}
+Let $L_1,L_2$ be field lattices, possibly of different ranks. Suppose that for positive constants $d_1,d_2$ and real constants $b_1,b_2$,
+\[
+ b_1+d_1^{-2}\mathcal E_{L_1}(u)
+             =b_2+d_2^{-2}\mathcal E_{L_2}(u)\quad (u\in\R).
+ \tag{17}
+\]
+Then the ranks agree, $b_1=b_2$, $d_1=d_2$ and $L_2=\diag(1,R)L_1$ for an orthogonal $R$. Conversely these conditions suffice.
+
+\para{Proof.} By Section 13 the ranks and additive constants agree. Replace the first coordinates by $d_i x_i$. The new lattice covolumes are $d_i$, and their measures in Section 13 agree. First assume simplicity on both sides. At a given radius the mass is $2/|d_i x_i|^2$. Thus the sets of signed physical coordinates agree. Each physical coordinate identifies exactly one point, including zero. The matching is additive, since both physical projections are injective group homomorphisms. Matching on a lattice basis extends to a real linear transformation. The transverse squared lengths agree on all integer vectors in these bases. Polarization therefore gives equal Gram matrices for the transverse rows viewed as maps on the labels, that is, equal $Y^\top Y$. Their images span $\R^k$, so a single orthogonal map relates them. Taking covolumes gives $d_1=d_2$.
+
+For arbitrary phases use the closure of the simultaneous time line in the product of the two tori. Haar probability projects to Haar probability on both individual closures, by translation invariance and surjectivity. By Section 18 choose a joint phase with both lattices simple. Identity (17) holds there at every offset by continuity. The conclusion at that phase holds on all its simultaneous translates with the same $R$, since rotations commute with the flow. Their closure contains the original pair by density of the line in the joint subtorus. This proves (17)'s assertion. \hfill$\square$
+
+Taking $d_i=1$ gives the normalized statement of Theorem B. Taking $d_i=\Delta_i$ applies to the unnormalized squared profiles after multiplying the distances by $n^{m/2}$. The first-coordinate group determines $I$ up to scale, and all ratios of its elements determine $K$ by rational span. Two full modules in $K$ related by real scaling have scale in $K$ by taking a ratio. Trace duality then recovers $D$ up to scale.
+
+\section{The frequency group and the period test}\label{section:23}
+Write $f_H(s)=f(L(s))$ on the subtorus $H$. A translation by $h\in H$ preserves $f_H$ if and only if $L(h)=\diag(1,R)L(0)$ for some $R\in O(k)$. Indeed restrict to the dense time line, use Section 22 and commute with time translation. Conversely the orbit equality extends by continuity. A character $\xi$ on $H$ has angular frequency $\xi(w)/2$ on the $\log n$ line when written as $e^{\ii\xi(s)}$. Here $\xi$ is lifted as a real linear form on $V$ taking values in $2\pi\Z$ on its period lattice.
+
+\para{Generating frequencies.} The additive group generated by the nonzero frequencies is the image of the characters trivial on the translation stabilizer, under $\xi\mapsto \xi(w)/2$. Indeed the uniform approximation by trigonometric polynomials identifies each line coefficient with the torus Fourier coefficient. A translation fixes the function if and only if it annihilates all characters occurring with nonzero coefficient, by Fourier uniqueness. A subgroup of a free integer character lattice equals the characters trivial on its annihilator. This follows by diagonalizing the subgroup inclusion over the integers, and applying the roots of unity test in each coordinate. This gives an exact group description even if some individual coefficients vanish.
+
+\para{Periods.} For $h>0$ the condition that $2h$ be a period of $P$ is precisely
+\[
+                 A_h L=\diag(1,R)L,\qquad R\in O(k).             \tag{18}
+\]
+Comparing first coordinates in (12) gives $\epsilon I=I$ for $\epsilon=e^{-kh}$. The first coordinate fixes the labeling. Thus (18) is equivalent to
+\[
+ \epsilon\in U(I),\qquad B D'(\epsilon) B^{-1}\in e^h O(k),
+ \tag{19}
+\]
+where $D'(\epsilon)$ denotes multiplication at all transverse embeddings. The direction of the orthogonal matrix is immaterial. The equivalence holds for the quadratic profile, and (18) also implies invariance of all the norms in (16), since rotations preserve the transverse weights and integral basis changes preserve uniform characters. This proves the claimed common-period implication.
+
+\section{Why no ranks above three have a period}\label{section:24}
+In (19) put $\lambda=\epsilon^{-1}=e^{kh}>1$. Multiplication by $\lambda$ has one expanding eigenvalue and $k$ eigenvalues of equal modulus $e^{-h}<1$. It is an integral automorphism, so its characteristic polynomial is irreducible by the factor argument of Section 15, using the inverse if needed. All its roots are simple.
+
+Suppose $m\ge4$. Among at least three small conjugates there must be a nonreal pair $z,\bar z$, since at most two real numbers have a given nonzero modulus. Take a third small conjugate $u$ outside the pair. Then
+\[
+                            z\bar z=u\bar u .
+\]
+An automorphism sending $z$ to $\lambda$ produces factors of moduli $\lambda$ and $e^{-h}$ on the left. Both factors on the right still have modulus $e^{-h}$, including when $u$ is real. This contradiction proves the rank restriction.
+
+If $m=3$, two real small conjugates would be opposites. Their sum would leave $\lambda$ equal to the integer trace, impossible by degree. Thus we have one complex pair. The condition in (19) now says that the positive definite form $B^\top B$ is invariant under rotation by the argument of $\sigma(\epsilon)$. A nonreal rotation preserves no real line, so the two eigenvalues of the form coincide. Conversely, if $B^\top B$ is scalar, every positive unit gives (19) with the appropriate size, since
+\[
+                     \epsilon\,|\sigma(\epsilon)|^2=1 .
+\]
+The case $m=2$ has one real transverse coordinate. Its scaling factor is fixed in absolute value by the norm and imposes no extra condition.
+
+\para{The metric in observed coordinates.} In (7) we have $Y_0 Q^{-1}Y_0^\top=(2\pi)^2 I_k$. In rank three write $S$ with rows $\Re z^\top,\Im z^\top$ for $z$ in (3). Since $Y_0=B S$, the condition that $B^\top B$ be scalar is exactly that $S Q^{-1} S^\top$ be scalar. Equality of the two diagonal entries and vanishing of the off-diagonal entry give (3). These statements are invariant under common rescaling of the field basis. This proves the period groups in Theorem C.
+
+\section{Sharp arithmetic bounds}\label{section:25}
+The units acting on the module and positive at the distinguished place form an infinite cyclic group in both signatures under consideration. This follows by Dirichlet's theorem, with trivial positive torsion under the distinguished real embedding. For a real quadratic unit $\lambda>1$, its other conjugate is $\pm1/\lambda$. When $1<\lambda<\tau=(1+\sqrt5)/2$, the positive-sign trace lies strictly between two and three and the negative-sign trace lies strictly between zero and one. Neither is integral. Equality is attained on $\Z[\tau]$.
+
+\para{The cubic minimum.} We include an elementary version of the bound needed here. Let the characteristic polynomial be $T^3-A T^2+B T-1$. The norm is positive because the two other roots are conjugate. For those roots $z,\bar z$, $|z|=\lambda^{-1/2}$. Consequently $A=\lambda+2\Re z>-1$ and hence $A\ge0$. Evaluation at $1$ gives $B-A=(1-\lambda)|1-z|^2<0$. Substitution of $\lambda$ yields
+\[
+                  -1\ge B-A=\lambda^{-1}-\lambda^2+A(\lambda-1).
+\]
+Thus $\lambda^3-\lambda-1\ge0$, so $\lambda\ge\rho$. Equality forces $A=0$, $B=-1$. This bound concerns just the indicated cubic units and is consistent with the classical minimum over all Pisot numbers [6]. The polynomial $T^3-T-1$ is irreducible by the rational root test and has discriminant $-23$. Its positive root $\rho$ is a unit.
+
+\para{Real quadratic attainment with three atoms.} Take the positions $0,1,\tau$ with probabilities $1-p_1-p_2,p_1,p_2$ where $p_2=2\tau/27$ and $p_1=2/3-\tau p_2$. They are positive. Their mean is $2/3$ and the third central moment is
+\[
+             -2/27+\tau(\tau-1)(\tau-1)p_2=0 .
+\]
+Thus (2) holds at $m=2$. The period $2\log\tau$ of [2] is recovered. We give both kinds of cubic attainment next.
+
+\para{A distinction.} Totally real cubic fields give nonperiodic quasiperiodic profiles. Their time lines must be dense in the two-dimensional tori of Section 17, since a line closing on a circle would give a period. No assertion about rational independence of several regulators in arbitrary degree is needed here.
+
+\section{Four and five atoms at the cubic minimum}\label{section:26}
+Write $s=\sigma(\rho)$, so $s^2+\rho s+1/\rho=0$. One convenient identity is that the trace-dual basis to $(1,\rho,\rho^2)$ is
+\[
+             \frac{1}{3\rho^2-1}(\rho^2-1,\rho,1).
+\]
+Indeed the numerator polynomial $T^2+\rho T+\rho^2-1$ vanishes at the two other roots and has value $3\rho^2-1$ at $\rho$. Use (15) and symmetry of trace duality. In using (3) we may drop any nonzero common complex factor from $z$.
+
+\para{Four atoms with a correction.} Take
+\[
+     (0,\rho^2-1,\rho,-1),\qquad (z_0,z_1,z_2,z_3)=
+                         (-1-s+s^2,1,s,-s^2).
+\]
+Here the final three entries are the complex images of the dual basis up to scale, and $z_0=-\sum_{j=1}^3 z_j$. For the categorical lift $V=0,e_1,e_2,e_3$ of respective probabilities $p_i$,
+\[
+ Q^{-1}=\diag(1/p_1,1/p_2,1/p_3)+p_0^{-1}\mathbf1\mathbf1^\top .
+\]
+Thus (3) becomes $\sum_{i=0}^3 z_i^2/p_i=0$. Choose $a',b'>0$, put $v=\rho(a'+b')-b'$, and take the reciprocal probabilities proportional to
+\[
+               (v,\ v+(a'+b')/\rho,\ a',\ b').
+\]
+All are positive. Since $z_0^2=s-1$ and $s^4=s^2+s$, the equation reduces to $(a'+b')(s^2+\rho s+1/\rho)=0$. These positions generate $\Z[\rho]$. The period is the minimum after the complete correction.
+
+In fact no rational choice of the four probabilities can satisfy (3) for a complex cubic field in the categorical case. If it did, apply the inverse of the complex embedding to the equation with the genuine trace-dual basis. The resulting sum of positive real multiples of real squares is positive. The same argument applies to rational positive definite $Q$ in the general lift.
+
+\section{An ordinary Gaussian example}\label{section:27}\label{five}
+Let $V$ take the five values $0,e_1,e_2,e_3,-e_1$ with probabilities in the introductory example \emph{Five points on the line}. The observation coefficients and a corresponding complex row are
+\[
+            a=(\rho^2,\rho,\rho^2-1)^\top,\qquad
+            z=(s^2,s,1-s^2)^\top .
+\]
+Indeed the basis $(\rho^2,\rho,1-\rho^2)$ is trace dual to $a$ up to a common field factor by Section 26 and an integral basis change. Both generate $\Z[\rho]$ as modules. For $p=(p_1,p_2,p_3,p_4)$ put
+\[
+ b=(p_1-p_4,p_2,p_3)^\top,\qquad Q=\diag(p_1+p_4,p_2,p_3)-bb^\top .
+\]
+For the unstandardized observation write $m_j=\E(a^\top(V-b))^j$. Put $g_0=\rho^2-1$, $u=(-g_0,0,1+g_0)^\top$, $v=(-\rho,1,\rho)^\top$, so $z=u+sv$. Let $D_Q(w,w')=w^\top\operatorname{adj}(Q)w'$. Define the polynomial map
+\[
+ \Phi(p)=
+ \begin{pmatrix}
+ m_3\\ m_4-3m_2^2\\
+ D_Q(u,u)-g_0 D_Q(v,v)\\
+ 2D_Q(u,v)-\rho D_Q(v,v)
+ \end{pmatrix}.                                               \tag{20}
+\]
+Vanishing of the first two components imposes (2) and vanishing of the last two imposes (3) since $1,s$ are real-linearly independent.
+
+\para{Certificate.} Write $p^*$ for the four decimal centers in the introductory example \emph{Five points on the line} and $\delta=10^{-15}$. On the closed sup-norm cube of radius $\delta$ about $p^*$ all five masses are positive. The rational interval computation in Section~28 gives a unique zero of $\Phi$ in this cube, with invertible Jacobian. This proves attainment of $\log\rho$ for ordinary Gaussian approximation.
+
+In a neighborhood of that zero take $\Phi$ as local coordinates by the inverse function theorem. Setting the first two coordinates to zero and varying the last two gives the two-parameter probability deformation in Theorem D. All the other points in the chart on this surface violate (3). Their spectrum is described in Theorem E.
+
+\section{Verifying the existence calculation}\label{section:28}
+The file \texttt{verify.py} uses rational interval arithmetic with no third-party dependencies. We give the certificate specification so the bounds can be reproduced without that implementation. The decimal
+\[
+ r_0=1.3247179572447460259609088544780973407344
+\]
+is the left endpoint of an interval $J_\rho$ of length $10^{-40}$ bracketing the unique root greater than one. Check the signs in $T^3-T-1$ and monotonicity. Write $\Phi_r$ for the polynomial obtained by substituting $r$ for $\rho$ in (20), always using $g_0=r^2-1$. Compute the rational inverse
+\[
+                 H=(D\Phi_{r_0}(p^*))^{-1}
+\]
+by ordinary elimination. Form interval values and gradients by the following rules.
+\begin{itemize}
+\item For each $p_i$ take the input interval and its $i$th unit gradient. Give $r$ the interval $J_\rho$ and zero gradient. Use $(x,d)(y,e)=(xy,xe+yd)$ and componentwise addition, with endpoint products and sums for intervals.
+\item Use positions $0,r^2,r,r^2-1,-r^2$. Subtract the weighted mean and sum their weighted powers for the central moments. Use signed $2$ by $2$ minors in the adjugate. Keep the two last rows as the two expressions displayed in (20).
+\item Multiply by $H$ after evaluating the entries. At the center use the maximum absolute endpoint. For the derivative on the cube take absolute endpoint maxima, sum over columns and take the maximum row sum.
+\end{itemize}
+The resulting outward bounds are
+\[
+ \|H\Phi(p^*)\|_\infty<10^{-18},\qquad
+ \sup_{\|p-p^*\|_\infty\le\delta}\|I-HD\Phi(p)\|_\infty<10^{-9}.
+\]
+Thus $p\mapsto p-H\Phi(p)$ sends the closed cube strictly into itself since $10^{-18}+10^{-9}\delta<\delta$, and is a contraction. The fixed point is the unique zero in the cube. The second bound also gives nonsingularity of the derivative of $\Phi$ there.
+
+\para{Scope of the calculation.} All inequalities are checked with rational numbers. The proof uses an inverse at a rational point as a preconditioner. The equations being solved involve the exact cubic root. Neither uniqueness outside the cube nor a rational representation for the probabilities is needed.
+
+\section{Four atoms at a prime above two}\label{section:29}
+We prove the lower bound in Theorem D. Assume four atoms of rank three give the period $\log\rho$ with the ordinary Gaussian reference. By Sections 24--25 the field is $\QQ(\rho)$, and after translation and scaling the positions are $a_0=0$ and a basis $a_1,a_2,a_3$ of a module preserved by $\rho$. Clear denominators into $\Z[\rho]$ and divide out the largest common power of two in the coefficients. The reduction of the module in
+\[
+           \Z[\rho]/2\Z[\rho]=\mathbb F_8
+\]
+is nonzero and closed under multiplication by $\rho$, hence is the entire field. Here $T^3-T-1$ is irreducible modulo two. The three nonzero positions therefore reduce to a basis over $\mathbb F_2$. In particular the positions are distinct modulo two, and their sum $e_1$ is nonzero there.
+
+Take the complex dual entries $z_i$ of Section 26 for this basis, including $z_0=-\sum_{i=1}^3 z_i$, and their conjugates $z_i'$. We use the two equations
+\[
+                  \sum z_i^2 r_i=\sum (z_i')^2 r_i=0,\qquad
+                  r_i=1/p_i .                                \tag{21}
+\]
+For the connection with Section 53, write $M a=\rho a$ using multiplication on the chosen basis column. By trace duality $M^\top$ acts on the last three entries of $z$ with eigenvalue $s=\sigma(\rho)$, and on the corresponding entries of $z'$ with eigenvalue $\bar s$.
+
+From now on $r_i$ are projective, so the weights are proportional to $1/r_i$. In particular $r_i\ne0$ and $\sum 1/r_i\ne0$.
+
+\para{Passing to algebraic data.} We may assume a solution is defined over a number field, including the splitting field. Indeed (21) gives a projective line, as also seen below. Parametrize it over that field. After clearing denominators the two moment conditions are univariate polynomial equations in an affine chart containing the solution. A nontrivial equation forces an algebraic parameter. If both vanish identically, choose any algebraic parameter avoiding the finitely many forbidden points. Positivity will no longer be required.
+
+Fix an additive valuation $\upsilon$ above two with $\upsilon(2)=1$, extending to a finite field containing any additional square root used below [10]. Put $\upsilon(0)=+\infty$. Write $\equiv$ modulo $2$ for a difference of valuation at least one, and use the term \emph{residue} for reduction modulo the maximal ideal, a difference of strictly positive valuation. Ramification makes this distinction important.
+
+\section{The reciprocal line and its exceptional point}\label{section:30}
+Let $H(T)=\prod_{i=0}^3(T-a_i)$, and $e_i$ the elementary symmetric polynomials of the four positions. At the chosen valuation the differences are units. The rows $z,z'$ are integral locally and independent in the residue field. Indeed the three embeddings of the basis $a_1,a_2,a_3$ have invertible reduction. Up to permutation these are the three Frobenius embeddings of a basis of $\mathbb F_8$ over $\mathbb F_2$, or equivalently the power basis Vandermonde times an invertible binary change of basis. The three roots are distinct modulo two. Now apply the inverse transpose identity of Section 20. Squaring both reduced rows preserves independence. This also proves the rank assertion for (21).
+
+Both $z,z'$ lie in the two-dimensional space of contrasts
+\[
+                     \sum h_i=\sum a_i h_i=0.
+\]
+Every such contrast has the form $h_i=(u+v a_i)/H'(a_i)$. Indeed Lagrange interpolation yields $\sum P(a_i)/H'(a_i)=0$ for every polynomial of degree at most two, by comparing the cubic coefficients. Thus $\sum h_i^2 H'(a_i)=0$, and the vector
+\[
+ R_i=\frac{H'(a_i)}{-3e_1}\equiv a_i^2+\frac{e_3}{3e_1}\pmod{2}
+ \tag{22}
+\]
+belongs to the solution space of (21). Every $R_i$ is a unit. The point $r=R$ is forbidden since $\sum 1/R_i=0$ exactly. The sums with numerators $a_i,a_i^2$ vanish there too.
+
+There is a second solution $d$ with $d_i\equiv1\pmod{2}$. Indeed the all-ones vector gives residuals divisible by two since $\sum z_i=\sum z_i'=0$. Correct two coordinates using a unit minor of (21). The reductions of $R$ and $d$ are independent by distinctness of the squared positions. We may therefore write
+\[
+                          r=A d+B R,\qquad
+                   \min(\upsilon(A),\upsilon(B))=0 .              \tag{23}
+\]
+All coordinates are integral locally and at most one has positive valuation. The proof will treat that case, the constant reduction and finally the neighborhood of $R$.
+
+\section{Moment equations and the first two cases}\label{section:31}
+For any common translation $b_i=a_i+C$ write
+\[
+ (x,y,z_2,w,u)=\sum_{i=0}^3 r_i^{-1}(1,b_i,b_i^2,b_i^3,b_i^4).
+\]
+Here $x\ne0$. After normalizing by $x$, vanishing of the third and fourth cumulants is equivalent to
+\begin{align}
+ x^2 w-3xy z_2+2y^3&=0,\tag{24}\\
+ x^3 u-3x^2 z_2^2+2y^4&=0.\tag{25}
+\end{align}
+In the fourth cumulant before elimination, the extra terms with $w$ and the mean give $-4x^2yw+12xy^2z_2-6y^4$. Use (24) to replace them by $2y^4$. The equations hold after any translation and nonzero common scaling of $r$.
+
+\para{A vanishing reciprocal in the residue field.} Suppose $\upsilon(r_i)>0$ for one $i$. The coefficient $B$ is a unit. Translate by $-a_i$ and normalize weights to sum to one. The mass at $i$ has residue one, while each other mass equals $r_i/r_j$ times a common factor of residue one. Thus the first two raw moments are divisible by $r_i$ locally. Divide the third central moment by $r_i$ and take residues. The terms involving the mean drop out, leaving
+\[
+       \sum_{j\ne i}\frac{(a_j-a_i)^3}{r_j}
+           \ \equiv_{\mfr}\ 
+            B^{-1}\sum_{j\ne i}(a_j-a_i)
+           \ \equiv_{\mfr}\ B^{-1}e_1\ne0 .
+\]
+Here $\mfr$ denotes the maximal ideal. We used (22)--(23) in the form $r_j\equiv_{\mfr}B(a_j-a_i)^2$. This contradicts zero skewness.
+
+\para{Constant reduction.} Suppose all $r_i$ are units and $B$ is a nonunit. Take $C=0$. All $r_i$ have the same nonzero residue, so $x$ has valuation $a>0$ and $y,z_2$ are units since $e_1$ and $e_1^2$ have nonzero residue. The valuations in (24) are at least $2a$, exactly $a$ and exactly one, respectively. A zero sum requires the minimum at least twice, so $a=1$. Then the last term of (25) has strictly smaller valuation than either of the others. This too is impossible.
+
+\section{The neighborhood of zero total weight}\label{section:32}
+We are left with $B$ and all $r_i$ units. Normalize $B=1$, renaming $A$, and choose $C$ with $C^2=e_3/(3e_1)+A$. Equations (22)--(23) give $r_i\equiv b_i^2\pmod{2}$. Thus $b_i$ are units and $\upsilon(z_2)\ge1$ since $z_2\equiv4\pmod{2}$. Also $w$ has residue $e_1$ and is a unit. The parameter $A$ is nonzero since $R$ is forbidden.
+
+Use the exact identity
+\[
+           \frac1{r_i}=\frac1{R_i}-\frac{A d_i}{r_i R_i}.
+\]
+The first term contributes zero to $x,y,z_2$ by interpolation. The coefficient of $-A$ in $z_2$ reduces to $\sum 1/R_i=0$. The coefficient of $-A$ in $y$ reduces to $\sum 1/(b_i R_i)$. This is a unit. Indeed, writing $\widetilde H(T)=\prod_i(T-b_i)$, we have
+\[
+    \left(\prod_i b_i\right)\sum_i\frac{1}{b_i\widetilde H'(b_i)}
+        =-1.
+\]
+To see this, $\prod_{j\ne i} b_j$ is a polynomial in $b_i$ with coefficients independent of $i$, namely $e_3(b)-e_2(b)b_i+e_1(b)b_i^2-b_i^3$. Interpolation extracts its cubic coefficient. Now $\widetilde H'(b_i)=H'(a_i)=-3e_1 R_i$ and $-3e_1$ is a unit. Consequently
+\[
+        b=\upsilon(y)=\upsilon(A)\ge0,\qquad
+        d=\upsilon(z_2)>b,\qquad d\ge1.
+\]
+These two lower bounds give $2d>1+b$. Put $a=\upsilon(x)$. In (24) the three valuations are $2a,a+b+d,1+3b$. The middle one is strictly greater than the average of the outer two. Thus $2a=1+3b$. In (25) the valuations are at least $3a$, exactly $2a+2d$ and exactly $1+4b$. The last is strictly the smallest. This final contradiction includes $z_2=0$ with the infinite valuation convention. It proves Theorem D. \hfill$\square$
+
+The exceptional point $R$ was used to cancel two moments exactly, so no limiting argument across the forbidden point is necessary.
+
+\section{Two variables for a complex cubic field}\label{section:33}
+Fix a field lattice of signature $(1,1)$, identifying its transverse plane with $\Cx$. Write $\lambda_0>1$ for the least unit of $U(I)$ greater than one at the real place. Put
+\[
+ L=\log\lambda_0,\qquad \beta=\arg\sigma(\lambda_0^{-1}).
+\]
+Here and in the spectral calculation $L$ denotes a period in the radial variable. The argument is irrational in units of $\pi$. Otherwise a positive power would have two equal conjugates, which is impossible since every nonrational element in a cubic field has degree three, and a rational unit is $\pm1$.
+
+Write $b=|\det B|$. The map $B$ has singular values $\sqrt b\, e^{r/2},\sqrt b\,e^{-r/2}$ with $r\ge0$. By choosing a reference direction $\theta_0$ in the plane,
+\[
+ |B(e^{\ii\phi})|^2=b\,q_r(\phi+\theta_0),\qquad
+ q_r(\phi)=\cosh r+\sinh r\cos(2\phi).
+\]
+Translate the $\log n$ variable by $\log b$, and put $c_*=cb$. In the resulting variable $t$, and allowing an independent argument $\theta$, the lattice energy becomes
+\[
+ E_r(t,\theta)=\frac{e^{2t}}{c_*^2}
+ \sum_{\alpha\in I\setminus\{0\}}\frac{1}{\alpha^2}
+ \exp\big(-e^t |\sigma(\alpha)|^2 q_r(\theta+\arg\sigma(\alpha))\big).
+ \tag{26}
+\]
+Indeed the physical coordinate scales by $e^{-t}$ in this variable. The actual profile is $E_r(\log n+\log b,\theta_0)$.
+
+The periods of (26) include $(0,\pi)$ and $(L,\beta)$ by multiplication of labels by $\lambda_0^{-1}$. Since $\beta/\pi$ is irrational, a horizontal line is dense modulo these periods. Thus the supremum and infimum are attained on the compact two-dimensional torus, and the long average is the torus mean. This applies also at $r=0$, when the angular dependence disappears.
+
+The restriction $r\ge0$ merely orders the singular values. The expression (26) itself is analytic also for negative $r$ on any bounded interval, by the normal convergence argument of Section 21.
+
+\section{An exact formula for the Fourier coefficients}\label{section:34}
+For $(j,l)\in\Z^2$ put $\omega=(2\pi j-2l\beta)/L$, $s=2-\ii\omega$. These are the characters $e^{\ii\omega t+2\ii l\theta}$ of the torus in Section 33. Define
+\[
+ A_l(s,r)=\frac1\pi\int_0^\pi q_r(\phi)^{-s} e^{-2\ii l\phi}\,d\phi,\qquad
+ Z_{j,l}(I)=\sum_{[\alpha]}
+ \frac{|\sigma(\alpha)|^{2\ii\omega} e^{2\ii l\arg\sigma(\alpha)}}
+      {|\Nm(\alpha)|^2}.
+\]
+The labels $[\alpha]$ range over nonzero elements of $I$ modulo all units of $U(I)$, which are $\pm\lambda_0^n$. The phase is invariant under these units since $\omega L+2l\beta=2\pi j$. The Fourier coefficient of (26) is
+\[
+                  a_{j,l}(r)=
+             \frac{2\Gamma(s)}{L c_*^2}\, A_l(s,r)\, Z_{j,l}(I).
+ \tag{27}
+\]
+To see this integrate over $0\le t<L$, $0\le\theta<\pi$ with mass $1/(L\pi)$. Both signs give a factor two. Summing powers of the positive generator unfolds the radial interval to $\R$, shifting the angular interval by integer multiples of $\beta$ as required by the period relation. Then substitute $\phi=\theta+\arg\sigma(\alpha)$ and $v=e^t|\sigma(\alpha)|^2 q_r(\phi)$. The radial integral gives $\Gamma(s)$. The powers of $|\sigma(\alpha)|$ combine with $\alpha^{-2}$ to give the displayed norm weight and phase. Absolute convergence follows by doing the zero-mode computation first with nonnegative terms and using boundedness on the compact torus.
+
+\para{The mean.} Taking $j=l=0$, the angular factor is $\cosh r$. Indeed the average of $(a+b'\cos(2\phi))^{-1}$ for $a>|b'|$ is $(a^2-b'^2)^{-1/2}$ by the tangent substitution. Differentiate in $a$ and set $(a,b')=(\cosh r,\sinh r)$. It follows that
+\[
+                 \operatorname{mean}E_r=
+                  \frac{2 Z_{0,0}(I)}{L c_*^2}\cosh r.           \tag{28}
+\]
+
+\section{A nonvanishing angular integral}\label{section:35}
+We prove $A_l(2-\ii\omega,r)\ne0$ whenever $r>0$, for every real $\omega$ and integer $l$. With $\psi=2\phi$ put $q=\cosh r+\sinh r\cos\psi$. Direct differentiation gives
+\[
+ \left(\partial_{rr}+\coth r\,\partial_r+
+             (\sinh r)^{-2}\partial_{\psi\psi}\right)q=2q,\qquad
+ (\partial_r q)^2+\frac{(\partial_\psi q)^2}{\sinh^2 r}=q^2,
+\]
+where $\partial_r q$ is the radial derivative. Applying the differential operator to $q^{-s}$ and integrating the angular derivative twice by parts yields, for $a(r)=A_l(s,r)$,
+\[
+  (\sinh r\,a')'-\frac{l^2}{\sinh r}a=s(s-1)\sinh r\,a.        \tag{29}
+\]
+This is the radial equation for a Fourier mode of the hyperbolic plane Poisson kernel. The calculation suffices here.
+
+For $h=|l|$ the first nonzero Taylor term at zero is
+\[
+             \frac{(-1)^h s(s+1)\cdots(s+h-1)}{2^h h!}r^h
+\]
+with value one for $h=0$. Indeed a mode of order $h$ needs at least $h$ factors of $\cos\psi$, and the highest Fourier coefficient of $\cos^h\psi$ is $2^{-h}$. This term is nonzero for $\Re s=2$.
+
+Now suppose $a(R)=0$ for some $R>0$. Multiply (29) by $\bar a$ and integrate. The boundary contribution at zero vanishes by the Taylor expansion, and the one at $R$ vanishes by assumption. Thus
+\[
+ s(s-1)\int_0^R |a|^2\sinh r\,dr
+    =-\int_0^R\left(|a'|^2\sinh r+\frac{l^2|a|^2}{\sinh r}\right)dr.
+\]
+The multiplier on the left would have to be real and nonpositive. But its imaginary part is $-3\omega$, and at $\omega=0$ its real value is two. This proves nonvanishing. At $r=0$ the coefficients with $l\ne0$ vanish and the coefficient with $l=0$ is one.
+
+\section{The arithmetic factor and the plastic module}\label{section:36}
+Take $K=\QQ(\rho)$. The order $\Z[\rho]$ is maximal since its discriminant $-23$ is squarefree. The Minkowski bound on the norm of an integral representative of an ideal class [11] is
+\[
+            \frac4\pi\,\frac{3!}{3^3}\sqrt{23}<2 .
+\]
+Thus every ideal class is principal. These field invariants can also be checked in [12]. If $\rho D=D$, then $I$ is stable under $\Z[\rho]$ by trace duality and is a fractional ideal. It is principal, so we may absorb its generator into the scalars and the transverse linear map in (12), taking $I=\Z[\rho]$. Multiplication by a complex scalar is a rotation times a dilation and does not change $r$.
+
+By Section 25 the least positive unit greater than one is $\rho$. In the basis $1,\rho,\rho^2$ the covolume of the embedding lattice with ordinary complex coordinates is $\sqrt{23}/2$, from the embedding determinant after replacing the conjugate rows by real and imaginary parts. Consequently $c_*=2/\sqrt{23}$ and $L=\log\rho$. Formula (28) gives (5)'s mean since the classes $[\alpha]$ are just the nonzero integral ideals and $|\Nm(\alpha)|$ their norms.
+
+For all $j,l$ the phase in $Z_{j,l}$ is multiplicative and unit invariant. It defines a character $\xi$ on the nonzero ideals of absolute value one. Unique factorization of ideals gives
+\[
+                Z_{j,l}=\prod_{\pp}
+                  (1-\xi(\pp)\Nm(\pp)^{-2})^{-1}\ne0 .
+\]
+The product converges absolutely by the corresponding positive series in Section 34. The gamma factor in (27) has no zeros. Together with Section 35 and irrationality of $\beta/\pi$, this proves Theorem E. \hfill$\square$
+
+\para{A wider application.} The coefficient proof works for every complex cubic field of class number one with $I$ a fractional ideal of the maximal order. More generally (27) applies without the class number assumption. In a single nonprincipal class the sum need not be an Euler product. Sections 48--51 give density without assuming that each character occurs.
+
+\section{The scale of the oscillation}\label{section:37}
+Let $E_*(t)=E_0(t,0)$ for the canonical choice of Section 36 and let $\omega=2\pi/L$. Write $f(v)=E_*(v/\omega)$ and
+\[
+ f(v)=\mu+2\sum_{j\ge1}\big(a_j\cos(jv)+b_j\sin(jv)\big),
+ \qquad a_j-\ii b_j=a_{j,0}(0).
+\]
+For $j\ge1$ formula (27), the gamma recurrence and the modulus identity [13] give
+\[
+ \frac{|a_j-\ii b_j|}{\mu}
+   \le G_j=\left(\frac{\pi j\omega(1+j^2\omega^2)}
+                            {\sinh(\pi j\omega)}\right)^{1/2}
+   \le G_1 j^{3/2} q^{j-1},\qquad q=e^{-\pi\omega/2}.          \tag{30}
+\]
+Indeed the phase sum has modulus at most its positive counterpart, and $\sinh(\pi\omega)/\sinh(j\pi\omega)\le e^{-(j-1)\pi\omega}$. The enclosures below give $G_1<1.6\cdot10^{-13}$ and $q<6\cdot10^{-16}$.
+
+\begin{center}
+\begin{tikzpicture}[x=10.5cm,y=1.38cm]
+\draw[black!20] (0,-1.03)--(1,-1.03) (0,1.03)--(1,1.03);
+\draw[black!45] (0,0)--(1,0) (0,-1.13)--(0,1.13);
+\foreach \x/\y in {0/0,.25/{1/4},.50/{1/2},.75/{3/4},1/1}
+  \node[below,black] at (\x,-1.13) {$\scriptstyle \y$};
+\draw[black,very thick,domain=0:1,samples=170]
+  plot (\x,{.63608*cos(360*\x)-.77162*sin(360*\x)});
+\foreach \x/\y in {.35972073/-1,.85972073/1}
+  {\draw[densely dotted,black] (\x,0)--(\x,\y);
+   \fill[black] (\x,\y) circle (2.3pt);}
+\node[anchor=east,black] at (0,1.03) {\scriptsize $+1$};
+\node[anchor=east,black] at (0,0) {\scriptsize $0$};
+\node[anchor=east,black] at (0,-1.03) {\scriptsize $-1$};
+\end{tikzpicture}
+
+{\small The first harmonic, normalized by its amplitude. Horizontal position is $t/L$ modulo one. The plotted coefficients are rounded. The other modes together are less than $10^{-12}$ of the leading amplitude.}
+\end{center}
+
+This small relative oscillation concerns the arithmetic part of the limiting squared profile. It is much smaller than the available finite-sample error bound for many sample sizes. The proof uses the limiting series directly.
+
+\section{Minimizing the worst arithmetic error}\label{section:38}
+We first prove the global inequality in (5). By (30) and the bounds of Section 41 we have $M(0)>45$ and
+\[
+                      \sup_t |E_*''(t)|<10^{-7}.                \tag{31}
+\]
+For example, bound the second derivative by $2\mu\omega^2\sum j^2G_j$ using $\omega<23$ and $\mu<46$. Take $t_+$ with $E_*(t_+)=M(0)$. Averaging (26) at this time in the angular coordinate gives the exact identity
+\[
+ \frac1\pi\int_0^\pi E_r(t_+,\theta)\,d\theta
+    =\frac1\pi\int_0^\pi q_r(\theta)^{-2}
+                   E_*(t_++\log q_r(\theta))\,d\theta .
+ \tag{32}
+\]
+Each label may use its own angular translation inside its integral. The factor $q_r^{-2}$ removes the change in the prefactor of (26).
+
+For $0\le r\le1$ use $|\log q_r|\le r$ and Taylor's formula at the maximum. Equation (32) gives
+\[
+ M(r)\ge \cosh r\,\big(M(0)-10^{-7}r^2/2\big)
+           \ \ge\ M(0)+22 r^2 .
+\]
+For $r\ge1$ use $M(r)\ge\mu\cosh r$, $\mu>45$, $\cosh r\ge1+r^2/2$ and $0<M(0)-\mu<10^{-10}$. This proves the claimed quantitative minimum for all shapes.
+
+\para{The equality case.} The bound is strict for $r>0$. At $r=0$ the full lattice profile is $E_*$ up to translation, since any remaining transverse rotation disappears. Hence the least possible worst arithmetic error in the whole family of Theorem E is exactly the maximum of this one function. In particular a nonperiodic profile in this family cannot attain it.
+
+Both the domain and the normalization matter. Varying the probabilities may change $\Delta$ and the smooth term in (16). To compare the raw Gaussian costs one has to restore these two quantities. The inequality does not compare the worst errors for all degree-three fields or for general badly approximable directions.
+
+\section{First variation of the endpoints}\label{section:39}
+Write
+\[
+  \partial_r E_r(t,\theta)\big|_{r=0}
+             =U(t)\cos(2\theta)+V(t)\sin(2\theta).
+\]
+The representation follows by differentiating (26). Each summand gains the factor $-e^t|\sigma(\alpha)|^2\cos(2\theta+2\arg\sigma(\alpha))$. Differentiation is uniform on the compact torus for bounded $r$. The pair of coefficients need not be periodic in $t$ separately, since the radial period is accompanied by a rotation. Its Euclidean norm is periodic.
+
+The estimates of Sections 40--42 prove that $E_*$ has a single nondegenerate maximum $t_+$ and minimum $t_-$ modulo $L$. Hence
+\[
+    d_\pm=\big(U(t_\pm)^2+V(t_\pm)^2\big)^{1/2}.                 \tag{33}
+\]
+To justify the $O(r^2)$ precision in Theorem F, work near the maximum in one radial period with $t_+$ interior. Uniform convergence and compactness place all perturbed maximizers in any prescribed neighborhood of that angular circle for sufficiently small $r$. There the radial derivative at a maximizer satisfies $E_*'(t)=O(r)$ uniformly. Nondegeneracy gives $t-t_+=O(r)$. Taylor expansion in $t,r$ yields
+\[
+         E_r(t,\theta)=M(0)+r\big(U(t_+)\cos(2\theta)
+                            +V(t_+)\sin(2\theta)\big)+O(r^2)
+\]
+at all such maximizers. Taking the best angle gives the upper estimate, and testing that angle at $t_+$ gives the matching lower estimate. Use the negative of the function at the minimum. The numerical inequalities in (33) are verified below.
+
+\para{The effect of a small change.} On the probability surface of Section 27, zero transverse defect is an isolated point. The traceless part of the two by two matrix $S Q^{-1}S^\top$ in Section 24 has two independent coordinates. Up to an invertible linear change and division by $\det Q$ these are the last two entries of (20). The singular value ratio of $B$ is the square root of the condition number of this positive matrix. Thus $r$ is comparable near zero to the Euclidean size of those two entries. In particular the increase of $M$ is of first order in that size, even while the mean increase is of second order.
+
+\section{A Gaussian splitting identity}\label{section:40}
+We give details of the certified evaluation. Write $\Lambda$ for a lattice of covolume one in $\R\times\R^2$, and $\Lambda^\vee$ for its ordinary Euclidean dual with integer pairings. For a splitting parameter $a>0$, set
+\[
+                   W(b)=e^{-b^2}-\sqrt\pi\, b\operatorname{erfc}(b)
+                      \qquad(b\ge0).
+\]
+With $(x,y)$ coordinates on $\Lambda$ and $(x',y')$ on $\Lambda^\vee$, we have
+\begin{align}
+ \sum_{\Lambda\setminus\{0\}}\frac{e^{-|y|^2}}{x^2}
+  &=\sum_{\Lambda\setminus\{0\}}\frac{e^{-a^2 x^2-|y|^2}}{x^2}-a^2\notag\\
+  &\quad+2a\pi^{3/2}\sum_{\Lambda^\vee}
+           e^{-\pi^2|y'|^2} W(\pi|x'|/a).                      \tag{34}
+\end{align}
+Use the formula when the product bound holds. Integrate the Gaussian lattice sum with exponent $-v x^2-|y|^2$, excluding zero, over $0<v<\infty$. Above $a^2$ this gives the first term. Below $a^2$ include zero, subtract $a^2$ and apply the Gaussian Poisson formula. The transformed sum has prefactor $\pi^{3/2} v^{-1/2}$ and exponent $-\pi^2(x')^2/v-\pi^2|y'|^2$. The remaining integral is $2a W(\pi |x'|/a)$ after removing $\pi^{3/2}$, by substitution or integration by parts. Tonelli applies to the positive sums. The integral also shows $0\le W(b)\le e^{-b^2}$.
+
+\para{The lattice used.} Put $u=e^t\in[1,\rho]$ and $s=\sigma(\rho)$ with positive imaginary part. Use the basis
+\[
+ C=\begin{pmatrix}
+  2/\sqrt{23}&2\rho/\sqrt{23}&2\rho^2/\sqrt{23}\\
+  1&\Re s&\Re s^2\\
+  0&\Im s&\Im s^2
+ \end{pmatrix},\qquad \Lambda=\diag(u^{-1},\sqrt u,\sqrt u)C\Z^3.
+\]
+To compute (33), change the transverse coordinates by rotation followed by $\diag(e^{r/2},e^{-r/2})$. The dual coordinates receive the same rotation followed by the inverse diagonal. Differentiate (34) at zero, with the corresponding opposite signs for the direct and dual Gaussian factors.
+
+\section{Enclosing the two Gaussian sums}\label{section:41}
+The file \texttt{oscillation.py} uses real balls at 416-bit working precision [14]. All samples and both endpoint derivatives are recomputed with $a=3$ and $a=4$ and the enclosures must overlap. Here are bounds for every term discarded by the code.
+
+Put $D=\diag(a/u,\sqrt u,\sqrt u)C$. The exponents in (34), including the bound for $W$, are $-S$ with $S=|Dj|^2$ and $S=|\pi D^{-\top}j|^2$ respectively for $j\in\Z^3$. For each evaluation the code checks that the squared norms of all rows of $D^{-1}$ and $D^\top/\pi$ are below two. Therefore $S\ge\|j\|_\infty^2/2$. By the field norm we have $|x||y|^2\ge 2/\sqrt{23}$ for a nonzero direct vector. The direct summand is bounded by $6 S^2 e^{-S}$. The dual summand with prefactor is at most $45 e^{-S}$. Each component of the transverse shape derivative costs at most one further factor $S$, since the absolute values of $y_1^2-y_2^2$ and $2y_1 y_2$ are at most $|y|^2$, with the analogous dual estimate.
+
+The cube $\|j\|_\infty\le20$ is used. Combining the two tails, for $d=0,1$ bound the omitted exterior by
+\[
+ \sum_{j=21}^\infty(24j^2+2)(6v_j^2+45)v_j^d e^{-v_j},
+                    \qquad v_j=j^2/2.                          \tag{35}
+\]
+Here $24j^2+2$ counts shell indices. The successive ratios are below $10^{-8}$ by $e^{-21.5}(22/21)^8<10^{-8}$. Inside the cube discard only terms with certified $S>230$. Add the bound $41^3(6\cdot230^2+45)230^d e^{-230}$. These upper estimates total less than $10^{-82}$ for the value and $10^{-80}$ for each derivative component. The program adds those radii before the subsequent calculations.
+
+\para{Aliasing.} Apply an eight-point discrete Fourier transform to the enclosures at $t=iL/8$ for $0\le i<8$. By (30) the absolute value of all modes of orders $|j|\ge J$ together, including $d$ angular derivatives in $v$, is bounded by
+\[
+             \mu\,T(J,d),\qquad
+ T(J,d)=\frac{2G_1 J^{2+d}q^{J-1}}{1-2^{2+d}q},
+ \qquad d=0,1,2.                                              \tag{36}
+\]
+
+\section{Certified values and phases}\label{section:42}\label{numerics}
+The discrete mean differs from $\mu$ by at most $\mu T(8,0)$. This first gives $45<\mu<46$. For the modes $j=0,1,2,3$ the alias error of each real or imaginary component is at most $46 T(5,0)<10^{-68}$. Enlarge the balls by this much. The remaining orders $|j|\ge4$ in the actual series contribute less than $10^{-54}$ in value and in the first two derivatives by (36).
+
+The leading coefficient satisfies $|a_1-\ii b_1|>6\cdot10^{-12}$. All higher modes combined have first and second derivatives bounded by $46T(2,2)<10^{-23}$. Translate the angle so the first harmonic is a positive cosine. Outside the two arcs $|\sin v|<10^{-10}$ its derivative dominates. On each arc its curvature dominates with constant sign. Thus exactly one maximum and one minimum occur, both nondegenerate. In the original phase the code brackets each derivative zero by an interval of radius $10^{-40}$ in angle. Three Newton steps only propose centers. Opposite oriented endpoint signs, evaluated with the error bound, certify the brackets.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Enclosure center\\\midrule
+Mean $\mu$ & $45.394846702814967655340241217311$\\
+Minimum $m(0)$ & $45.394846702802180864642326826753$\\
+Maximum $M(0)$ & $45.394846702827754446038155570776$\\
+$t_-/L$ & $0.359720730170211699355862463155$\\
+$t_+/L$ & $0.859720730170211351180774378522$\\
+$10^{13}(M(0)-m(0))/\mu$ & $5.633586905414730154975137317669$\\\bottomrule
+\end{tabular}
+\end{center}
+All entries above have absolute error below $10^{-30}$. The phases are for $C$ in Section 40. Evaluating the derivative sums on the brackets gives
+\[
+ |d_--2.345423106548859646|<10^{-18},\qquad
+ |d_+-2.345423359638350628|<10^{-18}.
+\]
+This completes Theorem F. \hfill$\square$
+
+One independent arithmetic consequence of the mean identity is the value
+$\zeta_{\QQ(\rho)}(2)=1.1100010060250153929372222560595\ldots$.
+It follows by multiplying the certified mean by $2\log(\rho)/23$.
+
+\section{Which averages can eliminate the oscillations?}\label{section:43}
+Let $\gamma$ be any probability on $\R$ with $\int e^{\eta|s|}\,d\gamma(s)<\infty$ for some $\eta>0$. Choose arbitrary finite costs at the finitely many initial sizes if needed, and put
+\[
+             D_N^\gamma=\int B_{2,\lceil Ne^s\rceil}^2\,d\gamma(s).
+ \tag{37}
+\]
+The integral of a nonnegative function may be infinite before we impose any bound.
+
+\pdfbookmark[2]{Theorem H (averaging)}{result11}
+\para{Theorem H (averaging).} Under (6), the existence of an almost periodic approximation $D_N^\gamma=P^\gamma(\log N)+o(1)$ is equivalent to the field condition of Theorem A. In this case $P^\gamma(t)=\int P(t+s)\,d\gamma(s)$. Every nonzero frequency $\lambda$ of $P$ survives exactly when $\int e^{\ii\lambda s}\,d\gamma(s)\ne0$.
+
+\begin{itemize}
+\item The arithmetic means $N^{-1}\sum_{n\le N} B_{2,n}^2$ never have a finite limit. Nor do the means with weights $(n^\alpha-(n-1)^\alpha)/N^\alpha$ for fixed $\alpha>0$.
+\item A uniform window of length $h>0$ in $\log n$ gives a finite limit precisely when a profile exists and $h$ is a period. Thus no such window works above rank three.
+\item In the family of Theorem E with $r>0$, no averaging of the form (37) gives a finite limit. At $r=0$ it does so precisely when $\gamma$ projects to uniform probability modulo $L$. In particular the shortest supporting interval of a successful window has length at least $L$. At that length only uniform probability on the interval works.
+\end{itemize}
+
+Here the first assertion about means is for $m\ge2$ under (6), as throughout. The time distributions in Section 21 use a growing logarithmic window. Formula (37) uses a fixed probability distribution on offsets, so the two statements are compatible.
+
+\para{A first observation.} If (8) fails, the argument of Section 7 gives $B_{2,\lceil Ne^s\rceil}\to\infty$ along a sequence of $N$, uniformly on any given bounded interval of offsets. Indeed the offending vector still has bounded transverse norm, and its physical coordinate tends uniformly to zero. The characteristic function argument holds with any fixed transverse bound in place of two. Take an interval of positive $\gamma$ mass. Thus bounded averaged costs imply (8).
+
+\section{Undoing a fixed averaging kernel}\label{section:44}
+We give the scalar almost periodic argument in full. Let $f$ be bounded and uniformly continuous on $\R$ and $k$ a finite measure with an exponential moment and a Fourier transform that is not identically zero. If $f*k$ is almost periodic, so is $f$. We use ordinary convolution, reflecting the measure for the plus sign in (37).
+
+\para{Bounded primitives.} First a bounded primitive of an almost periodic scalar function $g$ is almost periodic, the classical Bohl--Bohr theorem [15]. To see it, let $Y$ be the uniform closure of the translates of $g$. Their translation action $T_t$ is isometric and minimal. Indeed if $T_{t_i}g\to y$, then $T_{-t_i}y\to g$. On $Y\times\Cx$ use the flow
+\[
+                  (y,z)\longmapsto
+          \left(T_t y,\ z+\int_0^t y(s)\,ds\right).
+\]
+The orbit of $(g,0)$ has compact closure by boundedness of the primitive. Take a minimal nonempty compact invariant subset of that closure. It projects onto $Y$. It is a graph, since two points over the same base with different values would make a nonzero vertical translate of the minimal set intersect itself. The two minimal sets would then coincide, contradicting compactness. This compact graph is continuous over $Y$. Evaluating it on $T_t g$ gives a primitive. Its translates have compact closure by uniform continuity of the graph function and the isometric action, as required.
+
+\para{Frequency localization.} Use the transform with kernel $e^{-\ii\xi t}$ in this paragraph. For any smooth compactly supported frequency cutoff $\phi$, put $u=f*\check\phi$. The multiplier $\widehat k$ is analytic on a strip. It has only finitely many real zeros on a compact neighborhood of the support. Let $P$ be the product of $(z-\ii\xi_j)$ with their multiplicities for those zeros $\xi_j$. Then
+\[
+        P(\partial_t)u=(f*k)*\check\psi,\qquad
+        \psi(\xi)=P(\ii\xi)\phi(\xi)/\widehat k(\xi)
+\]
+with smooth removal of the singularities and extension by zero. The identity follows first for the integrable kernels by Fourier uniqueness, then by associativity. The right side is almost periodic. All derivatives of $u$ are bounded. Remove the first-order factors one at a time by modulation and the bounded primitive result. Thus $u$ is almost periodic. An approximate identity obtained by dilating a cutoff equal to one near zero gives uniform convergence to $f$, proving the claim.
+
+\section{Proof and consequences of the averaging theorem}\label{section:45}
+Suppose an averaged almost periodic approximation exists. By Section 43 we have (8). For any limit $A_{t_j}L_0\to L$ with $t_j\to\infty$ select a subsequence such that the translates of $P^\gamma$ by $2t_j$ converge uniformly to $P_*^\gamma$. For any $u$ take $N_j$ with $\log N_j-2t_j\to u$. At every fixed $s$,
+\[
+   \log\lceil N_j e^s\rceil-2t_j\ \longrightarrow\ u+s .
+\]
+The bounded transport formula and dominated convergence give
+\[
+       P_*^\gamma(u)=\|J\|_2^2+
+             \int \mathcal E_L((u+s)/2)\,d\gamma(s).
+\]
+The underlying function is uniformly continuous by compactness of the invariant limit set and continuity of the flow and $f$ of Section 12. Section 44 implies that $\mathcal E_L$ is almost periodic. This holds for every $L$ in the limit set. Theorem G and Section 20 recover the field condition.
+
+Conversely, given the field condition the sequence is bounded. Use (16), uniform continuity of $P$, and dominated convergence on the difference to obtain the stated approximation for the average. The frequency test follows either from torus integration or by taking long averages in the coefficient formula of Section 4. A finite limit requires the approximating function to be constant by Section 5. Conversely absence of all nonzero frequencies gives a constant by uniqueness on the torus.
+
+For power weights the probability is $\alpha e^{\alpha s}\mathbf1_{s\le0}\,ds$. The multiplier $\alpha/(\alpha+\ii\lambda)$ never vanishes. For a uniform interval it vanishes precisely at nonzero multiples of $2\pi/h$. Equivalently differentiate the interval average to recover $h^{-1}(P(t+h)-P(t))$ up to translation. In the nonperiodic part of Theorem E a continuous multiplier with value one at zero cannot vanish at all nonzero members of the dense spectrum. In the periodic part every harmonic occurs. Their simultaneous cancellation is exactly uniformity of the image measure on the circle, by Fourier uniqueness. A shorter interval misses an open arc and equality in length identifies the measure because uniform probability has no atoms. This proves Theorem H. \hfill$\square$
+
+\section{Other inverse powers and polynomial weights}\label{section:46}
+The orbit proof is independent of the particular inverse square. This also addresses the effect of differentiating an energy in logarithmic time. For $p>1$ and a nonzero real polynomial $Q_*$, define
+\[
+ \mathcal T_L(t)= e^{kpt}\sum_{(x,y)\in L\setminus\{0\}}
+  |x|^{-p} e^{-e^{2t}|y|^2} Q_*(e^{2t}|y|^2).                  \tag{38}
+\]
+The parameter $p$ in this section denotes a power of the physical coordinate. For $p\ne2$ this formula generally differs from a Wasserstein moment.
+
+\pdfbookmark[2]{Theorem I}{result12}
+\para{Theorem I.} The conclusions of Theorem G hold with $\mathcal T$ as the observation. In a fixed rank the inverse statement (17), with the factors $d_i^{-p}$, and the period test (18) hold for this observation as well. If the polynomial removes the constant Fourier mode, an additive offset is still separately identifiable by comparison with the underlying unweighted atomic measures as below.
+
+\para{Proof.} First use $Q_*=1$ and call the energy $\mathcal V_L$. All convergence arguments are valid for $p>1$ by the slab bound. In Section 13 replace $k$ in the Laplace prefactor by $\nu=kp/2>0$. A constant offset again gives an absolutely continuous measure, now with density $s^{\nu-1}/\Gamma(\nu)$. The function $|x|^{-p}$ has derivative $-p\,\mathrm{sgn}(x)|x|^{-p-1}$, the same strict convexity on each half-line and a uniformly summable second derivative on bounded transverse windows. In (13) use the new derivative, whose two opposite-point contributions again add after multiplication by $v\cdot y$. The proof of Theorem G is unchanged, and simple lengths recover the physical coordinate magnitude by taking a $p$th root.
+
+For general $Q_*$ the operator on $\mathcal V_L$ is a nonzero constant coefficient polynomial in $D=\frac12\partial_t$. Indeed the monomial of degree $j$ contributes the operator
+\[
+                     \prod_{l=0}^{j-1}(\nu+l-D).
+\]
+Apply it to $v^\nu e^{-vs}$ at $v=e^{2t}$ to verify the identity. Differentiation is legitimate to every order and all derivatives are bounded on an invariant compact family with the product bound. If $\mathcal T_L$ is almost periodic, remove the factors with imaginary roots by Section 44.
+
+\section{What can a polynomial weight conceal?}\label{section:47}
+For a root of nonzero real part the bounded inverse of the corresponding first-order operator is convolution with a one-sided integrable exponential, by variation of constants. Thus $\mathcal V_L$ is almost periodic whenever $\mathcal T_L$ is, proving the assertion about Theorem G. In the converse direction both are continuous observables on the compact field torus.
+
+For the inverse statement suppose the weighted profiles agree up to the indicated scalings and a constant. Then the difference $H$ of the scaled unweighted profiles satisfies a constant coefficient differential equation with constant right hand side. Differentiating once gives a homogeneous equation. Its bounded solutions on the entire real line are finite linear combinations of $e^{\ii\omega t}$ with real $\omega$, including possibly zero. This follows by the elementary exponential polynomial solution formula, since exponential growth or a nonconstant polynomial factor is incompatible with boundedness on both ends.
+
+In Section 13, each such term after division by $v^\nu$ gives the Laplace transform of
+\[
+                    \frac{s^{\nu-1-\ii\omega/2}}
+                         {\Gamma(\nu-\ii\omega/2)}\,ds .
+\]
+This has finite exponentially tilted variation. The measure for $H$ is purely atomic. Uniqueness forces both measures to vanish, whence $H=0$ and also the offset in the weighted identity is zero. Applying the unweighted inverse argument proves the fixed-rank inverse and period statements. \hfill$\square$
+
+\para{The earlier golden-ratio function.} For integers $a,b$ put $x=(a+\tau b)/\sqrt5$ and $y=a-b/\tau$. These points form a unimodular field lattice. With $p=2$ and $Q_*(v)=1+v+v^2/2+v^3/3$, the function in the threshold note [16] is exactly
+\[
+                      \frac1{5\pi^4}\mathcal T_L(\tfrac12\log t).
+\]
+Indeed $1/x^2=5/(a+\tau b)^2$. The period $2\log\tau$ in $\log t$ is therefore intrinsic to this weighted observation. Theorem I explains why the polynomial cannot introduce a shorter period even if it happens to cancel individual harmonics. This assertion concerns the period only. It gives no rationality conclusion for the maximum and makes no identification with a universal minimum.
+
+\section{Dense spectrum for every nonperiodic cubic profile}\label{section:48}\label{dense}
+The factors in (27) can be studied in groups even when one has no Euler product. We also obtain a result for totally real fields.
+
+\pdfbookmark[2]{Theorem J}{result13}
+\para{Theorem J.} In rank three, every almost periodic squared profile in Theorem A is periodic or has dense spectrum in $\R$. In the second case no probability on the offsets in (37) gives a finite limit, even without the exponential moment assumption. This covers all totally real cubic fields and all complex cubic fields for which (3) fails.
+
+\para{A lattice average.} Let $\Lambda\subset\R^2$ be a full lattice containing no nonzero horizontal vector. Use the character lattice
+\[
+  \Lambda^*=\{\xi=(\omega,\nu):\xi\cdot\Lambda\subset2\pi\Z\}.
+\]
+The horizontal flow on the torus is dense, and projection to $\omega$ is injective on $\Lambda^*$. Indeed a vertical character exists exactly when the two vertical coordinates of a basis are rationally dependent.
+
+Let $F(\xi)=\sum_j w_j e^{\ii\xi\cdot\eta_j}$ with $\sum|w_j|<\infty$ and with the points $\eta_j$ on pairwise disjoint horizontal orbits modulo $\Lambda$. Take smooth nonnegative compactly supported $g,h$ on $\R$ of positive integrals, with $\supp h\subset(1,2)$. Then
+\[
+ \lim_{T\to\infty}\frac1T
+   \sum_{\xi\in\Lambda^*} g(\omega)h(\nu/T)|F(\xi)|^2
+  = \frac{\vol(\R^2/\Lambda)}{(2\pi)^2}
+       \int g\,\int h\,\sum_j |w_j|^2.                         \tag{39}
+\]
+To prove this, first insert a single phase at difference $z$ in place of $|F|^2$. By Poisson summation the result before taking the limit is the same prefactor times
+\[
+             \sum_{\ell\in\Lambda}
+            \widehat g(z_1+\ell_1)\widehat h(T(z_2+\ell_2))
+\]
+with positive sign in each Fourier integral. For fixed $z$ the rapid decay gives summable domination for $T\ge1$. Only horizontal representatives survive. There is exactly one for $z=0$, and none for a difference of distinct points in the hypothesis. Truncate the absolutely convergent series for $F$ uniformly and use the bounded mass from $z=0$ to finish.
+
+\section{Separating rational multiples}\label{section:49}
+Consider first a complex cubic field and $r>0$ in (26). Use the lattice generated by $(L,\beta),(0,\pi)$. It satisfies the hypothesis of (39). Apart from the gamma and angular factors and a constant, the coefficient (27) is a sum of phases at
+\[
+  \eta_\alpha=(2\log|\sigma(\alpha)|,\arg\sigma(\alpha)),
+    \qquad w_\alpha=|\Nm(\alpha)|^{-2}
+\]
+over elements modulo units. Two such points are on the same horizontal orbit exactly when the labels differ by multiplication by a unit and a nonzero rational number. Indeed remove a unit to make the two arguments equal modulo $\pi$. Their ratio now has a real image at the complex place. In a cubic field this forces a rational number since a nonrational element has degree three and distinct conjugates.
+
+Each rational line in the module has a primitive generator up to sign. The units take such generators to such generators. Use one primitive representative per unit orbit, with the same weights and points as above, and denote the resulting sum by $F$. Including positive integer multiples multiplies this sum by
+\[
+                     \sum_{d\ge1}d^{-6+2\ii\omega}
+                         =\zeta(6-2\ii\omega).                  \tag{40}
+\]
+Its absolute value is bounded away from zero by the first term and the absolute sum of the rest. The absolute summability for $F$ follows from Section 34. Distinct representatives give disjoint horizontal orbits. By (39) there are frequencies with $F\ne0$ in every open interval in the $\omega$ coordinate. The angular factors never vanish by Section 35. Distinct characters give distinct time frequencies, which proves this case.
+
+\para{How much nonvanishing is obtained?} In every fixed bounded open interval the number of characters with $\nu\in(T,2T)$ having $|F|$ above some positive threshold is at least a positive multiple of $T$, for large $T$. To see this, choose $g$ supported in that interval. Use (39) both for $F$ and for the constant one, subtract the contribution below a sufficiently small threshold, then use boundedness. The actual coefficients may be extremely small because they still contain the analytic factors. The same counting argument applies to the dominant sum in the totally real case below.
+
+\section{The two real transverse coordinates}\label{section:50}
+Write the other embeddings as $\sigma_1,\sigma_2$ and let $G=B^\top B$ in (12). Put $b=\sqrt{G_{11}G_{22}}$, $d=|G_{12}|/b<1$. Set
+\[
+ \eta_\alpha=\big(\log|\sigma_1(\alpha)\sigma_2(\alpha)|,\,
+                   \log|\sigma_1(\alpha)/\sigma_2(\alpha)|\big).
+\]
+Separate labels by the sign $\epsilon$ of $G_{12}\sigma_1(\alpha)\sigma_2(\alpha)$, using just one class when $d=0$. Define
+\[
+ Q_\epsilon(v)=2(\cosh v+\epsilon d),\qquad
+ K_\epsilon(t,v)= e^{2t}\exp(-e^t Q_\epsilon(v)).
+\]
+Up to the common factor $(cb)^{-2}$ the energy at $\log n$ is the sum of
+$|\Nm(\alpha)|^{-2}K_\epsilon((t,v)+\eta_\alpha)$ over nonzero labels, at
+\[
+        t=\log n+\log b,\qquad v=\tfrac12\log(G_{11}/G_{22}).
+\]
+This follows by expanding the transverse quadratic form and absorbing the two positive diagonal coefficients into $t,v$.
+
+Use the subgroup of units with $\sigma_1\sigma_2>0$. Their vectors $\eta$ form a full lattice $\Lambda$ by Dirichlet's theorem. Its kernel on this subgroup is $\{\pm1\}$, and it has no nonzero horizontal vector. In fact equality of the two absolute values makes the square rational, hence the element rational by the degree. This same argument applied to ratios after removing a unit proves the horizontal orbit criterion of Section 49, with this subgroup. Rational multiples preserve the sign class.
+
+Unfolding the unit sums as in Section 34 now gives the coefficient, up to a common nonzero factor, as
+\[
+ \Gamma(s)\zeta(6-2\ii\omega)\sum_{\epsilon} A_\epsilon(s,\nu)F_\epsilon(\xi),
+\quad A_\epsilon(s,\nu)=\int_\R Q_\epsilon(v)^{-s}e^{-\ii\nu v}\,dv,
+\quad s=2-\ii\omega .                                          \tag{41}
+\]
+Here $F_\epsilon$ is the primitive phase sum of that sign class. Absolute convergence follows by unfolding the positive mean. Indeed the full sum is continuous and bounded on the compact torus by the field norm and Section 8, and each kernel has finite positive integral. When $d>0$ both sign classes occur since the real embedding lattice meets every open cone.
+
+\section{One angular integral dominates}\label{section:51}
+For $-1<a<1$ put $\vartheta=\arccos(-a)\in(0,\pi)$. Uniformly for $\omega$ in a compact interval and $s=2-\ii\omega$, as $\nu\to+\infty$,
+\[
+ \int_\R [2(\cosh v+a)]^{-s} e^{-\ii\nu v}\,dv
+ =e^{-\vartheta\nu}\nu^{s-1}(2\sin\vartheta)^{-s}
+       \left(\frac{2\pi}{\Gamma(s)}+o(1)\right).                \tag{42}
+\]
+For a direct proof shift down to $v=w/\nu-\ii(\vartheta-1/\nu)$. The logarithm is the principal branch throughout the strip traversed. Indeed the imaginary part of $\cosh v$ can vanish inside only on the imaginary axis, where the base is positive. Horizontal decay removes the vertical sides at infinity.
+
+After factoring out the displayed prefactor the integral tends to
+\[
+              e\int_\R (1-\ii w)^{-s}e^{-\ii w}\,dw
+                         =2\pi/\Gamma(s).
+\]
+For the limit use the simple zero at $-\ii\vartheta$. The scaled base
+$\nu(\cosh v+a)/\sin\vartheta$ tends to $1-\ii w$ and has modulus bounded below by $C\sqrt{1+w^2}$ uniformly. Near the zero this follows by factoring it out. Away from it use compactness on bounded horizontal parts and exponential growth on both ends. The argument stays bounded, giving an integrable majorant uniform in the indicated $s$. The integral evaluation is Fourier inversion at one for $\mathbf1_{x>0}e^{-x}x^{s-1}/\Gamma(s)$.
+
+For $d>0$ use (42) in (41) with $a=-d$ and $a=d$. The first angle is strictly smaller. Thus the negative sign coefficient dominates wherever $|F_-|$ exceeds a fixed positive threshold. Section 49 supplies such characters with arbitrarily large $\nu$ in every open interval in $\omega$. When $d=0$ there is just one sum and (42) suffices on its own. This proves density for the totally real case.
+
+Finally, for every probability on offsets, boundedness and dominated convergence give the forward averaging formula of Theorem H whenever the original profile exists. The multiplier is continuous and equals one at the origin. It cannot remove a dense set of nonzero frequencies. This proves Theorem J. \hfill$\square$
+
+\section{Four nodes for other cubic modules}\label{section:52}
+The four-node issue extends beyond the shortest period. Let $K$ be any complex cubic field in its real embedding and $D$ any full module, with trace dual $I$.
+
+\para{With a complete smooth correction, four always suffice.} Choose a basis of $I$ and write $b_1,b_2,b_3$ for its complex images. The images span the plane over $\R$ by the embedding determinant. Relabel and rotate so $b_1$ is positive real and $\Im b_3\ne0$. Keep $z_1=b_1$ and choose
+\[
+             z_2=b_2+n b_3+j b_1
+\]
+with argument as close to $\pi/3$ as desired. First make its imaginary part arbitrarily large and positive, then choose $j$ by rounding. Finally take $z_3=b_3+u z_1+v z_2$ with argument close to $2\pi/3$, by rounding the two real coefficients of a long vector in that direction after subtracting $b_3$. All four parameters are integers and both basis changes are unimodular.
+
+The positive cone of $z_1^2,z_2^2,z_3^2$ is the whole plane since the successive angular gaps are less than $\pi$. Every vector has a representation with strictly positive coefficients by adding a positive relation. Put $z_0=-\sum z_i$ over the three entries and represent $-z_0^2$ this way. Normalizing the reciprocals of one and the three coefficients gives the four probabilities. Use the trace-dual basis in $D$ for the three nonzero positions. This proves (3) and hence realizes the period group of $D$.
+
+\para{Without correction, an obstruction in infinitely many fields.} Suppose $\beta D\subset D$ for a cubic algebraic integer whose minimal polynomial is irreducible modulo two. Then no four-atom law generating $D$ can have a periodic profile under (2). Indeed use $\Z[\beta]$ in Sections 29--30. After scaling, reduction of $D$ is a nonzero invariant subspace of the three-dimensional field over $\mathbb F_2$, hence all of it. The three embeddings again have invertible reduction. Sections 30--32 now apply verbatim.
+
+For example, use the order generated by a root of $T^3+pT-p$ for any odd prime $p$. This polynomial has one real root, is Eisenstein at $p$ and reduces to $T^3+T+1$ modulo two. The prime $p$ ramifies by Eisenstein's criterion over $\QQ_p$. Only finitely many primes ramify in any one number field [10], so the fields cannot form a finite list.
+
+\section{What has been formally checked?}\label{section:53}
+The accompanying Lean project contains 33 proof modules. Its 190 named results have a recorded axiom report. Here are the three entry points most relevant to the period and atom counts.
+
+\para{Unit bounds.} The file \texttt{UnitBounds.lean} proves the quadratic and cubic inequalities in Section 25 from the norm alternatives and the equations for the conjugates. The cubic argument includes the equality polynomial.
+
+\para{Excluding four nodes.} In \texttt{PlasticFour.lean} the theorem \texttt{plasticFour} takes the eigenvector equations for one integer matrix, acting on the support differences, and its transpose, acting on the dual column. Its two eigenvalues satisfy $T^3=T+1$, one real and one nonreal. With total mass one, positive probabilities and the two centered moment equations, the reciprocal quadratic form cannot vanish. The proof covers arbitrary real probabilities.
+
+In the paper the local argument uses a reduction to algebraic solutions. The formal proof transports the equations through an abstract field embedding of $\Cx$ into the completed algebraic closure of $\QQ_2$. It constructs the embedding using transcendence bases. Only algebraic identities and nonvanishing are transferred. Positivity and the usual complex topology are not transported.
+
+\para{Constructing five nodes.} In \texttt{PlasticFive.lean} the theorem \texttt{plasticFive} proves existence without hypotheses. It verifies the distinct positions, positive probabilities, unit mass, positive variance, centered moments, the two matrix equations, positive covariance determinant and the bilinear identity with the inverse matrix.
+
+This proof adds the cubic equation to (20), places the fifth center at $1.324717957244746026$ and uses the same radius $10^{-15}$. A rational matrix and polynomial estimates on differences certify a fixed point. The kernel checks the rational inequalities. The theorem \texttt{unique\_root} gives uniqueness in the five-dimensional box. Section 28 independently checks the four-dimensional Jacobian needed for the perturbations.
+
+\para{Boundary of the formal proof.} The reduction from transport periods to these equations and the converse, the rigidity theorem, the analysis of spectra and oscillations and the wider module argument of Section 52 remain mathematical arguments for review. The README files specify the replay commands and the two independent numerical certificates.
+
+\section*{Acknowledgements and verification}
+OpenAI tools assisted with mathematical development, computation and preparation of the manuscript. The manuscript is a research draft. The arguments and any claims of priority await independent review.
+
+\noindent An \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-periods-2026-12-21}{earlier edition} was archived on 21 December 2026. The \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-papers-2026-12-21}{archived edition} includes the PDF, the \LaTeX{} source and the accompanying files.
+
+\section*{References}
+{\small
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[1]}D. Dolgopyat and K. Fernando. \href{https://arxiv.org/abs/2303.10235}{An error term in the Central Limit Theorem for sums of discrete random variables}. See Theorem 2 for the distributional setting.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[2]}R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Scalar-Spectrum.pdf}{Exact scalar transport and the distribution of central limit errors}. Research draft, 21 December 2026. Sections 3--7 and 19--23.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[3]}K. Conrad. \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/unittheorem.pdf}{Dirichlet's unit theorem}. Theorem 1.1 and the logarithmic embedding in the proof. Applies to orders.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[4]}W. W. Adams. \href{https://msp.org/pjm/1969/30-1/pjm-v30-n1-p01-s.pdf}{Simultaneous Diophantine approximations and cubic irrationals}. Pacific J. Math. 30 (1969).\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[5]}O. N. German and E. L. Lakshtanov. \href{https://doi.org/10.1070/IM2008v072n01ABEH002391}{On a multidimensional generalization of Lagrange's theorem on continued fractions}. Izv. Math. 72 (2008), 47--61.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[6]}A. Dubickas, K. G. Hare and J. Jankauskas. \href{https://arxiv.org/abs/1410.1600}{There are no two non-real conjugates of a Pisot number with the same imaginary part}. See the introduction for Siegel's minimum.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[7]}Ş. Deaconu. \href{https://arxiv.org/abs/2310.18958}{On units with Galois complex conjugates of equal absolute value}. Compare Theorem 3.1 for a different unit hypothesis.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[8]}C. McMullen. \href{https://people.math.harvard.edu/\string~ctm/home/text/class/harvard/275/24/html/home/course/course.pdf}{Riemann surfaces, dynamics and hyperbolic geometry}. Harvard Math 275 notes (2024). Theorem 2.19, Mahler's criterion.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[9]}B. Mityagin. \href{https://arxiv.org/abs/1512.07276}{The zero set of a real analytic function}. Proposition 0.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[10]}R. Sharifi. \href{https://www.math.ucla.edu/~sharifi/notes/algnum.pdf}{Algebraic number theory}. Discriminants, prime ideals and discrete valuations.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[11]}W. Stein. \href{https://wstein.org/books/ant/ant/ch_classgroup.html}{Algebraic number theory, a computational approach}. Chapter 7, Minkowski's bound.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[12]}The LMFDB Collaboration. \href{https://www.lmfdb.org/NumberField/3.1.23.1}{Number field 3.1.23.1}. Discriminant, class group and field data.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[13]}NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/5.4.E3}{Equation 5.4.3} and \href{https://dlmf.nist.gov/5.5.E1}{Equation 5.5.1}. Gamma modulus and recurrence.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[14]}Python-FLINT. \href{https://python-flint.readthedocs.io/en/latest/arb.html}{Real numbers with arbitrary precision and error bounds}. The numerical companion uses version 0.9.0.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[15]}B. Basit and A. J. Pryde. \href{https://maths.anu.edu.au/files/CMAproc41-basit-pryde.pdf}{Almost periodic behaviour of unbounded solutions of differential equations}. Introduction, Bohl--Bohr theorem.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[16]}R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/golden-threshold-2026-12-21/Golden-Threshold.pdf}{The golden-ratio threshold and its rational approximations}. Research note, 21 December 2026.\par}
+\end{document}

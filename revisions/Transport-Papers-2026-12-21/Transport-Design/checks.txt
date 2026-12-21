@@ -1,0 +1,8 @@
+Three scalar sites: centered cubic, both discriminants and Gram determinant passed.
+Planar cubic: 8 derivative entries, 2 projection identities, 3 polynomial certificates passed.
+5 sites: integer coordinates, positive masses, all moments through 3, determinant -470292480.
+10 sites: integer coordinates, positive masses, all moments through 4, determinant -613416960000.
+Poisson switch in 0.80435226284563758465 to 0.80435226284563758466
+Poisson mean 1 alpha in 0.158154877781794 to 0.158154877781795 risk factor in 0.375906662438378 to 0.375906662438379
+Poisson mean 5 alpha in 1.836724345499493 to 1.836724345499494 risk factor in 0.107004194973161 to 0.107004194973162
+Poisson mean 20 alpha in 4.275226840353140 to 4.275226840353141 risk factor in 0.034593303989901 to 0.034593303989902

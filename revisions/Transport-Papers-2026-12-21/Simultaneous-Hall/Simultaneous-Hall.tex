@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[gray]{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={Simultaneous Hall rays for weighted lattice sums},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={Lagrange spectrum, continued fractions, lattice sums, Hall rays, Hausdorff dimension}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\BA}{\mathrm{Bad}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bd}{\overline{\dim}_{\mathrm B}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\om}{\Omega}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\ph}{\varphi}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\CF}[1]{[0;#1]}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\MX}{\operatorname{Max}}
+\newcommand{\distH}{d_{\mathrm H}}
+\newcommand{\Bm}{\mathfrak B}
+
+\title{Simultaneous Hall rays for weighted lattice sums}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each nonzero polynomial nonnegative on the positive half-line we study the upper limit of a Gaussian-weighted lattice sum. Fix the classical Lagrange value of the slope to be a large real number $R$. After subtracting the leading multiple of $R^2$, the joint spectra for any finite list of weights approach a compact set given by coordinatewise maxima of translates of a curve. This set has nonempty interior whenever the polynomials are pairwise nonproportional. Every compact subset of its interior is realized exactly for every sufficiently large $R$. The dimension of each prescribed fiber is between those of the continued fraction sets with digits bounded by $\lfloor R\rfloor-3$ and $\lfloor R\rfloor$. In particular two transport peaks can vary independently even with the best approximation constant fixed.
+
+\medskip
+\noindent\textit{Keywords.} Lagrange spectrum, continued fractions, lattice sums, Hall rays, Hausdorff dimension.
+\end{abstract}
+
+
+\section{The question}
+
+Let $\al$ be an irrational real number, $\|x\|$ the distance to the nearest integer and
+\[
+ \sL(\al)=\limsup_{q\to\infty}\frac{1}{q\|q\al\|}.
+\]
+We write $\BA$ for the set of slopes with $\sL(\al)<\infty$. For a real polynomial $P$ nonnegative on $[0,\infty)$ and not identically zero, put
+\begin{align}
+ Q_P(z)&=P(z)e^{-z},\nonumber\\
+ E_P(\al,t)&=t\sum_{q\in\Z\setminus\{0\}}\frac{1}{q^2}
+                   \sum_{p\in\Z} Q_P(t(q\al-p)^2),\qquad t>0,\label{e}\\
+ M_P(\al)&=\limsup_{t\to\infty}E_P(\al,t).\nonumber
+\end{align}
+A very close rational approximation creates a large contribution to \eqref{e} along the whole line of its integer multiples. The leading size of the peak will be a constant times $\sL(\al)^2$. Does this single number also determine all the information in the bounded part of the peak?
+
+Our answer uses a finite list $P_1,\ldots,P_d$, without restrictions on degree, on zeros at the origin or on the number of phase maximizers. Write $Q_i=Q_{P_i}$, $M_i=M_{P_i}$. For $\la>0$ define
+\begin{align}
+ c_i(\la)&=2\la\sum_{j\ge1}Q_i(\la j^2)/j^2,\qquad
+ C_i=\max_{\la>0} c_i(\la),\qquad
+ \Lambda_i=\{\la:c_i(\la)=C_i\},\label{maxphase}\\
+ b_i(\la,v)&=2\la\sum_{n\ge1}\frac{1}{n^2}\sum_{l\in\Z}
+                          Q_i\big(\la(l-nv)^2\big),\label{off}\\
+ B_i(v)&=\max_{\la\in\Lambda_i} b_i(\la,v)/C_i,
+ \qquad B=(B_1,\ldots,B_d).\label{B}
+\end{align}
+The functions in \eqref{maxphase} are real analytic, positive, and vanish at both ends of the phase interval $(0,\infty)$. Indeed for small $\la$ use boundedness of $Q_i$, and for large $\la$ use Gaussian decay. Uniform convergence on compact complex subsets of $\Re\la>0$ gives analyticity. Thus each $\Lambda_i$ is finite and nonempty. The series in \eqref{off} converges locally uniformly in $\la$ and uniformly in $v$, and $B$ is a continuous periodic curve.
+
+For $R>0$ define the exact section
+\begin{equation}\label{sectionR}
+ K_R=\left\{(M_i(\al)/C_i-R^2)_{i=1}^d:
+           \al\in(0,1)\cap\BA,\ \sL(\al)=R\right\}.
+\end{equation}
+The set which describes the answer is
+\begin{equation}\label{hull}
+ K=\left\{\left(\max_{0\le j\le d}\{B_i(v_j)-s_j\}\right)_{i=1}^d:
+       v_j\in[0,1],\ s_j\ge0,\ \min_j s_j=0\right\}.
+\end{equation}
+This is the max-plus convex hull of $B([0,1])$. The formula is all that will be needed. One entry has zero penalty, and at most one further entry per coordinate is needed to attain every maximum. All penalties may be restricted to $[0,1+2\|B\|_\infty]$ by lowering larger ones to that upper bound. In particular $K$ is compact.
+
+\begin{theorem}[Simultaneous prescription]\label{main}
+For every finite list of the above weights, $K_R$ is nonempty and compact for all sufficiently large real $R$, and $\distH(K_R,K)\to0$ for Hausdorff distance. If the weights are pairwise nonproportional, then $K$ has nonempty interior. For each compact $F\subset\operatorname{int}K$ there exists $R_F$ such that
+\[
+ F\subset K_R\qquad(R\ge R_F).
+\]
+In particular, for pairwise nonproportional weights a fixed positive-volume box in the normalized coordinates is attained at every sufficiently large value of $\sL$.
+\end{theorem}
+
+For $w\in K_R$ let $X(R,w)$ denote the set of slopes in \eqref{sectionR} realizing $w$. Let $D_N$ be the Hausdorff dimension of $\sC_N$, the continued fraction set in $(0,1)$ with digits in $\{1,\ldots,N\}$.
+
+\begin{theorem}[The size of the fibers]\label{fibers}
+Uniformly for $w\in F$ in Theorem~\ref{main} and all sufficiently large $R$,
+\begin{align}
+ D_{\lfloor R\rfloor-3}&\le \hd X(R,w)\le D_{\lfloor R\rfloor},\label{squeeze}\\
+ \hd X(R,w)&=1-\frac{6}{\pi^2 R}
+           -\frac{72\log R}{\pi^4 R^2}+O(R^{-2}).\label{hens}
+\end{align}
+\end{theorem}
+
+\begin{corollary}[Hall rays and conditional variation]\label{ray}
+For any one weight the finite values of $M_P$ contain a half-line. For a finite pairwise nonproportional list, after $\sL$ and any proper subset of the peak coordinates in the box of Theorem~\ref{main} are fixed, the remaining coordinates fill the corresponding product of intervals. The simultaneous fibers have the dimension estimate \eqref{hens}.
+\end{corollary}
+\begin{proof}
+Use a closed box with nonempty interior in $K$. With one weight fix an interior value $w$ and let $R$ run through a half-line. The function $C_1(R^2+w)$ also runs through a half-line. The other conclusions follow from the two theorems.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+Hall's theorem for ordinary continued fractions \cite{hall} is the prototype for constructing large approximation constants. Artigiani, Marchese and Ulcigrai prove a stable Hall theorem \cite[Theorem 1.12]{amu} for perturbations of sums on suitable Cantor sets, with applications to cusps of surfaces. We give the restricted version needed here directly on digit sets. Hensley's dimension estimate \cite{hensley,dfs} supplies the passage from \eqref{squeeze} to \eqref{hens}. The additional questions for \eqref{e} are localization of the whole sum, the bounded correction from the other lines, and the independence of finitely many maxima at a fixed classical value. For the two weights from Gaussian transport, the lower part of the spectra is treated in \cite{low}.
+
+\section{Symbolic coordinates and compactness}\label{words}
+
+Write $\al=[a_0;a_1,a_2,\ldots]$, with convergents $p_j/q_j$ and absolute errors $\eta_j=|q_j\al-p_j|$. For $\al\in\BA$ let $\om(\al)$ be the set of all two-sided local limits of the digits about positions tending to infinity. At a central digit $a=a_{j+1}$ put
+\[
+ u=\CF{a_j,a_{j-1},\ldots},\qquad
+ v=\CF{a_{j+2},a_{j+3},\ldots},\quad D=a+u+v .
+\]
+On a one-sided word the left tail ends at $a_1$. At phase $\la=t\eta_j^2$ put
+\begin{align}
+ Y&=l-nv,\qquad X=n+Y/D,\label{xy}\\
+ \sE_i(a,u,v,\la)&=\la \sum_{l,n\in\Z}' Q_i(\la Y^2)/X^2.\label{chart}
+\end{align}
+The summation omits the origin in a two-sided word. The associated lattice with coordinates $(X/\sqrt\la,\sqrt\la Y)$ is unimodular.
+
+\begin{lemma}\label{omega}
+For bounded digits,
+\begin{align}
+ \sL(\al)&=\max_{\om(\al)}D,\nonumber\\
+ M_i(\al)&=\max_{\om(\al)}\ \max_{1\le\la\le 1/v^2}
+                 \sE_i(a,u,v,\la).
+ \label{compact}
+\end{align}
+Every phase $\la>0$ on a limiting word is admissible for a lower bound. On a fixed finite alphabet the maxima over the indicated phase intervals are continuous functions of the centered words. Moreover, every nonzero vector $(x,y)$ of any associated limiting lattice satisfies
+\begin{equation}\label{product}
+ |xy|\ge1/\sL(\al).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consecutive convergents give an integer basis, with $u=q_{j-1}/q_j$, $\eta_{j+1}/\eta_j=v$ and $q_j\eta_j=1/D$. The errors of consecutive convergents alternate in sign. For $q_j\le q<q_{j+1}$ one has $\|q\al\|\ge\eta_j$, by expanding $(p,q)$ in the basis at $j,j+1$. Opposite signs of the coefficients add errors, and coefficients of the same sign cannot involve the second vector. This gives the first identity. It also proves equivalence between finiteness of $\sL$ and bounded digits, and the bound
+\begin{equation}\label{bad}
+ |p+n u|\ge\frac{1}{(N+2)|n|}\qquad(n\ne0)
+\end{equation}
+for tails on the alphabet through $N$. The same bound holds for finite tails when the left side is nonzero, using the last denominator beyond the last convergent.
+
+Writing the coefficients in the basis at $j,j-1$ as $l+an,n$ gives $q=X/\eta_j$, $|q\al-p|=\eta_j|Y|$. Thus \eqref{chart} is the exact sum with all terms $X=0$ omitted in the one-sided case. For any fixed nonzero limiting vector, $X$ is nonzero by irrationality of $u$, and the corresponding $|q|$ tends to infinity. Hence \eqref{product} follows directly from the definition of $\sL$.
+
+To pass to a limit on compact phase ranges, for $n\ne0$ split into $|Y|\le D|n|/2$ and its complement. The first contribution for fixed $n$ is $O(n^{-2})$ since $|X|\ge |n|/2$ and the translates of a Gaussian sum are bounded. The complementary part is summable by \eqref{bad} and Gaussian decay, uniformly for the fixed digit bound. Taking the last $j$ with $\la\ge1$ covers all large $t$ with the phase interval in \eqref{compact}. Conversely fix $\la>0$ and use $t=\la/\eta_j^2$ along a subsequence realizing the limiting word. This proves \eqref{compact}, including continuity by the uniform majorant.
+\end{proof}
+
+\begin{proposition}\label{closed}
+The joint spectrum of finite tuples $(\sL,M_1,\ldots,M_d)$ is closed in $\R^{d+1}$. The tuples coming from periodic words are dense in it.
+\end{proposition}
+\begin{proof}
+On a bounded range of $\sL$ all recurrent digits lie in a fixed alphabet by Lemma~\ref{omega}. Discarding finite prefixes changes no value. Given a convergent sequence of tuples, pass to a diagonal subsequence on which the languages of recurrent blocks of each fixed length stabilize. At each length $k$, form a directed graph on recurrent $k$-blocks with recurrent $(k+1)$-blocks as edges from prefix to suffix. The graph is strongly connected. Indeed every vertex occurs arbitrarily late, and after a sufficiently late time all edges encountered are recurrent. The stabilized graphs have the same property and their languages are consistent under truncation and extension.
+
+There is a single one-sided word with exactly these recurrent blocks. Start with a vertex in the first graph. At stage $k$ follow a finite walk from the current suffix visiting every edge of graph $k$, appending the last digit of each edge. Its final edge is an allowed vertex of graph $k+1$, so proceed. All later stages respect every earlier graph, and every allowed block occurs arbitrarily late. The local-limit sets of the original subsequence converge in the product Hausdorff topology to that of this word, since their allowed centered windows eventually agree at each radius. The maxima of the continuous functions in \eqref{compact} converge. For density take a closed walk visiting every edge at a single large length and repeat it periodically. All centered windows up to that length are then exactly the required ones. This also proves compactness of the sections $K_R$ whenever nonempty.
+\end{proof}
+
+
+\section{Localization at one line}\label{localization}
+
+A large value of \eqref{e} need not a priori be explained by any single group of parallel points. The next argument locates a primitive line without assuming such an explanation.
+
+\begin{lemma}\label{line}
+There is a compact interval $J\subset(0,\infty)$ containing every $\Lambda_i$ in its interior, and a constant $\delta>0$, with the following property for all sufficiently large $R$. For each slope of Lagrange value $R$ and each $i$, some maximizing representation of $M_i$ in \eqref{chart} has $D\ge\delta R$ and $\la\in J$. Also $M_i\ge C_i R^2$.
+\end{lemma}
+\begin{proof}
+The terms $n=0$ sum to $D^2 c_i(\la)$. Thus a word with $D=R$ gives the lower bound by Lemma~\ref{omega}. Take a maximizing lattice from that lemma and write $x=X/\sqrt\la$, $y=\sqrt\la Y$. Its energy is $\sum'Q_i(y^2)/x^2$. Among points with $|y|\le H$, nonzero $x$ has absolute value $\ge1/(HR)$ and distinct $x$ have separation at least $1/(2HR)$ by applying \eqref{product} to differences. Consequently
+\[
+ \sum_{|y|\le H}' x^{-2}\ll H^2R^2.
+\]
+Summing over unit strips using the Gaussian decay shows that $|y|>H$ contributes $\le\eps_H R^2$ with $\eps_H\to0$, uniformly in the finite family. On $|y|\le H$, $|x|\ge\gamma>0$, the spacing bound gives $O_{H,\gamma}(R)$ by summing from $\gamma$ outward.
+
+Fix large $H$ and then $\gamma$ with $2H\gamma<1$. The points left in $|x|<\gamma$, $|y|\le H$ lie on a single line since two independent vectors would have determinant of absolute value at least one. Its primitive vector $(x_0,y_0)$ accounts with its multiples for at least $C_iR^2/2$ for large $R$. Their total is
+\[
+ |x_0y_0|^{-2} c_i(y_0^2).
+\]
+Since $|x_0y_0|^{-1}\le R$, we have $|x_0y_0|^{-1}\ge R/\sqrt2$ and $c_i(y_0^2)\ge C_i/2$. This gives the compact phase range. It remains to justify recentering at this line in the continued fraction coordinates.
+
+Along the one-sided sequence defining the limiting lattice the vector is the limit, up to reflections, of primitive approximants $(q/\sqrt t,\sqrt t(q\al-p))$. We may take $q>0$ with $q\to\infty$ and $q|q\al-p|<1/2$. Then $p/q$ is a convergent. For completeness, if $q_j\le q<q_{j+1}$ and $p/q\ne p_j/q_j$, the best-approximation estimate in Lemma~\ref{omega} gives
+\[
+ 1\le |p q_j-p_jq|
+ \le q_j|q\al-p|+q\eta_j\le2q|q\al-p|<1 .
+\]
+Thus we can recenter at those convergents, extracting a two-sided limit and a phase limit $y_0^2$. Continuity gives the same energy with $D=|x_0y_0|^{-1}$. A single $J$ slightly larger than all the indicated half-height sets and any $\delta\le1/\sqrt2$ now work.
+\end{proof}
+
+\section{The bounded correction at a large digit}\label{correction}
+
+We use $J$ from Lemma~\ref{line}, fixed from now on. All implicit constants may depend on $J$ and the weight list.
+
+\begin{lemma}\label{rows}
+Suppose $a,u,v$ are from a two-sided word with all digits at most $cD$ for a fixed $c$, and $D\to\infty$. Uniformly for $\la\in J$,
+\begin{equation}\label{expand}
+ \sE_i(a,u,v,\la)=D^2c_i(\la)+b_i(\la,v)+O(D^{-1}).
+\end{equation}
+In particular
+\begin{equation}\label{height}
+ H_i^a(u,v):=\max_{\la\in J}\sE_i(a,u,v,\la)/C_i
+                   =D^2+B_i(v)+o(1).
+\end{equation}
+There is also a uniform bound $\left|H_i^a-D^2\right|=O(1)$.
+\end{lemma}
+\begin{proof}
+The central line in \eqref{chart} gives the first term. In rows with $n\ge1$ include the opposite vectors by doubling. On $|Y|\le nD/2$,
+\[
+ \left|(n+Y/D)^{-2}-n^{-2}\right|
+ \le C |Y|/(n^3 D).
+\]
+For each $n$ the sum of $|Y| Q_i(\la Y^2)$ over $l$ is uniformly bounded. On the other part of the row, \eqref{bad} gives $1/|X|\le D(cD+2)n$. The remaining sum is exponentially small in $D^2$ after absorbing polynomial factors. This proves \eqref{expand}.
+
+At an optimizing $\la$ one has $C_i-c_i(\la)=O(D^{-2})$ by comparison with a maximizing phase of the leading term. Thus its distance to $\Lambda_i$ tends uniformly to zero. Uniform continuity of $b_i$ on $J\times[0,1]$ gives the upper bound in \eqref{height}, and testing all phases in $\Lambda_i$ gives the lower bound. Degenerate critical points cause no difficulty.
+\end{proof}
+
+\begin{corollary}\label{nearR}
+For $\sL(\al)=R\to\infty$ each $M_i/C_i$ is attained as $H_i^a$ at a center with
+\[
+ 0\le R^2-D^2\le C
+\]
+for a constant independent of the slope. In particular $0\le M_i/C_i-R^2\le C$.
+\end{corollary}
+\begin{proof}
+All digits of the limiting words are at most $R$ by Lemma~\ref{omega}. At a center furnished by Lemma~\ref{line}, this is at most $D/\delta$. Apply Lemma~\ref{rows} and $M_i\ge C_iR^2$.
+\end{proof}
+
+For the interval construction it is important to control differences at arbitrarily close tails. The $o(1)$ in \eqref{height} is insufficient for this purpose.
+
+\begin{lemma}\label{lip}
+Fix a finite digit bound $N$ for the tails $u,v$. For $a\to\infty$,
+\[
+ (u,v)\mapsto \sqrt{H_i^a(u,v)}-a-u-v
+\]
+has Lipschitz constant $O_N(a^{-1})$ on $\sC_N\times\sC_N$ in the sum norm. Its supremum norm there is $O_N(a^{-1})$.
+\end{lemma}
+\begin{proof}
+First the leading off-line term $b_i(\la,v)$ is uniformly Lipschitz in $v$. Let
+\[
+ f_{i,\la}(y)=Q_i(\la y^2),\qquad
+ \widehat f_{i,\la}(k)=\int_\R f_{i,\la}(y)e^{-2\pi\iii ky}\diff y,
+ \quad \Bm(t)=\{t\}^2-\{t\}+\tfrac16.
+\]
+Poisson summation in $l$ and the Fourier series $\sum_{n\ge1}\cos(2\pi nt)/n^2=\pi^2\Bm(t)$ yield
+\begin{equation}\label{fourier}
+ b_i(\la,v)=2\la\left(\frac{\pi^2}{6}\widehat f_{i,\la}(0)
+       +2\pi^2\sum_{k\ge1}\widehat f_{i,\la}(k)\Bm(kv)\right).
+\end{equation}
+The transform is a Gaussian times a polynomial, with uniform decay for $\la\in J$. Since $\Bm$ is Lipschitz, the assertion follows. Direct absolute differentiation of the $n$-sum in \eqref{off} would lose a power of $n$.
+
+Next the error in \eqref{expand} has Lipschitz constant $O_N(1/a)$. We give the estimates to handle the possible small denominators between the Cantor points. In each row with $n\ge1$, put $z=Y/(nD)$. Let $\chi$ be smooth, one on $[-1/3,1/3]$ and zero outside $[-1/2,1/2]$. The near part of the difference, apart from a bounded factor, is
+\[
+ n^{-2} f_{i,\la}(Y)\chi(z)\big((1+z)^{-2}-1\big).
+\]
+The product multiplying $f_{i,\la}$ inside the cutoff is $O(|z|)$ with bounded derivative in $z$. We have $|\partial_vY|=n$, $|\partial_uY|=0$ and $|\partial z|=O(1/D)$ on the support. Sum the resulting derivative estimates over $l$ at any fixed $u,v\in[0,1]$ using the uniform bounds for translates of $|Y f_{i,\la}'(Y)|$ and $|f_{i,\la}(Y)|$. The row Lipschitz bound is $O(1/(an^2))$.
+
+For the far part use $1-\chi(z)$ instead and compare two endpoints in $\sC_N^2$. Where either endpoint cutoff is nonzero, $|Y|\ge na/4$ on the whole connecting segment for large $a$, since $Y$ varies by at most $n$. Factors other than $X^{-2}$ can be differentiated on that segment. Their suprema and derivative bounds are at most a polynomial in $a,n,|l|$ times a Gaussian in $|l|$ on the indicated range (there $|l|\ge na/4-n$ and $|Y|\ge |l|-n$). At the two endpoints $|X|^{-1}\le (a+2)(N+2)n$. The exact identity
+\[
+ X^{-2}-\widetilde X^{-2}=(\widetilde X-X)(X+\widetilde X)
+                                    X^{-2}\widetilde X^{-2}
+\]
+and the derivative bound on $X$ itself control the reciprocal difference by a polynomial times the endpoint distance. Thus summing the far Lipschitz bounds costs $O_N(e^{-c'a^2})$ for some $c'>0$. This proof does not differentiate the reciprocal along a segment crossing a pole.
+
+The full off-line contribution is consequently uniformly Lipschitz. For the maxima compare at an optimizing phase at the first point and then at one at the second point. At either phase $c_i(\la)/C_i=1+O(a^{-2})$. The difference of $D^2$ at the two points has absolute value at most $(2a+4)$ times their distance. It follows that $H_i^a-D^2$ is bounded and uniformly Lipschitz. Divide by $\sqrt{H_i^a}+D$ to obtain the lemma, since this denominator is at least $2a$ and Lipschitz with bounded constant.
+\end{proof}
+
+\section{Upper limit of the sections}\label{upper}
+Let $\al$ have $\sL(\al)=R$. Use a word with $D=R$ for a zero penalty and for each $i$ choose a center realizing $M_i$ as in Corollary~\ref{nearR}. Number the resulting centers by $0,\ldots,d$. At center $j$ write the right tail as $v_j$ and let $s_j=R^2-D_j^2$. Then $\min s_j=0$ and
+\[
+ M_i/C_i-R^2=\max_{0\le j\le d}\{B_i(v_j)-s_j\}+o(1).
+\]
+Indeed each center is available for all the coordinates, at every phase, and at least one realizes the maximum for each coordinate. The expansion is uniform on the finite list. We have proved
+\[
+ \sup_{w\in K_R}\dist(w,K)\longrightarrow0
+\]
+over nonempty sections. The reverse bound and eventual exact inclusion require different uses of the same continued fraction construction.
+
+\section{Why the limit set has full dimension}\label{interior}
+We prove the stronger assertion of nonempty interior by finding $d$ independent directions in the maximum construction. Each branch
+\[
+ g_{i,\la}(v)=b_i(\la,v)/C_i,\qquad \la\in\Lambda_i,
+\]
+is differentiable at every irrational $v$. The derivative there is continuous in the relative topology of the irrationals, by \eqref{fourier} and the uniform convergence of the derivative series away from the individual rational break points in the sense of a summable uniform majorant. At a reduced rational with denominator $q$ the jump in the one-sided limits of that derivative, taken through irrationals, is
+\[
+ -2\sum_{q\mid k} k\,a_k,\qquad
+ a_k=4\pi^2\la\,\widehat f_{i,\la}(k)/C_i.
+\]
+This follows termwise since the periodic first derivative of $\Bm$ has jump $-2$ at integers.
+
+Consider the difference of two branches from different nonproportional weights, or the difference of a branch and zero. Its $a_k$ are eventually of one strict sign. Indeed the transform has the form
+\[
+ \widehat f_{i,\la}(k)=\sqrt{\pi/\la}\,
+               e^{-\pi^2 k^2/\la}\,U_i(\pi^2 k^2/\la)
+\]
+where $P_i\mapsto U_i$ is an invertible linear map on polynomials of each bounded degree. This follows by taking successive even derivatives of the Gaussian transform, retaining the nonzero highest power at each stage. For different phases the slower Gaussian dominates. At the same phase the normalized polynomials differ by nonproportionality, proving the assertion. Thus the derivative difference cannot vanish on an open interval of irrationals. Otherwise the jump would be zero at each interior rational, contrary to the strict sign for all sufficiently large denominators.
+
+For each coordinate select an open subinterval on which one fixed branch gives the maximum, refining the preceding interval at every step. This is possible since the finitely many closed maximizing sets cover the interval. Within the final interval the sets of irrational points where each pair of derivatives differs, including comparison to zero, are relatively open and dense. Their finite intersection supplies $v_*$ with distinct nonzero derivatives $p_i=B_i'(v_*)$.
+
+Put $p_0=0$ and, for small $t>0$, choose
+\[
+ v_j=v_*+tp_j,\qquad s_j=t p_j^2/2,\qquad 0\le j\le d.
+\]
+The advantage in coordinate $i$ of entry $i$ over entry $j\ne i$ is
+\[
+ B_i(v_i)-s_i-B_i(v_j)+s_j
+        =\tfrac12 t(p_i-p_j)^2+o(t)>0.
+\]
+Varying $s_1,\ldots,s_d$ independently in sufficiently small intervals preserves every strict winner. The zero penalty stays fixed. The resulting vectors fill an open box in $K$.
+
+
+\section{A local sum lemma for continued fractions}\label{sumlemma}
+We give a proof on the precise domains on which we need the Lipschitz bound. Denote the hull of $\sC_N$ by $[m_N,M_N]$. The endpoints satisfy
+\[
+ m_N=1/(N+M_N),\qquad M_N=1/(1+m_N).
+\]
+In particular $m_N\to0$, $M_N\to1$ and $1+m_N-M_N\le2/N$. A cylinder hull is obtained by applying a finite composition of the maps $\psi_j(x)=1/(j+x)$ to this interval.
+
+\begin{lemma}\label{binary}
+There is a binary subdivision into closed intervals, starting with the hull of $\sC_N$ or any cylinder hull, with the following properties for sufficiently large $N$. The intersection of the successive finite unions gives the corresponding Cantor set. Each split keeps both end points, both children have length at least $\beta$ times their parent's length, and the removed middle gap has length at most $c/N$ times the parent's length. Here $\beta>0$ and $c$ are absolute.
+\end{lemma}
+\begin{proof}
+At the first digit the lengths of the children are
+\[
+ \frac{M_N-m_N}{(j+m_N)(j+M_N)},\qquad 1\le j\le N.
+\]
+Adjacent lengths are within a factor four. Between children $j$ and $j+1$ the gap is
+\[
+ \frac{1+m_N-M_N}{(j+M_N)(j+1+m_N)},
+\]
+so the ratio to either adjacent length is $O(1/N)$. After any common prefix both estimates change by at most a factor four by fractional linear distortion on $[0,1]$.
+
+Split a consecutive group of at least two children into two consecutive groups as close as possible to half its total retained length, measured without gaps. The largest single child has at most $16/17$ of the total by comparison with an adjacent child. Thus each group has at least $1/34$ of the total, by rounding the half total to the nearest partial sum. The hull has length at most $1+O(1/N)$ times the retained length. Take the two group hulls and split again until each is a single cylinder, then use its children at the next digit. This gives the stated constants and nested construction. Since lengths shrink uniformly at each binary step, the intersection is the desired set.
+\end{proof}
+
+\begin{lemma}[Localized stable sum]\label{sum}
+Let $U,V$ be two cylinder hulls, possibly full, of $\sC_N$, whose length ratio in either order is at most a fixed $A\ge1$. Suppose
+\[
+ f(u,v)=a+u+v+g(u,v)
+\]
+on the product of their Cantor subsets, with $\Lip(g)\le1/2$ in the sum norm. For all sufficiently large $N$ depending only on $A$, the image is the entire interval between the two diagonal corner values.
+\end{lemma}
+\begin{proof}
+Coordinatewise strict monotonicity on the sets gives the extrema. Split the longer interval by Lemma~\ref{binary}. At every descendant rectangle the aspect ratio is at most $\max(A,1/\beta)$ by induction. If the two side lengths are $b\ge c'$ and the removed gap has length $h$, then $h\le cb/N$. The upper corner of the left child and lower corner of the right child have values differing, in the order left minus right, by at least
+\[
+ c'-h-\tfrac12(c'+h).
+\]
+This is positive for sufficiently large $N$. The same estimate applies when splitting the other side. Hence the two intervals of corner values cover the parent's interval of corner values. Follow a nested sequence retaining any given target value. Both sides tend to zero by the aspect bound and uniform contraction. The limiting pair belongs to the Cantor subsets and gives the target by continuity. The proof uses no values of $g$ outside its given domain.
+\end{proof}
+
+\begin{proposition}[Selecting the right tail]\label{target}
+Let $V_0$ be a nonempty open subinterval of $(0,1)$, and fix $B_0<\infty$. One may choose $N$ arbitrarily large, then $R$ sufficiently large, so that for every $|z|\le B_0$ each of the following equations has a solution with $v\in V_0\cap\sC_N$, $u\in\sC_N$ and $a=\lfloor R\rfloor$ or $\lfloor R\rfloor-1$:
+\[
+ a+u+v=\sqrt{R^2+z},\qquad
+ \sqrt{H_i^a(u,v)}=\sqrt{R^2+z}.
+\]
+The two equations are to be solved separately, and the choices of $N$ and the threshold for $R$ can be common to any finite list of intervals and coordinates.
+\end{proposition}
+\begin{proof}
+Write $\theta=R-\lfloor R\rfloor$. For each $\theta\in[0,1]$ choose an interior point of $V_0$ different from $\theta$ and a closed nondegenerate interval around it inside $V_0$ on one side of $\theta$. Choose $j=0$ on the left or $j=1$ on the right, so that $\theta+j-v$ stays strictly inside $(0,1)$. This remains true with a fixed margin on a relative neighborhood of $\theta$. By a finite cover only finitely many intervals and positive margins are needed. Within each interval take a full continued fraction cylinder closure in its interior, obtained by truncating an interior irrational sufficiently late. For large $N$ the same finite digit string produces a hull for $\sC_N$ of length bounded below independently of $N$, since the initial hull tends to $[0,1]$.
+
+Use this hull for $V$ and the full hull for $U$. For $a=\lfloor R\rfloor-j$ the target is strictly between the two diagonal values of $a+u+v$, with a uniform positive margin for large $R$, since $\sqrt{R^2+z}=R+O(1/R)$. Choose $N$ large enough for Lemma~\ref{sum}, then fix it. Lemma~\ref{lip} gives the perturbation bound for all sufficiently large $R$ and preserves the strict corner inequalities. Both assertions follow.
+\end{proof}
+
+\section{Combining prescribed centers}\label{combine}
+We next pass from separate solutions to a single slope and keep track of the freedom outside their prescribed neighborhoods.
+
+\begin{lemma}\label{insert}
+Fix $N$ and a finite list of centers $(a_j,u_j,v_j)$ as in Proposition~\ref{target}, with $u_j,v_j\in\sC_N$, and suppose
+\[
+ D_j=a_j+u_j+v_j\le R,\qquad \max_j D_j=R .
+\]
+For sufficiently large $R$ there is a set of slopes of Hausdorff dimension at least $D_{\lfloor R\rfloor-3}$ on which
+\[
+ \sL=R,\qquad M_i/C_i=\max_j H_i^{a_j}(u_j,v_j)\quad(1\le i\le d).
+\]
+\end{lemma}
+\begin{proof}
+Set $M=\lfloor R\rfloor-3\ge N$. In a free word on digits $1,\ldots,M$ insert disjoint fixed blocks. The $k$th block has central digit $a_j$ surrounded on both sides by the first $k$ digits of the desired tails, the left one in reverse order. Cycle through all prescribed centers. For example place its central digit at the $(k+2)^3$-th digit of the final word, filling unoccupied positions from the free word in order. The distances between the inserted blocks tend to infinity.
+
+Every limiting word either consists of digits at most $M$, or has exactly one of the larger center digits with its entire two prescribed tails. Each prescribed center occurs in the latter way. At any other digit $D\le M+2\le R-1$. Lemma~\ref{omega} therefore gives $\sL=R$. By Corollary~\ref{nearR} all coordinate maxima occur at prescribed centers for large $R$. Conversely their phase maxima are available by Lemma~\ref{omega}. This proves the equalities.
+
+The inverse map deleting the insertions is Hölder of every exponent $\gamma<1$ on the constructed set. Here are the details for fixed $R$. Two different bounded-digit continued fractions with longest common prefix $w$ have distance comparable to $|I_w|$, the length of the full cylinder, because the allowed first-digit hulls after the prefix have positive separation and the prefix map has distortion at most four. The constants may depend on $R$. The same distortion estimate gives $|I_{xy}|\asymp|I_x||I_y|$ for finite words. Up to output digit $n$ there are $O(n^{1/3})$ insertions totaling $O(n^{2/3})$ digits. Removing them from a common prefix thus changes its negative log cylinder length by $O_R(n^{2/3})$, as each inserted digit has bounded size and the distortion losses are bounded per join. The first different digit of the two outputs is free, so this deletion produces the longest common prefix of the two free words. Negative log lengths grow at least linearly by the Fibonacci denominator bound. This proves the stated Hölder inequality. The deletion is onto $\sC_M$, giving dimension at least $\gamma D_M$ for every $\gamma<1$.
+\end{proof}
+
+\subsection{Approximation up to the boundary}
+Let $w\in K$ be represented by \eqref{hull}. Prescribe $D_j=\sqrt{R^2-s_j}$ and take the right tails in arbitrarily small neighborhoods of the corresponding $v_j$. Even at $0,1$ use small open intervals within $(0,1)$. By Proposition~\ref{target} and the bounded penalties, this is possible simultaneously for large $R$. There is an unpenalized entry, so Lemma~\ref{insert} applies. By \eqref{height} the resulting point of $K_R$ is arbitrarily close to $w$, using continuity of the curve and taking $R$ large after the neighborhoods are chosen. Uniformity follows by a finite net in compact $K$, or by using a single finite cover of the parameter interval. Together with Section~\ref{upper} this proves the Hausdorff convergence and nonemptiness assertion of Theorem~\ref{main}.
+
+\subsection{Exact prescription throughout a compact interior set}
+Let $F\subset\operatorname{int}K$ be compact. Choose $\eta>0$ small enough that for every $w\in F$,
+\[
+ w-\eta\one\in K,\qquad w+\eta e_i\in K\quad(1\le i\le d),
+\]
+where $\one$ is the all-one vector and $e_i$ the coordinate vectors. Select a zero-penalty witness $v_0$ in a representation of $w-\eta\one$. Then
+\[
+ B_j(v_0)\le w_j-\eta \qquad(1\le j\le d).
+\]
+For each $i$ select an entry attaining coordinate $i$ in a representation of $w+\eta e_i$. Let its parameter be $v_i$ and its penalty $s_i$. Thus
+\begin{equation}\label{room}
+ B_i(v_i)-w_i=s_i+\eta\ge\eta,\qquad
+ B_j(v_i)-B_i(v_i)+w_i\le w_j-\eta\quad(j\ne i).
+\end{equation}
+All these inequalities persist with $\eta/2$ in place of $\eta$ as inequalities, on small open intervals of the right tails and a neighborhood of $w$. Use a finite cover of $F$ to make the lower size and all subsequent thresholds uniform. Endpoints of the unit interval cause no problem by continuity.
+
+For the first center solve $D_0=R$ exactly with its right tail in the selected interval. For each of the other centers solve, in its own selected interval,
+\[
+ H_i^{a_i}(u_i',v_i')=R^2+w_i .
+\]
+These are the separate equations of Proposition~\ref{target}. Equation~\eqref{height} gives
+\[
+ R^2-D_i^2=B_i(v_i')-w_i+o(1)\ge\eta/3
+\]
+for large $R$. The leading term $D_i^2$ is the same in all normalized coordinates of this center. Thus for $j\ne i$,
+\[
+ H_j^{a_i}(u_i',v_i')-R^2
+   =B_j(v_i')-B_i(v_i')+w_i+o(1)<w_j .
+\]
+The first center likewise falls strictly below every target by its choice. Lemma~\ref{insert} proves exact equality in all coordinates and supplies the lower bound in \eqref{squeeze}. This proves Theorem~\ref{main}, including the distinction between approximation of the whole boundary and exact coverage of compact subsets of the interior.
+
+\begin{proof}[Completion of Theorem~\ref{fibers}]
+Since $\sL=R$, no digit larger than $\lfloor R\rfloor$ can recur or occur arbitrarily late. Indeed $\sL$ is the limsup of the continued fraction heights $D$, which dominate the central digits. The admissible slopes are thus in a countable union of prefix images of $\sC_{\lfloor R\rfloor}$. This proves the upper bound. Hensley's formula \cite{hensley}, also stated as equation (1.2) of \cite{dfs}, is
+\[
+ D_N=1-\frac6{\pi^2 N}-\frac{72\log N}{\pi^4N^2}+O(N^{-2}).
+\]
+Replacing $N$ by either endpoint index in \eqref{squeeze} proves \eqref{hens}. The constants in the final sandwich are independent of $w$.
+\end{proof}
+
+
+\section{Two costs in the same central limit problem}\label{transport}
+Consider the pair
+\[
+ P_1=1,\qquad P_2(z)=1+z+z^2/2+z^3/3 .
+\]
+The associated profiles in \cite{low} have normalizations
+\[
+ A=M_1/\pi^4,\qquad C=M_2/(5\pi^4).
+\]
+In the setting of Section 19 of \cite{base}, $A$ is the ordinary arithmetic peak in the squared transport error, and $C$ is the least attainable constant limit with the prescribed tail adjustment. The power is $n^2 W_2^2$. The conversion to the weighted series and the scope of the probabilistic input are given in Section 2 of \cite{low}. The polynomial subscripts here start at one.
+
+As a result, there are nondegenerate closed intervals $U,V$ such that at every sufficiently large real $R$ the set of attainable pairs at $\sL=R$ contains the rectangle
+\[
+ \left(\frac{C_1}{\pi^4}(R^2+U)\right)
+       \times
+ \left(\frac{C_2}{5\pi^4}(R^2+V)\right).
+\]
+In particular specifying the best approximation constant and the ordinary peak still leaves a fixed length of variation in the threshold. For any one point of the rectangle the set of slopes realizing the two arithmetic values simultaneously has the dimension in \eqref{hens}. The condition on the size of the slope in the probabilistic model can be imposed by adding a fixed integer to the slope. All quantities used here are invariant under that operation.
+
+There is also a simple description of the possible offsets for this pair in the limiting section. Write $(b(v),c(v))=B(v)$. A point $(x,y)$ belongs to $K$ if and only if there are parameters $v_0,v_1,v_2$ with
+\begin{align*}
+ b(v_0)&\le x,\qquad c(v_0)\le y,\\
+ b(v_1)&\ge x,\qquad c(v_1)-b(v_1)\le y-x,\\
+ c(v_2)&\ge y,\qquad b(v_2)-c(v_2)\le x-y .
+\end{align*}
+Necessity follows by taking a zero-penalty witness and the two winners. For sufficiency use penalties $0,b(v_1)-x,c(v_2)-y$. This reduces testing membership to three searches in a single variable. For one weight the limiting section is simply $[\min B_1,\max B_1]$.
+
+\section{Scope and dependencies}
+All arguments through the exact realization in Section~\ref{combine} concern the deterministic sums \eqref{e}. The dimension expansion \eqref{hens} uses the classical bounded-digit estimate. The interpretation in Section~\ref{transport} uses the earlier transport results. Neither a numerical search for maximizing phases nor a uniqueness assumption on a phase enters the proof. At finite $R$ we do not assert exact equality with the limiting set on its boundary. The location of the first Hall ray for an individual weight is a separate question.
+
+\section*{Acknowledgements and verification}
+OpenAI tools assisted with the mathematical development, literature search and writing. The manuscript is a research draft. The arguments and any claims of priority await independent review.
+
+\noindent The \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-papers-2026-12-21}{archived edition} includes the PDF, the \LaTeX{} source and the accompanying files.
+
+
+\begin{thebibliography}{9}
+\bibitem{amu}
+M. Artigiani, L. Marchese and C. Ulcigrai.
+\href{https://arxiv.org/abs/1710.02042}{Persistent Hall rays for Lagrange spectra at cusps of Riemann surfaces}. See in particular Theorem 1.12 in the arXiv version.
+
+\bibitem{dfs}
+T. Das, L. Fishman, D. Simmons and M. Urbański.
+\href{https://arxiv.org/abs/2007.10554}{Hausdorff dimensions of perturbations of a conformal iterated function system via thermodynamic formalism}. Equation (1.2) and Theorem 1.1.
+
+\bibitem{hall}
+M. Hall, Jr.
+\href{https://doi.org/10.2307/1969389}{On the sum and product of continued fractions}. \emph{Annals of Mathematics} 48 (1947), 966--993.
+
+\bibitem{hensley}
+D. Hensley.
+\href{https://doi.org/10.1016/0022-314X(92)90006-B}{Continued fraction Cantor sets, Hausdorff dimension, and functional analysis}. \emph{Journal of Number Theory} 40 (1992), 336--358.
+
+\bibitem{base}
+\href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-2026-12-20-r2/Exact-Transport-CLT.pdf}{\emph{Polynomial rates and exact costs in the multivariate central limit theorem}}. Revised research draft, 20 December 2026, Section 19.
+
+\bibitem{low}
+R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Transport-Spectra.pdf}{\emph{The first accumulation point of two transport spectra}}. Companion manuscript, 21 December 2026.
+\end{thebibliography}
+
+\end{document}

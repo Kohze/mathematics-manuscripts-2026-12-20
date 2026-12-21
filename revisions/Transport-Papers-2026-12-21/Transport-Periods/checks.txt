@@ -1,0 +1,12 @@
+Plastic root isolated in a rational interval of length 10^-40.
+All five weights are strictly positive in the cube.
+The independent weights in order are p1, p2, p3, p4.
+p1 in [101090940765706479/500000000000000000, 101090940765707479/500000000000000000]
+p2 in [10065328096465759/125000000000000000, 10065328096466009/125000000000000000]
+p3 in [140173865576595807/1000000000000000000, 140173865576597807/1000000000000000000]
+p4 in [30648228542183191/1000000000000000000, 30648228542185191/1000000000000000000]
+The remaining weight is 1 minus their sum.
+Preconditioned center residual < 10^-18.
+Infinity operator norm of the iteration derivative < 10^-9.
+The cube of radius 10^-15 maps strictly into itself.
+Unique zero in this cube, with invertible Jacobian.

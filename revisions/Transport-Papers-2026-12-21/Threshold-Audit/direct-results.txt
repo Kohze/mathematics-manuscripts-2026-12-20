@@ -1,0 +1,10 @@
+Polynomial after differentiation: z**3/3 + z**2/2 + z + 1
+k <= 20 terms 532 arithmetic partial [0.12219600400849232874 +/- 3.80e-21] threshold partial [0.12374100996915726644 +/- 4.64e-21]
+k <= 100 terms 2612 arithmetic partial [0.12359644614848615904 +/- 1.93e-21] threshold partial [0.12468908507176890097 +/- 7.12e-22]
+k <= 500 terms 13012 arithmetic partial [0.12388323411798246203 +/- 5.98e-22] threshold partial [0.12488311537556484596 +/- 1.68e-21]
+k <= 1000 terms 26012 arithmetic partial [0.12391924378238988867 +/- 3.05e-22] threshold partial [0.12490747863155574201 +/- 2.32e-21]
+k <= 5000 terms 130012 arithmetic partial [0.12394807743746885895 +/- 1.01e-21] threshold partial [0.12492698696545547636 +/- 4.27e-21]
+log-period mean [0.1239131631742606079738509247855947 +/- 3.63e-35]
+strict lower bound on excess over mean at v=9/5: [3.4914263208250977156388825973662222311695055613e-5 +/- 2.89e-52]
+threshold exceeds arithmetic mean and 0.1245
+moment requirement for U: [16.708203932499369089 +/- 2.28e-19]

@@ -1,0 +1,14 @@
+Predicted peak positions in n/M 0.982894879683137 0.959734069387741
+M = 500 grid size 23 tilt 0.01423669342
+  grid maxima at n = 495 480 and n/M = 0.990000 0.960000
+  largest absolute discrepancies 0.0010604191 0.0024095599
+  at n=M     0.774486107  0.864282344
+M = 2000 grid size 23 tilt 0.007117805733
+  grid maxima at n = 1970 1920 and n/M = 0.985000 0.960000
+  largest absolute discrepancies 0.00025965525 0.00058872987
+  at n=M     0.773994789  0.863396562
+M = 8000 grid size 23 tilt 0.003558835254
+  grid maxima at n = 7880 7680 and n/M = 0.985000 0.960000
+  largest absolute discrepancies 7.0876126e-05 0.00015982781
+  at n=M     0.773871784  0.863175239
+  limit      0.773830612  0.863101466

@@ -1,0 +1,801 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[gray]{xcolor}
+\usepackage{tikz}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={The first accumulation point of two transport spectra},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={continued fractions, Wasserstein distance, Lagrange spectrum, Hausdorff dimension}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\iii}{\mathrm i}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\BA}{\mathrm{Bad}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\bd}{\overline{\dim}_{\mathrm B}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\sM}{\mathcal M}
+\newcommand{\sL}{\mathcal L}
+\newcommand{\sP}{\mathcal P}
+\newcommand{\sE}{\mathcal E}
+\newcommand{\sK}{\mathcal K}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\om}{\Omega}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\ph}{\varphi}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\CF}[1]{[0;#1]}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\newcommand{\tgt}{\mathcal T}
+\newcommand{\wt}{\widetilde}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ssH}{\mathcal H}
+\newcommand{\ssG}{\mathcal G}
+\newcommand{\ellr}{\ell}
+
+\title{The first accumulation point of two transport spectra}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study two weighted lattice sums that measure the largest arithmetic error and the least cost of cancelling that error in a scalar central limit problem. We determine both spectra up to their first accumulation points. The least cancellation threshold is $0.124931866517\ldots$ and occurs exactly for slopes with a continued fraction eventually equal to one. The two lists have different orders and different exceptional periods. Above the first accumulation points we describe the joint rescaled limits by finite cycles. We obtain intervals with exact dimension identities and a uniform formula for the transition between them. The slope dimension has a Lambert $W$ asymptotic. The corresponding dimension for one observed peak is twice as large to leading order, and that of the two peaks together is four times as large. The low end uses computer-assisted inequalities. The spectral statements stand independently of the probabilistic interpretation.
+
+\medskip
+\noindent\textit{Keywords.} continued fractions, Wasserstein distance, Lagrange spectrum, Hausdorff dimension.
+\end{abstract}
+
+
+\section{Two questions about a single slope}
+
+For an irrational $\al$ and a polynomial $P$ nonnegative on the positive half-line, put
+\begin{align}
+ Q_P(z)&=e^{-z}P(z), \nonumber\\
+ E_P(\al,t)&=t\sum_{q\in\Z\setminus\{0\}}\frac{1}{q^2}
+               \sum_{p\in\Z} Q_P(t(q\al-p)^2),\qquad t>0,\label{energy}\\
+ M_P(\al)&=\limsup_{t\to\infty} E_P(\al,t).\nonumber
+\end{align}
+We take
+\[
+ P_0(z)=1,\qquad P_1(z)=1+z+\tfrac12 z^2+\tfrac13 z^3
+\]
+and write $M_i=M_{P_i}$, $Q_i=Q_{P_i}$. The normalized quantities are
+\begin{equation}\label{normal}
+ A(\al)=M_0(\al)/\pi^4,\qquad C(\al)=M_1(\al)/(5\pi^4).
+\end{equation}
+The first measures the largest arithmetic contribution to a squared transport distance. The second is the least constant attainable by a fixed adjustment of the tails in a particular family of distributions. Section~\ref{prob} states precisely what comes from earlier work.
+
+The original calculation at $\tau=(1+\sqrt5)/2$ gave a small difference between the maximum and a familiar quotient \cite{calc,audit}. Could one lower the maximum by changing the slope? Among slopes giving a finite value, which come closest? These questions depend on the whole sum in \eqref{energy}. A best rational approximation supplies a large family of terms, but the terms outside that family can reverse a comparison.
+
+Let $\BA$ denote the irrational numbers with bounded partial quotients. Put
+\[
+ \sM_i=\{M_i(\al):\al\in\BA\}.
+\]
+All other irrational slopes give $+\infty$ for both functionals. An eventual period $w$ means that after a finite prefix the continued fraction repeats $w$, with arbitrary cyclic shift. We use $2^h$ and $1^h$ for strings of digits when specifying words.
+
+\begin{theorem}[The first two lists]\label{first}
+Both spectra have a first accumulation point, denoted by $T_i$ in the units of \eqref{energy}. Listed in increasing order, the periods giving all values strictly below it are
+\[
+\begin{array}{cl}
+ i=0& 1,\ 2,\ 2^2 1^2,\ 2^2 1^4,\ 2^4 1^2,\ 2^2 1^6,\ 
+                2^6 1^2,\ 2^8 1^2,\ 2^{10}1^2,\ldots,\\[2pt]
+ i=1& 1,\ 2,\ 2^2 1^2,\ 2^4 1^2,\ 2^6 1^2,\ 2^8 1^2,\ldots .
+\end{array}
+\]
+Every slope giving a listed value has the indicated eventual period. For either $i$, equality $M_i=T_i$ occurs exactly when the digits, after a finite prefix, have the form
+\begin{equation}\label{paircode}
+ 11\,2^{h_1}11\,2^{h_2}11\,2^{h_3}\cdots,\qquad h_j\longrightarrow\infty.
+\end{equation}
+This set of slopes is uncountable and has Hausdorff dimension zero.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Normalized values, rounded to twelve decimal places. The last row is the first accumulation point in each column. Two entries in the second column of costs lie above that column's accumulation point.}
+\label{numbers}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Repeating digits & $A$ & $C$\\
+\midrule
+$1$          &0.123957710298&0.124931866517\\
+$2$          &0.136347070292&0.147862428722\\
+$2211$       &0.141104772156&0.157198987399\\
+$221111$     &0.141909201033&0.159031537071\\
+$222211$     &0.142013800172&0.158708844446\\
+$22111111$   &0.142029108556&0.159306496897\\
+$22222211$   &0.142040990050&0.158753851034\\
+\midrule
+Isolated pair $11$ &0.142041815108&0.158755216591\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the ordinary peak for $221111$ is smaller than for $222211$. The cancellation thresholds have the opposite order. The first column by itself would miss this change. In particular the minimum of $C$ equals the golden-ratio value in \cite{calc}. The quotient $4/(15\sqrt5\,\log(\tau^2))$ there is the logarithmic mean at the golden slope. The question of irrationality of that peak remains open here.
+
+\subsection{The right side of the accumulation points}
+A local asymmetry will be essential. Write
+\[
+ r=\sqrt2-1,\quad \ell=1-r,\quad \rho=r^2,\quad L=\log(1/\rho).
+\]
+There are positive constants $S_0,S_1$ defined in \eqref{response} with
+\[
+ S_0=0.55707900\ldots,\qquad S_1=4.65032662\ldots .
+\]
+Set $Z_i=(M_i-T_i)/S_i$. For a nonempty $I\subset\{0,1\}$ let
+\[
+ \RR_I(\eps)=\{\al\in(0,1)\cap\BA:0<Z_i(\al)\le\eps\ (i\in I)\},\qquad
+ Z_I=(Z_i)_{i\in I}.
+\]
+A finite change of the initial digits preserves the peak values, and on each cylinder it changes coordinates by a bi-Lipschitz map.
+
+\begin{theorem}[Dimensions at the first accumulation points]\label{mainDim}
+Let $U=\log(1/\eps)$ and let $W$ be the positive inverse of $x\mapsto xe^x$. As $\eps\downarrow0$,
+\begin{align}
+ \hd\RR_I(\eps)&=\frac{W(U/L)}{U}+O\left(\frac{\log U}{U^2}\right),\label{rough}\\
+ \hd Z_I(\RR_I(\eps))&=2|I|\frac{W(U/L)}{U}
+                              +O\left(\frac{\log U}{U^2}\right).\nonumber
+\end{align}
+For the indicated leading terms, neither remainder can be replaced by a little-oh bound of the same order. For every sufficiently large even $m$, each of these dimensions is constant over $0.22\rho^{m-1}\le\eps\le0.23\rho^{m-1}$. On those intervals the two individual slope dimensions differ by a positive quantity asymptotic to $W(m)^2/(Lm^3)$.
+\end{theorem}
+
+Theorem~\ref{tangent} gives a countable joint limit set after fixing the scale of the shortest recurrent block. Theorems~\ref{plateau} and~\ref{fine} refine Theorem~\ref{mainDim}. In particular the latter allows different bounds on the two peaks and resolves the transitions at critical scales. Our dimension argument uses Moreira's theorem on images of regular Cantor sets \cite{image}. The result of Erazo, Gutiérrez-Romo, Moreira and Romaña \cite{classic} gives an important comparison. Their Theorem 1.2 describes the classical Lagrange and Markov spectra just above $3$ by a Lambert $W$ formula. The local exclusions, the two distinct peak orientations and the parameters in \eqref{rough} concern the weighted sums \eqref{energy}. We make no assertion about priority for the general dimension method.
+
+\section{The probabilistic interpretation}\label{prob}
+Here we use the attainable-profiles theorem in Section 19 of \cite{base}. All statements below about $M_i$ as functions of slopes can instead be read starting with \eqref{energy} alone.
+
+Take $\al>0$ in $\BA$ such that $3+2\al^4>4$, put $\sigma^2=1+\al^2$, and consider
+\[
+ X=(U+\al\epsilon)/\sigma,\qquad
+ \E U^2=1,\quad \E U^4=3+2\al^4 .
+\]
+Here $\epsilon$ is an independent fair sign. The law of $U$ is symmetric on the even integers, has positive mass at $0,2$, and satisfies $\Prob(|U|>x)=O(x^{-6}\log^2 x)$. For normalized sums $T_n$ of independent copies of $X$ and the standard Gaussian $\gamma$, the set of possible constant limits of $n^2 W_2^2(T_n,\gamma)$ in this family is
+\begin{equation}\label{ray}
+ [C(\al),\infty).
+\end{equation}
+Thus Theorem~\ref{first}, combined with that probabilistic input, gives a minimum over both the slope and the fixed law, with an exact characterization of the minimizing slopes. Every eventual period in the theorem admits a sufficiently large integer part. Arbitrary standardized probability laws are outside the claim.
+
+\paragraph{The normalization.}
+Write $N=e^u$, let $\phi(y)=\cos(y/\sigma)\cos(\al y/\sigma)$, and choose a fixed small $c_0>0$. The input from \cite{base} is the ray with endpoint the upper limit of
+\[
+ \frac{(6-2D)(5-2D)(4-2D)}{120}\,B(u),
+ \quad D=d/du,\qquad
+ B(u)=\frac{N^{3/2}}{\sqrt\pi}
+           \int_{|y|\ge c_0}|\phi(y)|^{2N}\frac{\diff y}{y^2}.
+\]
+We verify the conversion to our series. With $t=\pi^2 N/\sigma^2$,
+\begin{equation}\label{proxy}
+ B(u)=\pi^{-4}E_{P_0}(\al,t)+o(1).
+\end{equation}
+Put $y=\pi\sigma z$ and use a small fixed neighborhood of each pair of integers $q,p$ near $z,\al z$. Off these neighborhoods the omitted integrand is exponentially small, including the integrable factor $y^{-2}$ beyond the cutoff. The origin may be avoided by taking the neighborhoods small. Put $b=q\al-p$, $z_*=q-\al b/\sigma^2$. The quadratic part of the exponent follows from
+\[
+ (z-q)^2+(\al z-p)^2=\sigma^2(z-z_*)^2+b^2/\sigma^2 .
+\]
+For $|b|\sqrt N$ and $|z-z_*|\sqrt N$ bounded the quartic remainder in the exponent is $O(N^{-1})$. Replacing $z^{-2}$ by $q^{-2}$ costs a uniformly vanishing relative error. The integral of the Gaussian in $z-z_*$ is $1/(\sigma\sqrt{\pi N})$ and the prefactor in $z$ is $N^{3/2}/(\pi^{3/2}\sigma)$, giving \eqref{proxy}.
+
+For domination, the points $(q/\sqrt N,\sqrt N(q\al-p))$ have determinant one and the absolute product of their coordinates is bounded below for $q\ne0$. At second coordinate of absolute value $\le H$ the nonzero first coordinates are at distance $\gg1/H$ from zero and distinct such coordinates have separation $\gg1/H$. Multiplicity in the second coordinate is at most $1+2H$ for $N\ge1$. Thus the sum of inverse squares of nonzero first coordinates there is $O(H^2(1+H))$ for $H\ge1$. This bound and a Gaussian majorant justify the truncations, also for every fixed logarithmic derivative. In the integral the derivatives only insert polynomials in $N\log|\phi|$ and leave a Gaussian majorant after weakening its exponent. Alternatively bounded fourth derivatives on the two sides of \eqref{proxy} imply $o(1)$ for the first three differences of derivatives by fixed-step interpolation followed by a vanishing step. Applying the polynomial in $D$ to $t e^{-tb^2}$ gives $t Q_1(tb^2)/5$. This proves \eqref{ray} from the stated input and identifies the ordinary arithmetic peak in \eqref{normal}. The direct scalar check in \cite{audit} concerns the golden slope.
+
+
+\section{Continued fractions and the moving sum}\label{coding}
+Write $\al=[a_0;a_1,a_2,\ldots]$, with convergents $p_j/q_j$, and let $\eta_j=|q_j\al-p_j|$. At the central digit $a=a_{j+1}$ put
+\[
+ u=\CF{a_j,a_{j-1},\ldots,a_1},\qquad
+ v=\CF{a_{j+2},a_{j+3},\ldots},\qquad D=a+u+v.
+\]
+We have $q_{j-1}/q_j=u$, $\eta_{j+1}/\eta_j=v$ and $q_j\eta_j=1/D$. Indeed the recursion for convergents gives the first identity. The expression of $\al$ as a fractional linear function of the remaining tail gives $\eta_{j-1}/\eta_j=a+v$ and consecutive convergents have determinant of absolute value one. These give the other identities. Below we repeatedly use the elementary estimate
+\begin{equation}\label{bad}
+ |p+n u|\ge \frac1{(K+2)|n|},\qquad n\ne0,
+\end{equation}
+for an infinite tail $u$ with digits at most $K$. For a finite tail the same estimate holds when the left side is nonzero. To see it choose the convergent with denominator $Q\le |n|$ immediately preceding the first larger denominator. Below that larger denominator the nonzero error is at least the error of this convergent. In fact, in the basis of this convergent and the next, coefficients of opposite signs add the absolute errors, and coefficients of the same sign cannot involve the next denominator. The convergent error is at least $1/((K+2)Q)$. After the last denominator of a finite expansion use its reciprocal as the lower bound.
+
+In the integer basis of convergents $j,j-1$, write the coefficients as $m,n$ and change $m$ to $b=m-an$. The corresponding coordinates are
+\[
+ Y=b-vn,\qquad X=n+Y/D=(m+un)/D .
+\]
+They give $|q\al-p|=\eta_j|Y|$ and $q=X/\eta_j$. At phase $\la=t\eta_j^2$ we therefore obtain
+\begin{equation}\label{local}
+ \sE_i(a,u,v,\la)=
+ \la\sum_{b,n\in\Z}'\frac{Q_i(\la Y^2)}{X^2}.
+\end{equation}
+At finite $j$ omit every term with $X=0$. On a two-sided infinite word the prime just omits the origin. There are no other zeros of $X$ or of $Y$.
+
+Let $\om(\al)$ be the set of two-sided words obtained as local limits about central digits with indices tending to infinity. Thus every finite window in a limiting word occurs arbitrarily late. For bounded digits this is a compact, shift-invariant set. Hereafter $u$ is the tail looking left and $v$ the tail looking right, both starting strictly outside the central digit.
+
+\begin{lemma}\label{chart}
+For $c_i>0$ arbitrarily fixed,
+\[
+ M_i(\al)=\max_{\om(\al)}\ \max_{c_i\le\la\le c_i/v^2}
+                      \sE_i(a,u,v,\la).
+\]
+The same value is the supremum if all $\la>0$ are allowed. It is finite for bounded digits.
+\end{lemma}
+\begin{proof}
+Choose the last $j$ with $t\eta_j^2\ge c_i$. The resulting phases are bounded above by $c_i/v^2$, hence stay in a compact interval for bounded digits. For fixed $n\ne0$ the terms with $|Y|\le D|n|/2$ have $|X|\ge |n|/2$ and their sum is $O(n^{-2})$, uniformly on compact phase intervals. On the complement use \eqref{bad} and the Gaussian decay for $|Y|>D|n|/2$. This gives a summable majorant, also in the finite formula, for any fixed bound on the digits. Each finite set of nonzero vectors converges termwise along converging centers. Conversely, for a limiting word and fixed phase take $t=\la/\eta_j^2$ along its defining subsequence. This gives both assertions.
+\end{proof}
+For unbounded digits the terms $n=0$, $b=\pm1$ at $\la=1$ are already unbounded along a subsequence. The lemma also proves invariance under any finite change of prefix.
+
+\section{A rapidly convergent formula and its numerical scope}\label{ew}
+For bounded digits one can evaluate \eqref{local} without a long inverse-square tail. Use
+\[
+ W_0(z)=e^{-z^2}-\sqrt\pi z\erfc(z),\qquad
+ R_0(z)=1,\qquad R_1(z)=\tfrac52-\tfrac{25}4z+3z^2-\tfrac13z^3 .
+\]
+Here $W_0$ is unrelated to the inverse function $W$ in Theorem~\ref{mainDim}.
+
+\begin{lemma}[Gaussian splitting]\label{split}
+For $s>0$ one has
+\begin{align}
+ \sE_i={}&\la\sum_{b,n}'e^{-sX^2}\frac{Q_i(\la Y^2)}{X^2}-s\la\nonumber\\
+ &+2\pi\sqrt{s\la}\sum_{b,n} W_0(\pi |Y|/\sqrt{s})
+                e^{-\pi^2 X^2/\la} R_i(\pi^2 X^2/\la).
+ \label{splitformula}
+\end{align}
+The second sum includes the origin.
+\end{lemma}
+\begin{proof}
+Use $X^{-2}=e^{-sX^2}X^{-2}+\int_0^s e^{-tX^2}\diff t$ and add the origin in the integrand, subtracting $s\la$ afterward. The lattice of $(X,Y)$ is unimodular, so its dual is its image under a right-angle rotation. Apply Poisson summation with Fourier kernel $e^{-2\pi\iii x\xi}$. In the second variable the transform is $\sqrt{\pi/\la}\, e^{-z}R_i(z)$ at $z=\pi^2\xi^2/\la$, by differentiating the Gaussian transform. In the first variable the remaining integral is
+\[
+ \int_0^s t^{-1/2}e^{-\pi^2Y^2/t}\diff t=2\sqrt s\,W_0(\pi|Y|/\sqrt s).
+\]
+The direct integral uses nonnegative terms. For the dual one, taking absolute values and using $0\le W_0(z)\le e^{-z^2}$ gives summability. This proves \eqref{splitformula}.
+\end{proof}
+
+\paragraph{Interpolation across gaps in the digit set.}
+All numerical comparisons involving $u,v$ below use $a\in\{1,2\}$, $0.36<u,v<0.74$, $0.6<\la<12$, and $s=3$. For digits at most two, \eqref{bad} gives $|X|\ge1/(16\max(1,|n|))$ for each nonzero vector. In the first sum of \eqref{splitformula} replace $1/X^2$ by
+\[
+ \min\{1/X^2,(16\max(1,|n|))^2\}
+\]
+with the continuous capped value at zero. This defines the extension used for interval comparisons. Derivatives on smooth pieces give bounds for increments on entire line segments. For a finite sum split a segment at the finitely many crossings of a cap or of $Y=0$, using the common tangential derivative on a boundary segment. Pass to the series using the uniform bounds below. In particular no derivative is taken through a pole of the uncapped expression.
+
+For later use the restriction to actual tails also has a smooth extension near every compact phase interval. In the first sum smoothly cut off $1/X^2$ for $|X|<1/(16\max(1,|n|))$, making it zero on the smaller half of that interval. In the second sum smoothly cut off the factor $W_0(\pi|Y|/\sqrt s)$ in the corresponding interval for $Y$, excluding the origin. These changes do not touch the actual values or the derivatives at infinite digit tails, by the strict version of the bounds above (use $D<4$). Each fixed derivative of the cutoffs costs only a polynomial in the indices. The Gaussian tails thus give locally uniform convergence with derivatives of every fixed order. Only the capped extension is used off the digit set in the finite tests.
+
+\paragraph{An error allowance for the finite tests.}
+Here are details justifying the allowance $10^{-24}$ in \texttt{verify.py}. For $R=\max(|n|,|b|)\ge1$ we have $|X|\le3R$, $|Y|\le2R$ and $R^2\le2(X^2+Y^2)$, using $n=X-Y/D$ and $b=vX+(1-v/D)Y$. Both exponents
+\[
+ H=3X^2+\la Y^2,\qquad H'=\pi^2X^2/\la+\pi^2 Y^2/3
+\]
+are at least $0.3R^2$. A bound per summand, with exponent $V=H$ or $H'$, is
+\begin{equation}\label{tail}
+ 10^{24} R^{14}e^{-V}.
+\end{equation}
+This holds for the value, either first spatial derivative on each piece, or either of the first two log-phase derivatives. To check the constants, a log-phase derivative changes the polynomial in the first sum to $(1-z)P+zP'$ and in the second to $(1/2+z)R_i-zR_i'$. Through two applications the degree is at most five and coefficients have absolute value below $300$. The arguments are bounded by $150R^2$. The polynomials and the first Gaussian-weighted polynomial factors after removing the exponential are bounded by $10^{15} R^{10}$. For spatial differentiation use $|\partial X|\le3R$, $|\partial Y|\le R$, the inverse-square cap and derivative bound $2(16R)^3$ with respect to $X$, and $|W_0'(z)|=\sqrt\pi\erfc(z)\le2e^{-z^2}$ for $z\ge0$. For example the spatial derivatives of the Gaussian arguments and $3X^2$ are bounded by $400R^2$. These bounds with the prefactors give \eqref{tail}.
+
+Only $R\le24$ is retained and within this square terms can be discarded if $V>175$ throughout the tested box. The total allowance per evaluation follows from
+\[
+ 2\cdot10^{24}\left(2400\cdot24^{14}e^{-175}
+   +\sum_{R\ge25}8R^{15}e^{-0.3R^2}\right)<10^{-24}.
+\]
+The infinite tail here is bounded by twice its first term. In particular the derivative estimates cover arbitrarily small differences of ordinates, even when a fixed absolute error in two separate evaluations would swamp the difference.
+
+\paragraph{Reproducibility.}
+All ball comparisons use Arb through \texttt{python-flint} 0.9.0 with 140-bit working precision \cite{arb}. The calculation can be reproduced by running \texttt{python verify.py} with assertions enabled. The file \texttt{checks.txt} records the enclosures. The finite inequalities in the next three sections form a computer-assisted part of the proof. Neither the interval implementation nor the proof as a whole has been formally verified.
+
+\section{Finite tests on digit configurations}\label{tests}
+We describe the tests with margins to allow independent checking. In the remainder of the proof, decimal endpoints used in inequalities denote exact terminating decimals.
+
+\begin{lemma}\label{digits}
+If a digit at least three occurs infinitely often, then $M_0>13.87$ and $M_1>82$.
+\end{lemma}
+\begin{proof}
+For bounded digits take the largest recurrent one, $a$. Both infinite tails at an occurrence in $\om(\al)$ are at least $1/(a+1)$. Thus $D\ge7/2$. Use $\la=13/10$ for $i=0$ and $7/2$ for $i=1$. From $n=0$ take $b=\pm1$, giving $2\la D^2Q_i(\la)$. Group opposite signs of $n$ and for each $n\ge1$ choose three consecutive $b$ with $Y=j+v'$, $j=-1,0,1$, $-1/2\le v'\le1/2$. Their total, including the opposite vectors, is at least
+\[
+ \frac1{n^2}\sum_{j=-1}^1
+ \frac{2\la Q_i(\la(j+v')^2)}{(1+2\max(j+v',0)/7)^2}.
+\]
+The sum after $1/n^2$ exceeds $16/5$ and $12$, respectively. For an exact rational test divide $[-1/2,1/2]$ into 128 equal parts. If $z=\la(j+v')^2\in[z_-,z_+]$, use $P_i(z_-)(1-z_+/256)^{256}$ as a lower bound and the right endpoint for the denominator. The same exponential bound in the central row and $\sum n^{-2}>41/25$ give the claim. These finite rational inequalities are checked by \texttt{row\_test}.
+\end{proof}
+
+Fix $a=2$. Table~\ref{bars} gives lower tests on the physical coordinates $(u,v)$ in \eqref{local}. For $i=0$ each indicated test gives $\sE_0>13.8362$ at $\la=1.49$. For $i=1$ it gives $\sE_1>77.3211$ at $\la=3.78$. In the table and subsequent comparisons a leading zero may be suppressed.
+\begin{table}[htbp]
+\centering
+\caption{Exclusions at fixed phase. The coordinates here are always past and future, in that order.}\label{bars}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Test & $u$ & $v$ & Profiles\\
+\midrule
+1 & $[.577,.733]$ & $[.577,.733]$ & both\\
+2 & $[.702,.733]$ & $[.366,.733]$ & both\\
+3 & $[.3795,.423]$ & $[.613,.635]$ & $1$\\
+4 & $[.408,.423]$ & $[.613,.635]$ & $0$\\
+5 & $[.613,.635]$ & $[.408,.423]$ & $0$\\
+6 & $[.61790,.619]$ & $[.38196,.387]$ & $0$\\
+7 & $[.61338,.61343]$ & $[.38655,.387]$ & $0$\\
+8 & $[.61735,.61737]$ & $[.38263,.387]$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+There is one sloping boundary for profile zero. On $[.61803,.631]\times[.3795,.387]$ the derivative with respect to $u$ exceeds $3$ and that with respect to $v$ lies in $(0,5)$. The value at $(.61803,.38194)$ exceeds $13.8362$. Thus the same exclusion holds throughout the part with
+\begin{equation}\label{sloping}
+ v\ge .38194-.15(u-.61803).
+\end{equation}
+The function \texttt{barriers} checks these claims by \eqref{splitformula}. On a subrectangle it either verifies the value bound directly or verifies positivity of both partial derivatives and tests the lower corner. Otherwise it bisects the longer side.
+
+\subsection{The distinguished peak}
+For profile zero use coordinates $(x,y)=(u,v)$. For profile one use $(x,y)=(v,u)$. Let $F_i(x,y,\la)$ denote \eqref{local} in these coordinates, always at $a=2$. Define
+\[
+ \begin{split}
+ J_0=[1.45,1.52],\quad &J_1=[3.73,3.83],\\
+ G_i(x,y)=\max_{\la\in J_i}F_i(x,y,\la),\qquad
+ &T_i=G_i(\ell,r).
+ \end{split}
+\]
+The coordinate convention puts the first $2$ after an isolated $11$ in focus for $i=0$, and the last $2$ before it in focus for $i=1$. The numerical enclosures are
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$i$& Maximizing phase $\la_i$ at $(\ell,r)$ & $T_i$\\
+\midrule
+0 & $1.487128144866081$ & $13.836164098499909$\\
+1 & $3.780266888606589$ & $77.321006725395725$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each displayed entry has error less than $10^{-14}$. At any fixed phase in $[1.487128,1.487129]$ or $[3.780266,3.780268]$, respectively, we have
+\begin{align}
+ 0<F_{i,x}<2F_{i,y}&\quad\text{on }[.5856,.58661]\times[.41339,.41901],\label{wide}\\
+ F_{i,x}>1.005F_{i,y}>0&\quad\text{on }[.58578,.58661]\times[.41339,.41422].\label{tight}
+\end{align}
+On $[.58578,.58579]\times[.41418,.41422]\times J_i$ the two spatial derivatives are in $(2,6)$ for $i=0$ and $(10,60)$ for $i=1$. The second log-phase derivative is negative there. The function \texttt{slopes} checks these by bisection and interval differentiation. By the smooth extension and strictness, $G_i$ has a smooth extension near $(\ell,r)$ with a unique, interior, maximizing phase. Its derivatives there are the partial derivatives of $F_i$ at $\la_i$.
+
+
+\subsection{Global phase bounds}\label{global}
+Use $c_0=.7$ and $c_1=1.62$ in Lemma~\ref{chart}. For the seven periodic rows of Table~\ref{numbers} the function \texttt{cycle} encloses every tail by 120 successive continued fraction steps starting with $[.36,.74]$. The maximum in a period occurs at the first $2$ in the displayed run for profile zero and the last $2$ for profile one, with the single central digit used for the constant words. The check for the isolated pair at the distinguished center uses the exact tails $(\ell,r)$ in the chosen coordinates.
+
+For clarity, these maximum checks use the following interval algorithm. A tentative root $t_*$ of the first log-phase derivative is obtained by Newton steps. Verify strictly opposite signs, positive on the left, at $t_*\pm10^{-16}$. Check that the second log-phase derivative is strictly negative out to distance $.025$ on both sides by recursive subdivision. The peak is enclosed by a mean value bound on the smaller interval. On any remaining phase interval $B$, including the intervals at other centers, test an upper bound against the lower endpoint of the peak enclosure. The possible bounds are the direct interval value, an endpoint bound under a sign test on the derivative, and either of
+\[
+ f(t)+Df(B)\log(B/t),\qquad
+ f(t)+Df(t)\log(B/t)+\tfrac12D^2f(B)\log^2(B/t),
+\]
+where $t$ is the arithmetic midpoint, $f$ is the sum and $D$ denotes logarithmic differentiation. Subdivide on failure. The check succeeds on the entire phase range.
+
+For even $h\ge6$ in the period $2^h11$, and for a single $11$ in a background of twos, the following are sufficient enclosures. Put
+\begin{align*}
+ X_*&=[.5857864,.5857872], &Y_*&=[.4141893,.4142136],\\
+ B_*&=[.4142135,.4142178],&D_*&=[.7071046,.7071069],\\
+ H_*&=[.3866,.41901].
+\end{align*}
+The five possibilities for $(a,u,v)$ are
+\[
+ (2,X_*,Y_*),\quad (2,Y_*,X_*),\quad
+ (1,B_*,D_*),\quad (1,D_*,B_*),\quad (2,H_*,H_*).
+\]
+Here and below tuples of intervals describe boxes. At the distinguished center $(x,y)\in X_*\times Y_*$ the value exceeds $13.8360$ at $1.4871281$ for profile zero, or $77.3202$ at $3.780267$ for profile one. Every phase in the other four cases, and all phases outside the interior of $J_i$ at that center, give strictly smaller values than the respective test bound. These are the checks in \texttt{uniform}. The bounds on the boxes follow from the recursions in Section~\ref{pairs}. The strict comparisons also hold for all configurations in which every intervening run of twos is sufficiently long, of either parity. Indeed any limiting center as the shortest run grows must be in the all-two background or at finite distance from just one pair. This last assertion uses compactness, without extending the displayed boxes to odd lengths.
+
+\section{Eliminating long runs of ones}\label{exclusions}
+We now prove exhaustiveness. Write
+\[
+ \ph(x)=\frac{1}{1+x},\qquad \psi(x)=\frac{1}{2+x},
+ \qquad g=\frac{\sqrt5-1}{2}.
+\]
+Superscripts on these maps denote iteration. Suppose $M_i\le T_i$ and both digits recur infinitely. By Lemma~\ref{digits} no other digit recurs. We can work with limiting words. A forbidden finite pattern in every limiting word occurs at most finitely often on the original sequence. In using a bound with arbitrarily long runs, we take a limit about the indicated boundary, allowing infinite runs in either direction.
+
+All digit tails are between $(\sqrt3-1)/2$ and $\sqrt3-1$, by alternation of the two extremal digits. A central $2$ in $121$ fails test 1 of Table~\ref{bars}. At the last digit of $212$ the past is at least $\ph(.423)>.702$ and test 2 applies. Thus all runs eventually have length at least two. A tail starting with a full run of twos then lies in $[.408,.423]$. A tail starting with a full run of ones lies in $[.5847,.635]$ and if its length is at least three, in $[.613,.635]$. These bounds follow by applying $\ph^2,\ph^3,\ph^4$ to the first interval and using convergence of the two monotone parity subsequences to $g$.
+
+Consider a run of at least three ones. At the last $2$ immediately before it, the past is at least $\psi(.635)>.3795$ if the run of twos has length two, and at least $.408$ otherwise. Test 3 therefore rules out every such long run of ones for profile one. For profile zero, tests 4 and 5 rule it out whenever either adjacent run of twos has length at least three. In particular any remaining long run is flanked by $22$ on both sides.
+
+\paragraph{Odd lengths.}
+Suppose an odd length at least three recurs for profile zero. Choose the smallest such length $j$. At the first $2$ after an occurrence in a limiting word the coordinates satisfy
+\[
+ u=\ph^j\psi^2(p),\qquad v=\psi(q),
+\]
+where $p$ and $q$ are tails starting with full runs of ones. Here $u\ge g$ and $u<.631$. We claim $q\le u+.00011$. For even length or infinitely many consecutive ones we have $q\le g$. Otherwise its length is at least $j$ and its first following run has exactly two twos. The largest possible value is bounded by the supremum of $\ph^j\psi^2([.577,.635])$, since odd iterates approach $g$ from above. This interval has length less than $.00011$ already at $j=3$ and contracts thereafter. As $\psi(.61814)>.38194$ and $|\psi'|<.15$ to its right, \eqref{sloping} rules out this possibility. The other coordinates needed there follow from $.5847\le q\le.635$.
+
+\paragraph{The even alternatives.}
+No fixed odd length now recurs. If runs of length at least eight occur arbitrarily late, pass to a limit at their right boundaries. The limiting length is even and at least eight, or infinite. Hence $u\ge .61790$, $u\le g$ and $q\le g$, giving $v\ge\psi(g)>.38196$. This contradicts test 6. This argument also handles odd lengths escaping to infinity.
+
+The eventual lengths are now $2,4,6$. A repeated decrease from $4$ to $2$ gives $u\in[.61338,.61343]$ and $v\ge.38655$. For the latter bound a two-one tail is at most $\ph^2\psi^2(.635)<.58690$, because $\psi^2(.635)$ bounds all full two-digit runs of twos or longer from above. A repeated decrease from $6$ to either shorter length gives $u\in[.61735,.61737]$ and $v\ge\psi(.61343)>.38263$. The upper bound $v<.387$ also holds in both cases. Tests 7 and 8 exclude these decreases. A sequence in a finite ordered set with only finitely many decreases is eventually constant. Lengths four and six force the two additional periods in Theorem~\ref{first}. It remains to examine length two. The elementary interval endpoints used in this argument are checked by \texttt{digit\_checks}.
+
+\section{The pair of ones and the direction of comparison}\label{pairs}
+We now have runs $11$ separated by strings $2^h$, $h\ge2$. For profile zero read the word forward, for profile one backward. In this reading direction a test is made at the first $2$ in a run. Let $k$ be the preceding run length of twos and $h$ the current length. The adapted coordinates of Section~\ref{tests} are
+\begin{equation}\label{rec}
+ x=f_k(p),\qquad y=\psi^{h-1}(q),\qquad
+ f_k(p)=\ph^2\psi^k(p)=1-\psi^{k+1}(p),
+\end{equation}
+where $p,q$ start with the adjacent pairs of ones. Infinite indices mean the limiting constant. Put $\delta_j(p)=\psi^j(p)-r$. On the tails used here,
+\[
+ \delta_{j+1}(p)=-r\,\psi^{j+1}(p)\delta_j(p),\qquad
+ |\delta_{j+1}(p)|\le .18|\delta_j(p)|.
+\]
+Starting with $[.5847,.5873]$ for the tails after $11$ in the sense of including that pair, \eqref{rec} improves the bounds on every such tail to $[.5856,.58661]$. Indeed the extremes for $f_k$ are bounded by those for $k=2,3$ on the larger interval. For $h\ge3$ we have $.41339<y<.41901$, and for $h\ge2$ we have $y>.3866$.
+
+For fixed $j$, the ratio of the largest to the smallest $|\delta_j|$ on $[.5856,.58661]$ is less than $1.006$. To see this, $\psi^j$ is a fractional linear map with nonnegative coefficients. Subtract its value at $r$. For $p'>p>r$ the ratio is at most $(p'-r)/(p-r)$ since the denominator increases. On $[\ell,.58661]$ the bound improves to $1.005$.
+
+\paragraph{Excluding recurrent odd lengths.}
+If any fixed odd length recurs, take the smallest one, $h$, and pass to a limiting word with that current run. Then $t=y-r>0$. If $k$ is even or infinite we have $x\ge\ell$. If it is odd then $k\ge h$ and
+\[
+ \ell-x\le 1.006(.18)^2 t<t/25 .
+\]
+Compare with $(\ell,r)$ at the fixed phase $\la_i$. Along the segment to $(x,y)$ inequality~\eqref{wide} ensures a strictly positive increment, also when the first coordinate decreases. This contradicts $M_i\le T_i$.
+
+\paragraph{Excluding recurrent changes of even length.}
+After this exclusion every full length in a limiting word is even or infinite. In particular all the tails starting with $11$ are at least $\ell$. Consider an increase from a finite $k$ to $h\ge k+2$, allowing $h=\infty$. Write $s=x-\ell>0$. Then $0\le r-y\le1.005s$ by \eqref{rec} and the improved ratio. The whole segment is in the box of \eqref{tight}. At $\la_i$ this gives a strictly larger value than $T_i$.
+
+If there is any bounded recurrent length, choose the smallest, $k$. Unless the sequence is eventually constant $k$, it has infinitely many exits from $k$ and infinitely many entrances. Use exits for profile zero, entrances for profile one, and pass to a limiting pair. The other length must tend along a subsequence to a larger even number or to infinity. We have just excluded this. If there is no bounded recurrent length, the lengths tend to infinity.
+
+\paragraph{Evaluation of the remaining words.}
+For a constant even $h$ let $p_h$ be the fixed point of $f_h$. At the distinguished center we have $x=p_h$, $y=\psi^{h-1}(p_h)$. For $h\ge6$ the bounds of Section~\ref{global} follow by using $k=6$ and the limiting tail in the two parity sequences. In detail the two neighbors at the ones have values $\psi^h(p_h)$ and $\ph\psi^h(p_h)$, and an interior two has a positive number of twos on each side before the next pair of ones. This gives exactly the five boxes stated there.
+
+Put $s_h=p_h-\ell$ and $t_h=r-\psi^{h-1}(p_h)$. Both are positive and
+\[
+ s_h<t_h/25,\qquad t_{h+2}<t_h/25.
+\]
+Compare the value at the optimum phase for $h$ with that for $h+2$ at the same phase. The increase in $y$ is at least $24t_h/25$ and any loss in $x$ is at most $t_h/25$. The spatial derivative bounds on $J_i$ prove strict increase for $h\ge6$. The values tend to $T_i$. The checks in Section~\ref{global} give the smaller cases and the interleaving in Table~\ref{numbers}.
+
+When $h_j\to\infty$ the limiting words consist of the all-two background and shifts of the isolated pair $11$. The distinguished center on that pair gives exactly $T_i$ and all other cases are bounded by Section~\ref{global}. Conversely the preceding proof excluded all other equality cases. Such slopes are uncountable, for example by taking $h_j=2j$ or $2j+1$ independently. Their frequency of ones is zero. For any $\delta\in(0,1/2)$ the number of binary words of length $n$ with at most $\delta n$ ones is at most $\exp(n[-\delta\log\delta-(1-\delta)\log(1-\delta)])$. Their continued fraction intervals shrink uniformly exponentially by the denominator recursion. Taking countably many starting indices, then $\delta\downarrow0$, proves dimension zero. This completes the proof of Theorem~\ref{first}.
+
+
+\section{The joint limit from the right}\label{edges}
+
+The exclusion proof yields more than an enumeration of low values. Let
+\begin{align}
+ A_i'&=\partial_x G_i(\ell,r),\quad B_i'=\partial_y G_i(\ell,r),\quad
+ c=(r+r^{-1})\frac{\ell-r}{\ell+r^{-1}},\nonumber\\
+ S_i&=c B_i',\qquad q_i=\rho^2 A_i'/B_i',\qquad a_i^*=q_i/\rho^2 .
+ \label{response}
+\end{align}
+The primes in $A_i',B_i'$ indicate derivatives of the local functions. They are constants. The following entries have errors less than $10^{-8}$ by \texttt{edge\_constants}.
+\[
+\begin{array}{c|rrrr}
+ i&A_i'&B_i'&q_i&a_i^*\\\hline
+ 0&3.468310708&3.443851552&.029646323&1.007102268\\
+ 1&37.148341713&28.748228588&.038038694&1.292195851
+\end{array}
+\]
+In particular $\rho^2<q_0<q_1<.039$. The small strict difference $q_0-\rho^2$ matters even though the corresponding sensitivities are numerically close.
+
+\begin{lemma}\label{near}
+If $M_i$ tends strictly from above to $T_i$ along a sequence of slopes, the slopes eventually have the coding \eqref{paircode} without the condition $h_j\to\infty$. Their smallest recurrent run length $b$ is finite and tends to infinity. In this regime, writing $z_h=(-\rho)^{h-1}$, one has
+\begin{align}
+ Z_0&=\limsup_{j\to\infty}(z_{h_j}-q_0 z_{h_{j-1}})+O(\rho^{2b-2}),\nonumber\\
+ Z_1&=\limsup_{j\to\infty}(z_{h_j}-q_1 z_{h_{j+1}})+O(\rho^{2b-2}).\label{edgesformula}
+\end{align}
+The error is uniform. Both $Z_i$ are positive and comparable to $\rho^{b-1}$ there.
+\end{lemma}
+
+\begin{proof}
+The first digit exclusions had a fixed margin above $T_i$, including the sloping exclusion. Thus they apply in a full right neighborhood. The two exceptional periodic alternatives have fixed values, leaving the paired coding. An infinite sequence of lengths with no recurring bounded length gives equality, already treated.
+
+Suppose $b$ stays bounded. Pass to a subsequence where it is fixed. If any odd length stays recurrent along infinitely many of the slopes, in the sense that one fixed odd length recurs for each of those slopes, pass to a further subsequence where the smallest such odd length is fixed. Select a limiting word for each slope at that length. Compactness gives a further limit satisfying the same inequalities in the odd-length comparison, with $y-r$ bounded below by a positive constant. Its value exceeds $T_i$, a contradiction. Otherwise every fixed odd length eventually disappears from the recurrent sets. In particular $b$ is even. A constant eventual $b$ has value below $T_i$. Take an exit or an entrance as in the even-length comparison and pass to a limit across slopes. The limiting neighboring length is larger even or infinite, and $x-\ell$ is bounded below away from zero. Again the strict comparison contradicts convergence. This proves $b\to\infty$.
+
+The fractional linear map $\psi$ has fixed points $r,-1/r$ and multiplier $-\rho$ at $r$. Consequently
+\begin{equation}\label{mob}
+ \psi^j(p)-r=(r+r^{-1})\frac{(-\rho)^j(p-r)/(p+r^{-1})}
+                                   {1-(-\rho)^j(p-r)/(p+r^{-1})}.
+\end{equation}
+All tails beginning with $11$ in limiting words are $\ell+O(\rho^{b+1})$. From \eqref{rec}, in either reading direction, at a run of length $h$ with preceding length $k$,
+\[
+ x-\ell=-c\rho^2 z_k+O(\rho^{2b-2}),\qquad
+ y-r=c z_h+O(\rho^{2b-2}).
+\]
+Use the smooth local maximum from Section~\ref{tests} and Taylor's formula. All competing centers have a fixed gap except these distinguished ones by Section~\ref{global}. A maximum over limiting edges equals a limsup over the consecutive pairs, with $z_\infty=0$ at any infinite length. This proves \eqref{edgesformula}.
+
+For odd $b$ the leading limsup for each $i$ is at least $(1-q_i)\rho^{b-1}$. For even $b$ with departures, follow a shortest run by a different one in the appropriate orientation. The bound is then $(q_i-\rho^2)\rho^{b-1}$. A constant eventual even $b$ gives a negative leading term in both coordinates. The upper bound $(1+q_i)\rho^{b-1}$ is immediate. The errors are of smaller order, proving the last assertions.
+\end{proof}
+
+For the periodic family $2^h11$, either parity, the proof gives the more precise relation
+\begin{equation}\label{ratios}
+ M_i-T_i=S_i(1-q_i)(-\rho)^{h-1}+O(\rho^{2h-2}).
+\end{equation}
+In particular the ratio of successive deficits in the infinite increasing part of either list tends to $\rho^2$.
+
+\begin{theorem}[A countable joint limit set]\label{tangent}
+Fix the parity of $b$. For each finite cyclic sequence of nonnegative offsets $d_j$ containing $0$, set $v_j=(-1)^{b-1}(-\rho)^{d_j}$. For even $b$ omit the all-zero sequence of offsets. Form the vectors
+\begin{equation}\label{tangentpoints}
+ \left(\max_j(v_j-q_0v_{j-1}),\quad \max_j(v_j-q_1v_{j+1})\right).
+\end{equation}
+The closure of these vectors is compact and countable. It is the set of all limits of $\rho^{1-b}(Z_0,Z_1)$ from the right with that parity and $b\to\infty$. The two coordinates in this set are bounded away from zero.
+\end{theorem}
+\begin{proof}
+Each coordinate belongs to the difference of two compact countable geometric sets, including their zero limit points and applying the appropriate multiplicative factor. These differences are compact and countable. The lower bounds are those in Lemma~\ref{near}. To approximate the leading pair of limsups for a given $b$, start at a sufficiently late occurrence of $b$, see edges within a given tolerance of each of the limsups, and return to $b$. All edges in this segment are bounded above by the limsups plus the tolerance in the respective coordinates. Identify the two endpoint symbols to obtain a cycle without adding an edge. In the nonconstant even case include a departure. Conversely repeat any cycle with lengths $b+d_j$. The uniform error in \eqref{edgesformula} after rescaling tends to zero and the lower bounds ensure approach from the right. A diagonal choice gives the closure.
+\end{proof}
+
+\section{Dimension tools for the digit sets}\label{tools}
+We give details about the transition from two tails to the dimensions of peaks. Throughout this proof $\hd$ denotes Hausdorff dimension and $\bd$ upper box dimension. Let $I_w$ be the full continued fraction cylinder of a finite word $w$. The corresponding inverse branch $\psi_w$ is the composition of maps $x\mapsto1/(a+x)$ in the written order. Its derivative in absolute value is $(q+q'x)^{-2}$, where $q$ is the denominator of $w$ and $0\le q'\le q$ the preceding one. Thus distortion is at most four, $|I_w|\asymp q^{-2}$ and
+\begin{equation}\label{distort}
+ |I_{wv}|\asymp |I_w||I_v|.
+\end{equation}
+The denominator is unchanged on reversing the word, by transposing the product of the symmetric digit matrices.
+
+\begin{lemma}[One-sided tails]\label{sft}
+For a mixing subshift of finite type on digits $1,2$ with more than one periodic orbit, the past and future tail sets both have equal Hausdorff and upper box dimensions $d$. Their local subsets obtained by prescribing an admissible finite prefix have the same dimension. One can approximate $d$ from below by dimensions of regular Cantor sets given by arbitrary concatenations of finitely many return words of equal length. These words may be required to start and end at a fixed state and include a fixed admissible buffer at each join.
+\end{lemma}
+\begin{proof}
+Use a finite memory presentation of the shift and let $P_n(s)=\sum_{|w|=n}|I_w|^s$ over its words. Equation~\eqref{distort} gives an upper multiplicative estimate. Inserting a bridge of a common fixed length between any two allowed words gives the lower estimate at length $n+k+B$. For fixed $B$, sums at lengths $j$ and $j+B$ are comparable uniformly in $j$, using extension of words and bounded digits. Hence
+\[
+ P_n(s)\asymp \exp(nP(s)).
+\]
+Indeed the logarithms are additive up to a constant, so their quotients converge by subadditivity with a constant added, and repetition of each fixed block length bounds the distance from the linear function uniformly. The exponential bounds on cylinder lengths give a continuous strictly decreasing pressure with a unique root $d$. Reversal leaves the pressure unchanged.
+
+At the root, stop words at first cylinder length below $t$. These cylinders have lengths comparable to $t$. For $n$ larger than every stopping length the total $d$-weight of extensions of each stopped word to length $n$ is comparable to the $d$-power of its length by the same bridge estimate. Thus there are $O(t^{-d})$ stopping words. For the lower bound fix $s<d$, attach prescribed buffers and bridges of fixed total length at the ends of every word of length $n$ and make the resulting words freely concatenable. They are distinct since the original words occupy identical positions. For large $n$ the sum of the $s$-powers of their minimum absolute derivatives exceeds one. They give a regular Cantor set with dimension at least $s$.
+
+For this last estimate, restrict the branches to a compact interval enclosing the digit tails in $(0,1)$, so that distinct word images are separated. Give each branch probability proportional to the $s$-power of its minimum derivative. Product probabilities on a cylinder are at most a constant times its length to the power $s$. At a stopping scale each interval of that scale meets a bounded number of stopped cylinders by separation, bounded distortion and the positive minimum contraction in the finite family. The mass bound gives the dimension claim. Adding a fixed prefix is bi-Lipschitz. This proves the lemma.
+\end{proof}
+
+The finite families just constructed satisfy the nonessential affinity hypothesis of Moreira's image theorem. We include the argument to specify the version needed. Suppose a $C^2$ coordinate change $H$ with nonzero derivative made the second derivative of the transformed expanding map vanish on its Cantor set. The same would hold for every transformed inverse iterate. For an inverse branch $f$ and $x$ on the Cantor set, the chain rule gives
+\[
+ \frac{H''(x)}{H'(x)}
+  =\frac{(f^j)''(x)}{(f^j)'(x)}
+   +\frac{H''(f^j(x))}{H'(f^j(x))}(f^j)'(x).
+\]
+The second term tends to zero. The first tends to $-2/(x-p_f)$, where $p_f<0$ is the other fixed point of the fractional linear transformation. For instance the pole of $f^j$ is the negative reciprocal of the continued fraction with the reversed repeated word. Its limit is $p_f$. Two distinct freely concatenable words of equal length have different infinite reversed repetitions, hence different $p_f$. This is a contradiction. The same argument applies to a finite prefix-free family of unequal lengths when no two words are powers of the same word. Prefix-freeness excludes that possibility. A fixed outer branch can equivalently be included in the observed function.
+
+We will use \cite[Theorem 1]{image} in the following form. If $K_1,K_2$ are regular Cantor sets, the first $C^2$ and nonessentially affine, and $f$ is $C^1$ near their product with both partial derivatives nonzero at some point of the product, then
+\begin{equation}\label{moreira}
+ \hd f(K_1\times K_2)=\min(1,\hd K_1+\hd K_2).
+\end{equation}
+All dimensions to which we apply it tend to zero. For products of two independent ranges the sum of their Hausdorff dimensions is a lower bound, by taking product measures with the usual ball estimates for smaller exponents. The ranges used here are compact.
+
+\paragraph{Peak values from two tails.}
+For a fixed finite central configuration with all runs large, the function giving the distinguished peak is a smooth extension of $G_i$ composed in each variable with an inverse continued fraction branch. Both partial derivatives are nonzero by the bounds above. The upper dimension for a single peak is at most twice a common upper box bound for the tail sets, by Lipschitz continuity on the compact part in question. To see the reduction for a limsup, take a limiting word where the peak is attained. If one adjacent tail ends in the all-two background it belongs to a countable exceptional set. If the run containing the center tends to infinity, the corresponding $y$ is $r$. Such values are covered by the same bound. A countable union over fixed configurations still gives this Hausdorff upper bound. For a joint upper estimate take a product of the underlying compact tail sets, using two tails for each coordinate, before applying the different functions and taking the countable union.
+
+\paragraph{Joining prescribed peaks.}\label{join}
+We record the realization argument used twice below. Suppose one or two distinguished configurations with fixed central digits and free left and right regular Cantor tails have the following property. For each requested peak one designated center wins by a uniform positive margin over all other centers, including all allowed joins away from the designated centers. For a finite list of choices of the infinite tails, copy longer and longer centered pieces into a one-sided word, cycling through the configurations and joining them at the common buffers. The buffers and free blocks can be chosen to keep all constraints on neighboring runs. Any limit at bounded distance from a designated center sees the prescribed two-sided configuration. Limits with distance to the designated centers tending to infinity satisfy the upper bound for the other centers. Lemma~\ref{chart} then realizes the exact requested maxima. The other centers in this argument refer to their full phase optima. Consequently \eqref{moreira} applies independently to each pair of tails when the designated centers for the two coordinates are in different configurations.
+
+
+\section{Intervals with exact dimension identities}\label{plateausec}
+
+For a large even integer $m$ let $e=m-2$. In the paired coding consider the two rules
+\[
+ \begin{array}{ll}
+ \ssG_m&h\ge m,\\
+ \ssH_m& h\in\{e\}\cup[m,\infty),\quad e\text{ can only be followed by }e\text{ or }m .
+ \end{array}
+\]
+The rule for $\ssH_m$ uses the ordinary direction of reading. Use closures of bi-infinite digit strings obeying these rules. As digit shifts these are of finite type. Require every one to occur in an exact pair, and prohibit the finitely many short separations. For $\ssH_m$, after recognizing $e$ followed by a pair one must see the next pair after exactly $e$ or $m$ twos. This condition is also local, including when a sequence ends in twos. Arbitrarily long strings of twos are admitted. A run $e$ can be exited through $m$. Words can be connected by runs of consecutive lengths $m$ and $m+1$ and fixed connectors, with total digit lengths adjusted by the coprime numbers $m+2,m+3$. This proves mixing. Write $d_m,\wt d_m$ for the dimensions of the respective one-sided digit sets. The dimension is unchanged upon taking arbitrary finite prefixes.
+
+\begin{theorem}[Plateaus and a dimension difference]\label{plateau}
+For all sufficiently large even $m$ let
+\[
+ .22\rho^{m-1}\le\eps\le.23\rho^{m-1}.
+\]
+Among slopes with positive excesses, the restrictions $Z_0\le\eps$ and $Z_1\le\eps$ are respectively equivalent to eventual membership in $\ssH_m$ and $\ssG_m$. In particular
+\begin{equation}\label{tabD}
+\begin{array}{c|cc}
+ I&\hd\RR_I(\eps)&\hd Z_I(\RR_I(\eps))\\\hline
+ \{0\}&\wt d_m&2\wt d_m\\
+ \{1\}&d_m&2d_m\\
+ \{0,1\}&d_m&4d_m
+\end{array}
+\end{equation}
+With $\kappa=1/2+\log(9/8)/L$,
+\begin{align}
+ d_m&=\frac{W(m+\kappa)}{L(m+\kappa)}
+          +O\left(\frac{W(m)^2}{m^3}\right),\label{asym}\\
+ \wt d_m-d_m&\sim\frac{W(m)^2}{Lm^3}.\label{diff}
+\end{align}
+\end{theorem}
+
+\begin{proof}[Proof of the digit rules]
+For slopes in either right interval, Lemma~\ref{near} lets us use its lower bounds, uniformly, with $b$ tending to infinity. A smallest odd length $b\le m-1$ is impossible. A smallest even length $b\le m-4$ is impossible by
+\[
+ (q_0-\rho^2)/\rho^4>.24,\qquad q_1>q_0 .
+\]
+For profile one, $b=m-2$ is impossible as well since $(q_1-\rho^2)/\rho^2>.29$. Here the strict comparisons absorb the smaller-order errors. In profile zero with $b=m-2$, a recurrent $m-1$ is still impossible, since at that length the leading term after division by $\rho^{m-1}$ is at least $(1-q_0)/\rho$.
+
+The error after this normalization is now $o(1)$ uniformly. For lengths $\ge m$ next to each other the leading normalized term is at most $\rho+q_i<.21$. In profile zero a current $e$ has negative value. An edge $e\to m$ gives $q_0/\rho^2-1<.008$. Every edge $e\to h$ with $h>m$ gives at least $q_0/\rho^2-\rho^2>.9$. These strict bounds prove both directions of the assertions, since a violation that occurs arbitrarily late supplies a limiting edge. Conversely a slope with the stated eventual restrictions has the upper bound by the same expansion, which in the long-run regime follows directly from \eqref{rec} and \eqref{mob}. The cases with no recurring bounded length or with constant eventual even length do not have positive excess. Together they have dimension zero by Theorem~\ref{first}. Every other case in these shifts has both excesses positive by the two lower bounds in Lemma~\ref{near}. This proves the first column of \eqref{tabD}.
+\end{proof}
+
+\subsection{The local maxima in the two shifts}
+We verify the exact dimension lower bounds, since separate optimizers in two coordinates need not be jointly attainable. The upper bounds follow from Lemma~\ref{sft} and the two-tail estimate in Section~\ref{tools}.
+
+In either shift the absolute maximum for a single coordinate under consideration must be at a gap $h=m+1$. Indeed the normalized leading value with the factor $\rho^{m-1}$ removed is there at least $\rho(1-q_i)$. At all other lengths in $\ssG_m$ it is at most $\rho^3+q_i$. For $\ssH_m$ in profile zero the only extra possibilities have a negative value or are bounded by $.008$. These comparisons are uniform and strict for large $m$. They apply to the individual distinguished phases by the local proof of \eqref{edgesformula}.
+
+In $\ssG_m$ write $t_m=f_m(t_m)$ for the unique fixed point in the tail interval. The largest possible tail starting with a pair of ones is $t_m$. In fact $f_m$ is increasing and its whole image on the tail interval $[.5856,.58661]$ lies strictly above every other allowed image. This follows from \eqref{mob}, or from the factor $.18$ per step and the ratio $1.006$ used in Section~\ref{pairs}. Thus the maximizing tail is uniquely the repetition of length $m$. For a central $m+1$ the ordinary and reversed values, as functions of the left and right tails $p,q$ beginning at the two bounding pairs, are
+\begin{equation}\label{twomax}
+  G_0(p,\psi^m(q)),\qquad G_1(q,\psi^m(p)).
+\end{equation}
+The maps are strictly increasing in both arguments since $m$ is even. Each has the unique maximal configuration with $p=q=t_m$.
+
+For $\ssH_m$ the unrestricted largest tail in either direction uses only $e$, by the same argument. The gap directly before a central $m+1$ cannot be $e$. Thus the maximizing past is $f_m(t_e)$, and the maximizing future is $t_e$. Both are simultaneously feasible in
+\[
+ \ldots,e,e,m,\ \boxed{m+1},\ e,e,\ldots .
+\]
+These descriptions refer to gaps between pairs, and characterize the unique maximal central configuration in each case.
+
+Choose regular past and future sets as in Lemma~\ref{sft} with dimensions arbitrarily close to the appropriate $d_m$ or $\wt d_m$. Impose a buffer of length $m+2$ in gap notation at the boundaries of each free block. A central $m+1$ in a free block is at uniformly bounded distance from such a buffer. Compactness and uniqueness exclude the absolute maximum there by a fixed positive margin, also at joins with additional buffers. Insert a long central piece of a maximizing configuration, finishing on both sides with buffers before reaching free blocks. In $\ssH_m$ insert $m$ after a final $e$ when needed to exit legally. There is only one $m+1$ in this prescribed piece. Its peak tends uniformly to the absolute maximum as the piece grows. For a sufficiently long fixed piece this center wins, independently of the two free tails. By the joining argument and \eqref{moreira}, the image dimension is at least twice the approximating dimension. This gives both single-coordinate lower bounds by passage to the supremum.
+
+For the joint case use $\ssG_m$. In one prescribed piece take $N+1$ gaps $m$ on the left of the central $m+1$ and $N$ on the right, and reverse these choices for the other piece. Follow the strings on each side by the buffer $m+2$ and the regular free tails. To check the strict choice between the two centers, note that the distances
+\[
+ t_m-f_m^N f_{m+2}(z)
+\]
+for the shorter side are comparable to one another by absolute constants, uniformly in $z$ on the tail interval, $m$ large and $N\ge1$. This follows from \eqref{mob} for the first gap $m+2$ and the distortion bound for $f_m^N$. One more $f_m$ reduces the distance by a factor $O(\rho^m)$. In each expression in \eqref{twomax} the first-argument sensitivity of $G_i$ is bounded below, while the dependence through $\psi^m$ is $O(\rho^m)$ by \eqref{mob}. Consequently the first piece wins for profile zero and the second for profile one, uniformly over all four tails. Choose $N$ large enough to beat every background center as well. The range thus contains the Cartesian product of the two independent compact images. This proves the remaining lower bound of \eqref{tabD}.
+
+\subsection{Computing the dimensions of the two shifts}\label{pressure}
+After a prefix the inverse branches on tails starting with $11$ are $f_h$. Differentiating \eqref{mob} gives, with $d_\star=1+\log(9/8)/L$ throughout these dimension estimates,
+\begin{equation}\label{weights}
+ |f_h'(p)|=\rho^{h+d_\star}(1+O(\rho^m)).
+\end{equation}
+Indeed $p=\ell+O(\rho^m)$ on the hull for $h\ge m-2$ and the limiting coefficient is
+$(r+r^{-1})^2/(\ell+r^{-1})^2=8/9$ multiplying $\rho^{h+1}$. These bounds hold on a common invariant interval $[\ell-C\rho^m,\ell+C\rho^m]$ for fixed sufficiently large $C$, by \eqref{mob}. Distinct $h$ give disjoint images with gaps by alternating sign and geometric contraction.
+
+For $s>0$ put $x=Ls$, $w_h=e^{-(h+d_\star)x}$ and $B_m(x)=\sum_{h\ge m}w_h$. The dimension equations up to exponentially small errors are
+\begin{equation}\label{twoequations}
+ B_m(x)=1,\qquad B_m(x)+\frac{w_e w_m}{1-w_e}=1 .
+\end{equation}
+For the second, parse the sequences into $h>m$ and $e^j m$ for $j\ge0$. This is a prefix-free code in gap symbols. Sequences ending in $e^\infty$ form a countable exception. Covers by the resulting compositions give an upper estimate using the upper derivative in \eqref{weights} raised to $s$. For a lower estimate use any finite selection whose sum of powers of the lower derivatives exceeds one, and the mass argument in Lemma~\ref{sft}. Passing to the full sum is legitimate by monotone convergence. More explicitly, both dimensions are squeezed between the roots divided by $L$ after replacing $d_\star$ by $d_\star\pm C'\rho^m$ in every weight. This replacement costs $O(\rho^m)$ in the roots, for example by scaling $x$ by a factor $1+O(\rho^m/m)$ in each direction.
+
+For the first equation use $B_m=e^{-(m+d_\star)x}/(1-e^{-x})$. Taking logarithms gives
+\[
+ (m+d_\star-1/2)x+\log x=O(x^2).
+\]
+Its solution is $x=W(m+\kappa)/(m+\kappa)+O(W(m)^2/m^3)$, by the mean value theorem, giving \eqref{asym}. At that solution $w_e\sim w_m\sim x$ and $-B_m'(x)\sim m$. The extra term in \eqref{twoequations} is $\sim x^2$ and its derivative is $O(mx^2)$. These estimates hold throughout an interval of radius $2x^2/m$ about the first root, so the second root exceeds it by $(1+o(1))x^2/m$. This proves \eqref{diff} and completes Theorem~\ref{plateau}.
+
+\begin{proof}[Proof of Theorem~\ref{mainDim}]
+For a general small $\eps$, two successive even values of $m$ in Theorem~\ref{plateau} bound each dimension by monotonicity. Both indices equal $U/L+O(1)$. Differentiating $W(z)/z$ gives $-W(z)^2/(z^2(1+W(z)))$. This proves \eqref{rough} with its stated error for both dimensions. At the two ends of each plateau $U$ varies by the fixed amount $\log(23/22)$. The leading term varies by a quantity asymptotic to $\log(23/22)\log U/U^2$, multiplied by $2|I|$ for the second formula. The exact dimensions remain constant, proving the little-oh obstruction.
+\end{proof}
+
+
+\section{A uniform formula through the transitions}\label{transition}
+The two terms retained in Theorem~\ref{plateau} can change at different scales. We now compute the first correction uniformly, including thresholds extremely close to a change. For large even $m$ choose $\tau_i\in[.22,.22/\rho^2]$ for $i$ in a nonempty $I\subset\{0,1\}$. Define
+\[
+ \sC=\{\al\in\BA\cap(0,1):0<Z_i(\al)\le \tau_i\rho^{m-1},\ i\in I\},
+ \qquad x_0=W(m)/m .
+\]
+Use an auxiliary geometric variate $Y$ with
+\[
+ \Prob(Y=j)=(1-e^{-x_0})e^{-jx_0},\quad j\ge0,\qquad v_j=-(-\rho)^j .
+\]
+The following products contain separate probabilities even when the bounds $\tau_i$ agree. The two orientations test different adjacent lengths. Put
+\begin{align}
+ p_e&=\prod_{i\in I}\Prob(a_i^*+v_Y\le\tau_i),&
+ p_o&=\prod_{i\in I}\Prob(\rho^{-1}-q_i v_Y\le\tau_i),\nonumber\\
+ \xi&=m+\kappa-p_e-p_o,&
+ D&=\frac{W(\xi)}{L\xi}.\label{transitionD}
+\end{align}
+
+\begin{theorem}[Uniform estimate]\label{fine}
+Uniformly over the indicated bounds and choices of $I$,
+\begin{align*}
+ \hd\sC&=D+O(x_0^2/m),\\
+ \hd Z_I(\sC)&=2|I|D+O(x_0^2/m).
+\end{align*}
+\end{theorem}
+
+For example, for a common fixed $\tau_i=\tau$ other than the two transition values, $p_e$ tends to $\one_{\{\tau>\max_{i\in I}a_i^*\}}$ and $p_o$ to $\one_{\{\tau>1/\rho\}}$. At a critical value each factor whose inequality is exactly at its limiting threshold tends to $1/2$. In particular both odd factors together give $1/4$ at $\tau=1/\rho$. More generally, if a single bound differs from the relevant critical value by $\delta_m\to0$, of fixed sign, and
+\[
+ (x_0/L)\log(1/|\delta_m|)\longrightarrow u\in[0,\infty],
+\]
+then that factor tends to $(1+\operatorname{sgn}(\delta_m)e^{-u})/2$. Indeed before the sizes of the signed powers fall below $|\delta_m|$ only one parity is accepted, and beyond that point either both or neither. Changing a fixed multiplier of a signed power shifts the cutoff by $O(1)$ indices.
+
+\subsection{Single short gaps}
+Choose a fixed integer $K\ge8$, and call $h\ge m+K$ long in this proof only. The other gaps will be called short. The smallest recurrent length is at least $m-4$ for large $m$. In fact $(q_0-\rho^2)/\rho^6>8$ whereas $.22/\rho^2<7.5$, so the lower bounds from Lemma~\ref{near} exclude smaller even lengths. Its odd bound excludes smaller odd lengths. After a finite prefix we may take all lengths at least $m-4$.
+
+After division by $\rho^{m-1}$ the pointwise expansion in the proof of Lemma~\ref{near} has error at most
+\[
+ \Delta_m=C_0\rho^{m-9}
+\]
+for a fixed $C_0$ in both coordinates, at every distinguished center for such words. This also applies to the two-sided limits used to test a limsup. Denote the long neighbor tested in a given orientation by $h'=m+j$. For an isolated short gap, with long gaps on each side, the only nontrivial restrictions are as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Short gap & Dominant expression for $i$ & Neighbor for $i=0$\\
+\midrule
+$e=m-2$ & $a_i^*+v_j$ & right\\
+$o=m-1$ & $\rho^{-1}-q_i v_j$ & left\\
+$m+1$ & $\rho-q_i v_j$ & left\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $i=1$ reverse the last column. A current $e$ gives a large negative term. Its positive effect is at the next run in the oriented reading, which explains the first row. The last row automatically passes the test and will be used to realize peaks. To check the remainders of this list, an isolated $m-4$ gives $q_i/\rho^4+v_j>7.5$ in its neighboring run, and an isolated $m-3$ is too large at its own center. When $h\ge m$ and $h\ne m+1$, an isolated short gap contributes at most $\max(\rho^3+q_i\rho^K,q_i+\rho^K)$ either at itself or in the adjacent long run. Edges between long gaps contribute at most $(1+q_i)\rho^K$. The large positive expression for $o$ is followed in the oriented reading by a negative correction to its neighbor. All of these bounds have fixed margins relative to the smallest budget $.22$ and the smallest dominant value in the last row.
+
+\paragraph{Finite rules above and below.}
+Take $H=2m-C_1$ with $C_1$ a sufficiently large fixed integer. For a fixed row and orientation the values of its expression for $m+K\le h'\le H$ are separated by more than $100\Delta_m$. Indeed consecutive powers of one parity differ by a factor $\rho^2$, and the smallest size is at least $q_0\rho^{m-C_1}$. Opposite nonzero signs only increase separation.
+
+For an upper shift, allow an isolated short gap to pass each relevant comparison if the long neighbor exceeds $H$ or if the displayed expression is at most $\tau_i+2\Delta_m$. Exclude isolated $m-4,m-3$, and place no restrictions on clusters containing consecutive short gaps. If a disallowed isolated pattern occurred arbitrarily far out it would have a limiting violation, by the strict margin and compactness. This defines an upper cover, allowing arbitrary finite prefixes.
+
+For a lower construction require every short gap to have at least two intervening long gaps before the next short one. Exclude $m-4,m-3$. In the three rows require the relevant neighbors to be at most $H$ with expressions at most $\tau_i-2\Delta_m$. An unused side has no restriction beyond being long. For each row and each requested orientation, if there are fewer than two allowed neighbor choices, omit that row altogether. Otherwise reserve the best allowed neighbor, meaning the one giving the largest displayed value, for a use below and remove it from the free choices on that side. The $m+1$ row always has many choices. These rules for the background will also permit the insertion of one reserved choice at a time without exceeding a budget.
+
+\subsection{The cost of the restrictions}
+Let $x=Ls$, $w_h=e^{-(h+d_\star)x}$ as in Section~\ref{pressure}. It suffices first to take $|x-x_0|=O(x_0/m)$ with any sufficiently large fixed implicit constant. Write
+\[
+ B=\sum_{h\ge m+K}w_h,\qquad A=\sum_{h=m-4}^{m+K-1}w_h .
+\]
+Throughout this range $B=1+O(x_0)$ and $A=O(x_0)$ because $e^{-mx_0}=x_0$. For a permitted isolated short $h$, let $B_h^-,B_h^+$ be the sums of long weights over its allowed left and right neighbors. For either upper or lower rules the total weight of the single-long and long-short-long choices is
+\begin{equation}\label{tickets}
+ B+\sum_h w_h B_h^-B_h^+
+       =B_m(x)+x_0(p_e+p_o)+O(x_0^2).
+\end{equation}
+We justify uniformity, which matters at the critical values. The normalized tail weights starting at $m$ give precisely a geometric distribution with parameter $x$ in place of $x_0$. The total variation change is $O(|x-x_0|/x_0)$, by summing the absolute derivatives of $(1-e^{-x})e^{-jx}$. This is $O(1/m)$. The discarded $K$ initial offsets and the tail $h'>H$ each have weight $O(x_0)$, since $e^{-(m-C_1)x}=O(x_0)$. Moving the test by $2\Delta_m$ changes at most one retained offset on a side. Reserving one choice costs $O(x_0)$ in its side sum. Omitting a row if one side has fewer than two choices gives the same order of error in the product. Thus each ordinary short $h\ge m$ contributes $w_h+O(x_0^2)$, and each exceptional short gap contributes $x_0$ times the corresponding probability product, with error $O(x_0^2)$. There are a bounded number of short gaps. This proves \eqref{tickets}.
+
+For the upper construction group short gaps into maximal clusters in which successive short gaps are separated by zero or one long gap. A cluster with at least two short gaps can be covered, ignoring its boundary constraints, with total word weight bounded by
+\[
+ \sum_{j\ge2} A^j(1+B)^{j-1}=O(x_0^2).
+\]
+Singleton clusters can use their two neighboring long gaps without overlap, since two or more long gaps separate the clusters. The remaining symbols are single long gaps. Thus these three types of pieces cover every tail after a possible finite prefix. A tail with a final infinite cluster is covered separately by taking arbitrarily many short symbols with at most one intervening long symbol. The associated geometric ratio $A(1+B)$ is less than one. Tails ending in infinitely many twos after a final pair are countable.
+
+For the lower construction concatenate only single long gaps and allowed triples. There is a unique parsing from the beginning, since the second letter is short precisely when the first two letters begin a triple. Whenever the sum in \eqref{tickets}, using minimum derivatives, exceeds one, take a finite selection still exceeding one. Concatenate a fixed large number of pieces and append a fixed long gap. The resulting finite code is prefix-free. Indeed if the final piece of one parsing is a single letter, its following delimiter is long, whereas a competing triple would have a short second letter. Earlier decisions are forced in the same way. The sum of the $s$-powers of minimum derivatives still exceeds one for a sufficiently large number of pieces, even with this delimiter. Inverse branches in gap symbols act on the separated interval of Section~\ref{pressure}. The resulting regular Cantor set has dimension at least $s$ by the mass bound. Its reversed construction has the same lower estimate.
+
+For both bounds the distortion error in \eqref{weights} is absorbed by replacing $d_\star$ with $d_\star\pm O(\rho^m)$ as before, now allowing $h\ge m-4$. At
+\[
+ x_*=\frac{W(\xi)}{\xi},
+\qquad \xi=m+\kappa-p_e-p_o,
+\]
+we have $x_*=x_0+O(x_0/m)$ and
+\[
+ \log B_m(x_*)=-(p_e+p_o)x_*+O(x_*^2).
+\]
+On this range $B_m'(x)=-(1+o(1))m$. Thus choosing $x=x_*\pm C_2 x_0^2/m$ with a sufficiently large constant $C_2$ makes the upper total strictly below one or the lower total strictly above one, respectively. All the error constants are uniform. The upper total gives a Hausdorff upper bound by summing over concatenations, using the derivative bounds on the invariant interval.
+
+\paragraph{Why the upper estimate applies to images.}
+The relaxed rule above defines a finite type shift on digits. An isolated short gap is recognizable with bounded look in both directions, and a long neighbor need only be read up to $H+1$ twos. Any finite initial ambiguity is harmless. The Hausdorff upper bound just proved applies to the one-sided tails of every recurrent component in the finite graph, and to their reversals by interchanging left and right in \eqref{tickets}. The argument of Lemma~\ref{sft} gives the same upper box bound in each irreducible component. In the case of period $p>1$, take paths in blocks of $p$ edges within each cyclic class to obtain the mixing proof. A simple cycle has dimension zero. A one-sided infinite path eventually stays in one component, as the graph of components is finite and acyclic. Hence the tails are covered by countably many sets with the asserted upper box bounds. The two-tail argument gives the required upper dimension for each joint image.
+
+\subsection{Realizing the lower dimensions simultaneously}
+We give the last detail to rule out an interference between maxima in the two coordinates. Among the three retained rows choose the one with largest dominant values, in the order $m+1$, $e$, $o$ from smallest to largest. These three ranges are disjoint and in the same order for each orientation, by $j\ge K$. For each requested coordinate insert one central short gap of this chosen type with the reserved neighbor on its tested side. In the other requested orientation use the second-best allowed neighbor. When there is only one requested coordinate take any long gap on the unused side. Use long buffers beyond these fixed triples.
+
+Each chosen center wins for its designated coordinate. In the row $e$ that center lies in the prescribed long neighbor. In the other two rows it lies in the short gap. Compared with any other occurrence of the chosen row, including those near joins, there is a separation of more than $100\Delta_m$ in the leading expression because all free backgrounds omit the best choice. Lower rows and all remaining edges have a fixed smaller bound. The actual error is at most $\Delta_m$. Thus the separation is uniform for fixed $m$ and the budgets hold. The chosen values are positive.
+
+Take independent regular free sets from the lower construction on the two sides of each triple, with the compatible orientation. Cutting and joining between complete pieces with intervening long buffers preserves the allowed neighbors of every free short symbol. In the reversed construction the sets of allowed sides are interchanged. The joining argument of Section~\ref{tools} applies. Both local derivatives of the winning function are nonzero even for the $e$ row, since a further fixed finite continued fraction segment merely multiplies a derivative by a nonzero factor. Formula~\eqref{moreira} gives the lower bound for each of the independent ranges. The lower slope estimate follows already from unrestricted concatenations of the free pieces after omitting the zero-dimensional exceptions of Theorem~\ref{first}. This proves Theorem~\ref{fine}.
+
+\section{Scope of the calculation}
+The two spectral minima are statements about fixed weights and the normalization \eqref{energy}. A different smooth contribution, a change in the moment constraints or an infimum over arbitrary laws can give a different optimization. The dimension estimates concern the approach to the first accumulation points. They do not determine the spectra in the intervening range up to the large-value regime. The companion study \cite{hall} concerns the latter regime and arbitrary finite lists of weights.
+
+\section*{Acknowledgements and verification}
+OpenAI tools assisted with the mathematical development, literature search and writing. The manuscript is a research draft. The arguments and any claims of priority await independent review.
+
+\noindent The \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-papers-2026-12-21}{archived edition} includes the PDF, the \LaTeX{} source and the accompanying files.
+
+
+\begin{thebibliography}{9}
+\bibitem{base}
+\href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-2026-12-20-r2/Exact-Transport-CLT.pdf}{\emph{Polynomial rates and exact costs in the multivariate central limit theorem}}. Revised research draft, 20 December 2026, Section 19 and equations (61)--(65).
+
+\bibitem{calc}
+R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Golden-Threshold.pdf}{\emph{The golden-ratio threshold and its rational approximations}}. Companion note, 21 December 2026.
+
+\bibitem{audit}
+R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Threshold-Audit.pdf}{\emph{The golden-ratio cancellation threshold and the logarithmic mean}}. Companion note, 21 December 2026.
+
+\bibitem{classic}
+H. Erazo, R. Gutiérrez-Romo, C. G. Moreira and S. Romaña.
+\href{https://arxiv.org/abs/2208.14830}{Fractal dimensions of the Markov and Lagrange spectra near $3$}. \emph{Journal of the European Mathematical Society} 28 (2026), 3983--4046.
+
+\bibitem{image}
+C. G. Moreira.
+\href{https://arxiv.org/abs/1611.00933}{Geometric properties of images of cartesian products of regular Cantor sets by differentiable real maps}. Theorem 1.
+
+\bibitem{arb}
+F. Johansson.
+\href{https://arxiv.org/abs/1611.02831}{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}. \emph{IEEE Transactions on Computers} 66 (2017), 1281--1292.
+
+\bibitem{hall}
+R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-papers-2026-12-21/Simultaneous-Hall.pdf}{\emph{Simultaneous Hall rays for weighted lattice sums}}. Companion manuscript, 21 December 2026.
+\end{thebibliography}
+
+\end{document}

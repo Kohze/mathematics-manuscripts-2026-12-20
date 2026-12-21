@@ -1,0 +1,554 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={Projection loss in the finite-support central limit theorem},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={Wasserstein distance, projections, finite support, Diophantine approximation}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+
+\title{Projection loss in the finite-support central limit theorem\\[.5em]{\large A sharp single-sample comparison and the role of separated arithmetic frequencies}}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S_n$ be the normalized sum of independent copies of a centered, isotropic, finitely supported random vector in fixed dimension. Let $Z$ be standard Gaussian. We propose the comparison, for every fixed $1\le p<\infty$,
+\[
+ W_p(S_n,Z)\ \le\ C_{X,p}\sqrt{1+\Logstar n}\,
+ \sup_{|u|=1} W_1(u\cdot S_n,u\cdot Z).
+\]
+Here $\Logstar n$ counts the number of natural logarithms needed to reach a number at most one. For each $d\ge2$ we construct a fixed symmetric law with $4d+1$ atoms for which the order of the factor is necessary along a subsequence. In that construction even the largest $W_p$ error on a proper subspace misses the accumulation of vector error. An even rounding variant uses $4d$ atoms, giving eight in the plane.
+
+The upper bound holds with the smaller Fourier distance on the right. Our argument expresses the single-sample error up to constants as the Fourier distance plus the square root of a sum of squared frequency contributions. It yields equivalence of all fixed finite Wasserstein orders for the same law, and an asymptotic formula at order two when the ratio to the Fourier distance diverges. The proof uses a volume argument in a fixed-dimensional lattice, lacunary sums and transport of a small perturbation of a Gaussian. The construction uses symmetric integer matrices and orthogonal reflections.
+
+\medskip
+\noindent\textit{Keywords.} Wasserstein distance, projections, finite support, Diophantine approximation.
+\end{abstract}
+
+\section*{Why a single sample size matters}
+An estimate valid at every sample size gives information about the same input law at much shorter sample sizes. This information can detect a frequency before its amplitude becomes small. A measurement only at the given $n$ can miss the cumulative effect of many weak frequencies. The distinction separates the present question from the rate equivalences in [1].
+
+\para{Status.} Research draft for independent review. The logarithm count grows extremely slowly. Its sharpness is an asymptotic statement, not an expectation of a large effect at feasible sample sizes. The lower bound is an existence proof by an explicit recursion. The supporting computations test finite identities and small instances.
+
+\section{Statements and normalization}\label{section:1}
+Write $\gamma_d$ for standard Gaussian measure with density $g$ and $W_p$ for the infimum of $(\E|Y-Z|^p)^{1/p}$ over couplings of the indicated laws, using Euclidean length. For probabilities $\mu,\nu$ on $\R^d$ put
+\[
+ d_F(\mu,\nu)=\sup_{z\ne0}\frac{|\widehat\mu(z)-\widehat\nu(z)|}{|z|},
+ \qquad
+ M_{p,k}(\mu,\nu)=\sup_{\dim E=k} W_p(P_E\mu,P_E\nu).
+\]
+Hats use $e^{\ii z\cdot x}$, $P_E$ denotes orthogonal projection or its pushforward, and $d_F\le M_{1,1}\le W_1$ by a coupling. Write $\Logstar t=0$ for $0<t\le1$ and $\Logstar t=1+\Logstar(\log t)$ otherwise.
+
+\pdfbookmark[2]{Theorem A}{result1}
+\para{Theorem A.} Suppose $X$ is centered, has covariance $I_d$ and has finite support. Set $\mu_n=\Law(n^{-1/2}\sum_{j=1}^n X_j)$ for independent copies and write $D_n=d_F(\mu_n,\gamma_d)$. For every fixed finite $p\ge1$,
+\begin{equation}
+ W_1(\mu_n,\gamma_d)\le W_p(\mu_n,\gamma_d)
+ \le C_{X,p} W_1(\mu_n,\gamma_d)
+ \le C'_{X,p}\sqrt{1+\Logstar n}\,D_n .
+ \tag{1}
+\end{equation}
+The same statement holds if the reference throughout is the positive polynomial correction specified below. In particular (1) gives a bound in terms of every $M_{q,k}$, $q\ge1$, $k\ge1$.
+
+\pdfbookmark[2]{Theorem B}{result2}
+\para{Theorem B.} For each $d\ge1$ there is a fixed symmetric isotropic law on $4d+1$ points and a sequence $n\to\infty$ such that
+\begin{align}
+ D_n&\asymp n^{-1},&
+ W_1(\mu_n,\gamma_d)&\asymp n^{-1}\sqrt{\Logstar n},\tag{2}\\
+ \frac{n^2 W_2^2(\mu_n,\gamma_d)}{\Logstar n}&\longrightarrow\frac{4d^3}{\pi^4}. \tag{3}
+\end{align}
+For $d\ge2$, on this same sequence, for every fixed finite $p\ge1$,
+\begin{equation}
+ \max_{1\le k<d} M_{p,k}(\mu_n,\gamma_d)\asymp_{X,p} n^{-1} .
+ \tag{4}
+\end{equation}
+Consequently in dimension at least two a factor $o(\sqrt{\Logstar n})$ cannot in general reconstruct even $W_1$ from all proper projected distances of any fixed finite order. In dimension one the assertion concerns comparison with the Fourier distance.
+
+\para{References allowed in Theorem A.} Take $\rho_n$ proportional to $g(1+\chi(x/\log n)P_n(x))$, where $\chi$ is smooth, compactly supported and one on the unit ball. The polynomials have bounded degree, zero Gaussian mean and coefficients $O(n^{-1/2})$. Use sufficiently large $n$. All constants can depend on these bounds and the cutoff. The case $P_n=0$ is the Gaussian comparison.
+
+\section{A frequency formula}\label{section:2}
+We work in the following model. Let $V$ be a fixed finite-valued vector on $\Z^m$ whose support differences generate $\Z^m$. Write $a=\E V$, $Q=\operatorname{Cov}V>0$. For any isometry $G:\R^d\to\R^m$ set
+\[
+ X=G^\top Q^{-1/2}(V-a).
+\]
+Every input in Theorem A has this form. Use $m+1$ distinct atoms and the categorical vector taking values $0,e_1,\ldots,e_m$ with their probabilities. If $L$ has the differences from the first atom as rows, $G=Q^{1/2}L$ works by isotropy. Other representations can be smaller. The estimates are uniform over $G$ at fixed $V$.
+
+For $\ell\in\Z^m$ decompose the frequency $z_\ell=2\pi\sqrt n\,Q^{1/2}\ell$ into
+\[
+ w_\ell=G^\top z_\ell,\qquad y_\ell=(I-GG^\top)z_\ell,\qquad
+ b_\ell=\exp(-2\pi\ii n a\cdot\ell-|y_\ell|^2/2).
+\]
+The two coordinates live in $\R^d$ and the orthogonal complement of $G\R^d$. Suppress the subscript $n$ on $D=d_F(\mu_n,\rho_n)$. Fix a sufficiently small constant $\tau>0$ depending only on the data. Use the symmetric list
+\begin{equation}
+ \JJ=\{\ell\ne0:\ |y_\ell|\le\log n,\quad
+          D|w_\ell|\le\min(\tau,e^{-|y_\ell|^2/4})\},\qquad
+ \EE=\sum_{\ell\in\JJ}\frac{|b_\ell|^2}{|w_\ell|^2}.
+ \tag{5}
+\end{equation}
+Both signs are counted. The denominator is nonzero for large $n$ by lattice separation.
+
+\pdfbookmark[2]{Theorem C}{result3}
+\para{Theorem C.} Uniformly in the isometry,
+\begin{equation}
+ \#\JJ\le C(1+\Logstar n),\qquad
+ W_p(\mu_n,\rho_n)\asymp_{V,p} D+\sqrt{\EE}.
+ \tag{6}
+\end{equation}
+If $\EE/D^2\to\infty$ along any sequence then $W_2^2/\EE\to1$. Moreover for Gaussian reference, if $E$ is any nonzero subspace,
+\begin{equation}
+ W_p(P_E\mu_n,\gamma_E)\ \asymp_{V,p}\
+ D_E+\left(\sum_{\ell\in\JJ}
+ \frac{|b_\ell|^2 e^{-|P_{E^\perp}w_\ell|^2}}{|w_\ell|^2}\right)^{1/2}
+ \quad\text{up to additive }O_{V,p}(D),
+ \tag{7}
+\end{equation}
+where $D_E$ is the projected Fourier distance. More precisely, adding $D$ to both sides gives a two-sided comparison. The error in (7) is harmless upon maximizing over all $E$ of any given positive dimension, since $\sup_E D_E=D$. Equations (5)--(6) imply Theorem A by the individual bound in Section 3.
+
+\section{Spacing at the observed Fourier distance}\label{section:3}
+The characteristic function $\psi$ of $Q^{-1/2}(V-a)$ has modulus one precisely at $2\pi Q^{1/2}\Z^m$ by the support assumption. Near zero its continuous log starts with $-|t|^2/2$ and has an analytic Taylor series. By periodicity in modulus and compactness of a cell,
+\[
+ |\psi(t)|\le e^{-c\dist(t,2\pi Q^{1/2}\Z^m)^2}.
+\]
+Thus $\Phi(z)=\widehat\mu_n(z)=\psi(Gz/\sqrt n)^n$ has Gaussian decay in the distance from $Gz$ to the lifted lattice. The transform acquires the factor $e^{-2\pi\ii n a\cdot\ell}$ on translation of its lifted argument by $z_\ell$.
+
+On $|z|\le c\sqrt n$ with $c$ small, the Taylor expansion and $|e^u-1|\le |u|e^{|u|}$ give $|\Phi(z)-e^{-|z|^2/2}|\le C n^{-1/2}|z|^3 e^{-c'|z|^2}$. The denominator in $D$ controls the complement. The reference correction costs $O(n^{-1/2})$ by its first absolute moment and mass zero. Hence $D\le Cn^{-1/2}$.
+
+For $\ell\ne0$, $|y_\ell|\le 3\log n$ implies $|w_\ell|\ge c\sqrt n$. Evaluation at $w_\ell$ gives $|\Phi(w_\ell)|=e^{-|y_\ell|^2/2}(1+O((\log n)^3/\sqrt n))$. In using this estimate we choose the spatial cutoff of the reference with care. Its removal in variation is $O(\poly(\log n)e^{-(\log n)^2/2})$, which need not be smaller than every individual coefficient in this range. Instead first apply the argument at bounded heights. A nonzero lattice vector with $|y|\le1$ and $|w|\le C n^{m/(2d)}$ exists by the volume principle applied to the product of those balls. Indeed the halfway dilation has volume larger than the covolume $(2\pi)^m n^{m/2}\sqrt{\det Q}$ for large $C$, so two points coincide modulo the lattice by integration over a fundamental cell. This gives
+\begin{equation}
+ c n^{-m/(2d)}\le D\le C n^{-1/2},\qquad
+ D|w_\ell|\ge c e^{-|y_\ell|^2/2}\quad(0<|\ell|,\ |y_\ell|\le3\log n).
+ \tag{8}
+\end{equation}
+For the second assertion use the evaluation for $|y_\ell|\le(\log n)/2$. Above that height the polynomial lower bound already suffices. The uncut reference transform is Gaussian times a polynomial of bounded degree with bounded coefficients.
+
+The rescaled lattice $\Lambda=\{(x_\ell,y_\ell):x_\ell=Dw_\ell\}$ has shortest length bounded below by a uniform positive constant, by (8) for $|y|\le1$. In particular the count with $|x|\le1$ and $|y|\le T$ is $O((1+T)^m)$, and each set of $j$ independent lattice vectors spans a parallelepiped of $j$-volume at least $c_j>0$. For the latter apply the same volume principle to a small ball in their span and their integer combinations.
+
+\section{Why the number of logarithms occurs}\label{section:4}
+Choose $\tau$ small enough so every nonzero point with $|x|\le2\tau$ and $|y|\le\log n$ has $|y|\ge T_0$, for a large fixed $T_0$. This is possible by (8). Further, the sum of $e^{-|y|^2/2}$ over these points can be made less than $1/20$ by Section 3. We can bound the contribution of the omitted points in that cylinder by
+\begin{equation}
+ \sum_{\substack{\ell\ne0,\ |x_\ell|\le\tau,\ |y_\ell|\le\log n\\ \ell\notin\JJ}}
+ \frac{|b_\ell|}{|w_\ell|}\le D\sum_{\ell}{}' e^{-|y_\ell|^2/4}\le C D ,
+ \tag{9}
+\end{equation}
+where the prime restricts to the cylinder. On the retained list, (8) gives $|b_\ell|/|w_\ell|\le C D$.
+
+There are only $O(1)$ retained vectors with $T\le|y|<2T$. Indeed the difference of two distinct such vectors has $|x|\le2e^{-T^2/4}$, so (8) forces a difference of $y$ coordinates of at least $cT$. Pack balls in the transverse space. More importantly, for fixed small $\eta>0$ the number with
+\[
+ T\le |y|\le \exp(\eta T^2)
+\]
+is bounded independently of $T\ge T_0$, always retaining the cap $\log n$. To prove it, take a chain with successive heights increasing by a factor at least four. If its length exceeds $m$, one of the vectors belongs to the real span of later ones. Choose independent later vectors spanning it. In this expression the coefficients are $O_m(\exp(m\eta T^2))$ by the lower volume bound of Section 3 and the upper bounds on all vector lengths, using the ratio of exterior volumes. If the earlier height is $t$, then
+\[
+ c e^{-t^2/2}\le |x|\le C\exp(m\eta T^2-4t^2)
+\]
+by (8) and the upper bound in (5) for later vectors. This is impossible for $\eta<1/m$ and $T_0$ sufficiently large. Greedily select the smallest height, remove all heights below four times it and repeat. Each removal costs only $O(1)$ vectors by the shell bound. This proves the asserted uniform count.
+
+Starting at $T_0$, the iteration $T\mapsto e^{\eta T^2}$ grows at least as fast as $T\mapsto e^T$. This proves the count in (6). We also obtain a useful partition, taking one of each opposite pair. For any fixed $L>1$ one can partition the remaining frequencies into at most $C_L$ lists whose successive lengths decrease by a factor at least $L$. Indeed at heights $t$ and $t'\ge4t$ the ratio of later to earlier length is at most $C e^{-7t^2/2}$. Use the bounded shell count and separate finitely many low shells if necessary.
+
+\section{A positive density model}\label{section:5}
+Put $P(x)=\sum_{\ell\in\JJ} b_\ell e^{-\ii w_\ell\cdot x}$. It is real with $\|P\|_\infty\le1/20$. Define
+\begin{equation}
+ f=\rho_n+g(P-\bar P),\qquad \bar P=\int P g .
+ \tag{10}
+\end{equation}
+Here $\bar P=O(e^{-c n})$, since all frequencies have length at least $c\sqrt n$ and the amplitudes have bounded sum. In particular $f$ is a probability density bounded below by $g/2$ for large $n$.
+
+\pdfbookmark[2]{Lemma 1}{result4}
+\para{Lemma 1.} For every fixed finite $p\ge1$ we have $W_p(\mu_n,f)\le CD$.
+
+The proof occupies Sections 5--7. We use a Gaussian transport estimate. For $1<p<\infty$, suppose two probability densities with finite $p$th moments are at least $\delta g$. If their difference is $-\divg(gv)+g e$, then
+\begin{equation}
+ W_p\le\delta^{1/p-1}\big(\|v\|_{L^p(g)}+C_p\|e\|_{L^p(g)}\big).
+ \tag{11}
+\end{equation}
+For $p>1$ and $e=0$ use the linear path of densities with flux $gv$ in the dynamic bound [2]. In general $e$ has zero mean. The functional $\nabla h\mapsto\int heg$ is bounded on gradients in the conjugate Gaussian space by the Gaussian Poincaré inequality there. For this estimate compare independent standard normals $Z,Z'$ along $Z\cos t+Z'\sin t$, $0\le t\le\pi/2$. The velocity is independent of the position. Hahn--Banach and duality give a flux representing $ge$. For $p=1$ the same conclusion for $e=0$ follows by Lipschitz duality. In applications to polynomials below one may always prove an upper bound at exponent $\max(p,2)$ and use monotonicity. 
+
+\para{An oscillatory term.} We will use (11) with $p\ge2$. For a polynomial $B$ of fixed degree and coefficient norm $b$, a density difference containing $gB e^{-\ii w\cdot x}$, $|w|\ge1$, can be represented by a flux and an error with the sum of their Gaussian norms at most $C b/|w|$. Take $v=-\ii w B e^{-\ii w\cdot x}/|w|^2$ and use the product rule. The error from differentiating $gB$ has the asserted bound. Use real parts or add conjugate pairs. We apply (11) to the total difference of mass zero, so that only the sum of all errors has to have zero integral. Iterating once represents the first error by a second flux and a remainder of size $Cb/|w|^2$.
+
+\section{Expanding only the frequencies that can contribute}\label{section:6}
+Convolve $\mu_n$ with an even Schwartz probability density $\kappa$ at width $\lambda=D/\tau$, where $\widehat\kappa$ is smooth and supported in the unit ball. One may square and normalize the inverse transform of a real even bump in the half ball. This changes every fixed $W_p$ by at most $C D$. Call the resulting density $h$.
+
+For arbitrary prescribed $B_0>0$ the following expansion holds, with polynomial degrees and constants allowed to depend on $B_0,p$:
+\begin{align}
+ h(x)&=g(x)\!\!\!\sum_{\substack{|Dw_\ell|\le\tau\\ |y_\ell|\le\log n}}
+ b_\ell e^{-\ii w_\ell\cdot x}
+ \big(\widehat\kappa(\lambda w_\ell)+P_{\ell,n}(x)\big)+E_n(x),
+ \tag{12}\\
+ \|P_{\ell,n}\|_{\rm coeff}&\le C n^{-1/2}(1+|y_\ell|)^C,\qquad
+ \int(1+|x|^p)|E_n(x)|\,dx\le C n^{-B_0}.
+ \tag{13}
+\end{align}
+The zero vector is included. Here the coefficient norm is the sum of absolute coefficients. We give details because a pointwise small error in the original probability can be too large for high transport powers.
+
+In Fourier space use balls $|Gz-z_\ell|\le\log n$ around lifted lattice points. They are disjoint for large $n$. Outside the balls, on the support of the filter, the product transform and any fixed number of derivatives are smaller than every inverse polynomial, by Section 3. Differentiating removes only a bounded number of factors at polynomial cost. The filter support has polynomial volume by (8). Within a ball write $u=z-w_\ell$ and $t=Gu-y_\ell$. Then $|t|^2=|u|^2+|y_\ell|^2$. The transform equals
+\[
+ b_\ell e^{-|u|^2/2}
+ \exp\left(\sum_{j=3}^J n^{1-j/2} B_j(t)
+       +O_J\big(n^{(1-J)/2}(1+|t|)^{J+1}\big)\right)
+ \widehat\kappa(\lambda(w_\ell+u)),
+\]
+where $B_j$ are the homogeneous polynomials of $\log\psi$ at zero. Analyticity gives the same error bound for each of any fixed set of derivatives, increasing $J$ first. Expand the exponential in its small argument and Taylor-expand $\widehat\kappa$ at $\lambda w_\ell$. Since $\lambda\le Cn^{-1/2}$ and $|t|\le\log n$, the remainders can be made $O(n^{-B_1})$ through any fixed number of derivatives by choosing all orders sufficiently high for arbitrary $B_1$. The nonconstant corrections have the factor $O(n^{-1/2})$ and polynomial dependence on $u,y_\ell$. When $|\lambda w_\ell|>1$ all Taylor coefficients of the filter vanish, so such balls have only negligible remainders.
+
+Extend each retained polynomial Gaussian in $u$ to the entire frequency space. Its tail beyond its own ball is negligible even with derivatives, since there $|u|^2+|y_\ell|^2\ge(\log n)^2$. The number of balls meeting the support is polynomial by (8) and separation. Thus the global difference of the smooth Fourier functions has all required derivative $L^1$ norms $O(n^{-B_0})$ by taking $B_1$ sufficiently large. One estimates derivatives on each region without differentiating indicators. Inversion and integration by parts through an integer order larger than $p+d$ prove (12)--(13), as monomials times a Gaussian invert to Gaussian derivatives.
+
+\section{From the expansion to the density model}\label{section:7}
+Take $B_0>pm/(2d)+3$. In (12), $P_{0,n}$ differs from the reference polynomial $P_n$ by $O(D)$ coefficientwise. Indeed on $|z|\le1$ the filtered transform differs from $\widehat\rho_n$ by at most $CD$, using the definition of $D$ and the kernel first moment. The other packets are negligible there by $|w_\ell|\ge c\sqrt n$, and removing the reference cutoff costs less than every power of $n$. The Gaussian Fourier transform identifies the finite polynomial spaces invertibly, so norm equivalence gives the claim.
+
+Replace the signed main term of (12) outside $|x|\le\log n$ by $g$ and normalize. Before this replacement on the ball the ratio to $g$ differs from one by at most $1/20+o(1)$, by (13) and the polynomial count of vectors with $|y|\le\log n$ in the scaled cylinder. Here (13) refers to the polynomial bound, without the remainder. The result $h_*$ is a probability density at least $g/2$ with weighted variation difference $O(n^{-B_0})$ from $h$. Indeed the signed main term has mass $1+O(n^{-B_0})$ and its tails with any fixed polynomial weight are negligible. Coupling the common mass identically and the excesses independently gives $W_p(h,h_*)=o(D)$. In this step and below take $p\ge2$ by increasing the desired exponent first.
+
+Compare $h_*$ with (10) using (11). The spatial cutoff and normalization adjustments to the signed main terms have size $O(n^{-B_0})$ in the norm of the density divided by $g$ in $L^p(g)$, by Gaussian tails. The zero-mode cost is $O(D)$. The nonzero polynomials in (12) cost in total at most
+\[
+ C n^{-1/2}\!\!\sum_{\substack{\ell\ne0,\ |Dw_\ell|\le\tau\\ |y_\ell|\le\log n}}
+ \frac{|b_\ell|(1+|y_\ell|)^C}{|w_\ell|}
+ \le C n^{-1/2}D(1+\log n)^{C+m}=o(D)
+\]
+by (8) and the oscillatory estimate. Terms outside $\JJ$ cost $O(D)$ by (9). On $\JJ$ use $|1-\widehat\kappa(\lambda w_\ell)|\le C\lambda |w_\ell|$, which costs at most $C\lambda\sum |b_\ell|=O(D)$. The constant $\bar P$ is negligible. This proves Lemma 1. \hfill$\square$
+
+\section{The square function in transport}\label{section:8}
+Write
+\[
+ \Psi(x)=\sum_{\ell\in\JJ} b_\ell |w_\ell|^{-2} e^{-\ii w_\ell\cdot x},
+ \qquad V_*(x)=\nabla\Psi(x),\qquad -\divg V_*=P.
+\]
+We use the following estimates for every fixed $s<\infty$, $s\ge1$:
+\begin{align}
+ \|V_*\|_{L^s(g)}&\le C_s\sqrt{\EE},&
+ \int |V_*|^2g&=(1+o(1))\EE,\tag{14}\\
+ \|\Psi\|_{L^s(g)}&\le C_s n^{-1/2}\sqrt{\EE}. \tag{15}
+\end{align}
+The second estimate of (14) also holds with a smooth compact weight in place of $g$, multiplying the leading term by its integral. For distinct indices the frequencies are separated by $c\sqrt n$, since their lifted differences are separated on that scale and both heights are at most $\log n$. Rapid decay of the Fourier transform of the weight and Cauchy--Schwarz give the quadratic assertions, with relative errors vanishing by the count in Section 4.
+
+For an even exponent $2s_0\ge s$, partition one of each opposite pair as in Section 4 with length ratio $>4s_0$. Expand the $2s_0$th power componentwise within one list, keeping the opposite frequencies together. Cancel identical frequencies with opposite signs in each product. Unless no frequencies remain, a largest remaining one dominates all smaller ones and the resulting frequency has size at least $c\sqrt n$. The Gaussian integral is exponentially small, and summing absolute coefficients here costs at most $(\#\JJ)^{s_0}\EE^{s_0}$ times a constant. Fully paired terms cost at most $C_{s_0}\EE^{s_0}$ by summing over pairings. Sum the norms over the bounded number of lists. The extra inverse frequency in (15) costs at most $C n^{-1/2}$.
+
+Since $-\divg(gV_*)=g(P+x\cdot V_*)$, (11), (14) and Hölder give
+\begin{equation}
+ W_p(f,\rho_n)\le C_p\sqrt{\EE}.
+ \tag{16}
+\end{equation}
+For an empty list this is immediate. The normalization error $\bar P$ is bounded by the norm of $x\cdot V_*$ by integration. A quadratic lower bound alone would not prove the comparison of all powers in Theorem A. We next obtain a Lipschitz test that retains a fixed share of the energy.
+
+\section{A lower bound at order one}\label{section:9}
+Take a nonnegative smooth cutoff $\zeta$ supported in the unit ball with $\int\zeta g>0$. Assume $\EE>0$. Set $h=\zeta\Psi$. Integration by parts gives
+\[
+ \int h\,g(P-\bar P)=\int\zeta |V_*|^2g+
+ \int\Psi V_*\cdot(\nabla\zeta-x\zeta)g-\bar P\int h g\ \ge\ c\EE
+\]
+for large $n$ by (14)--(15). Also $\|\nabla h\|_{L^4(dx)}\le C\sqrt{\EE}$ since $g$ is bounded below on this support. We need a Lipschitz bound in place of the fourth moment.
+
+Let $F$ be the set where every ball centered at the point has average of $|\nabla h|$ at most $L\sqrt{\EE}$, with $L$ a large fixed number. Its complement has volume at most $C L^{-4}$. Indeed each bad ball has average fourth power above $L^4\EE^2$ by Jensen. For any compact subset of the bad set choose a finite cover by bad balls, greedily keep disjoint balls in decreasing order of radius and cover by their triple dilates. Summation gives the bound. Outside the ball of radius two all points are good for large $L$, by the support and the first moment of $|\nabla h|$ in Lebesgue measure.
+
+On $F$, $h$ is $C L\sqrt{\EE}$-Lipschitz. For a ball centered at a good point, its mean oscillation is bounded by the radius times $C L\sqrt{\EE}$ by the ball Poincaré inequality. The latter follows by averaging the derivative along segments between pairs of points and changing the first endpoint for the first half and the second for the last half, at Jacobian cost at most $2^d$. Comparing averages on concentric balls of successively halved radii and summing bounds the difference to the point value. For two good points a distance $t$ apart compare their radius-$t$ averages to the average on a radius-$3t$ ball centered at the first point, proving the assertion.
+
+Extend from $F$ by the infimum of $h(y)+C L\sqrt{\EE}|x-y|$ over $y\in F$. The extension $h_L$ vanishes outside the ball of radius two. Its gradient agrees with $\nabla h$ almost everywhere on $F$ by differentiability at density points, so
+\[
+ \|\nabla(h_L-h)\|_2\le C L\sqrt{\EE}|F^c|^{1/2}
+     +\|\nabla h\|_4 |F^c|^{1/4}\le C\sqrt{\EE}/L.
+\]
+The same bound for the function follows by integration along one coordinate from outside its support. Integration by parts against $P=-\divg V_*$ and (14) show the test value changes by at most $C\EE/L$. Fix $L$ sufficiently large. Dividing by the Lipschitz bound proves $W_1(f,\rho_n)\ge c\sqrt{\EE}$. Lemma 1 gives $W_1(\mu_n,\rho_n)\ge c\sqrt{\EE}-C D$. Combine with $W_1\ge D$ to obtain (6).
+
+\section{The leading constant and projections}\label{section:10}
+Suppose $\sqrt{\EE}/D\to\infty$. Omit terms with $|y|\le H$ for large fixed $H$. This changes the energy by $O_H(D^2)$ and costs $O_H(D)$ by (8), the count and (11). Use the same symbols for the shortened list. Now $\sum|b_\ell|\le\delta_H$ with $\delta_H\downarrow0$, and $\|\nabla^2\Psi\|_\infty\le\delta_H$ in operator norm. A further application of the oscillatory estimate of Section 5 to $x\cdot V_*$ gives a flux and a remainder both bounded in Gaussian $L^2$ by
+\[
+ C\sum_{\ell\in\JJ}|b_\ell|/|w_\ell|^2
+ \le C n^{-1/2}(\#\JJ)^{1/2}\sqrt{\EE}=o(\sqrt{\EE}).
+\]
+The normalization adjustment is bounded by the same order, by integrating the residual divergence identity. Thus (11) gives $W_2(f,\rho_n)\le(1-2\delta_H-o(1))^{-1/2}(1+o(1))\sqrt{\EE}$. Conversely,
+\[
+ (1+o(1))\EE=\int\Psi(f-\rho_n)
+ \le(1+o(1))\sqrt{\EE}\,W_2(f,\rho_n)
+       +\tfrac12\delta_H W_2^2(f,\rho_n).
+\]
+Here the identity follows from (14)--(15) and integration by parts. The inequality is Taylor's theorem in a coupling starting at $\rho_n=(1+o(1))g$. Take the row limit first and then $H\to\infty$. Lemma 1 proves the asserted equivalent.
+
+\para{Projection formula.} For $\rho_n=g$, projection of (10) to $E$ simply replaces $w$ by $P_Ew$ and $b$ by $b\exp(-|P_{E^\perp}w|^2/2)$, leaving the normalization term unchanged. Terms with $|P_{E^\perp}w|>\log n$ and their Gaussian averages can be discarded for less than every polynomial order by (11), using the small amplitudes directly. On the remaining terms, $|P_E w|/|w|\to1$ uniformly, and distinct projected frequencies are still separated by $c\sqrt n$ because the discarded coordinates are bounded by $\log n$. The separated lists of Section 4 persist, using a factor twice as large before projection. Consequently Sections 8--9 apply to the projected density with the projected energy. Projection contracts $W_p$ so Lemma 1 costs at most $C D$ also after projection. This proves (7) and Theorem C. \hfill$\square$
+
+\para{Next step.} We construct many frequencies of nearly equal transport weight, with the physical directions spread over frames. A bounded number of frames can contribute substantially to any proper projection. The number of contributing frames before projection will be asymptotic to $\Logstar n$.
+
+\section{A fixed law determined by a symmetric matrix}\label{section:11}
+Take $m=2d$ and let $V$ put mass $1/2$ at zero and $1/(8d)$ at each of $\pm e_j$, $1\le j\le2d$. Then $Q=I/(4d)$ and $a=0$. Given a real symmetric $d$ by $d$ matrix $\Theta$ of norm at most one, take
+\[
+ M=(I+\Theta^2)^{1/2},\qquad G=\binom{I}{\Theta}M^{-1},
+ \qquad X=2\sqrt d\,G^\top V.
+\]
+Write $\ell=(u,v)\in\Z^d\times\Z^d$, $K=\pi\sqrt{n/d}$ and $R=K/\sqrt2$. Then, identifying the orthogonal complement with $\R^d$ using the frame $\binom{-\Theta}{I}M^{-1}$, the frequency data are
+\begin{align}
+ w&=K M^{-1}(u+\Theta v)
+    =K(Mu+M^{-1}\Theta(v-\Theta u)),\notag\\
+ y&=K M^{-1}(v-\Theta u),\qquad
+ b=\exp(-R^2|M^{-1}(v-\Theta u)|^2).
+ \tag{17}
+\end{align}
+We construct a single $\Theta$ by an infinite sequence of integer frames $Z_j=\binom{P_j}{Q_j}$, where $P_j,Q_j$ are square $d$ by $d$ matrices. The letters $Q_j$ here refer to lower blocks, unrelated to the covariance $Q$.
+
+\para{The recursion.} Start with $Z_{-1}=\binom0I$ and $Z_0=\binom I0$. At each step choose a symmetric integer matrix $A_j$ and set
+\begin{equation}
+ Z_{j+1}=Z_j A_j+ Z_{j-1} .
+ \tag{18}
+\end{equation}
+The columns of $Z_j,Z_{j-1}$ form an integer basis of $\Z^{2d}$. Indeed, the old combination $Z_j a+Z_{j-1}b$ equals $Z_{j+1}b+Z_j(a-A_jb)$ and this coordinate change has an integer inverse. With $[Z,Z']=P^\top Q'-Q^\top P'$, induction gives
+\[
+ [Z_j,Z_j]=0,\qquad [Z_j,Z_{j+1}]=\pm I .
+\]
+Indeed the two cross terms for the self-pairing cancel by symmetry of $A_j$, and the consecutive pairing changes sign. In particular
+\begin{equation}
+ (u,v)\notin Z_j\Z^d\quad\Longrightarrow\quad
+ |P_j^\top v-Q_j^\top u|\ge1,
+ \tag{19}
+\end{equation}
+because testing $Z_j a+Z_{j-1}b$ against $Z_j$ gives exactly $\pm b$. Conversely this test vanishes for every multiple of $Z_j$. We keep $P_j$ invertible for $j\ge0$. The slopes $\Theta_j=Q_jP_j^{-1}$ are symmetric with
+\[
+ \Theta_{j+1}-\Theta_j=\pm P_j^{-\top}P_{j+1}^{-1}.
+\]
+Indeed multiplying the slope difference on the left by $P_j^\top$ and on the right by $P_{j+1}$ gives the consecutive pairing, by symmetry of $\Theta_j$. This construction allows a new orientation at each selected scale while preserving an integer obstruction to all competing approximants.
+
+\section{Choice of scales}\label{section:12}
+Divide the construction after $Z_0$ into successive finite blocks. Use local indices $1,\ldots,J+1$ within each block, calling the preceding two frames $Z_0,Z_{-1}$ locally. The initial slope at a new block is thus the last slope of the old one. We will associate one even sample size $n$ to each block. All estimates in what follows use constants depending only on $d$.
+
+Fix a sufficiently large threshold $B$ depending only on $d$. Choose a large integer $N$, increasing from block to block, and define decreasing heights by
+\[
+ L_N=N^2+B,\qquad L_j=\exp(2 L_{j+1})\quad(1\le j<N).
+\]
+Choose $N$ large enough that the norms of the two inherited frames are at most $e^{L_1/10}$. Set $R_0=e^{2L_1}$ and define $t_j=R_0 e^{-L_j}$. Continue the sequence for $j\ge N$ by
+\[
+ L_{j+1}=\tfrac12\log(2L_j)
+\]
+until $L_{J+1}<B$ for the first time. Use this last height to define $t_{J+1}$ also. Then for $1\le j\le J$,
+\begin{equation}
+ t_{j+1}=R_0/\sqrt{c_j L_j},\qquad
+ t_j/t_{j+1}=\sqrt{c_j L_j}\,e^{-L_j},\qquad
+ c_j=\begin{cases}1&j<N,\\2&j\ge N.\end{cases}
+ \tag{20}
+\end{equation}
+Frames $1,\ldots,N-1$ will supply the principal terms. The later frames prevent a yet larger error at the end of the sequence. In particular $t_{J+1}\ge e^{-B}R_0$. Choosing $c_j=2$ there makes their transport weights summable uniformly.
+
+After completing all blocks let $\Theta$ be the limiting slope, whose existence is proved in Section 14. For this block take $n$ nearest even to $2dR_0^2/\pi^2$, so $R/R_0=1+O(R_0^{-2})$. We have
+\begin{equation}
+ \Logstar n=N+o(N).
+ \tag{21}
+\end{equation}
+Indeed, writing $E(t)=e^t$ and $E^{[j]}$ for its $j$-fold iterate, the lower bound follows from $L_1\ge E^{[N-1]}(L_N)$. For the upper bound, $2L_1+2\le E^{[N-1]}(2L_N+2)$ since $2e^{2x}+2\le e^{2x+2}$ for $x\ge1$. Passing from $L_1$ to $n$ changes the logarithm count by at most a fixed constant for large $L_1$. Finally $\Logstar(2L_N+2)=o(N)$. This recursion specifies a mathematical sequence, without ever requiring a numerical enumeration of the sample sizes.
+
+\section{Choice of orientations and integer coefficients}\label{section:13}
+At the start of the block choose the first coefficient in (18) by rounding the symmetric matrix $t_1(Z_0^\top Z_0)^{-1/2}$ entrywise to nearest integers, respecting symmetry. Thus
+\[
+ \| Z_1/t_1-U_1\|_{\op}\le C_d e^{-9L_1/10},\qquad
+ U_1=Z_0(Z_0^\top Z_0)^{-1/2}.
+\]
+Here and below $U_j$ are orthonormal $2d$ by $d$ frames. For $1\le j\le J$, given a symmetric orthogonal matrix $H_j$, choose $A_j$ by rounding $(t_{j+1}/t_j)H_j$ in the same way, and put $U_{j+1}=U_j H_j$. For $d=1$ all $H_j$ may equal one. For $d\ge2$ choose the first $N-2$ matrices as follows.
+
+\para{Orientation lemma.} The columns of the first $N-1$ ideal frames, considered in their common $d$-space, can be chosen so that a selection of one column from each of $d$ distinct frames has volume at least $N^{-8d^2}$.
+
+\textit{Proof.} Work in the coordinates of the last ideal frame already chosen. For the next one use $H=I-2zz^\top$ with $z$ a random unit vector. For a fixed unit vector $a$ and coordinate vector $e_i$, we have
+\[
+ \Prb(|a\cdot H e_i|\le t)\le C_d t^{1/4},\qquad 0<t<1.
+\]
+Indeed $z=Y/|Y|$ for a standard Gaussian vector $Y$. The numerator is a quadratic form in $Y$ with matrix $(a\cdot e_i)I-ae_i^\top-e_i a^\top$, having an eigenvalue of modulus one. For nonparallel vectors the two eigenvalues on their span are $1,-1$, and the parallel case is direct. On $|Y|^2\le t^{-1/2}$ the absolute numerator must be at most $\sqrt t$. Conditioning on all coordinates but one in an eigenbasis gives probability $O(t^{1/4})$ since the preimage under squaring of any interval of length $2\sqrt t$ has total length $O(t^{1/4})$. Markov bounds the discarded event by $d\sqrt t$.
+
+For every set of at most $d-1$ earlier columns from distinct frames choose a unit vector orthogonal to its span. There are $O_d(N^{d-1})$ such sets. Take $t=N^{-8d}$. A union bound over these sets and new columns leaves a reflection putting each new column at distance greater than $t$ from every such span. Proceed inductively and multiply the distances in Gram--Schmidt order. This proves the lemma; any of the later unused $H_j$ can be the identity. \hfill$\square$
+
+One can choose the reflections deterministically by enumerating normalized nonzero rational vectors until the strict distance conditions hold. Only existence will be needed.
+
+\section{Error bounds across infinitely many blocks}\label{section:14}
+Write $\eta_j=\|Z_j/t_j-U_j\|_{\op}$ locally for $j\ge1$. Rounding in (18), as long as $\eta_j\le1/10$, gives
+\[
+ \eta_{j+1}\le\eta_j+C_d t_j/t_{j+1}+\|Z_{j-1}\|_{\op}/t_{j+1}.
+\]
+The inherited frame at $j=1$ has norm less than $t_1$. Since the ratios in (20) decrease at least geometrically when read backwards, induction gives
+\begin{equation}
+ \eta_{j+1}\le C_d\left(e^{-9L_1/10}+\sqrt{L_j}\,e^{-L_j}\right)
+ \quad(1\le j\le J).
+ \tag{22}
+\end{equation}
+Take $B$ large enough to close the induction. In particular all these errors are small, and on the principal frames they are $O_d(e^{-N^2/2})$.
+
+To check invertibility without a circular assumption, suppose the inherited slope has norm at most one. Every unit vector in the column space of $Z_0$ then has first block of norm at least $1/\sqrt2$. By (22) the smallest singular value of $P_j$ is at least $t_j/2$ and $\|P_j\|\le2t_j$. The slope increments therefore have norm at most $4/(t_jt_{j+1})$, using the global sequence of sizes $t_j$ and size one at the original frame. Across block boundaries the new first size is at least $e^{L_1}$ with the inherited sizes bounded by $2 e^{L_1/10}$, by enlarging $N$ if needed. The global sizes thus grow at least geometrically, with first size arbitrarily large. The sum of the increment bounds is less than $1/2$. This proves the inherited bound by induction from the zero slope and convergence to a symmetric $\Theta$ of norm less than one.
+
+For $1\le j\le J$ in a block let $E_j=\Theta P_j-Q_j$. The first slope increment after $j$ and the remaining geometric series give
+\begin{equation}
+ E_j=\pm P_{j+1}^{-\top}+O_d(t_j/(t_{j+1}t_{j+2})),\qquad
+ \|E_j\|\le C_d/t_{j+1}.
+ \tag{23}
+\end{equation}
+Here $t_{j+2}$ is the next global size even at the last step. Indeed $\Theta_{j+1}-\Theta_j$ is symmetric, so the increment can be transposed before multiplication by $P_j$. The remainder follows by summing $O_d(1/(t_i t_{i+1}))$ for $i\ge j+1$. The upper bound $\|E_i\|\le C_d/t_{i+1}$ also holds at the last frame $i=J+1$ using the next block.
+
+Finally $\Theta u=v$ for integer $u,v$ implies $P_j^\top v-Q_j^\top u=E_j^\top u\to0$, hence this integer vector vanishes eventually. By (19) and the diverging smallest singular value of $P_j$, this forces $u=v=0$. Thus the $4d+1$ values of $X$ are distinct.
+
+\section{The frequency contributions of each frame}\label{section:15}
+Since $\binom{I}{\Theta}P_j$ differs from $Z_j$ only by the lower block $E_j$, we have
+\[
+ \|G M P_j/t_j-U_j\|\le \eta_j+C_d/(t_jt_{j+1}) .
+\]
+In particular $MP_j/t_j$ has all singular values within that error of one. In the complementary coordinate of (17) the main matrix in (23) is
+\[
+ M^{-1} P_{j+1}^{-\top}=(M P_{j+1})^{-\top}.
+\]
+Consequently, uniformly in $z\in\R^d$ and $1\le j\le J$,
+\begin{equation}
+ R^2 |M^{-1} E_j z|^2=(c_j L_j+\theta_{j,z})|z|^2,\qquad
+ |\theta_{j,z}|\le C_d L_j^{3/2} e^{-L_j/2}.
+ \tag{24}
+\end{equation}
+In detail the relative error before squaring is bounded by a constant times $\eta_{j+1}+(t_{j+1}t_{j+2})^{-1}+t_j/t_{j+2}+R_0^{-2}$. Apply (20), (22), $t_1=e^{L_1}$ and $L_j\le L_1$, then multiply by $c_j L_j$. For $\ell=Z_j z$ with integral $z\ne0$, (17) gives also
+\[
+ G w_\ell/(K t_j)=U_j z+
+      O_d\big((\eta_j+(t_jt_{j+1})^{-1})|z|\big).
+\]
+In particular $|w_\ell|\asymp Kt_j|z|$. For $j<N$ and $z=\pm e_i$ the relative errors above tend uniformly to zero, including the additive error in the exponent in (24). Therefore
+\begin{equation}
+ \frac{b_\ell}{|w_\ell|}
+   =(1+o(1))\frac{e^{-L_j}}{K t_j}
+   =(1+o(1))\frac{\sqrt2\,d}{\pi^2 n}.
+ \tag{25}
+\end{equation}
+
+Call these $2d(N-1)$ indices the principal indices. They are distinct by the size separation. All other nonzero multiples in each frame satisfy the summable estimate
+\begin{equation}
+ \sum_{j=1}^{J}
+ \ \sum_{\substack{z\in\Z^d\setminus\{0\}\\ Z_jz\ {\rm not\ principal}}}
+       \frac{n b_{Z_jz}}{|w_{Z_jz}|}\le C_d .
+ \tag{26}
+\end{equation}
+Indeed (24) has error coefficient at most $1/4$ for large $B$. The majorant for the summands is
+\[
+ C_d e^{L_j-(c_j L_j-1/4)|z|^2}/|z| .
+\]
+For $c_j=1$ use $|z|^2\ge2$ in this sum. For $c_j=2$ use $|z|^2\ge1$. The sum per frame is $O_d(e^{-L_j})$, summable because the $L_j$ at least double when read backwards above $B$.
+
+\section{Excluding all other frequencies}\label{section:16}
+We verify directly, without assuming the size of $D$, that for any fixed $C_0$,
+\begin{equation}
+ \sum_{\substack{0<|\ell|,\ |w_\ell|\le C_0 n,\ |y_\ell|\le\log n\\
+                    \ell\ {\rm not\ principal}}}
+ \frac{n b_\ell}{|w_\ell|}\le C_{d,C_0}.
+ \tag{27}
+\end{equation}
+Constants here may depend on the fixed $B$. In the indicated cylinder $u\ne0$ and $|w|\asymp K |u|$ since $|v-\Theta u|=O((\log n)/K)$. Thus $|u|\le C'R_0$. Divide the possible lengths of $u$ into
+\[
+ |u|<c_* t_1,\qquad
+ c_*t_j\le|u|<c_*t_{j+1}\ (1\le j\le J),\qquad
+ |u|\ge c_*t_{J+1},
+\]
+with small fixed $c_*>0$. For $|u|<c_*t_{j+1}$ and $\ell\notin Z_j\Z^d$, (19) gives
+\[
+ 1\le |P_j^\top(v-\Theta u)+E_j^\top u|
+ \le 2t_j |v-\Theta u|+1/2 .
+\]
+In particular $|y|\ge c R_0/t_j=c e^{L_j}$. On the first interval use $j=1$. No nonzero frame multiple can have $|u|<c_* t_1$ by the singular value bound.
+
+We need a uniform count, not the number of all integer points of length $O(R_0)$. The lattice with coordinates
+\[
+ (u/R_0,\ R_0(v-\Theta u))
+\]
+has shortest nonzero length bounded below independently of the block. Indeed use $j=J$ for $|u|<c_*t_{J+1}$. A nonmultiple has the lower bound just proved, while a nonzero multiple has second coordinate of length bounded below by (24). For larger $u$ the first coordinate has length at least $c_*e^{-B}$. This also covers $u=0$ by the nonmultiple argument. As $R_0/K$ and both $M,M^{-1}$ are bounded, the rescaled second coordinate has norm at most $C|y|$. Hence for $|u|\le C'R_0$ the count with $|y|\le T$ is $O_{d,C'}((1+T)^{2d})$ by packing.
+
+On the first interval the factor $n/|w|$ is $O(R_0)$, so the contributions are bounded by $C R_0\exp(-c e^{2L_1})$. On the intermediate intervals the nonmultiple sums are at most $C e^{L_j}\exp(-c e^{2L_j})$ each. These estimates follow by summing the Gaussian weight with the polynomial count. On the last interval $n/|w|$ is bounded, so the count suffices again. Equation (26) covers the other multiples. This proves (27).
+
+\section{Completing the example}\label{section:17}
+Equation (8) with $m=2d$ gives $D\ge c/n$. For the reverse bound use first $|z|\le c\sqrt n$. The law is symmetric, so the estimate of Section 3 improves to $C n^{-1}|z|^4e^{-c'|z|^2}$ for the difference of the transforms. For $|z|\ge n$ the denominator suffices. In the intermediate region the transform is negligible unless $|Gz-z_\ell|\le\log n$ for a nonzero $\ell$. There $|z|\asymp|w_\ell|$, $|w_\ell|\le 2n$, and the Taylor estimate of Section 6 gives $|\Phi(z)|\le 2 b_\ell$ for large $n$. Apply (25) and (27). This proves $D\asymp n^{-1}$.
+
+Each principal index is in $\JJ$. Indeed $|y_\ell|^2/2=L_j+o(1)$ and $L_j\le L_1=O(\log n)$, so the height cap holds. Also $D|w_\ell|\le C e^{-L_j}$ while $L_j\ge N^2+B$ on these indices. Conversely $\JJ$ lies in the cylinder of (27) for a fixed $C_0$ by the lower bound on $D$. Thus
+\[
+ \EE=(1+o(1))\frac{4d^3 (N-1)}{\pi^4 n^2}+O(n^{-2}),
+\]
+where the nonprincipal sum of squares is bounded by the square of (27) divided by $n^2$. Theorems A and C, with (21), give (2)--(3).
+
+For $d\ge2$ the normalized positive principal frequencies of any $d$ distinct principal frames, one per frame, have $d$-volume at least $\tfrac12 N^{-8d^2}$ for large $N$. Apply the isometry $G$, the estimate following (24) with (22), and the orientation lemma. Changing the signs makes no difference. For any subspace $E$ of dimension $k<d$ at most $k$ frames can have a principal direction within distance $N^{-9d^2}$ of $E$. Otherwise select such directions from $k+1$ distinct frames and complete them to $d$ columns using additional distinct principal frames. Project just the first $k+1$ columns onto $E$. The new volume is zero and the change is at most $(k+1)N^{-9d^2}$ by multilinearity and telescoping. This contradicts the volume bound.
+
+All remaining principal terms in (7) have transverse lengths at least $c\sqrt n\,N^{-9d^2}$, so their total squared contribution is $o(n^{-2})$ by (21) and (25). The exceptional frames contribute $O(n^{-2})$ by (25), and the nonprincipal ones do so by (27). Now (7) proves the upper bound in (4), while $D$ proves the lower bound after maximizing. This finishes Theorem B. \hfill$\square$
+
+\section{Removing the central atom}\label{section:18}
+The construction works with $4d$ atoms, in particular eight in the plane. Choose all rounded matrices in (18), including the reset, with entries rounded to the nearest \emph{even} integers, preserving symmetry. All error estimates persist with modified constants since entrywise errors are at most one. At every step $Z_{j+1}\equiv Z_{j-1}$ modulo two, so each $Z_j$ reduces to an identity block and a zero block in some order.
+
+Replace $V$ by the uniform law on $\{\pm e_i:1\le i\le2d\}$. Now $Q=I/(2d)$ and $X=\sqrt{2d}\,G^\top V$. The modulus-one frequencies of the unstandardized law, in units of $2\pi$, are
+\[
+ \Lambda_*=\Z^{2d}\ \cup\ (\Z+1/2)^{2d}.
+\]
+Indeed the average of the coordinate cosines has modulus one only when all are one or all minus one. For even $n$ both types give multiplier one. Sections 3--10 apply word for word to this full-rank lattice in place of $\Z^{2d}$, using its fixed covolume and shortest length, and the same Taylor expansion after translation. The physical and transverse formulas (17) hold with $K=\pi\sqrt{2n/d}$ and $R=K/\sqrt2$. Take $n$ nearest even to $dR_0^2/\pi^2$.
+
+For a new index $\ell=(u,v)\in(\Z+1/2)^{2d}$, the vectors $2u,2v$ have odd entries. The block parity makes every entry of $2(P_j^\top v-Q_j^\top u)$ odd. In particular its norm is at least $1/2$ for every $j$. Thus all new indices obey the nonmultiple estimates of Section 16 with a smaller $c_*$, and the packing there holds for the enlarged lattice as well. In the first interval use $|u|\ge1/2$ in place of $|u|\ge1$. The principal frequencies are unchanged except for the value of $K$. Their individual asymptotic weights are now $d/(\sqrt2\,\pi^2 n)$. The conclusions (2) and (4) hold and (3) becomes
+\[
+ n^2 W_2^2/\Logstar n\ \longrightarrow\ d^3/\pi^4 .
+\]
+
+\para{A lower constraint on the number of atoms.} For support of size at most $2d$ the amplification in (2) is impossible. A nonzero third tensor gives $D_n\gtrsim n^{-1/2}$ at a fixed frequency by Taylor expansion. Otherwise for any $a$ nonorthogonal to all nonzero atoms we have $\E[(a\cdot X)XX^\top]=0$. The positive and negative sums, taken with absolute weights, therefore have the same range, which must be the full space by isotropy. At least $d$ atoms lie on each side. Equality forces $d$ each for every generic $a$. Crossing the hyperplane of an atom while avoiding the other distinct hyperplanes shows that every supporting line has equal counts on both sides. Thus the support consists of pairs on $d$ independent lines. For $d=1$ the same conclusion follows from the count. Centering and the third tensor force equal lengths and probabilities within each pair by testing with the dual basis. Such a law has a nonzero exact period. Again $D_n\gtrsim n^{-1/2}$. In both cases $\JJ$ is empty for sufficiently small $\tau$ by $|w|\gtrsim\sqrt n$ in the cylinder, so (6) gives $W_p=O(D_n)$.
+
+\section{Consequences and limitations}\label{section:19}
+\para{The maximum over earlier sample sizes.} Theorems 9 and 10 of the independent-array draft [1] compare prescribed rates and use previously observed Fourier distances. For a fixed finite-support law they imply, under their stated hypotheses, a bound by a constant times
+\[
+ n^{-A}+\max_{m_0\le m\le n}(m/n)^A d_F(\mu_m,\gamma_d),
+ \qquad A>1/2 .
+\]
+Our example shows that for $A\ge1$ this expression cannot in general be replaced by $n^{-A}+D_n$ with a constant multiplier. Even replacing $D_n$ by the largest $W_p$ distance on a proper subspace cannot give such a comparison when $d\ge2$. Theorems A--C and the construction here are independent of the proofs in [1].
+
+\para{Why this is compatible with rate tests.} On the exceptional sequence $D_n$ is only of order $1/n$. At shorter sample sizes the same approximants can be much more visible. For instance take the first principal frequency and $m$ near $n/L_1$. Its new height is multiplied by $\sqrt{m/n}$, making its characteristic modulus bounded below by a positive constant. Its physical frequency is comparable to $\sqrt{m/n}\,n e^{-L_1}$. Thus $mD_m\gtrsim e^{L_1}/\sqrt{L_1}$, which diverges. No $O(1/n)$ projected rate valid along the entire sequence has been assumed or obtained.
+
+\para{Relation to general comparison inequalities.} Bobkov and G\"otze [3] quantify recovery of the Kantorovich distance from projections. Niles-Weed and Shkrob [4] give sharpness results for general measures, including the exponent $2/(d+2)$ for the max-sliced first distance on the unit ball. The family here consists of normalized convolution powers compared with a smooth reference. Its finite-dimensional frequency lattice is what permits the factor in (1). The claim concerns neither arbitrary compact measures nor a constant uniform in support cardinality.
+
+\para{Arithmetic context.} Bobkov [5] relates scalar Gaussian approximation to Diophantine approximation. Dolgopyat and Fernando [6] study remainders for discrete scalar sums. Here individual resonances are weighted by their transport displacements. The lattice-volume argument controls how many can be near the single-sample bound at once. The construction arranges nearly equal weights in different directions. We make no claim about a sharp Kolmogorov analogue.
+
+\para{What remains open here.} The companion \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Typical-Projections.pdf}{study of typical projections} addresses the minimum support for unbounded loss by a different construction. This paper does not classify the optimal factor at every pair of support size and dimension. It leaves the sharp single-sample comparison for arbitrary bounded infinite-support i.i.d.\ laws open. The equivalent in (3) concerns the quadratic cost. For other powers the method gives order bounds.
+
+\section{Verification guide and sources}\label{section:20}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
+\toprule
+Part & Point to check\\ \midrule
+Scaled lattice & The lower volume bound applies in every spanned subspace. The count in Section 4 uses a dependence on \emph{later} vectors, so that the exponential bound involves their smaller physical coordinates.\\[5pt]
+Fourier approximation & Taylor-expand the filter as well as the product. Weighted variation needs high-order control even though only the leading packet survives in the transport formula.\\[5pt]
+Lower bound & The quadratic test has a large pointwise gradient. The extension from the good set in Section 9 is needed to keep the gain at order one.\\[5pt]
+Integer frames & Symmetric rounding preserves the integer pairing exactly. The inter-block reset controls the shape without modifying the already selected integer frames.\\[5pt]
+Sharpness & The tail frames with $c_j=2$ ensure a lower bound for the shortest vector in the auxiliary lattice and exclude a larger end contribution. Equation (27) treats indices not belonging to the selected frames.\\
+\bottomrule
+\end{tabular}
+
+\para{Checks supplied separately.} The Lean module \texttt{Frames} proves the integer recursion invariants, the obstruction (19) in coordinate form, the slope identity given the inverse relations and the odd pairing for doubled half-lattice points. It applies at arbitrary dimension and step count. The companion script computes exact instances. A small lattice experiment compares direct characteristic values and their peak approximations. The checks cannot establish an asymptotic result on a tower of sample sizes. The proof uses analytic estimates at those scales.
+
+\clearpage
+\section*{Acknowledgements and verification}
+OpenAI tools assisted with mathematical development, computation and preparation of the manuscript. The manuscript is a research draft. The arguments and any claims of priority await independent review.
+
+\noindent An \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21}{earlier edition} was archived on 21 December 2026. The \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-papers-2026-12-21}{archived edition} includes the PDF, the \LaTeX{} source and the accompanying files.
+
+\section*{References}
+{\small
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[1]}R. Gounder and S. Schmidt. \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/download/transport-audit-2026-12-21/Transport-Arrays.pdf}{Rates and exact transport costs for independent arrays}. Research draft, 21 December 2026, Sections 20--22.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[2]}L. Ambrosio, N. Gigli and G. Savar\'e. \href{https://www2.stat.duke.edu/~sayan/ambrosio.pdf}{Gradient Flows in Metric Spaces and in the Space of Probability Measures}. Theorem 8.3.1.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[3]}S. G. Bobkov and F. G\"otze. \href{https://arxiv.org/abs/2412.10276}{Quantified Cram\'er--Wold continuity theorem for the Kantorovich transport distance}.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[4]}J. Niles-Weed and J. Shkrob. \href{https://arxiv.org/abs/2608.13374}{Nearly sharp comparison results for sliced and max-sliced Wasserstein distances}.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[5]}S. G. Bobkov. \href{https://www-users.cse.umn.edu/~bobko001/papers/2018_JOTP_CLT.and.Diophantine.pdf}{Central limit theorem and Diophantine approximations}. Journal of Theoretical Probability 31 (2018), 2390--2411.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[6]}D. Dolgopyat and K. Fernando. \href{https://www.math.umd.edu/~dolgop/Edge-many-atoms3.pdf}{An error term in the central limit theorem for sums of discrete random variables}.\par}
+\end{document}

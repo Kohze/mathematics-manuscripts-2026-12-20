@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,microtype}
+\usepackage[hidelinks,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{
+    pdftitle={Rates and exact transport costs for independent arrays},
+    pdfauthor={Robin Gounder and Samuel Schmidt},
+    pdfsubject={Research preprint, 21 December 2026},
+    pdfkeywords={central limit theorem, transport distance, triangular arrays, Edgeworth approximation}
+}
+\allowdisplaybreaks[2]
+\emergencystretch=2em
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=8000
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+
+\title{Rates and exact transport costs for independent arrays\\[.5em]{\large A criterion for general scales, arithmetic thresholds,\\and equality in Gaussian transport bounds}}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For independent centered vectors in fixed dimension we give a rate test for Gaussian and polynomially corrected Gaussian approximation in every finite Euclidean Wasserstein distance. The assumptions compare average tails and characteristic function deficits across rows. The summands can have different laws. The rate can include logarithms and need not be regularly varying. The tests use the characteristic function on a fixed ball, the location of near periods and, above order one, a tail probability. They apply to both bounded and vanishing normalized errors.
+
+We identify the subsequential costs by a divergence equation, transport of arithmetic phases and an explicit contribution from large observations. An argument with a vector measure accounts for loss of first moments at order one. For polynomial Gaussian perturbations we characterize when one field minimizes at two different powers. For discrete laws we obtain a sharp metric logarithm at the critical Edgeworth rate.
+
+\medskip
+\noindent\textit{Keywords.} central limit theorem, transport distance, triangular arrays, Edgeworth approximation.
+\end{abstract}
+
+\section*{Four consequences}
+\textbf{A coefficient question.} In the setting of Bonis [1, (5)] with a nonzero third tensor, the proposed cubic correction has the optimal coefficient for $q>2$ exactly for a rank-one tensor. At $q=2$ it always does. This distinguishes sharpness of the coefficient from sharpness of the exponent.
+
+\textbf{A metric approximation problem.} For $d+k+1$ atoms spanning $\R^d$, $k\ge1$, use an Edgeworth reference of sufficiently high order. For almost every configuration the error divided by
+\[
+ n^{-(1+k/d)/2}(\log n)^\beta
+\]
+tends to zero for $\beta>1/d$ and has infinite limsup for $\beta\le1/d$. A further iterated logarithm has its own sharp boundary. The conclusion applies to each fixed finite power, including one.
+
+\textbf{A cancellation problem.} Two populations with opposite skewness can give any intermediate power between $n^{-1/2}$ and $n^{-1}$ by changing only their counts. At the transition the two Hermite components combine in one variational problem.
+
+\par\textbf{Projection rates.} Under the row hypotheses the worst one-dimensional projection and the vector distance have equivalent rate tests. With enough moments, (28) controls the full distance from the Fourier distances at preceding sample sizes and the current one. Theorem 11 gives a sharp tail boundary.
+
+\para{Status and scope.} This revision extends the December 20 draft [6]. The arguments and priority await external review. Throughout, $d$ and $1\le q<\infty$ are fixed. Rows may be dependent. $W_q$ is the infimum of $(\E|Y-Z|^q)^{1/q}$ over couplings of the indicated laws, using Euclidean length.
+
+\section{The rate theorem}\label{section:1}
+Let $X_{ni}$, $1\le i\le n$, be centered independent vectors within each row. Suppose their squared norms are uniformly integrable. Write $r=n^{-1/2}$, $Y_i=rX_{ni}$, $T_n=\sum_i Y_i$ and $\Sigma_n=\operatorname{Cov}(T_n)$, with $cI\le\Sigma_n\le CI$. Define
+\[
+ H_n(u)=n^{-1}\sum_i\Prb(|X_{ni}|>u),\qquad
+ D_n(t)=n^{-1}\sum_i(1-|\phi_{ni}(t)|^2),\quad
+ \phi_{ni}(t)=\E e^{\ii t\cdot X_{ni}} .
+\]
+For all sufficiently large $m,n$ assume
+\begin{equation}
+ H_n(u)\le C H_m(u)\quad(u\ge u_0),\qquad
+ D_m(t)\le C D_n(t)\quad(m\le n,\ t\in\R^d).
+ \tag{1}
+\end{equation}
+The first comparison holds in both directions for every pair of sufficiently large rows. In the deficit comparison the smaller index must be on the left. Both hold for fixed finitely many populations occurring in proportions bounded below. All conditions and conclusions about rates can also be taken uniformly over external parameters, comparing rows at the \emph{same} parameter with common constants and uniform integrability.
+
+Our scale $s=s_n>0$ satisfies, for $n\ge m$ sufficiently large,
+\begin{equation}
+ C^{-1}(n/m)^{-A}\le s_n/s_m\le C(n/m)^{-\alpha},\qquad
+ A>1/2,\quad \alpha>\max(0,1/2-1/q).
+ \tag{2}
+\end{equation}
+Write $g_n$ for the $N(0,\Sigma_n)$ density. The reference $\rho_n$ can be $g_n$ or the normalization of $g_n(1+\chi(x/\log n)P_n(x))$, where $\chi$ is smooth, compactly supported and one on the unit ball. The polynomials $P_n$ have bounded degree, zero $g_n$ mean and coefficients $O(n^{-b})$ for some $b>0$. This gives positive densities for large $n$. We use $\widehat\mu(z)=\int e^{\ii z\cdot x}d\mu(x)$, $\Phi_n=\widehat{\Law(T_n)}$.
+
+\pdfbookmark[2]{Theorem 1}{result1}
+\para{Theorem 1.} Choose $c_0>0$ sufficiently small as in Section 5, set $R=\sqrt{2q\log(1/s)}$ and use zero for an empty supremum. Then $W_q(T_n,\rho_n)=O(s)$ if and only if
+\begin{align}
+ L_n&=\sup_{|z|\le1}|\Phi_n(z)-\widehat\rho_n(z)|=O(s),\tag{3}\\
+ F_n&=\sup\{r/|t|:\ |t|\ge c_0,\ nD_n(t)\le1/2\}=O(s),\tag{4}\\
+ J_n&=nR^q H_n(\sqrt n R)=O(s^q)\qquad(q>1).\tag{5}
+\end{align}
+Replacing all the $O$ bounds by $o$ gives another equivalence. There is no separate tail test at $q=1$. The tests involve only the individual input laws and the chosen reference. In (3) the product of the characteristic functions suffices.
+
+\section{The exact cost theorem}\label{section:2}
+Assume the bounded tests (3)--(5) over all sufficiently large rows, uniformly in any external parameters being used. Only then take an arbitrary sequence of indices tending to infinity and select parameters on that sequence. Appendix A explains why testing only a sparse set of rows would fail. Pass to a subsequence with $\Sigma_n\to\Sigma$ and let $g$ denote the limiting Gaussian density. Put $K_n=\Sigma_n^{1/2}\overline B(0,1)$. We make the following extractions.
+\begin{itemize}
+\item Obtain a signed density $S$ of mass zero and finite absolute first moment by
+\[
+ (\Phi_n(z)-\widehat\rho_n(z))/s\ \longrightarrow\ \widehat S(z)
+ \qquad(z\in\R^d).
+\]
+For $q>1$, $S/g$ is polynomial.
+\item Track the local minima $w$ of $z\mapsto nD_n(rz)$ with $|sw|$ and $nD_n(rw)$ bounded. Their scaled limits form a countable additive group $\Gamma\subset\R^d$. For each $\xi$ in it choose the corresponding bounded-height centers $w_{n,\xi}$ and let $A_\xi=\lim\Phi_n(w_{n,\xi})$. Some $A_\xi$ may vanish.
+\end{itemize}
+Give $\Gamma$ the discrete topology and write $G$ for its compact dual, the closed set of additive maps $\Gamma\to\T=\R/(2\pi\Z)$ in $\T^\Gamma$. Let $m_G$ be Haar probability and $[v]_\xi=\xi\cdot v\bmod 2\pi$. There is a probability $\pi$ on $G$ with Fourier coefficients $\int e^{\ii\beta_\xi}d\pi=A_\xi$. Define
+\begin{align}
+ c_q(m)&=\inf\{\E|V|^q:\E V=m,\ U\sim m_G,\ U+[V]\sim\pi\},\tag{6}\\
+ \cI_q&=\inf_{-\divg(gv)=S}\int c_q(v(x))g(x)\,dx .\tag{7}
+\end{align}
+Dependence is allowed in (6). The field lies in $L^q(g)$ and divergence is distributional.
+
+\pdfbookmark[2]{Theorem 2}{result2}
+\para{Theorem 2.} Every sequence chosen as above admits such a further subsequence. Along it,
+\begin{equation}
+ \frac{W_q^q(T_n,\rho_n)}{s^q}=\cI_q+
+ \begin{cases}
+ s^{-q}\sum_i\E\dist(Y_i,RK_n)^q,&q>1,\\
+ 0,&q=1
+ \end{cases}
+ +o(1).
+ \tag{8}
+\end{equation}
+All displayed costs are finite. If $F_n=o(s)$ along the full family then $\Gamma=\{0\}$ and $c_q(m)=|m|^q$. For $q=2$, $c_2(m)=|m|^2+c_2(0)$ even with nontrivial phases. This follows by shifting $V$ by a constant and $U$ by its opposite phase.
+
+\para{Reading the formula.} The macroscopic error fixes a divergence, the grid fixes a distribution of local displacements and an isolated large observation pays only for distance beyond the Gaussian ellipsoid. Even when the group is dense in Euclidean space, all displacements in (6) are ordinary real vectors.
+
+\section{Necessity and bounds for the tails}\label{section:3}
+Lipschitz exponential tests give (3). When $nD_n(t)\le1/2$, the product of squared moduli at $t$ is at least $1-nD_n(t)$. At $z=t/r$ the reference transform is uniformly negligible on $|t|\ge c_0$, since removing its cutoff costs less than every power of $n$ in variation with any fixed polynomial weight. Testing again gives (4).
+
+Take $q>1$. For large fixed $B$ the Gaussian probability above $BR/2$ is $o(s^q/R^q)$. Markov's inequality in a coupling gives $\Prb(|T_n|>BR)=O(s^q/R^q)$, with little-oh for a strict rate. If $|Y_i|>2BR$, the complementary sum has norm at most $BR$ with probability $1-O(R^{-2})$ independently. Put $p=\sum_i\Prb(|Y_i|>2BR)=O(R^{-2})$ by second moments. Bonferroni gives $\Prb(|T_n|>BR)\ge p(1-O(R^{-2}))-p^2/2$ by applying it to hits with a small complementary sum. Apply this at $m=\lfloor\delta n\rfloor$ with small fixed $\delta$, so $2B\sqrt m R_m\le\sqrt n R_n$ by (2). Comparison (1) gives (5) with the required order.
+
+\para{Consequences of (5).} Write $N_n(t)=\sum_i\Prb(|Y_i|>t)$. There are constants $p>q$ and $P<\infty$ such that
+\begin{equation}
+ N_n(tR)\le C s^q R^{-q}
+ \begin{cases}t^{-p}&t\ge1,\\ t^{-P}&1/R\le t\le1 .\end{cases}
+ \tag{9}
+\end{equation}
+Indeed take $q<p<2+2q\alpha$ and $m=\lfloor c n t^\gamma\rfloor$ for $t\ge1$, with $\gamma<2$ close enough to two that $\gamma(1+q\alpha)>p$. Since $R_m\asymp\sqrt{\log m}$, $\sqrt m R_m\le t\sqrt n R_n$ for small $c$, using $\sup_{t\ge1}t^{\gamma/2-1}(1+\log t)^{1/2}<\infty$. Use (5) at $m$, multiply by $Cn/m$ and apply (2). For $1/R\le t\le1$ use $m=\lfloor c n t^2\rfloor$ and $P=2+2qA$. These bounds gain a uniform vanishing factor under the strict test. In particular for fixed $\eta>0$,
+\[
+ N_n(\eta R)=O_\eta(s^q/R^q),\qquad
+ \sum_i\E[|Y_i|^q\ind_{|Y_i|>\eta R}]=O_\eta(s^q).
+\]
+Also $N_n(1)=O(s^q\poly(R))$. For every sufficiently large even $M$,
+\begin{equation}
+ U_M=\sum_i\E\min(|Y_i|^M,1)=o(s)\qquad(q>1).\tag{10}
+\end{equation}
+For $n^{-1/4}\le t\le1$ use $m=\lfloor c n t^2/\log n\rfloor$ in (5), giving $N_n(t)\le Cs^q\poly(\log n)t^{-P}$. Integrate against $Mt^{M-1}$ with $M>P$ and use $N_n\le n$ below $n^{-1/4}$, choosing $1-M/4<-A$.
+
+\section{The endpoint without a separate tail test}\label{section:4}
+For $q=1$ the following argument uses only (3), centering and the uniform second moment bound. Put $a_i(z)=\E(e^{\ii z\cdot Y_i}-1)$. On the unit ball $|a_i|\le C/n$. The continuous logarithm of the reference transform starting at zero equals a polynomial plus $o(s)$ uniformly there. Indeed remove the cutoff, write the transform as $e^{-z^\top\Sigma_n z/2}(1+B_n(z))$ and expand $\log(1+B_n)$ through some $J>A/b$. Its degree bound is independent of the moment order below.
+
+\pdfbookmark[2]{Lemma 3}{result3}
+\para{Lemma 3.} For all sufficiently large even $M$, $U_M=O(s)$, and $U_M=o(s)$ under the strict low test.
+
+\textit{Proof.} Choose $M$ larger than that degree bound with $1-M/2<-A$. The logarithm of $\Phi_n$ differs from the reference logarithm by $O(L_n)$ by continuity from zero and a uniform lower modulus bound. We claim that for any $\varepsilon>0$,
+\[
+ \sum_i(\log(1+a_i)-a_i)=P_{<M}(z)+E(z),\qquad
+ \sup_{|z|\le1}|E(z)|\le \varepsilon U_M+C_\varepsilon n^{1-M/2},
+\]
+for large $n$, with a polynomial of degree less than $M$. Powers $j\ge M/2$ in the logarithm have the stated small order. In each remaining power $2\le j<M/2$ replace $a_i$ by $\E[(e^{\ii z\cdot Y_i}-1)\ind_{|Y_i|\le1}]$, at cost $O(U_M/n)$ after summation. Its linear coefficient is bounded by $\E[|Y_i|\ind_{|Y_i|>1}]$, which need not be bounded by the hit probability. Instead retain this linear term exactly. It is $O(n^{-1/2}u_i^{1/2})$ by centering and Cauchy--Schwarz, where $u_i=\E\min(|Y_i|^M,1)$.
+
+For clarity, expand the truncated factor through degree $M-1$ with remainder $O(u_i)$. A coefficient of degree $k\ge2$ is bounded by $C n^{-(1-\theta)}u_i^\theta$, $\theta=(k-2)/(M-2)$, by interpolation. The linear coefficient also has the looser bound $C n^{-1/2}$, and $u_i\le C/n$. For any product of total degree at least $M$, reduce the degrees of the nonlinear factors, if necessary, to total degree $M$ (each at least two), using $|Y_i|\le1$. With $l$ linear factors the bound becomes
+\[
+ C n^{-(j-l/2-\theta_*)}u_i^{\theta_*},\qquad
+ \theta_*=(M-2j+l)/(M-2).
+\]
+Here $0\le\theta_*\le1$ and $j-l/2-\theta_*=(M/2)(1-\theta_*)$. Equality $\theta_*=1$ would require $j=2,l=2$, impossible at total degree $M$. Young's inequality thus gives $\varepsilon' u_i+C_{\varepsilon'} n^{-M/2}$. Products containing a remainder cost $O(u_i/n^{1/2})$. This proves the claim.
+
+Apply to the logarithm the finite linear combination of evaluations at integer multiples of $v$ given by the Fourier coefficients of $(1-\cos t)^{M/2}$. Take $v$ uniform in the ball of radius $2/M$ and average. All polynomials of degree below $M$ vanish under this functional because the trigonometric polynomial vanishes to order $M$ at zero. Its value on $\sum_i a_i$ is
+\[
+ \sum_i\E_{v,Y_i}(1-\cos(v\cdot Y_i))^{M/2}\ \ge\ c_M U_M .
+\]
+The averaged kernel is comparable to $|y|^M$ near zero, strictly positive away from zero and tends to its positive constant Fourier coefficient at infinity. Choose $\varepsilon$ small enough to absorb the error. This proves Lemma 3. \hfill$\square$
+
+Consequently (1) at $m=\lfloor nt^2\rfloor$, $t\ge1$, gives $N_n(t)\le C s t^{-2-2\alpha}$ at order one, with a vanishing factor for the strict test. In particular
+\begin{equation}
+ \sum_i\E[|Y_i|\ind_{|Y_i|>B}]\le C s B^{-1-2\alpha}\qquad(B\ge1).
+ \tag{11}
+\end{equation}
+
+\section{Counting near periods}\label{section:5}
+Set $h_n(z)=nD_n(rz)$. The function $\sqrt{D_n}$ is subadditive by Minkowski applied to the increments $e^{\ii t\cdot(X_{ni}-X'_{ni})}-1$ with independent copies and uniform averaging over $i$. Uniform integrability implies
+\[
+ \nabla^2 D_n(t)=2\Sigma_n+o(1)\quad\text{as }D_n(t)\to0,
+ \qquad |\nabla D_n(t)|\le C\sqrt{D_n(t)} .
+\]
+Indeed differentiate the averaged cosine, truncate the differences and bound the remaining bounded part by $C_M D_n(t)$. In particular $D_n(t)\asymp|t|^2$ on $|t|\le 8c_0$ for small common $c_0$, and around every point with sufficiently small deficit the Hessian is uniformly positive on a ball of fixed radius.
+
+For $B\ge1$, $|t|\ge c_0$ and $nD_n(t)\le B$, use (4) at $m=\lfloor n/(C' B)\rfloor$ with $C'$ large in (1). When $m$ is large, $mD_m(t)\le1/2$. Thus
+\begin{equation}
+ \frac r{|t|}\le C s B^{A-1/2}.\tag{12}
+\end{equation}
+For bounded or zero $m$ the same follows from $s\ge c n^{-A}$ and $B\gtrsim n$. For each fixed $B$ the bound is $o(s)$ under the strict test. This use of a shorter row avoids taking a logarithm through a zero of a single factor.
+
+Put $a_*=A-1/2>0$. Two points of height $h_n\le B$ have difference of height at most $4B$. Their distance is therefore at most $C\sqrt B$ or at least $c s^{-1}B^{-a_*}$. A maximal family separated by more than $C\sqrt B$ in $|z|\le U/s$ has at most $C(1+UB^{a_*})^d$ members by disjoint balls, and balls of radius $C\sqrt B$ around them cover the set. On the additional restriction $|rz|\ge c_0$ it is empty unless $B\ge c U^{-1/a_*}$. Summing integer height slices gives for every fixed $\lambda>0$
+\begin{equation}
+ \int_{c_0/r\le|z|\le U/s} e^{-\lambda h_n(z)}\,dz
+ \le C_\lambda(1+U)^d e^{-c_\lambda U^{-1/a_*}} .
+ \tag{13}
+\end{equation}
+Under strict (4) the left side tends to zero for fixed $U$ by removing all bounded heights first. This proof includes $s$ larger than $r$.
+
+\section{A smooth approximation on the low frequencies}\label{section:6}
+For $q>1$ condition each $Y_i$ on $|Y_i|\le L=\eta R$, with small fixed $\eta>0$. At order one use $L=B\ge1$ fixed. Denote the conditioned variables by $V_i$ and their independent sum law by $\mu_n$. Let $\chi_0$ be a smooth cutoff equal to one for $|t|\le c_0$ and zero beyond $2c_0$, and $K_r$ the inverse Fourier transform of $\chi_0(rz)$. Use $\|f\|_{(q)}=\int (1+|x|^q)|f(x)|\,dx$.
+
+\pdfbookmark[2]{Lemma 4}{result4}
+\para{Lemma 4.} There are probability densities $p_n=(1+o(1))g_n$ uniformly in relative error with
+\begin{equation}
+ \|(\mu_n-p_n)*K_r\|_{(q)}=o(s^q).
+ \tag{14}
+\end{equation}
+Along further subsequences $(p_n-\rho_n)/s$ converges to $S$ in the norm $\|f/g_n\|_{L^q(g_n)}$ for $q>1$ (a fixed Gaussian polynomial limit using $\Sigma_n\to\Sigma$), and to $S_B$ in $\|\cdot\|_{(1)}$ for $q=1$. The limits vanish under the strict tests. At order one $S_B$ converges in $\|\cdot\|_{(1)}$ to $S$ as integer $B\to\infty$ after diagonal extraction.
+
+\textit{Proof.} Use $M$ as in (10) or Lemma 3. Put $b_i(z)=\E(e^{\ii z\cdot V_i}-1)$, $Q_n=z^\top\Sigma_n z/2$. For any fixed derivative order, $b_i$ and its derivatives have polynomial bounds in $1+|z|$ times $C n^{-1}(1+L)^C$. For the linear coefficient use centering and $\E[|Y_i|\ind_{|Y_i|>L}]\le C/n$. Higher derivatives use the truncated second moment.
+
+Choose a fixed integer $J>qA+2$ and set
+\[
+ P=Q_n+\sum_i\sum_{j=1}^J(-1)^{j+1}b_i^j/j,\qquad
+ \widehat p=e^{-Q_n}\sum_{j=0}^J P^j/j!.
+\]
+Here $p$ is initially signed. We detail why the low test controls this fixed expansion. Split $b_i$ into the Taylor polynomial through degree $M-1$ on $|V_i|\le1$, its integral Taylor remainder there and the full increment on $|V_i|>1$. The remainder is a mixture of monomials times $e^{\ii z\cdot y}$ with $|y|\le1$ and total absolute coefficient at most $C\E[|V_i|^M\ind_{|V_i|\le1}]$. Throughout, total coefficient means the sum of total variations of the mixing measures over a fixed finite monomial list. The large increments have shifts bounded by $L$ and total coefficient at most $2\Prb(|V_i|>1)$. The polynomial has coefficients $O(1/n)$. For the linear term use original centering and the absolute first moment beyond the unit ball, bounded by the second moment.
+
+Consequently $P$ is a bounded-degree polynomial $P_0$ plus bounded-shift terms of total coefficient $O(s)$ and, for $q>1$, terms with some large shift of total coefficient $O(s^q\poly(R))$. Indeed each factor has total coefficient $O(1/n)$, and one sums one marked remainder or large increment first. For $q>1$ the bounded remainder terms are $o(s)$ by (10). For $q=1$ all shifts are bounded for fixed $B$ and the total is $o(s)$ under strict (3).
+
+On $|z|\le1$, $\widehat\mu_n-\Phi_n$ has size at most $2N_n(L)$, hence $O(s)$, or $o(s)$ in the strict case. Taking continuous logarithms there gives $P=O(s+n^{-b}+n^{-J})$. The reference and conditioned transforms are bounded away from zero there for large $n$. Equivalence of norms on a fixed polynomial space gives the same coefficient bound for $P_0$. Increase $J$ at the outset so $(J+1)\min(\alpha,b)>qA+1$. Thus on $|z|\le n^\epsilon$ for sufficiently small $\epsilon>0$, $P=o(1)$ and the two Taylor expansions give, through any fixed number of derivatives, error bounded by
+\[
+ C e^{-Q_n}\poly(1+|z|,1+L)
+ \big[n^{-J}+(s+n^{-b}+n^{-J})^{J+1}\big].
+\]
+This follows by the absolutely convergent remainder series, using the same small coefficient bounds for differentiated factors with at most powers of $1+L$ lost.
+
+On $n^\epsilon\le|z|\le2c_0/r$ the conditioned product is at most $C e^{-h_n(z)/2}$ in modulus. Indeed conditioning changes the sum of deficits by $O(N_n(L))$ and $|u|\le\exp(-(1-|u|^2)/2)$ for $|u|\le1$. Differentiation removes only a fixed number of factors at polynomial cost. Since $h_n\gtrsim|z|^2$ here, integration by parts through an integer order greater than $d+q$ yields (14) for the signed $p$.
+
+\para{Control in physical space.} After subtraction of $\rho_n$ with its cutoff removed, $\widehat p$ has the form $e^{-Q_n}$ times a polynomial and the same two kinds of shift terms, now with shifts at most $C_J L$. On the unit ball it is $O(s)$ by (3), conditioning and the expansion, so the remaining polynomial has coefficients $O(s)$ by norm equivalence, or $o(s)$ under strict tests. Inversion gives translated derivatives of $g_n$. For $q>1$ their norms after division by $g_n$ in $L^q(g_n)$ are bounded by $C\exp(C'|y|^2)$ at shift $y$, by completing the square. Choose $\eta$ so the large terms cost $o(s)$ even with this loss, using $q>1$. The bounded remainder terms already cost $o(s)$, leaving a polynomial times $g_n$. For $q=1$, translates on a compact set of a fixed list of Gaussian derivatives form a compact family in $\|\cdot\|_{(1)}$ as the covariance varies over a compact positive definite set. Bounded mixtures are relatively compact by finite nets.
+
+To make $p$ positive, replace it by $g_n$ outside $|x|\le C_0 R$ and normalize. First impose $C_J\eta<1$, then take $C_0$ so large that these tails in weighted variation are $o(s^{q+2})$ by Gaussian decay. On the ball, shifted derivatives divided by $g_n$ are bounded by a polynomial in $R$ times $\exp(C C_0 R C_J L)$. Decrease $\eta$ again as needed. For fixed $B$ the exponential is $n^{o(1)}$. Thus the relative perturbation vanishes uniformly. The norm conclusions persist by the preceding estimates and compactness, and convolution by $K_r$ is bounded in weighted variation. This proves the claimed properties of $p_n$.
+
+For $q>1$ the full and conditioned transforms differ by $o(s)$, which identifies $\widehat S$ at every fixed frequency by (14). At $q=1$ compare cutoffs $B'\ge B$ before taking limits. The conditioned sums can be coupled by resampling hits, at mean cost at most $Cs B^{-1-2\alpha}$ by (11). To obtain the stronger weighted variation conclusion for the sources, the difference of the two log products divided by $s$ on fixed compact frequency sets is
+\[
+ s^{-1}\sum_i(\widehat{\Law(V_i^{B'})}-\widehat{\Law(V_i^B)})+o(1).
+\]
+Indeed on such sets both increments are $O(1/n)$ for fixed cutoffs and the sum of absolute differences is $O(s)$ by (11). Exponentiation multiplies this expression by $e^{-Q_n}$ up to $o(1)$. After inversion the displayed sum multiplied by $e^{-Q_n}$ has weighted norm at most $CB^{-1-2\alpha}$, since $\|g_n(\cdot-y)-g_n(\cdot-y')\|_{(1)}\le C(1+|y|+|y'|)$ on resampling events. Passing to the limit by compactness at fixed cutoffs gives the same bound on $\|S_{B'}-S_B\|_{(1)}$. Coupling to the uncut sum identifies the limiting transform. \hfill$\square$
+
+\section{Transport at successive scales}\label{section:7}
+We record two estimates connecting the tests to transport. First, for two probability densities bounded below by $\delta g_n$, if their difference is $-\divg(g_n v)+g_ne$ then, for $q>1$,
+\begin{equation}
+ W_q\le\delta^{1/q-1}(\|v\|_{L^q(g_n)}+C\|e\|_{L^q(g_n)}).
+ \tag{15}
+\end{equation}
+For $e=0$ use linear interpolation and flux $g_n v$ in the dynamic bound [5, Theorem 8.3.1]. In general $\int e g_n=0$ and the functional $\nabla f\mapsto\int feg_n$ is bounded by Gaussian Poincaré in the conjugate exponent. For this estimate compare independent Gaussians $Z,Z'$ by integrating along $Z\cos t+Z'\sin t$, $0\le t\le\pi/2$, whose velocity is independent of its position. Extend by Hahn--Banach and use duality to obtain a flux. At $q=1$ use Lipschitz duality, giving $\int |v|g_n+\|eg_n\|_{(1)}$ without a lower bound.
+
+Second, for probabilities with difference $\sigma$ and uniformly bounded first moments assume $\|\sigma*K_r\|_{(q)}=o(s^q)$. For the frequencies below use an even Schwartz probability density $\kappa$ with Fourier support in the unit ball (square an inverse bump of half the bandwidth and normalize). Use its rescalings $\kappa_t$ of width $t$. Put $T_j=2^j\epsilon$, $0<\epsilon<1$, and stop at the first $J'$ with $T_{J'}s\ge r/c_0$. Then
+\begin{align}
+ W_q/s&\le C\epsilon+C\sum_{j<J'} T_j\,\Delta_n(T_j)^{1/q}+o(1),\tag{16}\\
+ \Delta_n(T)&=\|(\sigma-\sigma*K_r)*\kappa_{Ts}\|_1
+ \le C\left(\int_{c_0/r\le|z|\le1/(Ts)}|\widehat\sigma(z)|\,dz\right)^{1/(d+1)} .\tag{17}
+\end{align}
+Convolve both probabilities at width $\epsilon s$, cancel their common part and convolve only the excesses at the next width. Repeat. At stage $j$ the difference is $\sigma$ convolved with all kernels through that stage. Its variation is at most $\Delta_n(T_j)+o(s^q)$ by using the last kernel first. Each next movement costs at most the next width times a constant times the $q$th root of this mass. The small errors after division by $s$ sum to $o(s)\sum_{j<J'}T_j=o(1)$. At the final width only the low part remains by Fourier support. The sum of widths is $O(r+\epsilon s)$, so the remaining weighted variation is $o(s^q)$ and independent coupling costs $o(s)$. Fourier inversion bounds the supremum of the filtered density by the integral in (17) times a constant. Its absolute first moment is bounded for the widths used. We choose $\chi_0$ real and even and take all Fourier inverses with the factor $(2\pi)^{-d}$. Optimize a ball radius against the reciprocal first-moment tail bound to get (17).
+
+Apply (16) to $\mu_n-p_n$. The signed construction of $p_n$ gives Gaussian Fourier decay times a polynomial, with an $o(s^{q+2})$ variation adjustment. Remove this adjustment directly in $\Delta_n$ at cost $o(s^{q+2})$ uniformly, before using inversion on a ball. The signed measures have bounded absolute first moments. By (13) and the conditioned product estimate the series for fixed $\epsilon$ is uniformly summable in the limit, with summands at large $T$ bounded by $CT\exp(-cT^{1/a_*})$ apart from the negligible adjustments. The Gaussian term on the high window is exponentially small in $n$. Thus $W_q(\mu_n,p_n)=O(s)$, and under strict (4) it is $o(s)$ by first fixing $\epsilon$ and then taking it to zero. Equation (15) and Lemma 4 treat $p_n,\rho_n$.
+
+Resampling every hit independently from its conditioned law costs $O(s)$ or $o(s)$ under the corresponding tests. At order one use (11). Above order one use (9) with $t=\eta$ and the moment integral there. In detail let $N$ count hits, $\lambda=\E N=O_\eta(s^q/R^q)$. Bound the power of the sum of changes by $N^{q-1}$ times the sum of powers. Given a hit at $i$, the other count has generating function at 2 bounded by $\exp(\lambda)$, so the factor has bounded expectation and expectation $O_q(\lambda)$ on $N\ge2$ (use $j^{q-1}\le C_q(2^{j-1}-1)$ for $j\ge2$). For the replacement use the deterministic power bound $L^q$ multiplied by the hit probability, so its total contribution is at most $C_q L^q\lambda$. This proves Theorem 1.
+
+\section{Extracting the arithmetic data}\label{section:8}
+For fixed $B_0$, every point of height $h_n(z)\le B_0$ is within $C\sqrt{B_0}$ of a unique nearby local minimum $w$ in a fixed small ball in $rz$. This follows from the gradient and Hessian bounds in Section 5 by minimizing on the closed ball, whose boundary has larger height. Locally $h_n(z)\ge h_n(w)+c|z-w|^2$. Distinct such minima have a fixed positive separation in $sw$ at each bounded height by (12) and local strict convexity. Extract Hausdorff limits of the finite sets
+\[
+ (sw,h_n(w),\Phi_n(w)),\qquad |sw|\le j,\quad h_n(w)\le j,
+\]
+for each integer $j\ge1$, allowing empty sets. Cardinalities are uniformly bounded for fixed $j$. Their nested limits give unique triples over each first coordinate by separation at the larger bound.
+
+At $D_n(t)+D_n(u)=O(r^2)$ we have
+$\nabla D_n(t+u)-\nabla D_n(t)-\nabla D_n(u)=o(r)$.
+In the sine addition error the product of two exponential increments bounds the error before multiplication by the independent difference. Truncate the difference at $M$ and use Cauchy--Schwarz to get $O(Mr^2)$ there and $O(r)$ times the root tail second moment outside. Send $M$ to infinity. Thus $\Gamma$ is a group and
+\begin{equation}
+ w_{n,\xi}+w_{n,\xi'}-w_{n,\xi+\xi'}=o(1)
+ \tag{18}
+\end{equation}
+by the gradient bound at the sum and uniform local convexity. Negation follows by symmetry.
+
+\para{Shape of an individual peak.} Along each extracted center $w=w_{n,\xi}$,
+\begin{equation}
+ \Phi_n(w+z)\longrightarrow A_\xi e^{-z^\top\Sigma z/2}
+ \quad\text{locally uniformly in }z.
+ \tag{19}
+\end{equation}
+Write $t=rw$, $c_i=\phi_{ni}(t)$, $d_i=1-|c_i|^2$. Then $\sum d_i=O(1)$. If $\min_i|c_i|$ tends to zero on a subsequence, the product tends uniformly to zero on compacts there by the individual Lipschitz bound. Otherwise pass to a subsequence with a common positive lower bound. Put $a_i=\E[X_{ni}e^{\ii t\cdot X_{ni}}]/c_i$. Then $|a_i|\le C\sqrt{d_i}$ by centering. The imaginary part of $|c_i|^2a_i$ is half the gradient of $d_i$ as a function of $t$, and these gradients sum to zero. The real part is $\E X_{ni}(\cos(t\cdot(X_{ni}-X'_{ni}))-1)$. Truncation at $M$ bounds its sum in norm by $CM\sum d_i$ plus $C\sqrt{n\sum d_i}$ times the uniform root tail second moment. Removing the weights costs $O(\sum d_i)$. Hence $r\sum a_i=o(1)$ and $r^2\sum |a_i|^2=o(1)$. Similarly
+\[
+ n^{-1}\sum_i\E[X_{ni}X_{ni}^{\top}e^{\ii t\cdot X_{ni}}]/c_i=\Sigma_n+o(1)
+\]
+by truncation and $n^{-1}\sum\sqrt{d_i}\to0$. Expand the ratios $\phi_{ni}(t+rz)/c_i$ through degree two, with uniformly $o(r^2)$ remainder on compacts by uniform integrability. Their logarithms now give (19). These two subsequence alternatives suffice. The amplitudes obey $|A_\xi|\le e^{-\lim h_n(w)/2}$.
+
+\para{Exhaustion.} On $c_0/r\le|z|\le U/s$ the transform of $\mu_n$ can be approximated in $L^1(dz)$ by the sum of Gaussian peaks from (19) at the nonzero centers with $|\xi|\le2U$, first keeping finitely many of bounded limiting height then letting the height cap increase. Indeed the integral on heights above $B_0$ is at most $C_U e^{-B_0/4}$ by (13). Lower heights lie within $C\sqrt{B_0}$ of minima represented in a fixed larger extraction window. On these bounded balls conditioning changes the transform by $o(1)$ and (19) applies. For precision, retain centers with limiting height $\le 2B_0$ and use balls of radius $C'\sqrt{B_0}$ large enough to contain the low set. They are eventually disjoint. The Gaussian tails outside cost $o_{B_0}(1)$ by the polynomial count of centers from Section 5. The zero center lies outside the window by a growing distance. In particular
+\[
+ \sum_{0<|\xi|\le U}|A_\xi|\le C(1+U)^d e^{-cU^{-1/a_*}}
+\]
+by the same count and (12). This estimate will control the order of the recovery limits.
+
+\section{The central lower bound, including lost first moments}\label{section:9}
+Write $A_n(x)=(w_{n,\xi}\cdot x\bmod 2\pi)_\xi$ in the countable product torus, filling undefined early entries by zero. By (18) all weak limits for tight inputs lie on $G$. For inputs $Z_n\sim\rho_n$, the pair $(Z_n,A_n(Z_n))$ converges to $g\,dx\otimes m_G$. For $Y\sim\mu_n$ the corresponding limit is $g\,dx\otimes\pi$. Indeed test finite characters times spatial exponentials, using (18), (19), the diverging nonzero centers and the vanishing variation of conditioning. Tightness and uniqueness of Fourier transforms prove these statements and the existence of $\pi$.
+
+For $q>1$ allow also $\mu=(1-\theta_n)\mu_n+\theta_n\omega_n$, $p=(1-\theta_n)p_n+\theta_n\omega_n$, where $\theta_n=o(1)$, $\omega_n$ is a density, and $(p-\rho_n)/s$ has the same convergence as in Lemma 4. Otherwise use $\mu=\mu_n,p=p_n$. Write $S'$ for $S$ or $S_B$ as appropriate. The rate bound still holds by coupling the common component and using (15). For smooth compactly supported $f$,
+\begin{equation}
+ s^{-1}\int f(d\mu-\rho_n\,dx)\to\int fS'\,dx .
+ \tag{20}
+\end{equation}
+Indeed (14) applies to $\mu-p$ and smoothing a test by $K_r$ changes it by $O_N(r^N)$ for every $N$, by vanishing moments.
+
+Take couplings with bounded scaled cost and pass to a joint weak limit of $(Z_n,A_n(Z_n),V_n)$ with $V_n=(Y-Z_n)/s$, $Y\sim\mu$. The output phase becomes $U+[V]$. Conditional on $Z=x$ the limiting phases have the two prescribed marginals. Thus (6) is feasible at some mean and hence every mean by translating $V$ and translating $U$ oppositely. The function $c_q^{1/q}$ is one-Lipschitz by this translation and Minkowski. For $q>1$, uniform integrability of first moments and (20) give $-\divg(gv)=S'$ for $v(x)=\E[V\mid Z=x]$. Lower semicontinuity and conditioning give the lower bound (7).
+
+\para{Order one.} The segment fluxes $F_n=\E[V_n\int_0^1\delta_{Z_n+t s V_n}\,dt]$ have bounded total variation. Extract a vague limit $F$, so $-\divg F=S'$ by (20). Along a subsequence realizing the liminf $D$ of the scaled costs,
+\begin{equation}
+ |F-gv\,dx|(\R^d)\le D-\E|V|.
+ \tag{21}
+\end{equation}
+Indeed insert a continuous cutoff in $V_n$ equal to one up to radius $M$, zero beyond $2M$. The corresponding flux converges against compact continuous tests by weak convergence and uniform continuity. The complementary variation is bounded by the cost less the truncated first moment. Let $M\to\infty$.
+
+Mollify $F$ by a smooth probability kernel of radius $\epsilon$. The lost part costs at most (21) in $L^1$, and the mollified $gv$ converges in $L^1$ to $gv$. Repair the divergence discrepancy $S'-S'*\kappa_\epsilon'$ with an $L^1$ flux of norm tending to zero. Here $\kappa_\epsilon'$ denotes this mollifier. For any signed density $h$ of zero mass the segment flux
+\[
+ F_h(x)=\int_0^1 x\,t^{-d-1}h(x/t)\,dt
+\]
+has $-\divg F_h=h$ and $\|F_h\|_1\le\int |x|\,|h(x)|dx$. Apply it to the discrepancy using weighted translation continuity. Divide the repaired flux by $g$. Lipschitz continuity of $c_1$ now bounds (7) by $\E|V|+D-\E|V|$. This also proves continuity of the infimum in $S'$ for the weighted variation norm. The argument allows a singular part in $F$.
+
+\section{Recovery of a phase plan}\label{section:10}
+Fix a feasible field $v$ for $S'$ with cost near (7). Choose conditional phase plans given $x$ with means $v(x)$ and total power cost $I$ arbitrarily close to $\int c_q(v)g$. To do this approximate $v$ by a finite simple field in $L^q(g)$, choose near minimizers at those means, then translate displacements and input phases oppositely to restore the mean. Minkowski and the root Lipschitz bound control the error.
+
+Choose a finitely generated subgroup of $\Gamma$ with integer basis $\xi_1,\ldots,\xi_k$ (it is torsion-free). Let $B_*$ and $W_n$ be the matrices of these basis rows and the corresponding center rows. The projected input phase is Haar on $\T^k$ by the character criterion, since $B_*^\top m\ne0$ for every nonzero $m\in\Z^k$. Add common independent noise with product Fejér density of order $N$ to both phases. The conditional kernel of displacement given the new input $u$ has the form
+\[
+ K_x(u,dy)=\sum_m e^{-\ii m\cdot u}K_{x,m}(dy),\quad
+ \int e^{\ii(B_*^\top m)\cdot y}K_{x,m}(dy)=\lambda_m A_{B_*^\top m}.
+\]
+Here $\lambda_m=\prod_j(1-|m_j|/N)_+$. The formula follows by integrating the Fejér density at $u$ minus the old phase against the old plan. The zero coefficient has mean $v(x)$.
+
+For fixed support, approximate with a finite net of displacements, smooth coefficients in $x$ and kernel equal to point mass at zero outside a compact set. First send large displacements and displacements at large $|x|$ to zero, then round, then mollify in $x$. These operations preserve probability at each $u$. By Jensen, integrability and convergence of mollification on compact sets, the zero-mode mean $m_0$ approximates $v$ in $L^q(g)$ within $\epsilon_0$, the cost increases by at most $\epsilon_0$, and the sum over nonzero modes of the $L^1(g)$ errors in the coefficient identities is at most $\epsilon_0$.
+
+\para{Implementing the plan.} Leave a fraction $\delta\in(0,1/2)$ of $\rho_n$ fixed and otherwise send $x$ to $x+s y$ by $K_x(W_nx,dy)$. The scaled power cost is at most $(1-\delta)(I+\epsilon_0)+o(1)$ by phase convergence. The resulting density is
+\[
+ f_n=f_{0,n}+(1-\delta)\sum_{m\ne0} e^{-\ii (W_n^\top m)\cdot x} f_{m,n}(x),\quad
+ f_{m,n}(x)=\int e^{\ii s(W_n^\top m)\cdot y}\rho_n(x-s y)K_{x-s y,m}(dy)
+\]
+for nonzero modes. The zero density is $\delta\rho_n$ plus $1-\delta$ times the same integral at $m=0$. All nonzero envelopes are compactly supported with uniform bounds through every derivative for this construction. The zero density has mass one and
+\[
+ f_{0,n}=\rho_n-(1-\delta)s\divg(g_n m_0)+o(s)g_n
+\]
+by Taylor expansion on the compact set where the kernel moves points. Outside a slightly larger set the difference is zero. Set $f_n^*=f_n-f_{0,n}+p$. Since $f_n\ge\delta\rho_n$, $p\ge(1-o(1))g_n$ and $f_{0,n}\le(1+o(1))g_n$, we have $f_n^*\ge\delta g_n/2$. By (15)
+\begin{equation}
+ \limsup W_q(f_n,f_n^*)/s
+ \le C\delta^{1/q-1}(\epsilon_0+\delta\|v\|_{L^q(g)}).
+ \tag{22}
+\end{equation}
+For varying covariance push the flux forward by $M_n=\Sigma_n^{1/2}\Sigma^{-1/2}$, using field $M_nv(M_n^{-1}x)$ with density $g_n$. Its divergence source is the pushforward of $S'$, differing from $S'$ by a vanishing amount in the relevant norm by Gaussian polynomial convergence for $q>1$ or weighted $L^1$ continuity at order one. Pulling back $m_0$ gives convergence by compact smoothness. This proves (22) without a rate hypothesis on $\Sigma_n-\Sigma$.
+
+\para{The remaining error.} Apply (16) to $\sigma=\mu-f_n^*$. The low hypothesis follows from (14) since the modulated envelopes have centers at distance at least $c_m/s$ from zero and at least $4c_0/r$ for all large $n$. Indeed each is within $o(1)$ of a nonzero minimum by (18), and the region $|rz|\le8c_0$ has no such minimum. Thus on the low support their transforms and each fixed number of derivatives decay faster than any power of $n$ by integration by parts. The same holds for the weighted variation after low filtering by a second integration by parts.
+
+Extend $\lambda$ by zero to the rest of $\Gamma$. For fixed $T>0$ put
+\[
+ E(T)=\sum_{0<|\xi|\le 2/T}|A_\xi|\big(1-(1-\delta)\lambda_\xi\big).
+\]
+
+We have
+\begin{equation}
+ \limsup_n\Delta_n(T)\le C E(T)^{1/(d+1)}+C\epsilon_0.
+ \tag{23}
+\end{equation}
+To see this replace the envelopes $f_{m,n}$ by $g\lambda_m A_{B_*^\top m}$. Since $sW_n\to B_*$ and displacements lie on a fixed net, the total $L^1$ change is at most $\epsilon_0+o(1)$ before filtering. The filters are bounded in $L^1$. The Fourier integral on the high window after replacement has limsup at most $C_\Sigma E(T)$ with $C_\Sigma=\int e^{-z^\top\Sigma z/2}\,dz=(2\pi)^{d/2}/\sqrt{\det\Sigma}$, by the exhaustion in Section 8, (18), the vanishing Gaussian approximation there and cancellation of the common mixture. The variation adjustment to the signed construction of $p_n$ can again be removed before inversion. Integrate the resulting supremum estimate on a ball of radius $M$ and charge the original filtered difference outside it by $C/M$. Their first moments are bounded in limsup independently of the fixed construction by the rate estimate and (22). The Gaussian integral factor enters the constant $C$ of (23). Optimize in $M$ to obtain that bound.
+
+For fixed support, once $T$ exceeds four divided by the smallest nonzero supported frequency length, each modulated envelope is negligible on $|z|\le 1/(Ts)$, with any fixed derivatives, at every polynomial order. Filtering costs at most polynomial factors since the widths in (16) are bounded and $1/s$ grows at most polynomially. Their total contribution to the remaining dyadic sum tends to zero. The unmodulated error obeys the summable estimate of Section 7. When the support has no nonzero modes this holds from the start. Consequently one can sum the fixed-$T$ limits first, using (23) and the uniform tail estimate beyond this fixed threshold. Then let $\epsilon_0\to0$, using its error only through the finitely many widths up to the threshold. This gives
+\[
+ \limsup W_q(\mu,\rho_n)/s\le
+ I^{1/q}+C\delta^{1/q}\|v\|_{L^q(g)}+C\epsilon+
+ C\sum_{j\ge0}T_j E(T_j)^{1/(q(d+1))}.
+\]
+Exhaust $\Gamma$ by finitely generated subgroups, increasing the Fejér orders so that $\lambda_\xi\to1$ at every fixed element. The last estimate of Section 8 dominates the series for fixed $\epsilon$. Let $\delta\downarrow0$, then $\epsilon\downarrow0$ and take the infimum. This proves the matching central bound.
+
+At order one, let $B\to\infty$ using (11), Lemma 4 and Section 9. This proves (8) at that endpoint. For $q>1$ the scaled $q$th powers of the displacements in optimal central couplings are uniformly integrable along the extraction. Indeed every further sequence has a weakly convergent subsequence for the scaled displacements and phases. Its limit moment is at least the central infimum by Section 9, hence equals the limit of the moments by the upper bound. This applies also to the common mixture of Section 9.
+
+\section{The price of large observations}\label{section:11}
+Let $q>1$. Use the hits at $\eta R$ with $\eta$ also smaller than half the uniform inradius of $K_n$. Every conditioned partial sum has bounded $q$th moment uniformly. To verify this, the total absolute drift is $O(\sum_i\E[|Y_i|\ind_{|Y_i|>L}])=o(1)$ and the total second moment is bounded. The sum of third absolute moments of the conditioned variables decays polynomially. Split at $n^{-\epsilon}$, using the second moment below and the estimate used to prove (10) above that cutoff, choosing $\epsilon$ small enough. Multiplication by $e^{C L}=n^{o(1)}$ preserves convergence to zero. Taylor expansion thus bounds the exponential moments of partial sums in each signed coordinate direction.
+
+\para{Lower bound.} Couple the observations to a Gaussian reference draw conditionally on their sum. On $N=0$ the lower bound is $\cI_q$ in scaled power. Indeed apply the weak limit proof of Section 9 to the whole coupling. Removing the event of vanishing probability does not change bounded tests of the joint limit, (20) still holds on compact tests since $\lambda=o(s)$, and one may pass first with bounded truncations of the power. On a single hit $J=Y_i$ write $T_n=J+B'$ for the remaining sum. With $Z_n\sim\rho_n$ and $0<\zeta<1/2$,
+\[
+ |T_n-Z_n|\ge\dist(J,(1+\zeta)RK_n)-|B'|-\dist(Z_n,(1+\zeta)RK_n).
+\]
+The restricted $L^q$ norm of $B'$ is $O(\lambda^{1/q})=o(s)$. The unconditional norm of the last distance is $o_\zeta(s)$ by the Gaussian tail. Independence multiplies each single hit integral by a factor between $1-\lambda$ and one. Changing the radius back to $R$ costs $O(\zeta R\lambda^{1/q})=O(\zeta s)$ in norm. Send $\zeta$ to zero to obtain the second term of (8).
+
+\para{Upper bound.} Keep the sum on $N=0$. On a single hit replace the whole sum by the Euclidean projection of $J$ onto $(1-\zeta)RK_n$ plus independent uniform noise on the unit ball. On multiple hits use a fresh conditioned sum. By Section 7 and bounded conditional moments the multiple-hit power cost is $o(s^q)$. The single-hit cost is at most $\sum_i\E\dist(Y_i,RK_n)^q+O(\zeta s^q)+o_\zeta(s^q)$ by the same radius comparison. The new law is the common mixture of Section 9 with weight $\Prb(N=1)$. The added density is bounded by $C\lambda$ and supported within unit distance of the smaller ellipsoid. After division by $g_n$ its $L^q(g_n)$ norm is bounded by
+\[
+ C\lambda(1+R)^{d/q}\exp\left(\frac{q-1}{2q}((1-\zeta)R+C)^2\right)=o_\zeta(s).
+\]
+Thus the central cost is unchanged. Glue the optimal central coupling conditionally on the new point. Its displacement has norm $o(s)$ on the hit event by uniform integrability from Section 10. Off that event the first movement vanishes. Adding in power and taking $\zeta\downarrow0$ proves Theorem 2. \hfill$\square$
+
+\section{How the tests specialize}\label{section:12}
+\para{The original power problem.} For independent copies of a fixed centered $X$ with positive definite covariance, take $\rho_n=g$ and $s=n^{-a/2}$, $a\ge1$. Write $h=2+a$, $Z\sim g$ and $D=1-|\phi|^2$. Theorem 1 is equivalent to the following list.
+\begin{itemize}
+\item All integer moments of orders $j<h$ agree with those of $Z$ as tensors.
+\item If $a>1$, $\liminf_{|t|\to\infty}|t|^{2/(a-1)}D(t)>0$. For $a=1$ there is no restriction.
+\item For $q>1$, $\Prb(|X|>u)=O(u^{-2-qa}(\log u)^{1+q(a-1)/2})$.
+For $q=1$ require $\Prb(|X|>u)=O(u^{-h})$ and, for integral $h$, boundedness of $\E[X^{\otimes h}\ind_{|X|\le u}]$.
+\end{itemize}
+For the little-oh version change the probability bounds to little-oh, require the truncated tensor to tend to $\E Z^{\otimes h}$ at every integral $h$ for all $q$, and require the liminf to be infinite for $a>1$ or $D(t)>0$ for every $t\ne0$ at $a=1$.
+
+Indeed (4) gives the frequency test by taking $n=\lfloor1/(2D(t))\rfloor$ at small deficits, treating exact periods by their multiples. The reverse uses compactness away from zero and the same inequality. Test (5) gives the indicated tail by substitution at $u=\sqrt n R$, then interpolation by monotonicity. For $q=1$ Lemma 3 gives the tail at $u=\sqrt n$. For $q>1$ the tail gives a finite $h$th absolute moment.
+
+Taking the continuous logarithm near zero, dividing by $n$ and exponentiating shows that (3) is equivalent to $\phi(rz)-\widehat g(rz)=O(r^h)$ on the unit ball, and likewise for little-oh. Moments below $h$ now exist and agree by Taylor expansion and comparison of successive powers. At $q=1$ and nonintegral $h$, expansion through $\lfloor h\rfloor$ on $|X|\le1/r$ and the tail bound elsewhere give the converse, since the next truncated absolute moment is $O((1/r)^{\lfloor h\rfloor+1-h})$. The same estimate is little-oh under the corresponding tail. At integral $h$ keep the signed order-$h$ term on the ball and use the same argument with order $h+1$ for its remainder. Outside use only the polynomial through $h-1$. This proves both directions, including matching at the endpoint by polarization. Boundedness or convergence between consecutive truncation radii follows from the tail bound on the shell. For $q>1$ ordinary Taylor expansion suffices.
+
+\para{A distinction.} In an array the low test permits cancellation between different laws before the error is measured. Requiring all individual low moments to match would lose even simple examples.
+
+\section{Which fields work for more than one power?}\label{section:13}
+For any nondegenerate Gaussian $g$ and zero-mean polynomial $S/g$, let $\psi$ be the centered polynomial solving $-\divg(g\nabla\psi)=S$. In covariance eigen-coordinates the products of one-dimensional Hermite polynomials at standardized arguments diagonalize $-g^{-1}\divg(g\nabla)$, with eigenvalues $\sum_j m_j/\lambda_j$ for multi-index $m$ and covariance eigenvalues $\lambda_j$. This follows by the one-dimensional Hermite equation and gives existence and uniqueness. Testing with cutoffs of $\psi$ proves quadratic minimality by orthogonality.
+
+\pdfbookmark[2]{Theorem 5}{result5}
+\para{Theorem 5.} For the divergence constraint alone the quadratic field minimizes $\int |v|^q g$ for one $1<q<\infty$, $q\ne2$, if and only if it does for every such $q$. Precisely the following polynomials occur, including constants:
+\[
+ \psi(x)=P(u\cdot x)\qquad\text{or}\qquad
+ \psi(x)=P(|\Pi(x-c)|^2),
+\]
+where $P$ is a one-variable polynomial, $u$ a unit vector, $\Pi$ an orthogonal projection and $c$ any center. The same classification holds if the second power is $q=1$.
+
+\textit{Proof.} For either form $|\nabla\psi|^{q-2}\nabla\psi$ is a gradient, by integrating its scalar component along the axis or radius. At $q=1$ use the unit direction where nonzero and zero elsewhere. The potential is locally Lipschitz with polynomial growth, globally Lipschitz for $q=1$. Cutoff and mollification show that this field annihilates all admissible differences against $g$ by the divergence constraint. For $q=1$ the truncated gradients are uniformly bounded and converge almost everywhere, and for $q>1$ they converge in the dual Gaussian space. The supporting hyperplane inequality proves optimality.
+
+Conversely, on the open regular set, vary the flux by a compact smooth field with two crossed derivatives and opposite signs. The first variation forces zero curl of $|\nabla\psi|^{q-2}\nabla\psi$. This remains valid at $q=1$ away from critical points. Thus $\nabla|\nabla\psi|^2$ is parallel to $\nabla\psi$. The unit normal $\nu=\nabla\psi/|\nabla\psi|$ satisfies $D_\nu\nu=0$. Its local flow consists of straight normal segments.
+
+Take a connected small regular level patch. Along its normals $\psi(x+t\nu(x))=F(t)$ is independent of the base point for small $t$, since tangential differentiation pairs the normal with a tangent vector. Also $\nabla\psi(x+t\nu(x))=F'(t)\nu(x)$. Shrink the patch to obtain a common time interval. Both identities extend to all real $t$ by polynomiality. If $D_e\nu=\kappa e$ in a principal direction, differentiating the gradient identity gives
+\[
+ (1+t\kappa)\nabla^2\psi(x+t\nu)e=F'(t)\kappa e.
+\]
+Every nonzero $\kappa$ therefore has $-1/\kappa$ among the finitely many roots of $F'$, which is nonzero at zero.
+
+By continuity the ordered principal curvatures are constant. The local Euclidean classification of hypersurfaces with constant principal curvatures [2, p. 3] gives an open piece of a hyperplane, sphere or circular cylinder. In the first case all tangential translations annihilate $\psi$ on a tube, and hence everywhere by polynomiality. In the other cases translations along the axis and infinitesimal rotations in its orthogonal complement annihilate $\psi$ there and hence everywhere. Restricting to a radial line gives an even polynomial in the radius in dimension at least two. The one-dimensional case is already axial. This proves the classification. \hfill$\square$
+
+\section{The leading coefficient in Bonis's bound}\label{section:14}
+Let $X$ be centered with identity covariance, a nonzero absolutely continuous component and $\E|X|^{q+2}<\infty$, $q\ge2$. Let $M=\E X^{\otimes3}\ne0$ and take independent copies. Put
+\[
+ b_i(x)=\tfrac16\sum_{jk}M_{ijk}(x_jx_k-\delta_{jk}),\qquad
+ \psi(x)=\tfrac1{18}\sum_{ijk}M_{ijk}(x_ix_jx_k-3x_i\delta_{jk}).
+\]
+Bonis [1, Corollary 1, (5)] bounds the limsup of $\sqrt n W_q$ by $\|b\|_{L^q(g)}$. The following answers the question of equality of the coefficient. It leaves the optimality of the power intact.
+
+\pdfbookmark[2]{Corollary 6}{result6}
+\para{Corollary 6.} The limit is the minimum $L^q(g)$ norm under $-\divg(gv)=-\divg(gb)$. It equals the displayed bound for every tensor at $q=2$. For $q>2$ equality holds exactly when $M$ is a scalar multiple of $u^{\otimes3}$.
+
+\textit{Proof.} The density component excludes nonzero periods and bounds the characteristic modulus away from one at infinity by the Riemann--Lebesgue lemma. The tail test is strict by the moment hypothesis. At $s=r$, (3) holds by Taylor expansion with limiting transform $e^{-|z|^2/2}\E(\ii z\cdot X)^3/6$. Its inverse is $-\divg(gb)$, and $b=\nabla\psi$. Thus (8) applies with trivial phases and vanishing tail cost on every subsequence. Existence of a minimizer follows by reflexivity. A cubic cannot have the radial polynomial form, and the axial form is equivalent to rank one by its top degree and the displayed contraction. Apply Theorem 5. \hfill$\square$
+
+\para{An independent upper-bound route.} The strict inequality for a particular smooth example requires only an explicit coupling. We give one in Section~15, avoiding all phase and array limit arguments. No claim concerns a conjecture about the convergence exponent alone.
+
+\section{A direct strict example without the general theorem}\label{section:15}
+Let $X=(E_1-1,E_2-1)$ for independent mean-one exponentials. With $q=4$, the fourth power of the proposed upper coefficient is $128/81$. In fact
+\begin{equation}
+ \limsup_{n\to\infty} n^2 W_4^4(T_n,g)<1.56944<128/81.
+ \tag{24}
+\end{equation}
+For a scalar standardized sum write $Q_n$ for its increasing quantile map from a standard normal, $\varphi$ for the normal density and $\Phi$ for its distribution function. We first verify
+\[
+ Q_n(z)=z+r(z^2-1)/3+o_{L^4(\varphi)}(r).
+\]
+The standardized gamma density on $x>-\sqrt n$ is $\sqrt n(n+\sqrt n x)^{n-1}e^{-n-\sqrt n x}/(n-1)!$. On $|x|\le D\sqrt{\log n}$, Stirling's formula and the Taylor expansion of $\log(1+rx)$ give its ratio to $\varphi$ as
+\[
+ 1+r(x^3-3x)/3+O_D(n^{-1}(1+|x|^6)).
+\]
+For $|x|\le C\sqrt{\log n}$ with fixed large $C$, integrate from the nearer tail using $D$ sufficiently larger than $C$. Outside the larger window both tails are $O(n^{-D^2/3})$ by exponential Markov with parameter $\pm D\sqrt{\log n}$ and $\log\E e^{tT_{n,1}}=t^2/2+O(|t|^3/\sqrt n)$. The resulting distribution function is $\Phi(x)-r(x^2-1)\varphi(x)/3+O_C(n^{-1}\poly(\log n)\varphi(x))$. Substitution and the local positive density give the asserted map with uniform $O_C(n^{-1}\poly(\log n))$ error on a slightly smaller window. Outside, Cauchy--Schwarz and bounded eighth moments of both laws make the fourth moment of the error $o(n^{-2})$ for large $C$.
+
+Write $a=x^2-1$, $b=y^2-1$, $P=(x-y)ab$ and $w=(P_y-yP,xP-P_x)$. Then $\divg(gw)=0$. Multiply $P$ by a smooth cutoff equal to one on the ball of radius $M$ and zero beyond $2M$, obtaining $w_M\to w$ in $L^4(g)$. Its smooth compactly supported flow preserves $g$ by the Jacobian equation. Couple the coordinatewise quantile map at $Z\sim g$ with this flow applied to $Z$ for time $rt$. At fixed $M$, divide by $r$ and pass in $L^4$ using the expansion and differentiability of the flow. Then send $M\to\infty$. The limsup in (24) is bounded by
+\[
+ \E|(a,b)/3-tw|^4
+ =128/81-640t/27+144128t^2/9-3885056t^3+760471104t^4,
+\]
+by Gaussian moments $\E Z_1^{2j}=(2j-1)!!$. Set $t=1/1000$. This proof supplies an upper bound and requires no assertion about the existence of the optimal limit.
+
+\section{A zero--infinity law for discrete observations}\label{section:16}
+Let $X$ take $d+1+k$ affinely spanning values with fixed positive probabilities, $k\ge1$. Center the law. Use the first $d+1$ affinely independent atoms to choose coordinates for differences, so the support relative to one atom is
+\[
+ 0,\ e_1,\ldots,e_d,\ A_1,\ldots,A_k,
+ \quad A=(A_1,\ldots,A_k)\in\R^{d\times k}.
+\]
+An invertible change only costs fixed factors for rates. Use the positive Edgeworth reference through integer order $J$ with $(J+1)/2>A_{\rm rate}$, where $A_{\rm rate}$ denotes the upper exponent $A$ in (2). Explicitly expand $\exp(n\log\phi(rz)+z^\top\Sigma z/2)$ through power $r^J$ using the Taylor series of $\log\phi$ at zero. Invert after multiplication by the Gaussian transform, then cut off and normalize as in Section 1. Analyticity near zero gives (3) with $O(r^{J+1})=o(s)$. Bounded support makes (5) strict.
+
+Suppose $h(n)=1/(\sqrt n s_n)$ extends to a continuous increasing function with $h(n)/h(m)$ bounded below and above by positive constants times $(n/m)^{b_1}$ and $(n/m)^{b_2}$ respectively for $n\ge m$ large, $0<b_1\le b_2$. Let $H$ be its inverse, taking a strictly increasing version here. Denote the distance from $A^\top l$ to $\Z^k$ in maximum norm by $\Delta_l$.
+
+\pdfbookmark[2]{Theorem 7}{result7}
+\para{Theorem 7.} For a fixed configuration, $W_q=O(s)$ if and only if there are no exact relations $\Delta_l=0$, $l\in\Z^d\setminus\{0\}$, and
+\[
+ \liminf_{|l|\to\infty}\sqrt{H(|l|)}\,\Delta_l>0 .
+\]
+For $o(s)$ the liminf must be infinite. For each prescribed such scale, the result for almost every matrix $A$ is
+\begin{equation}
+ \begin{cases}
+ W_q/s\to0 &\text{if }\sum_{j\gg1} j^{d-1}H(j)^{-k/2}<\infty,\\
+ \limsup W_q/s=\infty &\text{if the series diverges}.
+ \end{cases}\tag{25}
+\end{equation}
+
+\textit{Proof.} The identity $D(t)=\sum_{i,j}p_i p_j(1-\cos(t\cdot(x_i-x_j)))$ shows that small deficit forces $t=2\pi l+O(\sqrt D)$ and $\Delta_l\le C\sqrt D$. Conversely $D(2\pi l)\le C\Delta_l^2$. Away from zero a small deficit has $l\ne0$. Taking $n=\lfloor c/\Delta_l^2\rfloor$ with small fixed $c$ in (4) gives the necessary bound $h(c/\Delta_l^2)=O(|l|)$ or $o(|l|)$ along every sequence with $\Delta_l\to0$. Exact relations make (4) fail. The converse follows since a participating frequency has $n\le C/\Delta_l^2$. The two power bounds on ratios of $h$ give exactly the inverse tests, also with a constant multiple of the argument of $h$ or a different norm on $l$.
+
+In the convergent case of (25) use the first Borel--Cantelli lemma for $\Delta_l<M/\sqrt{H(|l|)}$ for each positive integer $M$. The volume on the unit matrix cube is $(2M/\sqrt{H(|l|)})^k$ for large $|l|$ by Haar measure. In the divergent case use the monotone Khintchine--Groshev theorem [3] at every radius $1/(M\sqrt{H(j)})$ in maximum norm. Almost surely the liminf is zero. Countable intersections and integer translations give (25). Passing back to atom positions preserves null sets by conditioning on the first independent differences. \hfill$\square$
+
+\para{Critical logarithms.} Put $s=n^{-(1+k/d)/2}(\log n)^\beta(\log\log n)^\gamma$. Then
+\[
+ H(j)\asymp j^{2d/k}(\log j)^{2d\beta/k}(\log\log j)^{2d\gamma/k}.
+\]
+The decisive series is $\sum 1/[j(\log j)^{d\beta}(\log\log j)^{d\gamma}]$. The normalized error vanishes exactly above the lexicographic boundary $(1/d,1/d)$, with infinite limsup at and below it for almost every configuration. The same full-measure set works for these logarithms by rational comparison and inclusion of the endpoint (fix one sufficiently high expansion order). For all finite $q$ simultaneously use monotonicity of $W_q$ and countably many integer orders on the upper side and $W_1$ on the lower side.
+
+\para{Exceptional configurations.} At the bare critical power, the bounded test is precisely bad approximability $\inf_{l\ne0}|l|^{d/k}\Delta_l>0$. The strict test is impossible. Indeed the images of integer vectors in $\{0,\dots,N\}^d$ modulo one occupy a cube partitioned into fewer than $(N+1)^d$ boxes of side $O(N^{-d/k})$. Two in the same box give a nonzero difference with $\Delta_l\le C N^{-d/k}$. Either there is an exact relation or these differences are unbounded. For $d=k=1$ the golden ratio gives a bounded endpoint by the integer norm of $p-l\tau$ in the quadratic field. This explains the rate boundary, without implying a constant limit.
+
+\para{Connection to earlier questions.} Bobkov [4] relates scalar distribution-function approximation to Diophantine exponents. Dolgopyat and Fernando [7] study the remainder for discrete scalar laws. Here the metric, the positive reference and the multivariate arithmetic test are explicit. Formula (25) transfers the classical metric approximation theorem, including its divergent half. It does not settle a uniform Kolmogorov remainder or a signed Edgeworth problem in a different metric.
+
+\para{When the reference is Gaussian.} One may omit the Edgeworth correction only if (3) still holds at the scale in question. For example, take $d=1$ and the four values $\pm1\pm\theta$ with independent signs. Now differences give one extra generator beyond the first, despite there being four atoms. Directly $D(t)=1-\cos^2(t)\cos^2(\theta t)$, so the proof uses the same $d=k=1$ test at $\pi l$. Symmetry gives $L_n=O(n^{-1})$. For almost every $\theta$ the Gaussian error has infinite limsup divided by $n^{-1}\log n\log\log n$, and tends to zero divided by $n^{-1}\log n(\log\log n)^{1+\epsilon}$ for each $\epsilon>0$.
+
+\section{Cancellation between populations}\label{section:17}
+Let $X=E-1$ for a mean-one exponential. In row $n$ take $n_+$ copies of $X$ and $n_-$ copies of $-X$ independently, with $n_++n_-=n$ and $m_n=n_+-n_-$. Both laws have the same absolute tail and deficit. In particular (1) holds even for proportions tending to zero. At bounded frequencies,
+\[
+ \log\Phi_n(z)=-z^2/2+\frac{m_n}{3n^{3/2}}(\ii z)^3+
+ \frac1{4n}(\ii z)^4+O(n^{-3/2})
+\]
+by the logarithm of the exponential transform. Write $H_j(x)=(-1)^j\varphi^{(j)}(x)/\varphi(x)$ for the probabilists' Hermite polynomials. If $m_n/\sqrt n\to b$, Theorem 2 at $s=n^{-1}$ gives for $Z\sim N(0,1)$
+\[
+ n W_q(T_n,Z)\ \longrightarrow\
+ \left\|\frac b3 H_2(Z)+\frac14 H_3(Z)\right\|_q,\qquad
+ n^2 W_2^2(T_n,Z)\ \longrightarrow\ \frac{2b^2}{9}+\frac38 .
+\]
+Indeed the phase group is trivial by decay at infinity, the tails are negligible, and $-(\varphi H_j)'=\varphi H_{j+1}$. On the line the integrable flux solving the divergence equation is unique because the difference of two solutions is constant. For $m_n\sim c n^\theta$ with $1/2<\theta\le1$ and feasible $c\ne0$, the scale is $s=n^{\theta-3/2}$ and the limiting field is $c H_2/3$. Rounding counts with the required parity costs $O(1)$ in $m_n$. Thus the intermediate powers occur with fixed input laws.
+
+\section{Why a cross-row assumption matters}\label{section:18}
+Consider $n-1$ independent signs and one independent uniform variable on $[-1,1]$, with common scaling $1/\sqrt n$ and the matching normal reference. At $t=\pi$ the sum of the deficits is one, while the product is zero. In fact $W_q=o(n^{-1/2})$ for each fixed $q$ in this example. To see this use the smooth construction of Section 6 for bounded summands with scale $r$. The low error is $O(n^{-1})$ by symmetry and the variance match. For each fixed $T$ in (17), set $u=rz$ and split $c_0\le|u|\le1/T$ into neighborhoods of multiples of $\pi$. The transform is $\cos^{n-1}(u)\sin(u)/u$. Near a nonzero multiple the integral in $dz$ is $O(n^{-1/2})$ by the simple zero and Gaussian bound $e^{-cn\dist(u,\pi\Z)^2}$. Away it is exponentially small. There are finitely many widths at fixed $\epsilon$ in (16), proving the claim. Here $D_m(\pi)/D_n(\pi)=n/m$ violates (1). At $u=\pi$ both the sign deficit and the derivative of the squared sinc vanish, and the total deficit has positive second derivative for large $n$. Thus the example exhibits a bounded-height minimum with vanishing amplitude. The next result analyzes an entire transition beyond the comparison hypotheses.
+
+\section{A Gaussian smoothing transition outside (1)}\label{section:19}
+Let $\epsilon_j$ be independent symmetric signs, let $G_0$ be an independent standard normal, and put
+\[
+ Y_n=\frac{\sum_{j=1}^n\epsilon_j+\sqrt{v_n}G_0}{\sqrt{n+v_n}},
+ \quad c\log n\le v_n\le C\log n,\quad
+ a_n=e^{-\pi^2v_n/2},\quad \omega_n=\pi\sqrt{n+v_n},
+\]
+where $c>0$. Use $s_*=n^{-1}+a_n/\sqrt n$. The following direct calculation does not use either general theorem.
+
+\pdfbookmark[2]{Theorem 8}{result8}
+\para{Theorem 8.} Let $Z$ be standard normal and $U$ independent uniform on $[0,2\pi]$. For every fixed $1\le q<\infty$,
+\begin{align}
+ W_q(Y_n,Z)&=\left\|-\frac{H_3(Z)}{12n}+\frac{2a_n}{\omega_n}\sin U\right\|_q+o(s_*),\tag{26}\\
+ W_2^2(Y_n,Z)&=\frac1{24 n^2}+\frac{2e^{-\pi^2v_n}}{\pi^2(n+v_n)}+o(s_*^2).
+ \tag{27}
+\end{align}
+In particular $v_n=\pi^{-2}\log n+b+o(1)$ gives
+\[
+ \lim n^2W_2^2(Y_n,Z)=\frac1{24}+\frac{2}{\pi^2}e^{-\pi^2 b}.
+\]
+Thus every finite constant strictly above $1/24$ occurs by varying the additive variance offset. The lower endpoint occurs when $v_n-\pi^{-2}\log n\to+\infty$ within this regime.
+
+\textit{Proof.} Write $N=n+v_n$, $v=v_n$, $\omega=\omega_n$, $a=a_n$. The characteristic function is $e^{-v z^2/(2N)}\cos^n(z/\sqrt N)$. Split the inversion integral into cells $z=k\omega+u$, $|u|\le\omega/2$. In each cell its absolute value is at most $e^{-c' u^2}e^{-v\pi^2(|k|-1/2)_+^2/2}$ by the cosine bound. For any prescribed $K$ discard $|k|>K_0(K,c)$ and $|u|>\log n$ at total integral cost $O(n^{-K})$. In a retained cell the transform equals
+\[
+ (-1)^{nk}a^{k^2} e^{-u^2/2}
+ \exp\left(-\frac{\pi k v u}{\sqrt N}-\frac{n u^4}{12N^2}
+       +\sum_{j=3}^J b_{2j}\frac{n u^{2j}}{N^j}
+       +O_J\left(\frac{n |u|^{2J+2}}{N^{J+1}}\right)\right)
+\]
+with $b_{2j}$ from $\log\cos$. Expand the last exponential through degree $2K+4$ in its small argument and take integer $J>K+2$. The integrated errors are $O(n^{-K})$ since $v=O(\log n)$. Extend each polynomial Gaussian to the full line.
+
+Gaussian Fourier inversion gives the following density expansion, uniformly with absolute remainder $O(n^{-K})$:
+\[
+ \varphi(x)\left[
+ 1-\frac{n}{12N^2}H_4(x)+P_0(x)
+ +\sum_{1\le|k|\le K_0}(-1)^{nk}a^{k^2}e^{-\ii k\omega x}(1+P_k(x))
+ \right].
+\]
+The polynomials have bounded degree depending on $K$, with coefficients $O(n^{-2})$ for $P_0$ and $O(n^{-1/2}\poly(\log n))$ otherwise. This statement follows termwise since inverse transforms of Gaussian monomials are Gaussian derivatives.
+
+Fix a large $B$ and work on $|x|\le B\sqrt{\log n}$. Integrate from the nearer tail, first restricting to $|x|\le D\sqrt{\log n}$ with $D>B$ sufficiently large. The omitted mass is $O(n^{-D^2/2})$ by $\E e^{tY_n}\le e^{t^2/2}$, and Gaussian polynomial tails admit the same estimate up to powers of $\log n$. Choose $K>B^2/2+4$ and $D^2>B^2+8$. Repeated integration by parts of the nonzero modes gives the distribution function
+\[
+ F_n(x)=\Phi(x)+\varphi(x)\left[
+ \frac{H_3(x)}{12n}+\frac{2(-1)^n a}{\omega}\sin(\omega x)+
+ O\left(\poly(\log n)\left(n^{-2}+\frac an+\frac{a^4}{\sqrt n}\right)\right)\right].
+\]
+Indeed the first boundary term for the two unit modes supplies the sine and the second integration bounds the error by $O(a\varphi(x)\poly(\log n)/n)$. For higher modes one integration suffices. For positive $x$ use the upper tail and complement it. This avoids integrating an absolute error from the far side of the window.
+
+The density divided by $\varphi$ differs from one by $O(\poly(\log n)(n^{-1}+a))$ on the window. Since $a\le n^{-\pi^2 c/2}$, inversion by the mean value theorem on a slightly smaller window yields
+\[
+ F_n^{-1}(\Phi(x))-x=-H_3(x)/(12n)-2(-1)^n a\sin(\omega x)/\omega+o(s_*)
+\]
+uniformly there. More explicitly, bracket the inverse within $O(s_*\poly(\log n))$ of $x$ by the density bound. The Gaussian density ratio across this interval differs from one by $O(s_*\poly(\log n))$, so the stated error follows. Outside the smaller window the $L^q$ error is $o(n^{-1})$ by Cauchy--Schwarz, uniform $2q$ moments and taking $B$ sufficiently large.
+
+Increasing rearrangement minimizes scalar power costs by the uncrossing inequality for convex differences (equivalently, approximate the two quantiles by equally weighted sorted lists and pass in $L^q$). The pair $(Z,\omega_n Z\bmod 2\pi)$ tends in law to $(Z,U)$ by the Riemann--Lebesgue lemma. Divide the coefficients by $s_*$, extract convergent subsequences and use uniform integrability. This proves (26), and orthogonality and $\E H_3^2=6$ give (27). \hfill$\square$
+
+\para{Direct check.} At $b=0$, integration of the exact Gaussian mixture against its normal quantile displacement gives the following values. They are numerical estimates. The calculation uses no Fourier expansion.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & 256 & 1,024 & 4,096 & 65,536 & Predicted limit\\
+\midrule
+$n^2 W_2^2$ & 0.247197 & 0.245381 & 0.244684 & 0.244349 & 0.244309\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Recovering a vector rate from scalar observations}\label{section:20}
+For a probability $\mu$ and unit vector $u$, let $\mu^u$ be its image under $x\mapsto u\cdot x$. Write
+\[
+ M_{q,n}=\sup_{|u|=1} W_q(\Law(T_n)^u,\rho_n^u),\qquad
+ d_n=\sup_{z\ne0}\frac{|\Phi_n(z)-\widehat\rho_n(z)|}{|z|}.
+\]
+Thus $d_n\le M_{1,n}\le M_{q,n}\le W_q(T_n,\rho_n)$. Quantitative Cramér--Wold bounds for general measures can lose an exponent [8,9]. Here we study a rate bound on an entire sequence of independent sums.
+
+\pdfbookmark[2]{Theorem 9}{result9}
+\para{Theorem 9.} Under the hypotheses of Theorem 1, each of the following three errors is $O(s)$ if any one of them is, and the same holds for $o(s)$:
+\[
+ W_q(T_n,\rho_n),\qquad M_{q,n},\qquad
+ d_n+\max_{1\le j\le d}W_q(\Law(T_n)^{e_j},\rho_n^{e_j}).
+\]
+At $q=1$ the Fourier distance $d_n$ alone suffices. For $q>1$ it suffices to add (5) to the Fourier rate test. In particular with uniformly bounded observations and a fixed power scale $n^{-a/2}$, $a\ge1$, the Fourier distance, max-sliced $W_1$ and full $W_q$ have equivalent rate tests for every finite $q$.
+
+\textit{Proof.} Test (3) follows from $d_n$ and the argument at the start of Section 3 gives (4) from $d_n$. At $q>1$, if $|T_m|>BR_m$, at least one coordinate exceeds $BR_m/\sqrt d$ in absolute value. Apply the scalar coupling argument separately to each coordinate with $B$ sufficiently large. Summing the $d$ probability bounds gives exactly the estimate used for the vector Bonferroni argument. No joint coupling of the scalar optimizers, nor any hypothesis on cross-row comparability of projected tails, is needed. Theorem 1 finishes the proof. \hfill$\square$
+
+\para{The supremum matters.} Take independent signs in each of two coordinates of each summand, with Gaussian reference. For every fixed finite $q$, the vector error has order $r$ by the period in a coordinate direction and Theorem 1. For almost every unit direction the two projected steps have irrational ratio. The projection is symmetric and nonlattice, hence has error $o(r)$ by Section 12. The projection errors divided by $r$ are uniformly bounded by the vector result. Dominated convergence therefore gives $o(r)$ for every finite-power spherical average of the projected distances. Even a dense countable set consisting entirely of irrational slopes would miss the obstruction if tested only one fixed direction at a time.
+
+\para{Interpretation.} The theorem transfers specified rates with their logarithms. It does not assert a linear comparison at one sample size for arbitrary distributions. The next bound describes exactly where information from smaller sample sizes suffices.
+
+\section{A quantitative bound using earlier rows}\label{section:21}
+\pdfbookmark[2]{Theorem 10}{result10}
+\para{Theorem 10.} Keep fixed dimension, fixed $q$, the covariance and reference conditions of Section 1, and only the deficit comparison in (1). Fix $A>1/2$. Suppose
+\[
+ \sup_{n,i}\E|X_{ni}|^p\le C_p\quad\text{for some }p>2+2qA .
+\]
+Then there are constants $C,n_0$ depending only on the common bounds, dimensions, exponents, reference data and comparison starting index such that
+\begin{equation}
+ W_q(T_n,\rho_n)\le
+ C\left[n^{-A}+\max_{n_0\le m\le n}(m/n)^A d_m\right],\qquad n\ge n_0 .
+ \tag{28}
+\end{equation}
+Here the reference data include the coefficient bound and its exponent and the common cutoff. The same estimate holds with $d_m$ replaced by max-sliced $W_1$. For bounded observations $A$ can be chosen arbitrarily large before applying the estimate.
+
+\textit{Proof.} Use the expression in brackets as $s_n$. It has $s_n\ge n^{-A}$ and $s_m\le(n/m)^A s_n$ for $n\ge m\ge n_0$. We first check a uniform polynomial upper bound in $n$. Choose $0<\lambda\le\min(1,p-2)$. On $|z|\le c_0/r$ telescope the product against the individual matching Gaussian factors. The single-factor Taylor error is at most $C|rz|^{2+\lambda}$. The mixed product with that factor omitted has modulus at most $C e^{-c|z|^2}$. Indeed each included deficit is bounded below by the corresponding quadratic variance minus $C|rz|^{2+\lambda}$, also for the Gaussian factors. Summing, using the covariance lower bound and taking $c_0$ small proves the estimate. The omitted factor loses at most a bounded term. Hence the Fourier distance to the matching Gaussian is $O(n^{-\lambda/2})$ on that ball, and $O(r)$ outside by the denominator. The reference correction costs $O(n^{-b})$ by its weighted variation and zero total mass. Thus $s_n\le C n^{-\min(\lambda/2,b)}$.
+
+Only the lower ratio bound in (2) is needed in (12), and the elementary lower bound $s_n\ge n^{-A}$ covers the small values of $m$ there. Both (3) and (4) hold since $d_n\le s_n$. For $L\ge1$ and $0\le j\le q$,
+\[
+ \sum_i\E[|Y_i|^j\ind_{|Y_i|>L}]\le C_p n^{1-p/2}L^{j-p}=o(s_n^q)L^{j-p}
+\]
+uniformly also for growing $L$. Moreover $U_M\le C_p n^{1-p/2}$ for $M\ge p$. These inequalities supply directly every tail estimate used in Sections 6--7, with cutoff one sufficient even at $q>1$. With the polynomial upper bound just proved in place of $n^{-\alpha}$, those sections give (28). All bounds in this argument are uniform, and boundedly many initial indices are covered by increasing $C$. \hfill$\square$
+
+\section{A sharp tail boundary for (28)}\label{section:22}
+\pdfbookmark[2]{Theorem 11}{result11}
+\para{Theorem 11.} For $q>1$ put $\nu=2+2qA$ and $\beta=(\nu-q)/2$. The conclusion of Theorem 10 holds on replacing its moment assumption by
+\begin{equation}
+ H_n(u)\le C u^{-\nu}(\log u)^\beta\qquad(u\ge u_0>1).
+ \tag{29}
+\end{equation}
+Keep uniform integrability of the individual squared norms as in Section 1. No cross-row tail comparison is required. Increasing $\beta$ by \emph{any} positive number can invalidate (28), even with smooth scalar i.i.d.\ laws and a Gaussian reference.
+
+\textit{Proof of sufficiency.} Integration gives a uniform bound on the average absolute third moment since $\nu>3$. In the telescope of Section 21 sum the actual third moments, rather than bounding each by the same number. For the omitted variance term use the uniform second moment bound. Thus $s_n\le C n^{-\min(1/2,b)}$ again. For each fixed $\eta>0$ the tail at $\eta R$ satisfies
+\[
+ N_n(\eta R)\le C_\eta n^{-qA}R^{-q},\qquad
+ \sum_i\E[|Y_i|^q\ind_{|Y_i|>\eta R}]\le C_\eta n^{-qA}
+\]
+by integration, since $R\asymp\sqrt{\log n}$ and $2\beta=\nu-q$. Likewise $N_n(1)=O(n^{-qA}(\log n)^\beta)$ and $U_M=O(n^{-qA}(\log n)^\beta)$ for $M>\nu$, by integrating the truncated moment below one. These are precisely the inputs to Sections 6--7 with the small cutoff fraction $\eta$. Because $s_n\ge n^{-A}$ the shifted terms of size $O(s_n^q\poly(R))$ are absorbed as before. This proves (28).
+
+\para{Sharpness.} Fix $\epsilon>0$. There is a smooth probability density agreeing with the standard Gaussian in moments through $K=\lfloor2+2A\rfloor$ with
+\[
+ \Prb(|X|>u)\sim c u^{-\nu}(\log u)^{\beta+\epsilon},\quad c>0.
+\]
+Indeed add a small smooth nonnegative density with these tails outside a compact set. Subtract a linear combination of $K+1$ compact smooth probability bumps near distinct interior points. Their moment matrix through degree $K$ is invertible by convergence to a Vandermonde matrix as the widths shrink. The coefficients scale with the added mass, so the positive Gaussian stays positive on the compact supports. The zeroth equation restores total mass.
+
+Since $\nu>2+2A$, this law has finite absolute moment $2+2A$. Section 12 gives $W_1=o(n^{-A})$ by moment matching and decay of the characteristic function. Thus $d_m=o(m^{-A})$ and the entire right side of (28) is $O(n^{-A})$. But necessity of (5) at $s=n^{-A}$ fails by a factor of order $(\log n)^\epsilon$. This disproves the stronger inequality even with $d_m$ replaced by $M_{1,m}$. In particular no fixed moment exponent below $\nu$ alone suffices. \hfill$\square$
+
+\section{What the results decide}\label{section:23}
+\begin{tabular}{@{}p{0.33\linewidth}p{0.625\linewidth}@{}}
+\toprule
+Question & Scope of the proposed answer\\ \midrule
+Which rates are possible? & Theorem 1 gives equivalences under (1)--(2). Theorem 2 gives the leading costs along every extracted profile.\\[5pt]
+When does the quadratic field work at other powers? & Theorem 5 treats arbitrary polynomial sources relative to a Gaussian in the absence of a phase cost. Corollary 6 answers the precise coefficient question after [1, (5)].\\[5pt]
+What is the arithmetic endpoint for generic finite support? & Theorem 7 gives the convergent and divergent alternatives for the positive Edgeworth reference. The Gaussian comparison also needs the low test.\\[5pt]
+How much smoothing suppresses the lattice contribution? & Theorem 8 gives the transition for Gaussian smoothing of the symmetric two-point law.\\[5pt]
+Can scalar tests recover the vector rate? & Theorems 9--11 give rate equivalences, a bound using previous rows and its sharp tail threshold.\\
+\bottomrule
+\end{tabular}
+\para{Remaining questions.} Arbitrary arrays without any cross-row control may require a different peak test. The formula for dense groups is variational and does not compute every arithmetic minimum in closed form. The cancellation threshold of Section 19 of [6] concerns a particular family. It is not a universal lower bound. No claim is made for growing dimension, dependent sums or infinite transport order.
+
+\para{Review priorities.} Lemma 3, the passage from a finite Fourier kernel to (23), and the jump replacement in Section 11 warrant independent checks. The direct gamma coupling and smoothing calculation have separate proofs. The companion computations check algebra, examples and numerical convergence. They cannot establish the analytic limit arguments.
+
+\section*{Acknowledgements and verification}
+OpenAI tools assisted with mathematical development, computation and preparation of the manuscript. The manuscript is a research draft. The arguments and any claims of priority await independent review.
+
+\noindent An \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-audit-2026-12-21}{earlier edition} was archived on 21 December 2026. The \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-papers-2026-12-21}{archived edition} includes the PDF, the \LaTeX{} source and the accompanying files.
+
+\section*{References}
+{\small
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[1]}T. Bonis. \href{https://arxiv.org/pdf/2305.14248v4}{Improved rates of convergence for the multivariate central limit theorem in Wasserstein distance}. Version 4, Corollary 1, equation (5) and the discussion immediately following it.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[2]}T. E. Cecil. \href{https://arxiv.org/pdf/0809.1433}{Isoparametric and Dupin hypersurfaces}. SIGMA 4 (2008), 062, especially p. 3.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[3]}V. Beresnevich and S. Velani. \href{https://arxiv.org/pdf/0811.0809}{Classical metric Diophantine approximation revisited. The Khintchine--Groshev theorem}. See the introduction and Theorem 1, including the classical monotone case.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[4]}S. G. Bobkov. \href{https://www-users.cse.umn.edu/~bobko001/papers/2018_JOTP_CLT.and.Diophantine.pdf}{Central limit theorem and Diophantine approximations}. Journal of Theoretical Probability 31 (2018), 2390--2411.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[5]}L. Ambrosio, N. Gigli and G. Savar\'e. \href{https://www2.stat.duke.edu/~sayan/ambrosio.pdf}{Gradient Flows in Metric Spaces and in the Space of Probability Measures}. Theorem 8.3.1.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[6]}\href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/transport-2026-12-20-r2}{Polynomial rates and exact costs in the multivariate central limit theorem}. Revised research draft, 20 December 2026. Sections 5--14 supply the starting methods and the example in Section 15 above.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[7]}D. Dolgopyat and K. Fernando. \href{https://www.math.umd.edu/~dolgop/Edge-many-atoms3.pdf}{An error term in the central limit theorem for sums of discrete random variables}.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[8]}S. G. Bobkov and F. G\"otze. \href{https://arxiv.org/abs/2412.10276}{Quantified Cram\'er--Wold continuity theorem for the Kantorovich transport distance}.\par
+\par\smallskip\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[9]}J. Niles-Weed and J. Shkrob. \href{https://arxiv.org/abs/2608.13374}{Nearly sharp comparison results for sliced and max-sliced Wasserstein distances}.\par}
+
+\appendix
+\section{Why every row matters}
+The comparisons in (1) hold even in the following example. The point is that one must be able to apply a test at a row other than the row where the cost is evaluated.
+
+\para{A sparse sequence can pass all three tests.} Take $d=1$, $q=4$, $s=r=n^{-1/2}$ and a fixed symmetric law $X$. Set $u_1=4$ and $u_{j+1}=u_j^4$. At the two points $\pm u_j$ put total mass $p_j=u_j^{-4}/j^2$ split equally. Divide the remaining mass equally at $\pm1$. This gives $0<\sigma^2=\E X^2<\infty$ and $\E X^4<\infty$. Use independent copies and the reference $N(0,\sigma^2)$.
+
+On $|z|\le1$, $\E\cos(rzX)=1-\sigma^2 r^2 z^2/2+O(r^4)$, so (3) is $O(n^{-1})$. The restriction $|t|\ge c_0$ gives (4) with bound $r/c_0$. For $n_j=u_j^2$, put $u=u_j$. Now $R=\sqrt{8\log u}$ and $u<uR<u^4$ for large $j$. Thus
+\[
+ H(uR)=\sum_{k\ge j+1}p_k\le 2u^{-16},
+ \qquad J_{n_j}\le 2u^{-14}R^4=o(s^4).
+\]
+In particular all three bounded tests hold at the chosen indices.
+
+\para{The normalized costs are unbounded there.} Each summand has probability $p_{j+1}$ of having normalized magnitude $u^3$. Independently, the sum of the others has magnitude at most $u^3/2$ with probability at least $1-4\sigma^2/u^6$, by Chebyshev. Subtracting pair intersections gives
+\[
+ \Prb(|T_{n_j}|\ge u^3/2)
+ \ge n_jp_{j+1}(1-4\sigma^2/u^6)-\tbinom{n_j}{2}p_{j+1}^2
+ \ge \tfrac12 n_jp_{j+1}.
+\]
+A Gaussian $Z$ of variance $\sigma^2$ has $\Prb(|Z|>u^3/4)=o(n_jp_{j+1})$. Every coupling therefore satisfies
+\[
+ \E |T_{n_j}-Z|^4\ge c u^{12}n_jp_{j+1}
+ =\frac{c}{u^2(j+1)^2},\qquad
+ \frac{W_4^4(T_{n_j},Z)}{s^4}\longrightarrow\infty .
+\]
+This is why Theorem 2 starts with full-sequence bounds. A tail probability at one truncation radius alone gives no uniform control on the sizes of observations much farther out.
+
+\para{Formal checks.} The accompanying Lean files check the interpolation identity and absorption step in Lemma 3, the Gaussian integral of the quartic in Section 15 including its moment rule, and quadratic splitting for translation-invariant displacement classes. The analytic limit theorems and this example are proved here in prose.
+\end{document}

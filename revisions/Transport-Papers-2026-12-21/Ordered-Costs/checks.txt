@@ -1,0 +1,21 @@
+Python 3.11.5 numpy 1.26.4 scipy 1.11.1 sympy 1.14.0
+Square completion, trial moments and the two gap branches passed
+Exact rational upper and lower bounds 162808083377207/49714167399369 361/108
+Certified gap at least 121180475477951/1789710026377284
+Order   48  first small 3.259395195  last small 3.393553394  max mean residual 1.78e-15
+Order  128  first small 3.259405728  last small 3.393695285  max mean residual 7.11e-15
+Order  384  first small 3.259412635  last small 3.393718442  max mean residual 7.11e-15
+Order 1024  first small 3.259413590  last small 3.393721309  max mean residual 1.42e-14
+p=1  variance ratio 0.00010000  gap 0.0000918121
+p=1  variance ratio 0.16666667  gap 0.0107544034
+p=1  variance ratio 0.50000000  gap 0.0070288393
+p=1  variance ratio 0.90000000  gap 0.0012933351
+p=1  variance ratio 0.99900000  gap 0.0000126193
+Ratio of mean to leading expression in Sections 13-14
+p=1.5 1.00522401 1.00000052 1.00000000 1.00000000
+p=2.0 1.00000000 1.00000000 1.00000000 1.00000000
+p=2.5 0.94803666 0.99948035 0.99999948 1.00000000
+p=3.0 1.19642249 1.06547274 1.03273637 1.01964182
+p=4.0 0.99314235 0.99999931 1.00000000 1.00000000
+p=6.0 0.99994857 1.00000000 1.00000000 1.00000000
+Only the polynomial and rational checks certify the strict bounds.
