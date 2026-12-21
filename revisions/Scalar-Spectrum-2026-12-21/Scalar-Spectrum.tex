@@ -1,0 +1,618 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{123D54}
+\definecolor{accent}{HTML}{086861}
+\usepackage[colorlinks,linkcolor=accent,urlcolor=accent,pdftitle={Exact scalar transport and the distribution of central limit errors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gaussian approximation \quad / \quad Scalar transport}
+\fancyhead[R]{\small\color{accent}21 December 2026}
+\fancyfoot[L]{\small\color{accent}Research draft \quad / \quad For independent review}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\raggedbottom
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\para}[1]{\par\smallskip{\bfseries\color{accent}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}\newcommand{\ind}{\mathbf1}
+\newcommand{\divg}{\operatorname{div}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\poly}{\operatorname{poly}}\newcommand{\Law}{\mathcal L}
+\newcommand{\cF}{\mathcal F}\newcommand{\cI}{\mathcal I}
+\newcommand{\vol}{\operatorname{vol}}
+\allowdisplaybreaks
+\linespread{1.10}\emergencystretch=3em
+\newcommand{\Logstar}{\log^{*}}
+\newcommand{\gram}{\mathcal G}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\pstart}[2]{\pdfbookmark[1]{#2}{#1}\sect{#1 \quad #2}}
+\begin{document}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\vc}{\mathrm{covol}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\LLp}{\mathscr L}
+\newcommand{\U}{\mathcal U}
+\pdfbookmark[1]{Overview}{front}
+{\color{ink}\LARGE\bfseries Exact scalar transport and the\\[3pt]distribution of central limit errors\par}
+\medskip
+{\large A finite-sample asymptotic formula, a sharp lower limit and a logarithm law\par}
+\bigskip
+
+\textbf{Abstract.} For normalized sums of a real finite-valued random variable we obtain an asymptotic formula for every finite Wasserstein distance, uniform in the direction of observation of a fixed lattice law. The answer is the norm of the sum of an ordinary Edgeworth polynomial and an independent random Fourier series on a torus. The relative error is $O(n^{-1/2}\log^C n)$ even when several terms of the expansion vanish. At the second power this gives a positive sum of squares.
+
+For almost every parameter in suitable families, fix the summand once and vary the sample size with weights $1/n$. At the arithmetic scale, after the necessary smooth corrections, the normalized transport costs have a limiting distribution. We identify a stationary process governing whole windows of sample sizes. Its one-time distribution has a positive lower endpoint, full support above that endpoint, and an explicit tail asymptotic $c/t$. Its quadratic version is absolutely continuous. The lower endpoint is an attained lattice minimum and gives a sharp lower bound for all fixed parameters with the specified asymptotic polynomial.
+
+\sect{A consequence for ordinary Gaussian approximation}
+For every $m\ge2$ we describe an open family of configurations of $m+1$ points on the line. The probabilities depend smoothly on the configuration. After centering and standardization, almost every member has
+\[
+ 0<\liminf_n n^{m/2}W_p(S_n,Z)<\infty,\qquad
+ \limsup_n\frac{\log(n^{m/2}W_p(S_n,Z))}{\log\log n}=1
+\]
+for every fixed $1\le p<\infty$. Here $S_n$ is the normalized sum of independent copies and $Z$ is standard normal. Every finite value above the lower endpoint is attained as a subsequential limit of the rescaled distances. The maximal polynomial exponent for $m+1$ points is therefore sharp even at the level of its logarithmic excursions in these families.
+
+\para{Status.} Research draft for independent review. The scalar proof is included. We use classical theorems on lattices and metric approximation, and discuss the related distributional expansion of Dolgopyat and Fernando [1]. No numerical experiment verifies a metric limit theorem.
+
+\newpage
+\pstart{1}{The scalar formula}
+Let $V$ take finitely many values in $\Z^m$ with support differences generating $\Z^m$, mean $a$ and positive definite covariance $Q$. For any unit vector $G\in\R^m$, put
+\[
+ X=G^\top Q^{-1/2}(V-a),\qquad S_n=n^{-1/2}\sum_{j=1}^n X_j,
+ \qquad \mu_n=\Law(S_n).
+\]
+The $X_j$ are independent copies. Every centered, standardized finite law on $m+1$ points has such a lift, by assigning the categorical variable the values $0,e_1,\ldots,e_m$. The lift need not be minimal. We allow $G$ to vary with $n$ in the estimates of Sections 1--7.
+
+Write $g$ for the standard normal density. Use either $\rho_n=g$ or the probability density proportional to $g(1+\chi(x/\log n)P_n(x))$, where $\chi$ is smooth, compactly supported and one on $[-1,1]$. The real polynomial $P_n$ has zero Gaussian mean, bounded degree and coefficients $O(n^{-1/2})$. The reference is positive for large $n$. Define the Fourier distance
+\[
+ D=D_n=\sup_{z\ne0}|\widehat\mu_n(z)-\widehat\rho_n(z)|/|z|,
+ \qquad\widehat\mu(z)=\int e^{\ii zx}\,d\mu(x).
+\]
+We have $D\le W_1(\mu_n,\rho_n)$ by a coupling. Write $E_n$ for the ordinary density Edgeworth polynomial through order $n^{-m/2}$, excluding the constant one. Define $J_n$ by
+\begin{equation}
+ J_n(x)=-g(x)^{-1}\int_{-\infty}^x g(t)(E_n(t)-P_n(t))\,dt .
+ \tag{1}
+\end{equation}
+Thus replace each probabilists' Hermite polynomial $H_j$ in $E_n-P_n$ by $H_{j-1}$. Section 4 fixes the coefficients.
+
+Use an orthogonal matrix $O$ with first row $G^\top$ and determinant one when $m\ge2$. For $\ell\in\Z^m$ write
+\[
+ (w_\ell,y_\ell)=2\pi\sqrt n\, O Q^{1/2}\ell\in\R\times\R^{m-1},\qquad
+ \Delta=(2\pi)^m\sqrt{\det Q},\qquad s=n^{-m/2}.
+\]
+Take $Z$ standard normal and $\Theta$ uniform on $\T^m=\R^m/\Z^m$, independently. Define a real random variable by the series
+\begin{equation}
+ R_n(\Theta)=
+ \sum_{\ell\ne0,\ |y_\ell|\le\log n}
+ \frac{e^{-|y_\ell|^2/2}}{\ii w_\ell}
+ e^{2\pi\ii\ell\cdot\Theta}.
+ \tag{2}
+\end{equation}
+Both signs are included. Convergence holds in every finite $L^p$ for all large $n$.
+
+\newpage
+\pstart{2}{Results at one sample size}
+\para{Theorem 1.} For every $1\le p<\infty$, uniformly in $G$,
+\begin{equation}
+ \left| W_p(\mu_n,\rho_n)-\|J_n(Z)+R_n(\Theta)\|_p\right|
+ \le C D\, n^{-1/2}\log^C n .
+ \tag{3}
+\end{equation}
+Throughout, $C$ may change with each occurrence and may depend on $p$, the lift and the polynomial and cutoff bounds. For the quadratic cost in particular,
+\begin{equation}
+ W_2^2(\mu_n,\rho_n)=
+ \|J_n\|_{L^2(g)}^2+
+ \sum_{\ell\ne0,\ |y_\ell|\le\log n}\frac{e^{-|y_\ell|^2}}{w_\ell^2}
+ +O(D^2 n^{-1/2}\log^C n).
+ \tag{4}
+\end{equation}
+The reference and sum may be coupled by matching their quantiles. Let $\xi_n$ be the starting reference and $U_n=S_n-\xi_n$ the signed displacement in that coupling. Then
+\begin{equation}
+ d_{\rm BL}\left(\Law(\xi_n,U_n/D),\
+ \Law(Z,(J_n(Z)+R_n(\Theta))/D)\right)=o(1).
+ \tag{5}
+\end{equation}
+Here $d_{\rm BL}$ tests functions bounded by one with Lipschitz constant at most one. A proof with a quantitative bound is given in Section 7. The indicator in (2) protects against arbitrarily small denominators at irrelevant transverse heights. It cannot simply be dropped for all directions.
+
+\para{Two features.} The distances in (3) have a relative asymptotic even if the arithmetic term is of exactly the same order as the smooth term. Also the entire Fourier series uses a single uniform character of the lifted lattice. Assigning independent phases to the summands in (2) would in general give the wrong nonquadratic answer.
+
+\para{Connection to earlier work.} Dolgopyat and Fernando [1, Theorem 2 and (3.1)] obtained a random lattice and character series in distribution for a pointwise Edgeworth error under variation of the parameters of a discrete law. The series in this paper is closely related. Here we first integrate over the location to obtain a deterministic transport formula for each law and sample size. Later we derive a time distribution of the transport norms with the law held fixed. The Fourier decomposition builds on the method in [2, Sections 3--7]. We give the scalar estimates including the changes needed for the higher frequency cutoff.
+
+\newpage
+\pstart{3}{Spacing and summation}
+Let $\psi$ be the characteristic function of $Q^{-1/2}(V-a)$. Its modulus is one precisely on $\Lambda_0=2\pi Q^{1/2}\Z^m$ and is periodic there. Translation by $2\pi Q^{1/2}\ell$ gives phase $e^{-2\pi\ii a\cdot\ell}$. Taylor expansion at zero and compactness of a cell give $|\psi(t)|\le e^{-c\dist(t,\Lambda_0)^2}$. The transform of the sum is $\psi(Gz/\sqrt n)^n$. For $|z|\le c\sqrt n$ with $c$ small, the difference from $e^{-z^2/2}$ is bounded by $C n^{-1/2}|z|^3 e^{-c'z^2}$ by the analytic logarithm near zero. Beyond this interval the denominator in $D$ suffices for an upper bound. The correction to $g$ costs $O(n^{-1/2})$ by weighted variation.
+
+The full $(w,y)$ lattice has separation at least $c\sqrt n$ and covolume $\Delta n^{m/2}$. For a nonzero vector with $|y|\le3\log n$ this gives $|w|\ge c'\sqrt n$. Evaluation at $w$ gives
+\[
+ |\widehat\mu_n(w)|=e^{-|y|^2/2}(1+O(n^{-1/2}\log^3 n)).
+\]
+A nonzero point with $|y|\le1$ and $|w|\le C n^{m/2}$ exists by the volume principle, since the half-dilate of that cylinder has volume exceeding the covolume for $C$ large. Its evaluation yields $D\ge c s$. The reference transform here is negligible by removal of its spatial cutoff and the Gaussian polynomial transform. The same argument for $|y|\le(\log n)/2$, and the polynomial lower bound above that height, give
+\begin{equation}
+ c s\le D\le C n^{-1/2},\qquad D |w|\ge c e^{-|y|^2/2}
+ \quad(\ell\ne0,\ |y|\le3\log n).
+ \tag{6}
+\end{equation}
+In particular the lattice $(Dw,y)$ has uniformly positive separation. Unit cubes contain boundedly many points.
+
+For any fixed $K>m/2$, omitting zero and using the height cutoff in (2), we have
+\begin{align}
+ \sum_{|w|\le n^K}\frac{e^{-|y|^2/2}}{|w|}
+ &\le C D\log^C n,\tag{7}\\
+ \Big(\sum_{|w|>n^K}\frac{e^{-q|y|^2/2}}{|w|^q}\Big)^{1/q}
+ &\le C_q D(D n^K)^{1/q-1},\qquad q>1.\tag{8}
+\end{align}
+For $D|w|\le1$ use (6) and a polynomial in $\log n$ for the count. Otherwise sum the Gaussian over unit transverse cubes in each unit slab of $Dw$, then sum $j^{-1}$ or $j^{-q}$. Formula (8) gives the claim of convergence by Hausdorff--Young with $q=\min(2,p/(p-1))$, taking $q=2$ at $p=1$.
+
+\newpage
+\pstart{4}{Expansion of the cumulative error}
+Use $H_j=(-1)^j g^{(j)}/g$. In the formal expansion
+\[
+ \exp\left(\sum_{r=3}^{m+2}\frac{\kappa_r(X)}{r!}
+                   (\ii z)^r n^{-(r-2)/2}\right)
+\]
+keep the positive powers of $n^{-1/2}$ through degree $m$ and replace $(\ii z)^j$ by $H_j$. This gives $E_n$. Its coefficients are uniformly bounded by $C n^{-1/2}$. Those of $E_n-P_n$ and $J_n$ are in fact $O(D)$. On $|z|\le1$ the Taylor remainder of this transform approximation is $O(n^{-(m+1)/2})$ and the reference cutoff has error smaller than any polynomial order. Now use (6) and equivalence of norms on a fixed polynomial space after Gaussian transformation. Formula (1) follows from $(g H_{j-1})'=-g H_j$.
+
+To handle the discrete law, smooth the sum by an independent variable $n^{-K}Y$ with an even Schwartz probability density $\kappa$ for $Y$ and with $\widehat\kappa$ smooth supported in $[-1,1]$. Such a density is a normalized square of the inverse transform of a real even bump in $[-1/2,1/2]$. Fix $K$ so large that $n^{-K}$ and the bound in (8) are $O(D/n)$ at the powers needed. We may increase $K$ further. Let $F$ be the distribution function after smoothing, $F_0$ that of $\rho_n$, and define
+\[
+ T_n(x)=
+ \sum_{\substack{\ell\ne0,\ |y_\ell|\le\log n\\ |w_\ell|\le n^K}}
+ \frac{b_\ell}{\ii w_\ell}\widehat\kappa(n^{-K}w_\ell)e^{-\ii w_\ell x},
+ \qquad b_\ell=e^{-2\pi\ii n a\cdot\ell-|y_\ell|^2/2}.
+\]
+For each fixed $R>0$ the expansion we need is
+\begin{equation}
+ \frac{F_0(x)-F(x)}{g(x)}
+ =J_n(x)+T_n(x)+O_R(D n^{-1/2}\log^C n),
+ \qquad |x|\le R\sqrt{\log n}.
+ \tag{9}
+\end{equation}
+Both displayed terms on the right are bounded there by $CD\log^C n$ by (7). The smoothing contributes $O(n^{-K})$ in each fixed $W_p$. In particular the monotone quantile displacement changes by at most that order in $L^p$ when both quantile couplings use the same uniform variable.
+
+\para{Derivation of (9).} We include details because a small absolute distribution function error alone is inadequate in the tails. For any prescribed $B>0$, expansion of the smoothed density gives the following formula, in which the degrees may depend on $K,B$.
+
+\newpage
+\begin{align}
+ F'(x)&=g(x)(1+P_{0,n}(x))+\mathcal R_B(x)\notag\\
+ &\quad+g(x)\!\!\!\sum_{\substack{\ell\ne0,\ |y_\ell|\le\log n\\|w_\ell|\le n^K}}
+ b_\ell e^{-\ii w_\ell x}
+ \big(\widehat\kappa(n^{-K}w_\ell)+P_{\ell,n}(x)\big),\tag{10}\\
+ \|\mathcal R_B\|_1&\le C_B n^{-B},\qquad
+ \|P_{\ell,n}\|_{\rm coeff}\le C n^{-1/2}(1+|y_\ell|)^C,\notag\\
+ \|P_{0,n}-E_n\|_{\rm coeff}&\le C n^{-(m+1)/2},\qquad
+ \int P_{0,n}g=0.\notag
+\end{align}
+Here the coefficient norm is the sum of absolute values. In Fourier space consider the disjoint regions $|Gz-2\pi\sqrt n\,Q^{1/2}\ell|\le\log n$. Outside them the product transform and its first two derivatives are negligible on the polynomially long filter support. Derivatives cost only polynomial factors and remove at most two factors from the product. Inside a region put $u=z-w_\ell$. The lifted difference in rotated coordinates is $(u,-y_\ell)$. Expanding the log of the translated product gives a factor $b_\ell e^{-u^2/2}$ times the exponential of a polynomial in these differences with terms of orders $n^{-1/2},n^{-1},\ldots$, up to an arbitrarily high order remainder by analyticity. Expand the exponential and Taylor-expand the filter at $n^{-K}w_\ell$ as well.
+
+The remainders with up to two derivatives can be made $O(n^{-B'})$ for arbitrary $B'$ by increasing the orders, since $|u|,|y_\ell|\le\log n$. If $|w_\ell|>n^K$ all filter coefficients vanish. Extend the polynomial Gaussians to the whole line. Outside their own regions the tails are negligible by $u^2+|y_\ell|^2\ge\log^2 n$. Only polynomially many regions meet the filter support. Thus the global Fourier error and its first two derivatives have $L^1$ norms $O(n^{-B})$, taking $B'$ sufficiently large. Integrating by parts in inversion gives the asserted spatial $L^1$ error. For the zero region retain the full expansion at least through degree $m$. Nonconstant powers of $u$ integrate to zero after inversion against the Gaussian. This proves (10).
+
+Integrate (10) up to $x$ for $x\le0$, and use the complementary integral for $x>0$. For a nonzero wave the first integration by parts gives the boundary term with divisor $-\ii w$ in $F$. A second integration by parts gives an error bounded after division by $g(x)$ by $C e^{-|y|^2/2}(1+|x|+|y|)^C/|w|^2$, by polynomial Gaussian tail bounds on the shorter side. The boundary corrections from $P_{\ell,n}$ have the additional $n^{-1/2}$ factor compared with the leading estimate. Sum by (6)--(7). The zero-mode remainder costs $O(n^{-(m+1)/2}\log^C n)$ in this ratio. Take $B>R^2/2+m+4$ and remove the reference cutoff to obtain (9).
+
+\newpage
+\pstart{5}{Quantile inversion without a density lower bound for the sum}
+For $u\in(0,1)$ let $z=F_0^{-1}(u)$ and $x_1=F^{-1}(u)$. The monotone coupling is optimal at every power by the one-dimensional rearrangement inequality [7]. Integrating $p|x-z|^{p-1}$ between these two positions and interchanging integrals gives
+\begin{equation}
+ W_p(F,F_0)^p=
+ \int_\R\int_{\min(F(x),F_0(x))}^{\max(F(x),F_0(x))}
+   p|x-F_0^{-1}(u)|^{p-1}\,du\,dx .
+ \tag{11}
+\end{equation}
+We use $W_p$ also for distribution functions. For $p=1$ the integrand is one. The identity only uses that the segment crosses $x$ precisely for the indicated interval of quantiles, up to null sets. In particular it does not require the sum density to be uniformly positive.
+
+The portion $|x|>R\sqrt{\log n}$ in (11) is $O(n^{-B_1})$ for any prescribed $B_1$ by choosing $R$ large and then taking $B$ as in Section 4. Indeed one endpoint then lies outside the interval. The reference has Gaussian tails, and the sum before smoothing has uniform sub-Gaussian tails by boundedness of the centered summands. The noise has arbitrarily high moments. Use Cauchy--Schwarz and bounded $2p$ moments on this exceptional event. The same estimate applies to the integral of $|J_n+T_n|^p g$ there by (7).
+
+On the central interval, (9) gives $|F_0(x)-F(x)|\le Cg(x)D\log^C n$. At all intermediate quantiles,
+\[
+ F_0^{-1}(u)-x=\frac{u-F_0(x)}{g(x)}
+                       \big(1+O(n^{-1/2}\log^C n)\big).
+\]
+Indeed on the interval within $2CD\log^C n$ of $x$ the ratio of the reference density to $g(x)$ differs from one by this order, by (6) and the polynomial coefficient bound. Its integral in each direction covers the required quantiles. Integration in (11) thus gives the integrand $g(x)|(F_0(x)-F(x))/g(x)|^p$ up to the same relative error.
+
+Using (9), $|\,|a|^p-|b|^p|\le p|a-b|(|a|+|b|)^{p-1}$ and $D\ge c n^{-m/2}$ yields
+\begin{equation}
+ W_p(\mu_n,\rho_n)^p=
+ \int |J_n(x)+T_n(x)|^p g(x)\,dx
+   +O(D^p n^{-1/2}\log^C n).
+ \tag{12}
+\end{equation}
+Here we chose $K$ so the smoothing error is at most $O(D/n)$ and used the preliminary bound $W_p(F,F_0)\le CD\log^C n$ just obtained.
+
+\newpage
+\pstart{6}{Why the character is uniform}
+There is a direct coupling proof which avoids a polynomial approximation to a nonlinear power. Write $T_n(Z)$ using the angles
+\[
+ \Theta_0=-n a-\frac1{2\pi}W^\top Z\pmod{\Z^m},
+\]
+where $W$ is the row with $W\ell=w_\ell$. Write $Y\ell=y_\ell$. Add independent standard normals $Z'$ in one dimension and $Y'$ in dimension $m-1$, independent of $Z$. With $r=C_0\sqrt{(\log n)/n}$ use
+\[
+ Z_*=(Z+rZ')/\sqrt{1+r^2},\qquad
+ \Theta_*=\Theta_0+\frac{r}{2\pi}Y^\top Y'\pmod{\Z^m}.
+\]
+Conditionally on $Z_*$ each nontrivial Fourier coefficient of $\Theta_*$ has modulus
+\[
+ \exp\left(-\tfrac12 r^2\big(w_\ell^2/(1+r^2)+|y_\ell|^2\big)\right)
+ \le \exp(-c C_0^2|\ell|^2\log n).
+\]
+The conditional density thus differs from one uniformly by $O(n^{-B_2})$ for any requested $B_2$ with $C_0$ large enough. This remains true in dimension one without the transverse noise. The jitter of $Z$ is used only in the \emph{external} coordinate. Substituting it directly for $Z$ in the oscillatory function could move the phases a large distance.
+
+In every fixed $L^p$ the polynomial changes from $J_n(Z)$ to $J_n(Z_*)$ by $O_p(Dr)$ using its derivative and Gaussian moments. The transverse jitter in the truncated series costs at most $C_p r\log n$ times (7) by $|e^{\ii t}-1|\le |t|$. We may then replace $\Theta_*$ by an independent uniform character by conditional coupling, at cost $O(D\log^C n\, n^{-B_2/p})$ by (7). The latter coupling keeps $Z_*$ fixed. The resulting coefficients differ from (2) by the filter and truncation. For $1<q\le2$ as in Section 3, the filtered difference on $|w|\le n^K$ has $\ell^q$ norm at most
+\[
+ C n^{-K}(1+D n^K)^{1/q}
+\]
+by the filter first moment and the unit slab count with Gaussian weights. Equation (8) bounds the remaining tail. Taking $K$ large gives $O(D/n)$ for both.
+
+This proves (3) and (4) by (12), (7) and Parseval. To pass to the $p$th root use $W_p\ge D$, so the error after division by $W_p^{p-1}$ is $O(D n^{-1/2}\log^C n)$.
+
+\newpage
+\pstart{7}{The signed displacement}
+For a smooth test $\varphi(z,t)$ bounded by one with first derivatives bounded by one and mixed second derivative bounded by $L\ge1$, use the quantiles of Section 5. Integrating along the oriented segment gives exactly
+\begin{align*}
+ &\int_0^1\{\varphi(z,(x_1-z)/D)-\varphi(z,0)\}\,du\\
+ &\hspace{12mm}=\int_\R\int_{F(x)}^{F_0(x)}
+        \partial_2\varphi(F_0^{-1}(u),(x-F_0^{-1}(u))/D)\,\frac{du}{D}\,dx .
+\end{align*}
+Here the inner integral is signed. On the central interval replace the first argument of $\partial_2\varphi$ by $x$. The integrated error is bounded by $C L D\log^C n$ by the quantile bound in Section 5. For the other argument use the exact change of variables $t=(x-F_0^{-1}(u))/D$. Its Jacobian contributes $\rho_n(x-Dt)$ in place of $g(x)$, with relative error $O(n^{-1/2}\log^C n)$. The endpoints in $t$ are $(x-F_0^{-1}(F(x)))/D$ and zero. The first is $(J_n(x)+T_n(x))/D+O(n^{-1/2}\log^C n)$ by (9) and the quantile bound. Consequently the original difference is
+\[
+ \int\{\varphi(x,(J_n(x)+T_n(x))/D)-\varphi(x,0)\}g(x)\,dx
+   +O(L n^{-1/2}\log^C n).
+\]
+The tails used here are negligible by (11) at power one divided by $D$. Replacing $\int\varphi(z,0)\rho_n(z)\,dz$ by the Gaussian average costs $O(n^{-1/2})$. The initial smoothing of the sum has negligible effect by the quantile coupling. Use Section 6 jointly, including $\|Z-Z_*\|_1=O(r)$. Finally mollify any bounded Lipschitz test on the plane at width $n^{-1/4}$, which gives $L=O(n^{1/4})$ and uniform error $O(n^{-1/4})$. This proves (5) with bound $O(n^{-1/4}\log^C n)$. \hfill$\square$
+
+\para{Projection consequence.} In a fixed finite vector law all scalar observations after standardization can use the same categorical lift. For an isotropic law no further standardization is needed on unit directions. Thus the supremum of the right-hand norm in (3) over the unit sphere approximates the maximum projected $W_p$ to the same relative accuracy. In particular the supremum of the explicit sum in (4), including the polynomial square, gives the squared maximum projected quadratic distance to relative error $O(n^{-1/2}\log^C n)$. This assertion concerns optimization separately in each projected space.
+
+\newpage
+\pstart{8}{The classical scale and the arithmetic scale}
+For a fixed $X$ and ordinary Gaussian reference, let $h$ be its maximal lattice span, taking $h=0$ if the support lies in no translate of a discrete subgroup of the line. At the classical scale Theorem 1 gives
+\begin{align}
+ \sqrt n\, W_p(S_n,Z)&\ \longrightarrow\
+     \|\kappa_3(X) H_2(Z)/6+h\,U\|_p,
+ \qquad U\sim\mathrm{Unif}[-1/2,1/2],\quad U\perp Z,\tag{13}\\
+ n W_2^2(S_n,Z)&\ \longrightarrow\
+     \kappa_3(X)^2/18+h^2/12 .\notag
+\end{align}
+To see this, truncate (2) to $|w|\le M\sqrt n$. The tail after multiplication by $\sqrt n$ has $L^p$ norm $O_p(M^{1/q-1})$. Indeed $(w/\sqrt n,y)$ is uniformly separated, by the original lattice separation, so the unit slab argument for (8) applies. For fixed $M$ only a fixed finite set of indices can occur. Eventually only the physical line $y=0$ contributes. Its nonzero frequencies divided by $\sqrt n$ form the nonzero multiples of $2\pi/h$ in the lattice case, since equality in the modulus of the characteristic function means constancy of the phase on the support. Otherwise there are no such indices. The nonconstant Fourier coefficients $1/(2\pi\ii j)$ give the sawtooth $1/2-u$ on $0<u<1$. This proves (13) and also gives the corresponding joint displacement limit by (5).
+
+\para{When the smooth expansion vanishes.} In the rest of the paper fix $m\ge2$, write $k=m-1$ and assume that coefficientwise
+\begin{equation}
+ \frac{\Delta}{s}J_n\longrightarrow J,\qquad s=n^{-m/2}.
+ \tag{14}
+\end{equation}
+The smooth reference can always ensure this, for example $P_n=E_n$ gives $J=0$. With the Gaussian reference it holds if and only if $\kappa_3,\ldots,\kappa_{m+1}$ vanish. In this case
+\[
+ J=\Delta\,\frac{\kappa_{m+2}}{(m+2)!}\, H_{m+1}.
+\]
+Indeed the first nonzero cumulant after the second gives the first term of the expansion. Section 18 supplies families satisfying this assumption.
+
+For a categorical lift on $m+1$ points of probabilities $p_0,\ldots,p_m$, the scale factor is $\Delta=(2\pi)^m\sqrt{p_0\cdots p_m}$ by the determinant lemma for $Q=\operatorname{diag}(p_1,\ldots,p_m)-aa^\top$. Putting this factor on the physical coordinate allows a unimodular lattice for every choice of probabilities.
+
+\newpage
+\pstart{9}{The limiting distribution}
+Let $\XX_m=\mathrm{SL}_m(\R)/\mathrm{SL}_m(\Z)$ carry Haar probability $\nu$. For a unimodular lattice $L$ write $(x,y)\in\R\times\R^k$ for its vectors. A uniform character $\chi_L$ assigns the value $e^{2\pi\ii\ell\cdot\Theta}$ to the vector of basis coordinates $\ell$. Its distribution is basis independent. For Haar almost every lattice set
+\begin{equation}
+ R_L=\sum_{(x,y)\in L\setminus0}\frac{e^{-|y|^2/2}}{\ii x}\chi_L(x,y),
+ \qquad F_p(L;J)=\|J(Z)+R_L\|_p .
+ \tag{15}
+\end{equation}
+The independent $Z,\Theta$ are integrated out in this norm. All randomness remaining in $F_p$ comes from $L$. Section 11 proves convergence of the series. Use the flow and the observed costs
+\[
+ a_t=\operatorname{diag}(e^{-kt},e^t I_k),\qquad
+ t_n=\tfrac12\log n,\qquad B_{p,n}=\Delta n^{m/2} W_p(\mu_n,\rho_n).
+\]
+The observed unimodular lattice is
+\begin{equation}
+ L_n=\{(s w_\ell/\Delta,y_\ell):\ell\in\Z^m\}
+ =a_{t_n}\operatorname{diag}(\Delta^{-1},I_k)\,2\pi O Q^{1/2}\Z^m .
+ \tag{16}
+\end{equation}
+By (3), $B_{p,n}$ equals $F_p(L_n;J)$ with the series restricted to $|y|\le\log n$, up to additive $o(1)$ from (14) and relative $O(n^{-1/2}\log^C n)$ on the observed cost. Denote the truncated norm with fixed polynomial by $F_{p,n}^{\rm tr}$.
+
+\para{Parameter assumption.} In the almost-everywhere results suppose the right side of (16) has form
+\begin{equation}
+ L_n=a_{t_n} B(A) u_A \Lambda,\qquad
+ u_A=\begin{pmatrix}1&0\\-A&I_k\end{pmatrix},
+ \tag{17}
+\end{equation}
+where $\Lambda$ is a fixed unimodular lattice, $A$ ranges over an open subset of $\R^k$ with Lebesgue measure and $B(A)$ is a block upper triangular matrix of determinant one. Use measurable choices. The lift, reference and $J$ may vary with the parameter. All statements about $n$ are for a fixed member of the family. For categorical data one can take the differences from the first point to be proportional to $(1,A)$, with arbitrary positive probabilities, as verified in Section 18.
+
+\newpage
+\pstart{10}{The limit theorems}
+\para{Theorem 2 (windows of sample sizes).} Suppose (14) and (17) hold. For almost every parameter, interpolate $B_{p,n}$ linearly in $t_n$ to a function $B_p(t)$. For any finite list of powers and any fixed $R>0$, the empirical distributions of the functions
+\[
+ u\mapsto(B_p(t_n+u))_p,\quad -R\le u\le R,\qquad
+ \text{with weights }\frac{1/n}{\sum_{j\le N}1/j},\quad n\le N,
+\]
+converge weakly in the uniform topology to the law of the continuous stationary process
+\begin{equation}
+ u\mapsto (F_p(a_u L;J))_p,\qquad L\sim\nu .
+ \tag{18}
+\end{equation}
+Ignore finitely many starting terms or extend the interpolation constantly to the left. The empirical moments of the window supremum converge for each order $0<r<1$. At a single time every moment of order $r\ge1$ diverges to infinity.
+
+\para{Theorem 3 (tail and support).} Let $U$ be uniform on $[0,1]$ and define
+\[
+ b_p(y)=\left\|\sum_{j\in\Z\setminus0}
+       \frac{e^{-j^2|y|^2/2}}{\ii j}e^{2\pi\ii j U}\right\|_p.
+\]
+Then
+\begin{equation}
+ \nu\{F_p(L;J)>T\}\ \sim\ \frac{1}{T\zeta(m)}
+                   \int_{\R^k} b_p(y)\,dy .
+ \tag{19}
+\end{equation}
+The support is $[\alpha_{p,m}(J),\infty)$, with $\alpha_{p,m}(J)>0$ an attained minimum defined in Section 15. The distribution for $p=2$ is equivalent to Lebesgue measure on this ray. For every fixed lift satisfying (14), $\liminf_n B_{p,n}\ge\alpha_{p,m}(J)$. Under (17) almost every parameter attains equality and has the full ray as its set of finite subsequential limits.
+
+\para{Theorem 4 (upper excursions).} In the setting of Theorem 2 let $f:[1,\infty)\to[1,\infty)$ be nondecreasing. For almost every parameter,
+\begin{equation}
+ \limsup_n \frac{B_{p,n}}{f(t_n)}
+ =\begin{cases}
+ 0,&\int_1^\infty dt/f(t)<\infty,\\
+ +\infty,&\int_1^\infty dt/f(t)=\infty .
+ \end{cases}
+ \tag{20}
+\end{equation}
+The null set may depend on $f$. In particular $\limsup_n \log B_{p,n}/\log\log n=1$ almost everywhere. These results concern logarithmic weighting or excursions. They assert no ordinary natural-density limit.
+
+\newpage
+\pstart{11}{Integrable bounds for the lattice series}
+We use two classical facts, with the normalization in [3]. For nonnegative measurable $h$, Siegel's formula gives
+\[
+ \int\sum_{v\in L\setminus0} h(v)\,d\nu(L)=\int_{\R^m} h,\qquad
+ \int\sum_{v\in L_{\rm prim}} h(v)\,d\nu(L)=\zeta(m)^{-1}\int_{\R^m} h.
+\]
+A primitive point is not an integer multiple of another lattice vector by an integer of absolute value greater than one. For $m\ge3$, the expected number of ordered pairs of independent primitive vectors in a bounded Borel set of volume $V$ is $V^2/\zeta(m)^2$ by [3, Theorem 1.2] with the real place alone, subtracting the two dependent contributions. Only Section 14 needs this second fact. We also use ergodicity of $a_t$ on $\XX_m$, for instance by mixing [4, Corollary 3.5], and Birkhoff's theorem. No shrinking target estimate from [4] is needed.
+
+For $1<q\le2$, $0<r<1$, $c>0$, set
+\begin{equation}
+ H_{c,q,r}(L)=\sum_{(x,y)\in L\setminus0} e^{-c|y|^2}
+ \left(\frac{\ind_{|x|\le1}}{|x|^r}+\frac{\ind_{|x|>1}}{|x|^q}\right).
+ \tag{21}
+\end{equation}
+These are integrable by Siegel. Almost surely there is no nonzero vector with $x=0$. On $|x|\le1$ bound the sum of absolute coefficients of (15) to power $r$ by the sum of their $r$th powers. Elsewhere use Hausdorff--Young with $q=\min(2,p/(p-1))$. This proves convergence in every finite power by taking countably many exponents. It also bounds the $r$th power of the norm by $C(1+H_{c,q,r})$ for small $c$, since $h^{r/q}\le1+h$. For a compact interval of flow times the two coordinates are scaled by bounded positive factors. The same proof bounds the \emph{supremum} there by changing $c$ and the constant. Almost sure convergence is uniform in $L^p$ on such windows, proving continuity of (18). Haar invariance gives stationarity.
+
+For truncation use continuous masks $0\le\eta_M\le1$ of compact support on $(\R\setminus0)\times\R^k$, equal to one for $M^{-1}\le |x|\le M$, $|y|\le M$. Denote the norm with this mask by $F_p^M$. It is a continuous function of the lattice by local choice of basis and local finiteness. On each window the $r$th power of the error is bounded by $C(H^{\rm tail}+(H^{\rm tail})^{r/q})$, using (21) restricted outside a comparable expanding box. Its integral tends to zero by dominated convergence.
+
+\newpage
+\pstart{12}{Passing from Haar lattices to fixed observations}
+Use Birkhoff for a countable dense collection of continuous compactly supported functions, and for (21) and its restrictions outside boxes, with countably many rational parameters and integer box sizes. The first collection ensures weak convergence to $\nu$ for the continuous time empirical measures, since the limit has mass one. Call a lattice with these properties generic.
+
+For almost every $A$ one can choose a block upper triangular $C$ of determinant one such that $M=C u_A\Lambda$ is generic. Indeed multiplication $(C,A)\mapsto C u_A$ gives local group coordinates, as seen by eliminating the lower left block when the lower right block is invertible. Haar measure has positive smooth density in these coordinates. Apply Fubini, using that the quotient by the lattice stabilizer is locally a diffeomorphism. The same argument permits additional Haar full-measure conditions when required. For this fixed choice,
+\[
+ a_t B(A)u_A\Lambda
+ =\begin{pmatrix}b&e^{-mt}D_0\\0&C_0\end{pmatrix}a_t M ,
+ \qquad b\ne0,\quad C_0\ \text{invertible}.
+\]
+The block diagonal part preserves Haar measure as a left action and commutes with the flow. The remaining factor tends to identity. It follows that the left side has Haar empirical limit for bounded continuous tests. To justify the perturbation, work first on compact sets by uniform continuity and then use tightness. This holds for starting times $t_n$ with weights $1/n$ since $t_{n+1}-t_n=1/(2n)+O(n^{-2})$ and the mesh tends to zero. At times between adjacent points the lattices differ by left multiplication tending to identity. The same compactness argument or testing first with compactly supported functions proves the discretization.
+
+\para{The singular terms.} Weak convergence alone would not control the series. Write $(x',y')$ for points of the left lattice at $t=t_n$ and $(x,y)$ for the corresponding points of $a_t M$. For $|y'|\le\log n=2t$, (16) and separation give $|x'|\ge c e^{-kt}$. Since $|y|=O(t)$ here, the off-diagonal contribution is $O(te^{-mt})=o(|x'|)$. Consequently
+\begin{equation}
+ |x'|\asymp|x|,\qquad |y'|\asymp |y| .
+ \tag{22}
+\end{equation}
+The same comparison holds with the right lattice evaluated at \emph{any} time within $R+2$ of $t$, with constants depending on $R$ and the chosen lattices. This comparison is needed only for retained points, which is why the height cutoff in (2) is useful.
+
+\newpage
+\pstart{13}{Convergence on windows}
+For any fixed finite list of powers use $q>1$ no larger than their exponents in Section 11. One may decrease it slightly to be rational. For fixed $M$, eventually the whole support of $\eta_M$ lies in the retained heights. The difference between $F_{p,j}^{\rm tr}$ and $F_p^M(L_j;J)$ at every $t_j$ within $R+1$ of $t_n$ is bounded, to power $r<1$, by
+\[
+ C\big(H^{\rm tail}(a_t M_0)+(H^{\rm tail}(a_t M_0))^{r/q}\big),
+ \qquad t_n\le t\le t_{n+1},
+\]
+where $M_0$ is the generic lattice called $M$ in Section 12. Here the tail uses a comparable box with size tending to infinity with the mask size, and $c>0$ small enough in (21). This follows from (22), using the small and large $|x|$ estimates of Section 11 and absorbing a bounded intermediate annulus. More explicitly, on the right lattice split at $|x|=1$. The excluded images have $|x|<C/M$, $|x|>M/C$ or $|y|>M/C$. These tests and the Gaussian weight are dominated by the rational choices used for genericity. The bound is common to the entire window.
+
+Integrate on $[t_n,t_{n+1}]$, sum and apply Birkhoff and concavity for the power $r/q$. The limiting upper mean of the window error to power $r$ tends to zero as $M\to\infty$. The same bound with no exclusions and an added constant gives bounded empirical moments of the window supremum for all $r<1$, first for rational exponents and then by comparison. The relative error in (3) and the $o(1)$ in (14) therefore have vanishing empirical effect.
+
+For a fixed mask the map $L\mapsto (F_p^M(a_u L;J))_{p,|u|\le R}$ is continuous into the space of continuous paths. Sampling the path on the time mesh and linearly interpolating changes the result by a quantity tending to zero uniformly on compact sets of starting lattices. Section 12 and the continuous mapping theorem now give the masked process limit. Remove the mask by the preceding estimate for the empirical laws and Section 11 for the limit. This proves weak convergence in (18), and bounded moments at a slightly larger exponent imply the stated moment convergence. Divergence at exponent one and above follows by testing clipped moments and using (19), proved next. \hfill$\square$
+
+\para{Choice of exponents.} The single generic set just used works for every finite list, since only the initial weak convergence and countably many integrable majorants and tail bounds were required. Larger fixed windows are handled by passing to integer radii.
+
+\newpage
+\pstart{14}{Tail of the limiting cost}
+For a primitive vector $(x,y)$ with $x>0$, all its nonzero multiples together contribute a series of norm $b_p(y)/x$ by uniformity of the character on that line. By Hausdorff--Young and the first coefficient,
+\[
+ e^{-|y|^2/2}\le b_p(y)\le C_p e^{-|y|^2/2}.
+\]
+It is continuous, including at the origin by domination in $\ell^q$. Count only the primitive representative with $x>0$. For fixed $u>0$ the probability of at least one such representative with $b_p(y)/x>uT$ is
+\begin{equation}
+ \frac{1+o(1)}{uT\zeta(m)}\int b_p(y)\,dy .
+ \tag{23}
+\end{equation}
+Indeed, for $|y|\le K$ the expected count is the volume divided by $\zeta(m)$. The expected number of distinct ordered pairs is $O_K(T^{-2})$ in dimension at least three by Section 11. In dimension two two such vectors would have nonzero integer determinant of size $O_K(1/T)$, impossible for large $T$. The difference between the expectation and the probability of a hit is at most the expected number of pairs. For $|y|>K$ the expectation alone bounds the probability and its contribution to the coefficient tends to zero as $K\to\infty$.
+
+Mark the lines with $x<e^{-|y|^2/4}/(\delta T)$ for a fixed $\delta>0$. The probability of two or more marked lines is $o(1/T)$ by exactly the same truncation. Every vector $(x',y')$ on an unmarked line has $|x'|\ge e^{-|y'|^2/4}/(\delta T)$. By Hausdorff--Young the $q$th power of the norm of the remaining series is bounded by the sum of the $q$th powers of its coefficients. Its expectation by Siegel is at most
+\[
+ \int_{\R^k}\int_{|x|\ge e^{-|y|^2/4}/(\delta T)}
+      e^{-q|y|^2/2}|x|^{-q}\,dx\,dy
+ \le C_q(\delta T)^{q-1}.
+\]
+Thus the probability of remaining norm above $\epsilon T$ is at most $C_q\epsilon^{-q}\delta^{q-1}/T$. The polynomial has fixed norm. Off these two exceptional events the norm differs from that of the unique marked line, or zero if none, by at most $2\epsilon T$ for large $T$. Every line exceeding $(1-2\epsilon)T$ is marked for $\delta$ small. Apply (23) with $u=1\pm2\epsilon$, send $\delta$ to zero and then $\epsilon$ to zero. This proves (19).
+
+For $p=2$ the tail constant uses
+\[
+ b_2(y)=\left(2\sum_{j\ge1}e^{-j^2|y|^2}/j^2\right)^{1/2}.
+\]
+The entire line matters even in the leading coefficient.
+
+\newpage
+\pstart{15}{The minimum over all lattices}
+Extend (15) to a lower semicontinuous norm, allowing infinity. At any lattice with a nonzero vertical vector ($x=0$) put $F_p=\infty$. Otherwise pair the formally specified Fourier coefficients of $J(Z)+R_L$ with tests that are trigonometric polynomials in the character and bounded measurable functions of $Z$ in their coefficients. Take the supremum of absolute pairings for tests of conjugate norm at most one, using $L^\infty$ for $p=1$. The pairing is the integral against the complex conjugate test. Local choice of basis gives lower semicontinuity as a supremum of continuous functions, also at vertical lattices by testing with one coefficient. The norm agrees with (15) wherever the series converges in $L^p$ by Fejér approximation in the torus variable. At $p=1$ the same conclusion follows by convolving the sign test with the positive kernels. It is basis independent.
+
+Every individual coefficient is bounded by this norm. A nonzero lattice vector of length at most $C_m$ exists by the volume principle, giving a uniform positive lower bound. Conversely a vector of length tending to zero forces the norm to diverge. Thus sublevels are compact by Mahler's compactness criterion [6]. Haar finiteness proved in Section 11 now implies that
+\begin{equation}
+ \alpha_{p,m}(J)=\min_{L\in\XX_m} F_p(L;J)>0
+ \tag{24}
+\end{equation}
+is finite and attained. The same coefficient argument and (16) imply that any sequence with bounded $B_{p,n}$ stays in a compact part of $\XX_m$, since the shortest vector is retained for large $n$. On passage to a convergent subsequence of lattices every fixed coefficient is eventually retained and converges, with a vertical limit excluded by boundedness. Testing against finite polynomials and using (3) gives $\liminf_n B_{p,n}\ge\alpha_{p,m}(J)$ whenever (14) holds. This proof does not need (17).
+
+\para{The minimum is the essential infimum.} This needs an argument since singular lattices occur densely. Let $F_p(L;J)=K<\infty$. For $t>0$, transforming $L$ to $a_t L$ multiplies the nonconstant coefficients by
+\[
+ e^{kt}\exp\big(-(e^{2t}-1)|y|^2/2\big).
+\]
+The exponential factor is convolution by a probability measure on the character torus, obtained from a Gaussian translation in the transverse variables. It acts contractively also in the extended norm, by convolution of the tests. Hence
+\begin{equation}
+ F_p(a_t L;J)\le e^{kt}K+(e^{kt}-1)\|J\|_p .
+ \tag{25}
+\end{equation}
+We show that this new lattice can be approximated in cost from sets of positive Haar measure.
+
+\newpage
+Write $(x,y)$ for the original points, and perturb $a_t L$ by a random determinant-one matrix near identity, in block coordinates
+\[
+ \begin{pmatrix}1&0\\v&I\end{pmatrix}
+ \begin{pmatrix}b&0\\0&C\end{pmatrix}
+ \begin{pmatrix}1&u\\0&I\end{pmatrix},
+ \qquad b=(\det C)^{-1}.
+\]
+Choose $v,C-I,u$ independently uniformly in balls of radius $\eta$ in their respective spaces. This law is absolutely continuous in a group chart and hence on the lattice space. Denote the resulting point by $(x',y')$. For $0<r<1$, uniformly for small $\eta$,
+\[
+ \E |x'|^{-r}\le C_{t,r}|x|^{-r}.
+\]
+Indeed $x'=b(e^{-kt}x+e^t u y)$. A one-dimensional projection of the uniform ball has density bounded by a constant divided by its radius. Separate the case when its radius after scaling is less than half the shift, and otherwise integrate the singularity on an interval of comparable length. The case $y=0$ is immediate.
+
+In the region $|x|\le1+|y|$, for small enough $\eta$ depending on $t$, we have $|y'|\ge (1+c_t)|y|$ for $|y|\ge1$, with $c_t>0$, since the transverse dilation is $e^t>1$. Thus
+\[
+ \E\left(e^{-|y'|^2/2}/|x'|\right)^r
+ \le C_{t,r} (1+K)^r e^{-c'_{t,r}|y|^2}
+\]
+by $|x|^{-1}\le K e^{|y|^2/2}$. The majorant sums over this region by polynomial counting in the fixed lattice. In particular the sum of absolute coefficients there has negligible tails in probability uniformly as $\eta\downarrow0$. This also proves convergence there for the unperturbed $a_t L$.
+
+In the remaining region $|x|>1+|y|$ we have $|x'|\ge c_t |x|$. The perturbed lattices have a common separation bound. The sum of $q$th powers of coefficients for $|x|>M$ is $O_t(M^{1-q})$ by counting unit cubes in the image lattice and summing the Gaussian in $y'$. This also works for $a_t L$. On the remaining finite sets the coefficients converge. Hausdorff--Young and the preceding tail bounds show convergence in probability of the norms to $F_p(a_t L;J)$ under these perturbations. Therefore the essential infimum is at most the right side of (25). Take a minimizer and send $t\downarrow0$ to prove equality with (24).
+
+\para{Quadratic separation.} Parseval gives
+$\alpha_{2,m}(J)^2=\|J\|_2^2+\alpha_{2,m}(0)^2$.
+In particular the purely arithmetic constant is independent of the probabilities once the factor $\Delta$ has been included.
+
+\newpage
+\pstart{16}{Full support and the quadratic density}
+By Section 11, for almost every lattice the orbit function $t\mapsto F_p(a_t L;J)$ is continuous on the whole line. By ergodicity and a countable base of intervals, almost every such orbit visits every open interval of positive distributional mass. Its values stay in the support, since this holds at every rational time by invariance and then at every time by continuity. Its image therefore has closure equal to the support. A continuous image of a connected set is connected, and (19) shows unboundedness. Together with Section 15 this proves the full ray assertion. Equations (18) and (24) now imply the assertion on subsequential limits for the observed costs.
+
+The quadratic case has a stronger conclusion. For almost every $L$,
+\begin{equation}
+ F_2(a_t L;J)^2-\|J\|_2^2
+   =e^{2kt}\sum_{(x,y)\in L\setminus0} |x|^{-2} e^{-e^{2t}|y|^2}.
+ \tag{26}
+\end{equation}
+The right side is real analytic in $t$, since the associated Laplace transform converges for every positive argument by Section 11, and locally uniformly on the complex right half-plane. It is nonconstant. Otherwise the Laplace transform of $\sum |x|^{-2}\delta_{|y|^2}$ would equal $C u^{-k}$ at $u>0$ with $C>0$. This is the transform of $C r^{k-1}dr/\Gamma(k)$ on the positive half-line, impossible for an atomic measure. For uniqueness one may multiply both measures by $e^{-r}$ to get finite measures and use all integer moments after the substitution $z=e^{-r}$.
+
+A nonconstant real analytic function has isolated critical points. Away from them it is locally invertible with locally Lipschitz inverse. Thus the orbit spends zero time in any Lebesgue null set of values of $F_2$, and Haar invariance and Fubini prove absolute continuity. Conversely a positive Lebesgue measure subset of the ray meets the interior in positive measure. Almost every continuous orbit above attains every interior value by the intermediate value theorem and density. On some bounded time interval the image therefore meets the set in positive measure. Since the orbit function is Lipschitz on each compact interval, the time spent there must be positive. Using countably many intervals and Haar invariance again gives positive probability. This proves equivalence and finishes Theorem 3. \hfill$\square$
+
+\para{Two kinds of averaging.} The coefficient $1/\zeta(m)$ in (19) arises from choosing a primitive vector when varying the lattice. The character average in (15) occurs earlier, when computing the transport of a given law. Interchanging the order of the norm and the lattice average would obscure the divergence of the first moment.
+
+\newpage
+\pstart{17}{A convergence and divergence test}
+For a Haar lattice define a bound, with $c>0$ and $q$ as in Section 11,
+\[
+ U_{c,q}(L)=\left(\sum_{(x,y)\in L\setminus0} e^{-c|y|^2}|x|^{-q}\right)^{1/q}.
+\]
+It satisfies $\nu\{U_{c,q}>T\}\le C_{c,q}/T$ for $T\ge1$. Indeed the presence of any vector with $|x|< e^{-c|y|^2/(2q)}/T$ has probability $O(1/T)$ by Siegel. On the complement the restricted sum has expectation at most $C T^{q-1}$ by integration, so use Markov. This bound also proves almost sure finiteness.
+
+If $\int dt/f(t)<\infty$, Borel--Cantelli gives $U_{c,q}(a_j M)=o(f(j))$ at integer times for almost every $M$. Use countably many rational $c,q$ and thresholds. Choose such an $M$ in Section 12. For $j\le t_n<j+1$, (22) and Hausdorff--Young bound the truncated series norm by $C U_{c,q}(a_j M)$ with sufficiently small $c$ and admissible $q$. The polynomial has bounded norm and $f$ tends to infinity. Monotonicity and (3) give the first part of (20).
+
+Suppose now that the integral diverges. We need unusually small \emph{transverse} coordinates before applying the expanding transverse flow. For almost every Haar lattice $M$ write the last $k$ rows of a basis matrix as $C(\beta,I_k)$ with $C$ invertible and $\beta\in\R^k$. This holds in full-measure group charts, with absolutely continuous coordinates for $\beta$, by block elimination. For positive integers $l$ and $q\ge2$ write $F_q=f(4\log q)$. By the simultaneous Khintchine--Groshev theorem [5], for almost every $\beta$ there are infinitely many $q$ and $p_0\in\Z^k$ with
+\begin{equation}
+ \|q\beta+p_0\|_\infty<(l q F_q)^{-1/k},\qquad F_q\le q.
+ \tag{27}
+\end{equation}
+Indeed, the bound is monotone and the sum of its $k$th powers diverges by integral comparison. For $k=1$ use the monotone one-dimensional theorem. Those $q$ with $F_q>q$ may be discarded, since their event measures on a unit cube have summable bound $2^k/(l q^2)$ and Borel--Cantelli applies. This holds simultaneously for all positive integers $l$.
+
+The lattice vector $(x_0,y_0)$ of index $(q,p_0)$ satisfies $|x_0|\le C_M q$ and $|y_0|\le C_M(l q F_q)^{-1/k}$. Choose $n$ nearest to $(l q F_q)^{2/k}$. For each fixed $l$ and large $q$ we have $t_n\le 4\log q$. At time $t_n$ the point in $a_{t_n}M$ has
+\[
+ e^{t_n}|y_0|\le 2C_M,\qquad
+ e^{-kt_n}|x_0|\le 2C_M/(l F_q)\le 2C_M/(l f(t_n)).
+\]
+
+\newpage
+Choose this $M$ by the Fubini argument in Section 12. The corresponding transverse coordinate in $L_n$ stays bounded, so the vector is retained. The comparison (22) applies, including the reverse inequality because of the intrinsic separation of the observed lattice. The coefficient in (15) therefore has magnitude at least $c l f(t_n)$, with $c$ independent of $l$. A single coefficient bounds the norm below at all powers. Equations (3) and (14) prove divergence in (20). Applying the test to $f(t)=t$ and $f(t)=t^{1+\epsilon}$ for countably many $\epsilon\downarrow0$ proves the final statement. \hfill$\square$
+
+\pstart{18}{Families at the arithmetic scale}
+Order the support of a real law on $m+1$ points and use an affine change to make the positions $0,1,A_1,\ldots,A_k$. Affine reflection is harmless after standardization. The categorical lift has $G=Q^{1/2}(1,A)^\top/\sigma$, where $\sigma$ is the standard deviation before whitening. Consequently the bottom $k$ rows of $\operatorname{diag}(\Delta^{-1},I_k)\,2\pi O Q^{1/2}$ annihilate the column $(1,A)^\top$. Right multiplication by $u_A^{-1}$ gives a block upper triangular matrix of determinant one. This proves (17) with $\Lambda=\Z^m$ even for probabilities depending on $A$.
+
+For a Gaussian reference we construct the probabilities as follows. Start with the $m+1$ roots of
+\[
+ H_{m+1}(x)+\epsilon H_1(x)
+\]
+for a sufficiently small fixed $\epsilon\ne0$. At zero parameter the Hermite polynomial has simple real roots by orthogonality. For example, multiply it by the product of its real sign-changing linear factors. If their number were smaller than its degree this would contradict orthogonality by giving an integral of fixed strict sign. Simplicity and reality persist under the small perturbation. Match moments of degrees $0,\ldots,m$ with the standard normal by the unique Vandermonde weights. At zero parameter these weights are positive. Indeed division by $H_{m+1}$ and orthogonality give exact integration through degree $2m+1$, so each weight is the integral of the square of its Lagrange basis polynomial. Positivity persists by continuity. The moment of degree $m+1$ is also matched after perturbation, since the defining monic polynomial vanishes on the support and has zero Gaussian mean.
+
+\newpage
+For arbitrary nearby configurations keep the variance equal to one and require cumulants of orders $3,\ldots,m+1$ to vanish, solving for the $m$ independent probabilities. The derivative of cumulant $j$ at our starting configuration in a probability direction $\sum a_i=0$ is
+\[
+ \sum_i a_i H_j(x_i),\qquad 2\le j\le m+1.
+\]
+To see this differentiate the logarithm of the moment generating function and use its agreement through degree $m+1$ with $e^{z^2/2}$. The denominator in the derivative produces the Hermite generating function $e^{zx-z^2/2}$. The evaluations of $1,H_2,\ldots,H_{m+1}$ are independent. At the nodes $H_{m+1}=-\epsilon H_1$, so these rows give a basis of evaluations of polynomials through degree $m$. The implicit function theorem supplies the desired smooth positive probabilities. Fixing the first two positions leaves the $k$ free shape parameters in (17), and arbitrary nearby configurations give these parameters with an absolutely continuous distribution under Lebesgue measure. Centering does not affect the required cumulants.
+
+At the original nodes $\kappa_{m+2}=-\epsilon$, since the monic polynomial $x(H_{m+1}(x)+\epsilon H_1(x))$ vanishes there and has Gaussian integral $\epsilon$, and all lower moments match. This provides examples even with a nonzero limiting polynomial. Theorems 2--4 give the consequences stated on page one. Equation (6) also shows directly that no law on $m+1$ points has $W_1=o(n^{-m/2})$.
+
+\pstart{19}{A uniform rate criterion}
+In the notation of (16) write $L_n=a_{t_n} L_0$ for the initial scaled lattice $L_0$. Under (14) the condition
+\begin{equation}
+ \inf\{|x_0|\,|y_0|^k:(x_0,y_0)\in L_0,\ |x_0|\ge1\}>0
+ \tag{28}
+\end{equation}
+is necessary and sufficient for $\sup_{n\ge n_0}B_{p,n}<\infty$ at any fixed finite power, with $n_0$ large enough. This is the simultaneous badly approximable condition in lattice coordinates. If it fails, a point with $y_0=0$ gives unbounded cost directly from (16) and one coefficient. Otherwise along points with the product tending to zero we have $|x_0|\to\infty$ and $|y_0|\to0$ by discreteness. Take $n$ nearest to $1/|y_0|^2$. The new $y$ has length tending to one while the new $|x|\sim |x_0||y_0|^k$ tends to zero. Again the retained coefficient diverges.
+
+\newpage
+Conversely (28) bounds $1/|x|\le C |y|^k$ on the retained vectors for large $n$, since $|y_0|\le e^{-t_n}\log n$ there forces $|x_0|\ge1$ by discreteness. It also gives uniform separation of the full scaled lattice, by applying the same argument to $|y|\le1$. For $|x|\le1$ sum the Gaussian times $C |y|^k$ by packing, and for $|x|>1$ use the unit slabs and Hausdorff--Young. This proves boundedness by (3). The criterion explains why the almost-everywhere excursion theorem cannot apply to every member of a family.
+
+\pstart{20}{A three-point law with a periodic cost}
+Take $\tau=(1+\sqrt5)/2$ and let $Y$ take $0,1,\tau$ with probabilities
+\[
+ p_2=2\tau/27,\qquad p_1=2/3-\tau p_2,\qquad p_0=1-p_1-p_2
+\]
+in the corresponding order $p_0,p_1,p_2$. They are positive. The mean is $\mu=2/3$. The third central moment equals
+\[
+ \mu(1-\mu)(1-2\mu)+\tau(\tau-1)(\tau+1-3\mu)p_2=0.
+\]
+Use $X=(Y-\mu)/\sigma$ with its true standard deviation and the ordinary Gaussian reference. Here $m=2$, $B_{p,n}=\Delta n W_p(S_n,Z)$ and $J=\Delta\kappa_4(X) H_3/24$.
+
+The matrix of $L_0$ in (16) has bottom row proportional to $(-\tau,1)$. By subtracting a multiple of that row from the first, choose a determinant-one matrix $C$ with first row proportional to $(-\tau',1)$, where $\tau'=1-\tau$. Then $L_0=u C\Z^2$ for an upper unipotent $u$. Put $P=2\log \tau$. For $K=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ the two rows of $C$ are left eigenvectors with eigenvalues $\tau,\tau'$ respectively. Thus $a_P C=C K^{-2}$ and $a_t C\Z^2$ is periodic. Moreover each nonzero point of $C\Z^2$ satisfies
+\[
+ |xy|=\frac{|j^2-ij-i^2|}{\sqrt5}\ge1/\sqrt5
+ \qquad ((i,j)\in\Z^2\setminus0).
+\]
+The product bound holds on the entire orbit. Its series converges uniformly in every fixed $L^p$ by the bounds of Section 19. Since $a_t u a_t^{-1}\to I$ and the shear error in the first coordinate is $O(e^{-2t}|y|)$, the same bounds apply on the observed heights $|y|\le2t$. On fixed compact boxes away from $x=0$ the masked sums converge by continuity. Removing the masks as in Section 11 gives
+\[
+ \Delta n\,W_p(S_n,Z)=F_p(a_{(\log n)/2} C\Z^2;J)+o(1).
+\]
+The quadratic profile is analytic and nonconstant by (26). In $\log n$, one period is $4\log\tau$. A single three-point law thus has a whole interval of positive quadratic limit constants despite a uniform $1/n$ rate.
+
+\newpage
+\pstart{21}{Verification and sources}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
+\toprule
+Claim & Main check\\ \midrule
+Theorem 1 & The scalar crossing identity (11) avoids controlling the reciprocal of a smoothed discrete density. In Section 6, the external Gaussian coordinate is jittered separately from its phase.\\[4pt]
+Theorem 2 & Birkhoff applies to integrable majorants. The comparison (22) uses the original lattice spacing and the cutoff.\\[4pt]
+Theorem 3 & A single primitive line includes all its multiples. Section 15 uses damping before perturbing a minimizing lattice.\\[4pt]
+Theorem 4 & The transverse factor is expanding. In (27) simultaneous approximation gives a small initial transverse component, and the sample size depends on the denominator and the excursion level.\\[4pt]
+Section 20 & The matrix identity, product bound and vanishing cubic moment can be checked algebraically.\\
+\bottomrule
+\end{tabular}
+
+\sect{Computational companion}
+The script checks the three-point identities, compares direct quantile calculations with the series, checks the time rescaling and tests the implicit construction for several support sizes. The finite computations illustrate the formulas. They do not prove the almost-everywhere statements, optimality of a lattice in (24), or priority.
+
+\sect{References}
+{\small
+[1] D. Dolgopyat and K. Fernando. \href{https://arxiv.org/abs/2303.10235}{An error term in the central limit theorem for sums of discrete random variables}. See Theorem 2 and (3.1).\par
+[2] \href{https://github.com/Kohze/mathematics-manuscripts-2026-12-20/releases/tag/projection-loss-2026-12-21}{Projection loss in the finite-support central limit theorem}. Research draft, 21 December 2026.\par
+[3] S. Fairchild and J. Han. \href{https://arxiv.org/abs/2310.03459}{Mean value theorems for the S-arithmetic primitive Siegel transforms}. Introduction, Proposition 1.1 and Theorem 1.2 with $S=\{\infty\}$.\par
+[4] D. Y. Kleinbock and G. A. Margulis. \href{https://arxiv.org/pdf/math/9812088}{Logarithm laws for flows on homogeneous spaces}. Corollary 3.5 in the linked version. See also the \href{https://doi.org/10.1007/s00222-017-0751-3}{erratum}.\par
+[5] V. Beresnevich and S. Velani. \href{https://arxiv.org/abs/0811.0809}{Classical metric Diophantine approximation revisited}. Classical Khintchine--Groshev theorem in the introduction.\par
+[6] A. Eskin and S. Mozes. \href{https://math.uchicago.edu/\string~eskin/margulis-functions.pdf}{Margulis functions and their applications}. Mahler compactness criterion.\par
+[7] \href{https://stat.cmu.edu/\string~siva/teaching/738/lec3.pdf}{Statistical OT, Lecture 3. One-dimensional transport and convex analysis background}. Quantile coupling.\par}
+\medskip
+{\small\color{accent}Prepared with OpenAI assistance. Proofs and priority await independent review.}
+\end{document}
